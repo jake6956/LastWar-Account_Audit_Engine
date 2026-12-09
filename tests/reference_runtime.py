@@ -390,13 +390,43 @@ class RuntimeModel:
         account = self.accounts[self.active_account_id]
         accepted: list[dict[str, Any]] = []
         skipped: list[str] = []
+        quarantined: list[str] = []
+        # This executable model explicitly rejects external advice as observed account evidence.
+        # Real provider adapters must implement the same guard before canonical mutations.
+        allowed_sources = {"direct", "screenshot", "user_correction", "in_game", "battle_report", "video", "recording", "document_evidence"}
+        if source not in allowed_sources:
+            raise ValueError("external/advisory source cannot mutate canonical account facts")
+        from datetime import datetime
+        incoming_at = datetime.fromisoformat(observed_at)
+        seen_in_batch = {}
         for raw in observations:
             key = raw.get("key")
             if not raw.get("supported", True) or raw.get("ambiguous", False) or raw.get("decorative", False) or not key:
                 skipped.append(key or "<ambiguous>")
                 continue
             value = raw.get("value")
+            if key in seen_in_batch and seen_in_batch[key] != value:
+                quarantined.append(key)
+                continue
+            seen_in_batch[key] = value
             prior_meta = account.fact_metadata.get(key, {})
+            existing_at = prior_meta.get("observed_at")
+            if existing_at:
+                delta = (incoming_at - datetime.fromisoformat(existing_at)).total_seconds()
+                if delta < 0:
+                    skipped.append(key)
+                    continue
+                if delta == 0 and key in account.facts and account.facts[key] != value:
+                    quarantined.append(key)
+                    continue
+            state_class = raw.get("state_class", prior_meta.get("state_class", "MONOTONIC"))
+            prior_value = account.facts.get(key)
+            if (state_class == "MONOTONIC" and isinstance(prior_value, (int,float))
+                and not isinstance(prior_value, bool) and isinstance(value, (int,float))
+                and not isinstance(value, bool) and value < prior_value
+                and not raw.get("reset_confirmed", False)):
+                quarantined.append(key)
+                continue
             if (
                 account.facts.get(key) == value
                 and prior_meta.get("observed_at") == observed_at
@@ -408,14 +438,18 @@ class RuntimeModel:
             accepted.append({
                 "key": key,
                 "value": value,
-                "state_class": raw.get("state_class", "MONOTONIC"),
+                "state_class": state_class,
                 "confidence": raw.get("confidence", "HIGH"),
             })
 
+        # One contradictory key in a single batch cannot be partially accepted.
+        if quarantined:
+            bad = set(quarantined)
+            accepted = [item for item in accepted if item["key"] not in bad]
         # task_keys affects answer focus only, never the durable fact set.
         _ = task_keys
         if not accepted:
-            return {"committed": True, "persisted_keys": [], "skipped_keys": skipped, "checkpoint_id": None}
+            return {"committed": not quarantined, "persisted_keys": [], "skipped_keys": skipped, "quarantined_keys": quarantined, "checkpoint_id": None}
 
         durable = self.persistence_mode == "DURABLE"
         checkpoint = None
@@ -511,6 +545,7 @@ class RuntimeModel:
             "committed": True,
             "persisted_keys": [item["key"] for item in accepted],
             "skipped_keys": skipped,
+            "quarantined_keys": quarantined,
             "checkpoint_id": checkpoint.checkpoint_id if checkpoint else None,
         }
 

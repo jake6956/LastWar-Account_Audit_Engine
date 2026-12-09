@@ -1,18 +1,18 @@
 {
   "format_version": 1,
-  "engine_version": "2026-12-09.55",
+  "engine_version": "2026-12-09.56",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "output": "engine/BOOTSTRAP_FULL.txt",
   "header": {
-    "title": "LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK",
+    "title": "LAST WAR ACCOUNT INTELLIGENCE \u2014 COMPLETE PRODUCTION FALLBACK",
     "format": "UTF-8 plain text",
     "sanitized": true,
     "account_state_included": false,
     "runtime_mode": "standalone_fallback"
   },
   "source_module_digests": {
-    "core.operating": "38669b5f87a56f6e274abfe19078a3aa090b8244",
+    "core.operating": "95b1066843d08c6ba7eea9010ee3c4e6769707b5",
     "core.recommendation-governance": "37e51ce4a940f64d8e3f20a17ac6a8a8edf07298",
     "core.persistence": "fe6a271bb6e81ca21572663d0f8dec8df7df7041",
     "core.accounts": "1718d7a9009a68a82ab7f156c503e5ef879aeab8",
@@ -22,19 +22,19 @@
     "core.guidance": "29bde99dedd188e765aeb07ef52dad9ff83d3d6d",
     "core.flow-continuity": "9b3b1a7a8b73244f1d535e9a30dea6e19c9e294d",
     "domain.events-vs-arms-race": "a83a7029c1eae7935e9e059a0642fbc3ffec1862",
-    "domain.gear-heroes-skills-ew": "95dec507cd53d52c9db33dee4ae0263d1977cec7",
+    "domain.gear-heroes-skills-ew": "e25c1dc9587d2439ff771435c99d23191e2fae95",
     "domain.research-drone-progression": "ac668972d3e147f56df1099b7a433ec572d4783d",
     "domain.building-progression": "f4aa38963267f5deb4ae25f1f98b67c7d04b555c",
     "domain.combat-meta-battlefield": "3efd7126b72443c08f7259addb1adcc92ea428bc",
     "domain.season-intelligence": "b9095b6025771f04d07829ecc93f163ecff74a56",
     "domain.season-stores-paid": "6027a52b350a42cbcc062df65b665c6eec5d3cfd",
-    "flow.onboarding": "88424e71126b7142b306cf9fe4fbc05f570e24cc",
+    "flow.onboarding": "016391177c1521205ee34cd6ab7a0dcf00810496",
     "adapters.storage": "7186157ea0659b3b8488b62b319202d2a7acd77c",
     "release.runtime": "17b66cd3dde630fcdc99cdb4d1578d8aad8d8ead",
     "release.resolver": "87f688df965caef037d6dc4b4812cd9aa01ea40c",
     "release.dispatcher": "f6575093ad3840ac036c5a8c6ccba9f40beaf924",
     "release.updater": "3b994aa334b58791316fc6f5945530097ca20f36",
-    "release.bootstrap": "f654ec1d2a089012fe1e46be24b887eb99ea7759"
+    "release.bootstrap": "d385d1fd06ee252d88069611a8b9b31f99e01e51"
   },
   "capsules": [
     {

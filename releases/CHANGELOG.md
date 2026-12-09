@@ -1,3 +1,11 @@
+## 2026-12-09.56 — Release hardening audit: active contracts, evidence chronology, manifest validation, test discovery
+
+- Replaced obsolete TinyURL and Stage-0-only directions in CURRENT contracts with the one-response LastWarAI.com delivery and live GitHub SHA authority. Corrected private artifact release workflow.
+- Complete CI discovery now runs every test_*.py module; added adversarial evidence-state tests and manifest corruption checks.
+- Reference evidence-ingestion state machine rejects external advisory data, older observations, equal-time contradictory values and unconfirmed monotonic regressions. This does not rewrite or migrate any actual user account database.
+- Strengthened manifest file/entrypoint/activation/dependency verification and decoupled session-only onboarding from a hard storage adapter dependency.
+- Preserved full fallback/manifest ownership and compact audit provenance; removed duplicate physical-gear cardinality prose. No engine API or workspace-schema change.
+
 # Production Changelog
 
 ## 2026-12-09.55

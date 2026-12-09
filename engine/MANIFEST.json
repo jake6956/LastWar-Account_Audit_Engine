@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-09.55",
+  "engine_version": "2026-12-09.56",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -13,7 +13,7 @@
   "modules": [
     {
       "module_id": "core.operating",
-      "module_version": "2026-12-09.55.1",
+      "module_version": "2026-12-09.56.1",
       "path": "engine/modules/core/operating.txt",
       "load_class": "mandatory_core",
       "dependencies": [],
@@ -30,7 +30,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "38669b5f87a56f6e274abfe19078a3aa090b8244"
+        "digest": "95b1066843d08c6ba7eea9010ee3c4e6769707b5"
       }
     },
     {
@@ -307,7 +307,7 @@
     },
     {
       "module_id": "domain.gear-heroes-skills-ew",
-      "module_version": "2026-09-28.50.1",
+      "module_version": "2026-12-09.56.1",
       "path": "engine/modules/domains/gear-heroes-skills-ew.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -338,7 +338,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "95dec507cd53d52c9db33dee4ae0263d1977cec7"
+        "digest": "e25c1dc9587d2439ff771435c99d23191e2fae95"
       }
     },
     {
@@ -566,7 +566,7 @@
     },
     {
       "module_id": "flow.onboarding",
-      "module_version": "2026-11-19.51.1",
+      "module_version": "2026-12-09.56.1",
       "path": "engine/modules/flows/onboarding.txt",
       "load_class": "capability_on_demand",
       "dependencies": [
@@ -574,8 +574,7 @@
         "core.persistence",
         "core.accounts",
         "core.guidance",
-        "core.flow-continuity",
-        "adapters.storage"
+        "core.flow-continuity"
       ],
       "state_scope": "shared_engine+onboarding_flow+persistence_upgrade+onboarding_recovery",
       "required": false,
@@ -605,7 +604,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "88424e71126b7142b306cf9fe4fbc05f570e24cc"
+        "digest": "016391177c1521205ee34cd6ab7a0dcf00810496"
       }
     },
     {
@@ -748,7 +747,7 @@
     },
     {
       "module_id": "release.bootstrap",
-      "module_version": "2026-11-20.53.1",
+      "module_version": "2026-12-09.56.1",
       "path": "engine/modules/release/bootstrap.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -775,7 +774,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "f654ec1d2a089012fe1e46be24b887eb99ea7759"
+        "digest": "d385d1fd06ee252d88069611a8b9b31f99e01e51"
       }
     }
   ]

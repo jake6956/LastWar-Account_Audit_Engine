@@ -27,7 +27,7 @@ class ApprovedPublicSourceTests(unittest.TestCase):
         self.assertTrue(reg["default_policy"]["no_bulk_mechanics_import"])
 
     def test_site_host_never_blindly_promotes_player_comments_to_official(self):
-        wiki=obj("gold-assets/sources/registry.json")["sources"][0]
+        wiki=next(s for s in obj("gold-assets/sources/registry.json")["sources"] if s["source_id"] == "last-war-official-wiki")
         classes={x["content_type"]:x["rank"] for x in wiki["classification_rules"]}
         self.assertEqual(classes["publisher_notice"],"official_publisher_material")
         self.assertEqual(classes["credited_player_guide"],"community_unverified_until_corroborated")
@@ -51,7 +51,7 @@ class ApprovedPublicSourceTests(unittest.TestCase):
         reg=obj("gold-assets/sources/registry.json")
         self.assertTrue(reg["default_policy"]["consumer_cannot_modify_public_registry"])
         self.assertIn("private canonical",reg["default_policy"]["account_canonical_priority"])
-        wiki=reg["sources"][0]
+        wiki=next(s for s in reg["sources"] if s["source_id"] == "last-war-official-wiki")
         self.assertIn("exact article",str(wiki["citation_rules"]))
         self.assertIn("Previews",str(wiki["freshness_rules"]))
 

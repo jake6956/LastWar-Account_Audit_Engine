@@ -190,6 +190,46 @@ def validate_modules(entries: list[dict], engine_api: str, schema_version: str) 
     return by_id
 
 
+def validate_manifest_topology(manifest: dict, entries: list[dict]) -> None:
+    """Reject valid-looking but unlaunchable, orphaned or ambiguous module graphs."""
+    expected_required = set((read_json("schemas/engine-manifest.schema.json").get("required") or []))
+    for key in expected_required:
+        if key not in manifest:
+            fail(f"manifest schema-required field absent: {key}")
+    if manifest.get("entrypoint_module") not in {e.get("module_id") for e in entries if e.get("required") is True}:
+        fail("manifest entrypoint must name a required module")
+    paths = [e.get("path") for e in entries]
+    if any(not isinstance(path, str) or not re.fullmatch(r"engine/modules/(?:core|release|domains|adapters|flows)/[a-z0-9-]+\.txt", path) for path in paths):
+        fail("module path missing or outside sanitized module allowlist")
+    if len(paths) != len(set(paths)):
+        fail("duplicate manifest module path")
+    physical = {p.relative_to(ROOT).as_posix() for p in (ROOT / "engine/modules").rglob("*.txt")}
+    extra, missing = physical - set(paths), set(paths) - physical
+    if extra or missing:
+        fail(f"manifest/module-files mismatch: unregistered={sorted(extra)} missing={sorted(missing)}")
+    ids = {e["module_id"] for e in entries}
+    for entry in entries:
+        module_id = entry["module_id"]
+        if entry.get("required") is True:
+            if entry.get("load_class") != "mandatory_core":
+                fail(f"required module must be mandatory_core: {module_id}")
+            if any((next(x for x in entries if x["module_id"] == dep)).get("required") is not True for dep in entry.get("dependencies", [])):
+                fail(f"mandatory module depends on optional module: {module_id}")
+            continue
+        activation = entry.get("activation")
+        if not isinstance(activation, dict):
+            fail(f"optional module missing activation object: {module_id}")
+        if not any(activation.get(k) for k in ("intents", "system_events", "required_capabilities")):
+            fail(f"optional module lacks activation trigger: {module_id}")
+        if not set(activation).issubset({"intents", "system_events", "required_capabilities"}):
+            fail(f"optional activation has unknown trigger: {module_id}")
+        for kind, values in activation.items():
+            if not isinstance(values, list) or any(not isinstance(v, str) or not v.strip() for v in values) or len(values) != len(set(values)):
+                fail(f"invalid or duplicate optional activation labels: {module_id}/{kind}")
+    if "adapters.storage" in next(e for e in entries if e["module_id"] == "flow.onboarding")["dependencies"]:
+        fail("onboarding must not require storage for session-only execution")
+
+
 def validate_loader_boundary(loader: str) -> None:
     if len(loader.encode("utf-8")) > 4096:
         fail("Stage-1 loader exceeds 4KiB orchestration budget")
@@ -422,6 +462,13 @@ def main() -> None:
     validate_resolution_contract(latest, loader, full, readme)
     validate_storage_security(full)
     validate_friendly_ux(full)
+    current_contracts = ["SECURITY.md", "CONTRIBUTING.md", "contracts/release.md", "contracts/automatic-updates.md", "engine/modules/release/bootstrap.txt"]
+    active_text = "\n".join(read(path) for path in current_contracts)
+    for stale in ("tinyurl.com/2yxf7f5x", "The TinyURL remains", "small sanitized Stage-0 locator", "Stage-0 locator is reachable", "fetches canonical `LATEST.json` first", "Google distribution mirror"):
+        if stale in active_text:
+            fail(f"obsolete active-release behavior still present: {stale}")
+    if "complete sanitized, exact-commit compiled configuration" not in read("SECURITY.md"):
+        fail("SECURITY.md missing one-response delivery model")
     validate_manifest_schema_shape(manifest_schema)
     validate_workspace_schema_graph(migrations)
 
@@ -432,6 +479,7 @@ def main() -> None:
     if None in ids or len(ids) != len(set(ids)):
         fail("module ids missing or duplicated")
     validate_dag(entries)
+    validate_manifest_topology(manifest, entries)
     validate_modules(entries, engine_api, schema_version)
 
     if account_schema.get("title") != "LWAI Workspace Account Registry" or "audit_sessions" not in (account_schema.get("properties") or {}):
@@ -473,10 +521,12 @@ def main() -> None:
 
     require("workflow", workflow, [
         "python scripts/validate_release.py", "python scripts/validate_instruction_budget.py",
-        "test_runtime_behavior.py", "test_user_experience_contract.py", "test_infrastructure_boundary.py",
-        "test_bootstrap_resolution_contract.py", "test_recovery_package_contract.py", "test_durable_ingestion_contract.py", "test_modular_transport_contract.py", "test_compiled_bootstrap.py",
+        "python -m unittest discover -s tests -p 'test_*.py' -v",
         "scripts/build_bootstrap_full.py --check", "scripts/build_recovery_package.py", "scripts/validate_recovery_package.py", "scripts/validate_modular_transport.mjs", "scripts/validate_live_modular_entrypoint.py", "actions/setup-node@v4", "fetch-depth: 0",
     ])
+    if "python -m unittest -v test_runtime_behavior.py" in workflow:
+        fail("workflow still uses brittle handwritten unittest module list")
+
 
     require("full fallback", full, [
         "GLOBAL EPISTEMIC INTEGRITY CONTRACT", "WORKSPACE SCHEMA MIGRATION", "MIGRATION-COMPATIBLE BOOTSTRAP",

@@ -11,8 +11,8 @@ LWAI changes are documentation-as-code changes. A behavior change is incomplete 
 6. Put the complete sanitized candidate on that branch and open a PR to `main`.
 7. Run GitHub CI plus private pre-promotion gates: account-specific leakage denylist, noob cold start, provider/capability checks, migration/local-state preservation, regression scenarios and docs-as-code consistency.
 8. Merge only the exact validated PR head SHA after all gates pass; if the head changes, revalidate.
-9. Update versioned Production metadata/archive and synchronize the stable Google distribution mirror.
-10. Verify parity among GitHub `LATEST.json`, raw `engine/BOOTSTRAP.txt` and the Google mirror.
+9. Before promotion, stage and verify an exact-candidate source and recovery snapshot in the maintainer-private Release Candidates folder.
+10. After exact-head PR merge and successful `main` CI, archive and verify exact main-CI source/recovery artifacts in the maintainer-private Production Releases folder. Check LastWarAI.com live SHA parity with GitHub `main`; private archives are failsafe copies, not public install authority.
 
 `main` is last-known-good Production. Failed candidates stay on their RC branch/PR and do not replace `main`.
 
