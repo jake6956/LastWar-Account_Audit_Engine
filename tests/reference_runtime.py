@@ -43,12 +43,18 @@ def installer_version_announcement(*, alias_version: str | None, canonical_versi
     return None if canonical is None else f"Verified Production {canonical}"
 
 
-def should_check_engine_freshness(*, web_available: bool, startup: bool, hours_since_last_success: float | None) -> bool:
+def should_check_engine_freshness(
+    *, web_available: bool, startup: bool, hours_since_last_success: float | None,
+    reload: bool = False, schema_sensitive: bool = False, consequential: bool = False,
+    force: bool = False,
+) -> bool:
     """Check canonical GitHub on every runtime startup and every six hours in long-lived runtimes."""
     if not web_available:
         return False
-    if startup:
+    if startup or reload or schema_sensitive or force:
         return True
+    if not consequential:
+        return False
     if hours_since_last_success is None:
         return True
     return hours_since_last_success >= ENGINE_FRESHNESS_TTL_HOURS

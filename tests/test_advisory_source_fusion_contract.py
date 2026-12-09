@@ -33,9 +33,13 @@ class AdvisoryFusionTests(unittest.TestCase):
         self.assertIn("G-013 Advisory research cannot overwrite account evidence",read("contracts/recommendation-governance.md"))
         self.assertIn("G-014 Synthesize sources before recommendations",read("contracts/recommendation-governance.md"))
         self.assertIn("Absolute data firewall",read("contracts/approved-public-sources.md"))
+        # Preserve historic governance release evidence without pinning the
+        # mutable latest Production migration type to the old .56 release.
+        historical=obj("releases/2026-12-09.56.json")
+        self.assertEqual(historical["migration"]["type"],"engine_only_governance_integrity_ci_hardening_v1")
+        self.assertEqual(historical["migration"]["from"],"2026-12-09.55")
         latest=obj("releases/LATEST.json")
-        self.assertEqual(latest["migration"]["type"],"engine_only_governance_integrity_ci_hardening_v1")
-        self.assertEqual(latest["migration"]["from"],"2026-12-09.55")
+        self.assertEqual(latest["migration"]["from"],"2026-12-09.56")
         self.assertEqual(latest["migration"]["local_state_action"],"preserve")
         self.assertFalse(latest["migration"]["requires_account_rewrite"])
         self.assertFalse(latest["migration"]["requires_user_reonboarding"])

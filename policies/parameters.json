@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "lifecycle": "build_time_only",
+  "authority": "mandatory_module_owner_with_compile_time_projections",
+  "parameters": [
+    {
+      "id": "release.consequential_freshness_minutes",
+      "owner_control": "release.freshness",
+      "owner_module": "release.updater",
+      "value_minutes": 360,
+      "min_minutes": 15,
+      "max_minutes": 1440,
+      "step_minutes": 15,
+      "scope": "long_lived_consequential_work_only",
+      "startup_check": "always_with_live_capability",
+      "force_refresh": "always_with_live_capability",
+      "background_execution": false,
+      "notes": "The 360-minute value preserves .56 behavior. Changing it requires reviewed tests and a versioned release, not a mutable runtime override."
+    }
+  ]
+}

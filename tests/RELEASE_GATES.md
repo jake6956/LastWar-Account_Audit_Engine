@@ -144,3 +144,12 @@ Validate the approved source Gold Asset registration, exact allowed host, condit
 
 ## Exact source snapshot purity gate (2026-12-09.56)
 The Actions source artifact must be a ZIP of only `git ls-files` at the checked-out exact candidate `HEAD`, not an upload of the test runner's working directory. `scripts/build_source_snapshot.py` and `scripts/validate_source_snapshot.py` verify every archived blob matches the pinned commit and reject generated `__pycache__`, `.pyc`, symlinks, untracked/private working files and dirty tracked sources. GitHub's downloadable Actions artifact is an OUTER ZIP containing this inner deterministic source ZIP. Verify the inner archive, never claim the wrapper itself is the source manifest. Recovery Actions artifact likewise wraps an inner recovery ZIP.
+
+## Versioned shadow-policy parameter projection gate (2026-12-09.57)
+
+- Run `python scripts/generate_policy_parameters.py --check` before other source tests and in CI. The generator is **build-time-only**; no runtime remote policy loading or discretionary overrides.
+- The first parameter remains 360 minutes to preserve `.56` long-lived runtime behavior. Existing independent boundary test asserts that release-specific acceptance; future changes need a consciously reviewed expectation change and fresh-host/provider measurements.
+- Changes to mandatory modules require updated module_version, MANIFEST Git blob digest, standalone source_module_digests and deterministic compiler output, exact migration edge and versioned release metadata.
+- Assert `core.persistence` resolves live main SHA before pinned LATEST and cannot claim installation or an account-data migration from an availability check.
+- Validate the complete policy↔module inverse map, mutation/error cases, sandbox/privacy constraints, source and recovery snapshot parity, and no new operating instruction footprint creep.
+- This gate does not establish live-host LLM compliance; record independent evidence or mark that category UNVERIFIED.

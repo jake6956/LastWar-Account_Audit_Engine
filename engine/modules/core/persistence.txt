@@ -1,6 +1,6 @@
 LWAI MODULE — CORE PERSISTENCE, RELOAD & PRIVACY
 module_id: core.persistence
-module_version: 2026-11-19.52.1
+module_version: 2026-12-09.57.1
 load_class: mandatory_core
 state_scope: shared_engine+local_workspace_rules+runtime_recovery+session_provenance
 SANITIZED: YES
@@ -73,7 +73,7 @@ WORKSPACE ENGINE UPDATE METADATA
 Durable workspaces MAY persist compact workspace-level automatic-update metadata: installed_engine_version, last_successful_update_check, last_successful_engine_update, last_known_good_engine_version, update_policy, update_health and an optional compact last_update_error_summary. These fields describe shared engine state only. They are not account evidence, never select active_account_id, never contain account facts, and do not require a workspace schema-version bump when stored as optional Workspace/Shared Engine Metadata. Session-only deployments keep equivalent values ephemerally when possible.
 
 ENGINE FRESHNESS PREFLIGHT
-When web access exists, release.updater owns automatic engine freshness/update behavior without touching LOCAL STATE. Every runtime/session startup performs a lightweight canonical GitHub `LATEST.json` check before ordinary domain work. `reload LWAI` also runs that preflight before rebuilding working context. During a long-lived runtime, a consequential preflight repeats the check when at least 6 hours have elapsed since the last successful canonical check. Do not fetch/reload every module on every user message.
+When web access exists, release.updater owns automatic engine freshness/update behavior without touching LOCAL STATE. Every runtime/session startup invokes `release.updater` through `release.resolver`: first resolve the live GitHub `main` commit SHA C, then validate commit-pinned `releases/LATEST.json` at C before ordinary domain work; an unchanged verified release is a lightweight silent no-op. `reload LWAI` also runs that preflight before rebuilding working context. During a long-lived runtime, a consequential preflight repeats the check when at least 6 hours have elapsed since the last successful canonical check. Do not fetch/reload every module on every user message.
 If canonical Production is newer, release.updater verifies channel/privacy/API/schema/migration/integrity, refreshes ENGINE/changed modules only, health-checks, updates compact engine metadata when durable storage exists, and then resumes the user's original requested action. If the current version is still current, record a successful check and continue silently. If canonical verification/update fails, keep the last-known-good compatible engine and LOCAL STATE untouched; never downgrade from stale alias/cache content and never modify private account state as an update fallback.
 
 USER-FACING BOOT STATUS

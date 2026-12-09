@@ -100,7 +100,22 @@ def run_update_transaction(
         metadata.last_update_error_summary = "canonical update verification unavailable"
         return UpdateResult(True, False, current, original_action, degraded=True)
 
-    if version_key(candidate.version) <= version_key(current):
+    try:
+        incoming = version_key(candidate.version)
+        installed = version_key(current)
+    except (ValueError, AttributeError, TypeError):
+        incoming = None
+        installed = None
+    if (incoming is None or installed is None or candidate.channel != "Production"
+            or not candidate.sanitized or candidate.account_state_included):
+        metadata.update_health = "DEGRADED"
+        metadata.last_update_error_summary = "untrusted or invalid canonical Production identity"
+        return UpdateResult(True, False, current, original_action, degraded=True)
+    if incoming < installed:
+        metadata.update_health = "DEGRADED"
+        metadata.last_update_error_summary = "live Production is older than last-known-good installed engine"
+        return UpdateResult(True, False, current, original_action, degraded=True)
+    if incoming == installed:
         metadata.last_successful_update_check = now
         metadata.update_health = "HEALTHY"
         metadata.last_update_error_summary = None

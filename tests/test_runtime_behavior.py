@@ -167,9 +167,13 @@ class RuntimeBehaviorTests(unittest.TestCase):
         self.assertFalse(should_check_engine_freshness(web_available=False, startup=True, hours_since_last_success=None))
 
     def test_engine_freshness_rechecks_after_six_hours_not_before(self):
-        self.assertFalse(should_check_engine_freshness(web_available=True, startup=False, hours_since_last_success=5.99))
-        self.assertTrue(should_check_engine_freshness(web_available=True, startup=False, hours_since_last_success=6.0))
-        self.assertTrue(should_check_engine_freshness(web_available=True, startup=False, hours_since_last_success=None))
+        self.assertFalse(should_check_engine_freshness(web_available=True, startup=False, consequential=True, hours_since_last_success=5.99))
+        self.assertTrue(should_check_engine_freshness(web_available=True, startup=False, consequential=True, hours_since_last_success=6.0))
+        self.assertTrue(should_check_engine_freshness(web_available=True, startup=False, consequential=True, hours_since_last_success=None))
+        self.assertFalse(should_check_engine_freshness(web_available=True, startup=False, consequential=False, hours_since_last_success=100))
+        self.assertTrue(should_check_engine_freshness(web_available=True, startup=False, reload=True, hours_since_last_success=0))
+        self.assertTrue(should_check_engine_freshness(web_available=True, startup=False, schema_sensitive=True, hours_since_last_success=0))
+        self.assertTrue(should_check_engine_freshness(web_available=True, startup=False, force=True, hours_since_last_success=0))
 
     def test_engine_freshness_adopts_only_newer_verified_production(self):
         self.assertEqual(resolve_engine_version(current_version="2026-08-29.16", canonical_version="2026-08-29.17", canonical_verified=True), "2026-08-29.17")

@@ -17,6 +17,9 @@ The first-party Cloudflare Worker resolves live GitHub `main` server-side and re
 ## Interaction-triggered check policy
 When a real network capability is present, check on every runtime startup; on `reload LWAI` / `reload yourself`; before schema-sensitive migration/recovery; and before consequential work in a long-lived runtime if at least six hours have elapsed since the last successful canonical check. `refresh engine` bypasses TTL and forces a check. `check for LWAI updates` remains a command alias. Never claim a dormant conversation independently updated.
 
+## Build-time freshness parameter authority
+The consequential-work interval is declared once in `policies/parameters.json` (owner: mandatory `release.updater`). The numeric value is projected deterministically into the updater, compact standalone capsule, related persistence prose, this contract, deployment documentation and independent Python reference models using `scripts/generate_policy_parameters.py`. The policy registry is a shadow coverage index, not a runtime policy interpreter. Startups, reloads and forced refreshes remain unconditional when a live-ref capability is present; the consequential-work TTL never gates them. No mutable remotely fetched configuration or consumer override may weaken these rules.
+
 ## Atomic update transaction
 1. Resolve the live GitHub `main` commit SHA C. If this fails, do not guess C and do not mutate account state.
 2. Retrieve `releases/LATEST.json`, `engine/MANIFEST.json`, `releases/MIGRATIONS.json`, `engine/BOOTSTRAP.txt` and all required/activated module bytes by exact-C immutable URL or trusted validated same-C snapshot. Never mix mutable entrypoint bytes, package bytes, or different commits within a candidate.

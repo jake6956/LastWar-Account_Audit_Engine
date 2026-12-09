@@ -55,6 +55,31 @@ class AutomaticUpdateControllerTests(unittest.TestCase):
         self.assertEqual(result.resumed_action, "answer user")
         self.assertEqual(metadata.last_successful_update_check, 101.0)
 
+    def test_equal_version_nonproduction_or_unsafe_metadata_never_claims_healthy_check(self):
+        for candidate in (Candidate("2026-08-29.18", channel="RC"),
+                          Candidate("2026-08-29.18", sanitized=False),
+                          Candidate("2026-08-29.18", account_state_included=True),
+                          Candidate("invalid-latest")):
+            with self.subTest(candidate=candidate):
+                metadata = EngineMetadata("2026-08-29.18", "2026-08-29.18")
+                result = run_update_transaction(metadata=metadata, candidate=candidate,
+                                                original_action="continue account work", now=120,
+                                                check_required=True)
+                self.assertTrue(result.degraded)
+                self.assertFalse(result.updated)
+                self.assertEqual(metadata.installed_engine_version, "2026-08-29.18")
+                self.assertIsNone(metadata.last_successful_update_check)
+                self.assertEqual(result.resumed_action, "continue account work")
+
+    def test_older_candidate_is_not_a_successful_noop(self):
+        metadata = EngineMetadata("2026-08-29.18", "2026-08-29.18")
+        result = run_update_transaction(metadata=metadata, candidate=Candidate("2026-08-29.17"),
+                                        original_action="continue", now=121, check_required=True)
+        self.assertFalse(result.updated)
+        self.assertTrue(result.degraded)
+        self.assertEqual(metadata.installed_engine_version, "2026-08-29.18")
+        self.assertIsNone(metadata.last_successful_update_check)
+
     def test_rc_or_invalid_candidate_never_replaces_last_known_good(self):
         cases = [
             Candidate("2026-08-29.19", channel="RC"),
@@ -115,6 +140,13 @@ class AutomaticUpdateControllerTests(unittest.TestCase):
         self.assertIn("production_commit_sha", resolver)
         self.assertIn("resume the user's original", updater)
         self.assertIn("last_known_good_engine_version", updater)
+
+    def test_persistence_startup_is_live_ref_first_then_pinned_latest(self):
+        persistence = (ROOT / "engine/modules/core/persistence.txt").read_text(encoding="utf-8")
+        self.assertIn("first resolve the live GitHub `main` commit SHA C", persistence)
+        self.assertIn("then validate commit-pinned `releases/LATEST.json` at C", persistence)
+        self.assertIn("release.updater` through `release.resolver", persistence)
+        self.assertNotIn("canonical GitHub `LATEST.json` check", persistence)
 
     def test_install_and_update_share_live_ref_resolver(self):
         loader = (ROOT / "engine/BOOTSTRAP.txt").read_text(encoding="utf-8")

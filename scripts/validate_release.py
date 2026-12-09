@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from pathlib import Path
+from validate_policy_registry import audit as audit_policy_registry
+from generate_policy_parameters import project as audit_policy_parameter_projections
 import json
 import re
 import subprocess
@@ -12,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_FILES = [
     "README.md", "SECURITY.md", "CONTRIBUTING.md",
     "engine/BOOTSTRAP.txt", "engine/BOOTSTRAP_FULL.txt", "engine/MANIFEST.json",
+    "policies/registry.json", "policies/parameters.json", "scripts/validate_policy_registry.py",
+    "scripts/generate_policy_parameters.py", "tests/test_policy_registry_contract.py",
+    "tests/test_policy_parameter_generation.py", "docs/policy-architecture.md",
     "engine/modules/core/operating.txt", "engine/modules/core/persistence.txt",
     "engine/modules/core/accounts.txt", "engine/modules/core/guidance.txt",
     "engine/modules/flows/onboarding.txt",
@@ -544,6 +549,11 @@ def main() -> None:
     if re.search(r"BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY", public_text):
         fail("candidate contains possible private key")
 
+    parameter_report = audit_policy_parameter_projections(ROOT)
+    if parameter_report["canonical_minutes"] != 360:
+        fail("policy parameter change requires independent acceptance test/update (current 360-minute contract)")
+    policy_report = audit_policy_registry(ROOT)
+    print(f"PASS: shadow policy ownership/consumer map: {policy_report['controls']} controls / {policy_report['modules']} modules")
     print(f"PASS: LWAI Production {version} / API {engine_api} / schema {schema_version} passed first-party installer, live-ref, pinned-snapshot, graph, integrity, privacy, workspace-security, migration, staged UX and 4KiB loader-boundary checks")
 
 
