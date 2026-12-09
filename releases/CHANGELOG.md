@@ -1,3 +1,11 @@
+## 2026-12-09.57 — Shadow governance and build-time policy parameter parity
+
+- Added a machine-checkable shadow policy registry and bidirectional policy→module/module→policy coverage for all 23 existing public modules without granting policy interpreter or maintainer authority.
+- Introduced one build-time numeric source for the 360-minute consequential-update freshness boundary, with nine deterministic projections across seven active owner/contract/capsule/reference surfaces. Change is **zero TTL behavior difference**; independent 360-minute acceptance guard prevents unreviewed shortening/lengthening.
+- Clarified core.persistence startup transaction order: obtain live GitHub main SHA first, then validate commit-pinned LATEST, preserving silent no-op and last-known-good.
+- Added fail-closed projection, negative mutation, incomplete-write, source-bound ownership and complete test-discovery CI gates. Standalone bootstrap regenerated deterministically with reviewed module digests.
+- Engine API 1.0, workspace schema 2.3; account/local state is unchanged, no migration or re-onboarding. Fresh-host/LLM execution compliance is not claimed by static or deterministic tests.
+
 ## 2026-12-09.56 — Release hardening audit: active contracts, evidence chronology, manifest validation, test discovery
 
 - Replaced obsolete TinyURL and Stage-0-only directions in CURRENT contracts with the one-response LastWarAI.com delivery and live GitHub SHA authority. Corrected private artifact release workflow.

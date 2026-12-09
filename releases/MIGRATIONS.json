@@ -764,6 +764,22 @@
       "requires_user_reonboarding": false,
       "requires_account_rewrite": false,
       "notes": "Only sanitized public instructions, validation, tests, and advisory policy clarified; no player state rewrite."
+    },
+    {
+      "from": "2026-12-09.56",
+      "to": "2026-12-09.57",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "type": "engine_only_policy_shadow_registry_parameter_projection_v1",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "tests": [
+        "test_exact_baseline_and_checked_projection_coverage",
+        "test_changed_policy_requires_regeneration_and_stays_idempotent",
+        "test_persistence_startup_is_live_ref_first_then_pinned_latest"
+      ],
+      "notes": "Compiled/runtime identity updated only after deterministic projection checks; 360 minutes unchanged, no schema or account migration."
     }
   ]
 }

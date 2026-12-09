@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-09.56",
+  "engine_version": "2026-12-09.57",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -23,16 +23,16 @@
   "mutable_source_urls_are_authority": false,
   "candidate_read_policy": "normal ChatGPT installation performs one user-supplied bare-origin fetch to LastWarAI.com; the Worker resolves one live main SHA server-side and returns exact-commit compiled BOOTSTRAP_FULL in one response; direct/recovery modular reads pin to one SHA and remain compatibility/recovery paths only; recovery packages are fixed offline snapshots; never mix candidate sources",
   "migration": {
-    "from": "2026-12-09.55",
-    "type": "engine_only_governance_integrity_ci_hardening_v1",
+    "from": "2026-12-09.56",
+    "type": "engine_only_policy_shadow_registry_parameter_projection_v1",
     "schema_from": "2.3",
     "schema_to": "2.3",
     "local_state_action": "preserve",
     "requires_user_reonboarding": false,
     "requires_account_rewrite": false,
-    "notes": "Repair active obsolete contracts, source/evidence chronology reference model, module manifest and CI discovery. Do not rewrite player state."
+    "notes": "Adds shadow governance registry and deterministic build-time parameter projections; preserves the existing 360-minute interval, corrects live-ref-first startup wording, and does not change player account state."
   },
-  "notes": "One-response first-party installer; live GitHub commit is version authority. Public source evidence is advisory only. Engine-only tests/validator/contract hardening without account data migration.",
+  "notes": "Cross-module shadow policy map, build-time-only single-source freshness parameter projections and deterministic CI validation; unchanged 360-minute consumer behavior and state-preserving live-ref-first clarification.",
   "recovery_package": {
     "format_version": "1.0",
     "builder": "scripts/build_recovery_package.py",
