@@ -71,6 +71,92 @@ class AutomaticUpdateControllerTests(unittest.TestCase):
                 self.assertIsNone(metadata.last_successful_update_check)
                 self.assertEqual(result.resumed_action, "continue account work")
 
+    def test_same_version_with_different_exact_commit_is_conflict(self):
+        metadata = EngineMetadata("2026-08-29.18", "2026-08-29.18",
+                                  installed_production_commit_sha="a" * 40)
+        result = run_update_transaction(
+            metadata=metadata,
+            candidate=Candidate("2026-08-29.18", production_commit_sha="b" * 40),
+            original_action="continue", now=200, check_required=True,
+        )
+        self.assertTrue(result.degraded)
+        self.assertFalse(result.updated)
+        self.assertEqual(metadata.installed_production_commit_sha, "a" * 40)
+        self.assertIsNone(metadata.last_successful_update_check)
+
+    def test_equal_version_missing_exact_commit_on_one_side_is_not_healthy(self):
+        for candidate_sha, installed_sha in [("a" * 40, None), (None, "a" * 40), ("invalid", "a" * 40)]:
+            with self.subTest(candidate_sha=candidate_sha, installed_sha=installed_sha):
+                metadata = EngineMetadata("2026-08-29.18", "2026-08-29.18",
+                                          installed_production_commit_sha=installed_sha)
+                result = run_update_transaction(
+                    metadata=metadata,
+                    candidate=Candidate("2026-08-29.18", production_commit_sha=candidate_sha),
+                    original_action="answer", now=202, check_required=True,
+                )
+                self.assertTrue(result.degraded)
+                self.assertIsNone(metadata.last_successful_update_check)
+
+    def test_equal_version_matching_exact_commit_is_healthy(self):
+        metadata = EngineMetadata("2026-08-29.18", "2026-08-29.18",
+                                  installed_production_commit_sha="a" * 40)
+        result = run_update_transaction(
+            metadata=metadata,
+            candidate=Candidate("2026-08-29.18", production_commit_sha="a" * 40),
+            original_action="continue", now=203, check_required=True,
+        )
+        self.assertFalse(result.degraded)
+        self.assertEqual(metadata.last_successful_update_check, 203)
+
+    def test_newer_invalid_candidate_sha_does_not_partially_activate(self):
+        metadata = EngineMetadata("2026-08-29.18", "2026-08-29.18",
+                                  installed_production_commit_sha="a" * 40)
+        result = run_update_transaction(
+            metadata=metadata, candidate=Candidate("2026-08-29.19", production_commit_sha="bad"),
+            original_action="continue", now=204, check_required=True,
+        )
+        self.assertTrue(result.degraded)
+        self.assertFalse(result.updated)
+        self.assertEqual(metadata.installed_engine_version, "2026-08-29.18")
+        self.assertEqual(metadata.installed_production_commit_sha, "a" * 40)
+        self.assertIsNone(metadata.last_successful_update_check)
+
+    def test_newer_missing_sha_cannot_keep_previous_installed_sha(self):
+        metadata = EngineMetadata("2026-08-29.18", "2026-08-29.18",
+                                  installed_production_commit_sha="a" * 40)
+        result = run_update_transaction(
+            metadata=metadata, candidate=Candidate("2026-08-29.19"),
+            original_action="continue", now=205, check_required=True,
+        )
+        self.assertTrue(result.degraded)
+        self.assertFalse(result.updated)
+        self.assertEqual(metadata.installed_engine_version, "2026-08-29.18")
+        self.assertEqual(metadata.installed_production_commit_sha, "a" * 40)
+
+    def test_newer_valid_sha_atomically_replaces_version_and_sha(self):
+        metadata = EngineMetadata("2026-08-29.18", "2026-08-29.18",
+                                  installed_production_commit_sha="a" * 40)
+        result = run_update_transaction(
+            metadata=metadata, candidate=Candidate("2026-08-29.19", production_commit_sha="b" * 40),
+            original_action="continue", now=206, check_required=True,
+        )
+        self.assertTrue(result.updated)
+        self.assertEqual(metadata.installed_engine_version, "2026-08-29.19")
+        self.assertEqual(metadata.installed_production_commit_sha, "b" * 40)
+        self.assertEqual(metadata.last_successful_engine_update, 206)
+
+    def test_invalid_historical_installed_sha_never_adopts_new_candidate(self):
+        metadata = EngineMetadata("2026-08-29.18", "2026-08-29.18",
+                                  installed_production_commit_sha="not-valid")
+        result = run_update_transaction(
+            metadata=metadata, candidate=Candidate("2026-08-29.19", production_commit_sha="b" * 40),
+            original_action="continue", now=207, check_required=True,
+        )
+        self.assertTrue(result.degraded)
+        self.assertFalse(result.updated)
+        self.assertEqual(metadata.installed_engine_version, "2026-08-29.18")
+        self.assertEqual(metadata.installed_production_commit_sha, "not-valid")
+
     def test_older_candidate_is_not_a_successful_noop(self):
         metadata = EngineMetadata("2026-08-29.18", "2026-08-29.18")
         result = run_update_transaction(metadata=metadata, candidate=Candidate("2026-08-29.17"),

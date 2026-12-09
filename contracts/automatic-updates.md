@@ -1,6 +1,6 @@
 # Automatic Consumer Engine Update Contract
 
-Version: 2026-12-09.56
+Version: 2026-12-09.58
 
 ## Objective
 Keep consumer LWAI deployments on the newest **verified** public GitHub Production engine without reinstallation, while preserving LOCAL STATE and the last-known-good runtime. This is interaction-triggered freshness, not background execution.
@@ -26,6 +26,11 @@ The consequential-work interval is declared once in `policies/parameters.json` (
 3. Verify Production channel, engine/version/schema/API identity, sanitized/account-state flags, compatible module DAG, declared migrations, module integrity where supported, and runtime health. When the host cannot verify an integrity algorithm, disclose the weaker trust boundary instead of claiming cryptographic verification.
 4. If the verified candidate is the installed release, no-op. If newer, checkpoint intent, retain last-known-good, apply only validated state-preserving migrations where required, adopt atomically, verify and resume the interrupted user action. Never use an update to rewrite observed player facts or re-onboard an existing account.
 5. On any candidate failure, retain the last-known-good compatible ENGINE and LOCAL STATE. Stop only operations that cannot safely continue; report materially degraded freshness.
+
+## LATEST VERIFIED PRODUCTION VS INSTALLED RUNTIME
+`latest_verified_production_version` and `latest_verified_production_commit_sha` describe AVAILABLE GitHub Production only after live-ref resolution **followed by** exact-C LATEST/MANIFEST validation. `installed_engine_version` and `installed_production_commit_sha` describe a recorded installation, which may be historical; active runtime adoption remains UNVERIFIED unless confirmed by actual candidate activation and metadata readback in the relevant session/workspace. Do not infer that an available release is installed or that a release is absent from main when live verification is unavailable. Offline recovery is RECOVERY_SNAPSHOT, not current-version authority. No cached/indexed alias or historical private registry can supply fresh live proof.
+Equal-version no-ops are healthy **only after** Production channel, sanitization, account-state exclusion, API/workspace compatibility, valid migration and integrity/health checks. When exact SHAs are observed, equal version with different commit means CONFLICT, not “already current.” A status report must never say “current verified Production .X” and simultaneously “.X is not reflected in main.” Unknown or degraded evidence must remain explicitly UNKNOWN/DEGRADED rather than being presented as a failed or successful installation.
+This status contract is evaluated in deterministic tests, but model tests are not evidence that a ChatGPT host invoked the resolver or adopted the candidate. Explicit fresh-host validation remains separately required.
 
 ## Operational metadata
 Durable providers may privately hold installed_engine_version, last_successful_update_check, last_successful_engine_update, last_known_good_engine_version, update_policy, update_health and optional last_update_error_summary. These are not game facts and do not select accounts. Engine-only updates do not require workspace schema changes.

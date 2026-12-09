@@ -1,0 +1,90 @@
+"""Policy-to-model and model-to-policy checks for version truthfulness."""
+import unittest
+from pathlib import Path
+
+from engine_status import build_engine_status
+
+ROOT = Path(__file__).resolve().parents[1]
+OLD = "b59451b23d4782e87e7d66c08b418e1906b6f465"
+LIVE = "041fc3772bee105535cc09555251e9c80e86c99d"
+
+
+class EngineStatusTruthTests(unittest.TestCase):
+    def status(self, **kwargs):
+        args = dict(live_version="2026-12-09.57", live_commit_sha=LIVE, live_ref_verified=True,
+                    stored_installed_version="2026-09-28.50", stored_installed_commit_sha=OLD,
+                    installed_runtime_verified=False)
+        args.update(kwargs)
+        return build_engine_status(**args)
+
+    def test_available_production_never_implies_runtime_adoption(self):
+        x = self.status()
+        self.assertEqual(x.availability, "VERIFIED_LIVE")
+        self.assertEqual(x.available_version, "2026-12-09.57")
+        self.assertEqual(x.installation, "UNVERIFIED")
+        self.assertEqual(x.relationship, "UNKNOWN")
+        self.assertTrue(x.can_claim_current_production)
+        self.assertFalse(x.can_claim_installed_is_current)
+
+    def test_matching_live_and_observed_installed_sha_is_current(self):
+        x = self.status(stored_installed_version="2026-12-09.57",
+                        stored_installed_commit_sha=LIVE, installed_runtime_verified=True)
+        self.assertEqual(x.relationship, "CURRENT")
+        self.assertTrue(x.can_claim_installed_is_current)
+
+    def test_verified_older_local_release_is_outdated(self):
+        self.assertEqual(self.status(installed_runtime_verified=True).relationship, "OUTDATED")
+
+    def test_equal_version_with_changed_commit_is_conflict_not_current(self):
+        x = self.status(stored_installed_version="2026-12-09.57", installed_runtime_verified=True)
+        self.assertEqual(x.relationship, "COMMIT_CONFLICT")
+
+    def test_no_canonical_live_proof_is_unknown_even_with_cached_production(self):
+        x = self.status(live_version=None, live_commit_sha=None, live_ref_verified=False)
+        self.assertEqual(x.availability, "UNVERIFIED")
+        self.assertFalse(x.can_claim_current_production)
+        self.assertEqual(x.relationship, "UNKNOWN")
+
+    def test_offline_recovery_snapshot_is_not_latest_production_proof(self):
+        x = self.status(live_version=None, live_commit_sha=None, live_ref_verified=False,
+                        recovery_snapshot_version="2026-12-09.56")
+        self.assertEqual(x.availability, "RECOVERY_SNAPSHOT")
+        self.assertIsNone(x.available_version)
+        self.assertFalse(x.can_claim_current_production)
+
+    def test_invalid_trust_attachments_fail_closed(self):
+        invalid = [
+            dict(live_commit_sha="041fc377"),
+            dict(live_version=None),
+            dict(live_version="bogus"),
+            dict(live_version="2026-02-29.58"),
+            dict(live_version="2026-13-09.58"),
+            dict(live_version=None, live_commit_sha=LIVE, live_ref_verified=False),
+            dict(live_ref_verified=True, recovery_snapshot_version="2026-12-09.56"),
+            dict(installed_runtime_verified=True, stored_installed_commit_sha=None),
+            dict(installed_runtime_verified=True, stored_installed_version=None),
+            dict(stored_installed_commit_sha="not-a-sha"),
+        ]
+        for args in invalid:
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                self.status(**args)
+
+    def test_unknown_runtime_adoption_blocks_current_even_for_matching_sha(self):
+        x = self.status(stored_installed_version="2026-12-09.57",
+                        stored_installed_commit_sha=LIVE, installed_runtime_verified=False)
+        self.assertEqual(x.relationship, "UNKNOWN")
+        self.assertFalse(x.can_claim_installed_is_current)
+
+    def test_contract_has_live_ref_then_pinned_snapshot_and_status_truth(self):
+        contract = (ROOT / "contracts/automatic-updates.md").read_text(encoding="utf-8")
+        updater = (ROOT / "engine/modules/release/updater.txt").read_text(encoding="utf-8")
+        for s in (contract, updater):
+            self.assertIn("LATEST VERIFIED PRODUCTION VS INSTALLED RUNTIME", s)
+            self.assertIn("installed", s.lower())
+            self.assertIn("unverified", s.lower())
+        self.assertIn("live GitHub `main` commit SHA C", contract)
+        self.assertIn("release.resolver", updater)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -153,3 +153,10 @@ The Actions source artifact must be a ZIP of only `git ls-files` at the checked-
 - Assert `core.persistence` resolves live main SHA before pinned LATEST and cannot claim installation or an account-data migration from an availability check.
 - Validate the complete policy↔module inverse map, mutation/error cases, sandbox/privacy constraints, source and recovery snapshot parity, and no new operating instruction footprint creep.
 - This gate does not establish live-host LLM compliance; record independent evidence or mark that category UNVERIFIED.
+
+## Versioned status-truth and equal-version candidate gate (2026-12-09.58)
+
+- Current GitHub `main` availability, a stored historical installed commit, actual observed runtime adoption and RECOVERY_SNAPSHOT must never be conflated.
+- Same release version still requires API/workspace compatibility, Production channel, sanitization/account-state exclusion, migration, integrity and health checks before silent healthy no-op.
+- Reference `tests/engine_status.py` is deterministic contract simulation and **not** a host-side network resolver or proof of LLM execution. Live host tests are a separate release-quality workstream.
+- Preserve API 1.0, workspace schema 2.3, state isolation and unchanged 360-minute TTL; verify compiled fallback and exact owner-module manifest fingerprint.

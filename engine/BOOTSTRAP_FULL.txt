@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
-engine_version: 2026-12-09.57
+engine_version: 2026-12-09.58
 engine_api_version: 1.0
 format: UTF-8 plain text
 SANITIZED: YES
@@ -29,6 +29,9 @@ Use MANIFEST integrity.git_blob_sha1 when the host can reproduce Git blob identi
 
 RECOVERY PACKAGE MODE
 A validated sanitized recovery package may establish one fixed offline snapshot C from RECOVERY_MANIFEST + SHA256SUMS when live resolution is unavailable. Require matching package/LATEST/MANIFEST identity, required modules, and available integrity. The recovery transaction is package-only: never mix package and network candidate bytes. Package C is recovery identity, not current-version authority. Preserve LOCAL STATE and mark RECOVERY_SNAPSHOT until live resolution succeeds.
+
+ENGINE STATUS TRUTH
+Only live main SHA plus pinned LATEST/MANIFEST verifies AVAILABLE Production, not installation. Separate available, recorded installed and observed adoption. Missing live proof means UNVERIFIED/RECOVERY_SNAPSHOT, not "release absent from main". Equal-version no-op still requires Production/privacy/API/schema/migration/integrity/health checks; conflicting same-version SHAs are CONFLICT. Never claim adoption without verified activation/readback or contradict a verified main identity.
 
 AUTOMATIC UPDATE CONTROLLER
 Web-capable policy is AUTOMATIC. Check live Production at runtime/session startup, reload, schema-sensitive migration/recovery, and before consequential work after >=6h since the last successful live check; not every trivial message.

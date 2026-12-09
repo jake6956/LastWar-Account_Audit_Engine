@@ -34,7 +34,7 @@ REQUIRED_FILES = [
     "adapters/provider-matrix.md", "gold-assets/README.md", "gold-assets/manifest.json",
     "infrastructure/cloudflare-cache-policy.md", "infrastructure/cloudflare-worker.js",
     "releases/LATEST.json", "releases/MIGRATIONS.json", "releases/CHANGELOG.md", "tests/RELEASE_GATES.md",
-    "tests/reference_runtime.py", "tests/test_runtime_behavior.py", "tests/test_user_experience_contract.py",
+    "tests/reference_runtime.py", "tests/test_runtime_behavior.py", "tests/test_engine_status_contract.py", "tests/engine_status.py", "tests/test_user_experience_contract.py",
     "tests/test_infrastructure_boundary.py", "tests/test_bootstrap_resolution_contract.py",
     "tests/test_recovery_package_contract.py", "tests/test_durable_ingestion_contract.py", "tests/test_modular_transport_contract.py", "tests/test_compiled_bootstrap.py",
     "scripts/validate_instruction_budget.py", "scripts/build_bootstrap_full.py", "scripts/build_recovery_package.py", "scripts/validate_recovery_package.py", "scripts/validate_modular_transport.mjs", "scripts/validate_live_modular_entrypoint.py",

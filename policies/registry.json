@@ -91,6 +91,44 @@
       ]
     },
     {
+      "id": "release.status_truth",
+      "type": "invariant",
+      "severity": "critical",
+      "owner_module": "release.updater",
+      "applies_to": [
+        "release.*",
+        "core.persistence",
+        "core.guidance"
+      ],
+      "depends_on": [
+        "release.live_ref",
+        "release.atomic_adoption"
+      ],
+      "owner_assertions": [
+        "LATEST VERIFIED PRODUCTION VS INSTALLED RUNTIME",
+        "equal version with a different SHA is a source-identity CONFLICT",
+        "label it UNVERIFIED"
+      ],
+      "projection_assertions": [
+        {
+          "path": "contracts/automatic-updates.md",
+          "contains": "## LATEST VERIFIED PRODUCTION VS INSTALLED RUNTIME"
+        },
+        {
+          "path": "engine/standalone/01-release-bootstrap.txt",
+          "contains": "ENGINE STATUS TRUTH"
+        },
+        {
+          "path": "tests/engine_status.py",
+          "contains": "class EngineStatus:"
+        }
+      ],
+      "tests": [
+        "tests/test_engine_status_contract.py",
+        "tests/test_auto_update_controller.py"
+      ]
+    },
+    {
       "id": "release.atomic_adoption",
       "type": "invariant",
       "severity": "critical",

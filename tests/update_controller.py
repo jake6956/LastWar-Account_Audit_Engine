@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 
 ENGINE_FRESHNESS_TTL_HOURS = 6
 
@@ -21,6 +22,7 @@ class EngineMetadata:
     update_policy: str = "AUTOMATIC"
     update_health: str = "HEALTHY"
     last_update_error_summary: str | None = None
+    installed_production_commit_sha: str | None = None
 
 
 @dataclass(frozen=True)
@@ -34,6 +36,7 @@ class Candidate:
     migration_chain_valid: bool = True
     integrity_valid: bool = True
     health_check_valid: bool = True
+    production_commit_sha: str | None = None
 
 
 @dataclass(frozen=True)
@@ -106,16 +109,46 @@ def run_update_transaction(
     except (ValueError, AttributeError, TypeError):
         incoming = None
         installed = None
+    # All supplied candidate metadata must pass verification BEFORE the
+    # equal-version fast path. Same version is not an integrity exception.
     if (incoming is None or installed is None or candidate.channel != "Production"
-            or not candidate.sanitized or candidate.account_state_included):
+            or not candidate.sanitized or candidate.account_state_included
+            or not candidate.engine_api_compatible or not candidate.workspace_compatible
+            or not candidate.migration_chain_valid or not candidate.integrity_valid
+            or not candidate.health_check_valid):
         metadata.update_health = "DEGRADED"
         metadata.last_update_error_summary = "untrusted or invalid canonical Production identity"
+        return UpdateResult(True, False, current, original_action, degraded=True)
+    # A reference candidate may omit exact SHA when the test models only
+    # compatibility. When either exact identity is supplied, reject an invalid
+    # SHA or incomplete comparison rather than calling it verified-current.
+    candidate_sha = candidate.production_commit_sha
+    installed_sha = metadata.installed_production_commit_sha
+    if (candidate_sha is not None or installed_sha is not None) and (
+        candidate_sha is None or installed_sha is None
+        or re.fullmatch(r"[0-9a-f]{40}", candidate_sha) is None
+        or re.fullmatch(r"[0-9a-f]{40}", installed_sha) is None
+    ) and incoming == installed:
+        metadata.update_health = "DEGRADED"
+        metadata.last_update_error_summary = "equal-version exact-commit identity unavailable"
+        return UpdateResult(True, False, current, original_action, degraded=True)
+    if installed_sha is not None and re.fullmatch(r"[0-9a-f]{40}", installed_sha) is None:
+        metadata.update_health = "DEGRADED"
+        metadata.last_update_error_summary = "invalid installed last-known-good commit identity"
+        return UpdateResult(True, False, current, original_action, degraded=True)
+    if incoming > installed and installed_sha is not None and candidate_sha is None:
+        metadata.update_health = "DEGRADED"
+        metadata.last_update_error_summary = "newer candidate missing exact commit while installed SHA is tracked"
         return UpdateResult(True, False, current, original_action, degraded=True)
     if incoming < installed:
         metadata.update_health = "DEGRADED"
         metadata.last_update_error_summary = "live Production is older than last-known-good installed engine"
         return UpdateResult(True, False, current, original_action, degraded=True)
     if incoming == installed:
+        if candidate_sha is not None and candidate_sha != installed_sha:
+            metadata.update_health = "DEGRADED"
+            metadata.last_update_error_summary = "same-version live and installed commit conflict"
+            return UpdateResult(True, False, current, original_action, degraded=True)
         metadata.last_successful_update_check = now
         metadata.update_health = "HEALTHY"
         metadata.last_update_error_summary = None
@@ -126,7 +159,13 @@ def run_update_transaction(
         metadata.last_update_error_summary = "candidate failed Production verification"
         return UpdateResult(True, False, metadata.last_known_good_engine_version, original_action, degraded=True)
 
+    if candidate_sha is not None and re.fullmatch(r"[0-9a-f]{40}", candidate_sha) is None:
+        metadata.update_health = "DEGRADED"
+        metadata.last_update_error_summary = "invalid candidate exact-commit identity"
+        return UpdateResult(True, False, current, original_action, degraded=True)
     metadata.installed_engine_version = candidate.version
+    if candidate_sha is not None:
+        metadata.installed_production_commit_sha = candidate_sha
     metadata.last_known_good_engine_version = candidate.version
     metadata.last_successful_update_check = now
     metadata.last_successful_engine_update = now
