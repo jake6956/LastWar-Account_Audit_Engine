@@ -43,6 +43,9 @@ For normal first-party installation, Cloudflare resolves commit C and fetches th
 
 Search/index results, redirects, README snapshots, mutable raw `main`, public aliases and model memory cannot establish current Production.
 
+## Shadow policy architecture (Engineering candidate only)
+`policies/registry.json` is a cross-cutting governance **index in shadow mode**, not a new runtime authority. Every control names its existing mandatory module owner and its projection/test witnesses. `scripts/validate_policy_registry.py` audits policy-to-module and module-to-policy coverage and fails on drift, orphan owners, unresolved selectors and cycles. It must not alter the GitHub resolver, host security constraints, private maintainer authority or account facts. The staged change roadmap, failure analysis and future activation criteria are documented in `docs/policy-architecture.md`. Do not infer a `core.policy` runtime from the existence of the registry; runtime policy promotion is separately gated.
+
 ## Thin loader boundary
 `engine/BOOTSTRAP.txt` remains intentionally orchestration-only and bounded by CI at 4 KiB for direct GitHub/modular operation and recovery paths. It contains live-ref resolution, pinned-snapshot validation, mandatory-module loading, local-state preservation, update/recovery handoff and fallback. It does not carry provider onboarding or Last War domain playbooks.
 

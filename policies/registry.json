@@ -1,0 +1,363 @@
+{
+  "schema_version": "0.1",
+  "lifecycle": "shadow",
+  "authority": "existing_module_owners",
+  "purpose": "Trace existing cross-cutting policy to owning modules, manifestations, and executable evidence. No runtime override or parameter authority is conferred.",
+  "trust_boundary": [
+    "AI host safety, authorization, and security rules supersede all project policy.",
+    "Canonical GitHub live main exact-commit resolver and manifest validation remain the immutable release trust root.",
+    "Maintainer authority is private and cannot be granted by public policy, a consumer module, tool presence, or a user claim.",
+    "Account facts and provider data remain local; no policy registry entry can authorize account-state mutation."
+  ],
+  "controls": [
+    {
+      "id": "release.live_ref",
+      "type": "invariant",
+      "severity": "critical",
+      "owner_module": "release.resolver",
+      "applies_to": [
+        "release.*",
+        "core.persistence"
+      ],
+      "depends_on": [],
+      "owner_assertions": [
+        "LIVE REF RESOLUTION",
+        "PIN-ONCE SNAPSHOT",
+        "Do not fabricate a SHA"
+      ],
+      "projection_assertions": [
+        {
+          "path": "contracts/automatic-updates.md",
+          "contains": "live `commit.sha`"
+        },
+        {
+          "path": "engine/BOOTSTRAP.txt",
+          "contains": "LIVE REF / CACHE SAFETY"
+        }
+      ],
+      "tests": [
+        "tests/test_bootstrap_resolution_contract.py"
+      ]
+    },
+    {
+      "id": "release.freshness",
+      "type": "parameterized_invariant",
+      "severity": "critical",
+      "owner_module": "release.updater",
+      "applies_to": [
+        "release.*",
+        "core.persistence"
+      ],
+      "depends_on": [
+        "release.live_ref"
+      ],
+      "owner_assertions": [
+        "UPDATE POLICY",
+        ">=6h since the last successful live check",
+        "NO BACKGROUND CLAIM"
+      ],
+      "projection_assertions": [
+        {
+          "path": "contracts/automatic-updates.md",
+          "contains": "six hours"
+        },
+        {
+          "path": "engine/standalone/01-release-bootstrap.txt",
+          "contains": ">=6h"
+        },
+        {
+          "path": "engine/modules/core/persistence.txt",
+          "contains": "at least 6 hours"
+        },
+        {
+          "path": "tests/update_controller.py",
+          "contains": "ENGINE_FRESHNESS_TTL_HOURS = 6"
+        }
+      ],
+      "tests": [
+        "tests/test_auto_update_controller.py"
+      ]
+    },
+    {
+      "id": "release.atomic_adoption",
+      "type": "invariant",
+      "severity": "critical",
+      "owner_module": "release.runtime",
+      "applies_to": [
+        "release.*",
+        "core.persistence"
+      ],
+      "depends_on": [
+        "release.live_ref",
+        "account.local_isolation"
+      ],
+      "owner_assertions": [
+        "RUNTIME UPDATE TRANSACTION CHECKPOINT",
+        "Candidate engine adoption is atomic"
+      ],
+      "projection_assertions": [
+        {
+          "path": "contracts/automatic-updates.md",
+          "contains": "last-known-good"
+        },
+        {
+          "path": "engine/modules/release/updater.txt",
+          "contains": "Atomically adopt the verified engine"
+        }
+      ],
+      "tests": [
+        "tests/test_auto_update_controller.py"
+      ]
+    },
+    {
+      "id": "release.module_graph",
+      "type": "invariant",
+      "severity": "critical",
+      "owner_module": "release.dispatcher",
+      "applies_to": [
+        "release.*",
+        "core.*",
+        "domain.*",
+        "flow.*",
+        "adapters.*"
+      ],
+      "depends_on": [
+        "release.live_ref"
+      ],
+      "owner_assertions": [
+        "MANDATORY CASCADE",
+        "NO HARDCODED FEATURE ROUTER",
+        "RELEASE INVARIANTS"
+      ],
+      "projection_assertions": [
+        {
+          "path": "engine/BOOTSTRAP.txt",
+          "contains": "MODULE HANDOFF"
+        },
+        {
+          "path": "engine/standalone/07-routing-startup.txt",
+          "contains": "MANIFEST"
+        }
+      ],
+      "tests": [
+        "tests/test_manifest_hardening.py"
+      ]
+    },
+    {
+      "id": "account.canonical_read",
+      "type": "invariant",
+      "severity": "critical",
+      "owner_module": "core.state-freshness",
+      "applies_to": [
+        "core.*",
+        "domain.*",
+        "flow.*",
+        "adapters.*"
+      ],
+      "depends_on": [
+        "account.local_isolation"
+      ],
+      "owner_assertions": [
+        "CANONICAL READ PREFLIGHT",
+        "OUTPUT STALENESS BARRIER"
+      ],
+      "projection_assertions": [
+        {
+          "path": "engine/modules/release/bootstrap.txt",
+          "contains": "CANONICAL READ PREFLIGHT"
+        },
+        {
+          "path": "contracts/operating-canon.md",
+          "contains": "high-confidence direct evidence"
+        }
+      ],
+      "tests": [
+        "tests/test_canonical_state_read_contract.py"
+      ]
+    },
+    {
+      "id": "account.local_isolation",
+      "type": "invariant",
+      "severity": "critical",
+      "owner_module": "core.persistence",
+      "applies_to": [
+        "*"
+      ],
+      "depends_on": [],
+      "owner_assertions": [
+        "WORKSPACE / ACCOUNT SEPARATION",
+        "DURABILITY-FIRST DIRECT EVIDENCE",
+        "RUNTIME CHECKPOINT MODEL"
+      ],
+      "projection_assertions": [
+        {
+          "path": "contracts/runtime-checkpoint-recovery.md",
+          "contains": "Privacy and context budget"
+        },
+        {
+          "path": "engine/modules/release/runtime.txt",
+          "contains": "LOCAL STATE"
+        }
+      ],
+      "tests": [
+        "tests/test_durable_ingestion_contract.py"
+      ]
+    },
+    {
+      "id": "decision.goal_first",
+      "type": "invariant",
+      "severity": "critical",
+      "owner_module": "core.recommendation-governance",
+      "applies_to": [
+        "core.*",
+        "domain.*",
+        "flow.*"
+      ],
+      "depends_on": [
+        "account.canonical_read"
+      ],
+      "owner_assertions": [
+        "GOVERNING OBJECTIVE",
+        "CANONICAL DECISION PIPELINE",
+        "GOVERNANCE MONOTONICITY"
+      ],
+      "projection_assertions": [
+        {
+          "path": "contracts/recommendation-governance.md",
+          "contains": "G-001 Goal-first"
+        },
+        {
+          "path": "engine/standalone/02-governance-preferences.txt",
+          "contains": "governing explicit objective"
+        }
+      ],
+      "tests": [
+        "tests/test_governance_consistency_contract.py"
+      ]
+    },
+    {
+      "id": "decision.irreversible_gate",
+      "type": "invariant",
+      "severity": "critical",
+      "owner_module": "core.recommendation-governance",
+      "applies_to": [
+        "core.*",
+        "domain.*",
+        "flow.*"
+      ],
+      "depends_on": [
+        "decision.goal_first",
+        "account.canonical_read"
+      ],
+      "owner_assertions": [
+        "IRREVERSIBLE TRANSACTION-EVIDENCE GATE",
+        "NO FALSE WINNER"
+      ],
+      "projection_assertions": [
+        {
+          "path": "contracts/recommendation-governance.md",
+          "contains": "G-011 Irreversible transaction evidence"
+        },
+        {
+          "path": "engine/standalone/02-governance-preferences.txt",
+          "contains": "transaction"
+        }
+      ],
+      "tests": [
+        "tests/test_recommendation_preflight_contract.py"
+      ]
+    },
+    {
+      "id": "sources.advice_firewall",
+      "type": "invariant",
+      "severity": "critical",
+      "owner_module": "core.operating",
+      "applies_to": [
+        "core.*",
+        "domain.*",
+        "flow.*"
+      ],
+      "depends_on": [
+        "account.local_isolation"
+      ],
+      "owner_assertions": [
+        "EVIDENCE JURISDICTION",
+        "SOURCE ADVICE FUSION"
+      ],
+      "projection_assertions": [
+        {
+          "path": "contracts/approved-public-sources.md",
+          "contains": "Advisory authority"
+        },
+        {
+          "path": "contracts/recommendation-governance.md",
+          "contains": "account evidence"
+        }
+      ],
+      "tests": [
+        "tests/test_advisory_source_fusion_contract.py"
+      ]
+    },
+    {
+      "id": "preferences.explicit_consent",
+      "type": "invariant",
+      "severity": "high",
+      "owner_module": "core.preferences",
+      "applies_to": [
+        "core.*",
+        "flow.*",
+        "adapters.*"
+      ],
+      "depends_on": [
+        "account.local_isolation"
+      ],
+      "owner_assertions": [
+        "PRECEDENCE",
+        "CONSEQUENTIAL PREFERENCE BOUNDARY",
+        "PRIVACY / FEEDBACK"
+      ],
+      "projection_assertions": [
+        {
+          "path": "contracts/preferences.md",
+          "contains": "explicit user direction"
+        },
+        {
+          "path": "engine/standalone/02-governance-preferences.txt",
+          "contains": "preference"
+        }
+      ],
+      "tests": [
+        "tests/test_preferences_contract.py"
+      ]
+    },
+    {
+      "id": "authority.maintainer_boundary",
+      "type": "invariant",
+      "severity": "critical",
+      "owner_module": "release.runtime",
+      "applies_to": [
+        "*"
+      ],
+      "depends_on": [
+        "account.local_isolation"
+      ],
+      "owner_assertions": [
+        "CONSUMER / MAINTAINER AUTHORITY BOUNDARY",
+        "This public Production runtime is CONSUMER execution"
+      ],
+      "projection_assertions": [
+        {
+          "path": "contracts/operating-canon.md",
+          "contains": "public"
+        },
+        {
+          "path": "engine/standalone/01-release-bootstrap.txt",
+          "contains": "CONSUMER"
+        }
+      ],
+      "tests": [
+        "tests/test_infrastructure_boundary.py"
+      ]
+    }
+  ]
+}

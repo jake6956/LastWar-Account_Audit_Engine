@@ -40,6 +40,8 @@ jobs:
         run: python scripts/build_bootstrap_full.py --check
       - name: Validate instruction footprint
         run: python scripts/validate_instruction_budget.py
+      - name: Audit bidirectional shadow-policy ownership and projections
+        run: python scripts/validate_policy_registry.py
       - name: Validate release tree
         run: python scripts/validate_release.py
       - name: Build and validate recovery package
