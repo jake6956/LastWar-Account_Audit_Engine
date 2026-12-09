@@ -43,7 +43,7 @@ A complete candidate contains:
 11. Storage adapter exposes explicit capability semantics and concurrency-safe journal rules.
 12. Runtime behavioral tests execute and pass for account isolation/recovery/provider degradation.
 13. README/release metadata/public installer are consistent.
-14. The live first-party `https://lastwarai.com` Stage-0 locator is reachable, sanitized, version-neutral and directs the host to live GitHub exact-commit resolution.
+14. The live first-party `https://lastwarai.com` one-response installer is reachable, sanitized, serves the complete exact-commit compiled fallback, and identifies the live resolved GitHub `main` SHA; verify `X-LWAI-Commit` parity without treating the Worker as version authority.
 15. Public mandatory runtime cannot self-elevate into maintainer/Prod-Dev authority from tool availability, user phrasing, model memory or public release documentation.
 
 ## Required private gates
@@ -66,7 +66,7 @@ A complete candidate contains:
 5. Exact-commit `engine/BOOTSTRAP_FULL.txt` fallback at C
 6. Deprecated third-party shorteners are unsupported; use only the first-party installer or canonical GitHub recovery paths
 
-The first-party domain and legacy alias are transport/discovery only. GitHub live `main` commit.sha establishes current Production; trusted candidate reads are pinned to that exact commit.
+The first-party domain is transport/discovery only; deprecated third-party aliases are unsupported. GitHub live `main` commit.sha establishes current Production; trusted candidate reads are pinned to that exact commit.
 
 ## Merge discipline
 - Create RC from current verified `main`.
@@ -78,7 +78,7 @@ The first-party domain and legacy alias are transport/discovery only. GitHub liv
 - Require post-merge main CI success, including live public-entrypoint health.
 
 ## Failure behavior
-Any pre-merge gate failure leaves `main` untouched. A post-merge secondary archive/record failure does not silently roll back healthy GitHub Production; record synchronization degradation and retry privately. A broken LastWarAI.com locator is a release-health failure. If trusted LWAI material already provides canonical GitHub coordinates, existing deployments may use the direct live-ref resolver while the public endpoint is repaired; LOCAL STATE is never rewritten to compensate for transport failure.
+Any pre-merge gate failure leaves `main` untouched. A post-merge secondary archive/record failure does not silently roll back healthy GitHub Production; record synchronization degradation and retry privately. A broken LastWarAI.com one-response installer is a release-health failure. If trusted LWAI material already provides canonical GitHub coordinates, existing deployments may use the direct live-ref resolver while the public endpoint is repaired; LOCAL STATE is never rewritten to compensate for transport failure.
 
 ## Versioning and compatibility
 Engine versions use `YYYY-MM-DD.N`. Production also declares `engine_api_version` and workspace schema version. Per-module API/schema ranges make compatibility explicit. `releases/MIGRATIONS.json` declares supported transitions.

@@ -1,6 +1,6 @@
 LWAI MODULE — BOOTSTRAP / STARTUP HANDOFF
 module_id: release.bootstrap
-module_version: 2026-11-20.53.1
+module_version: 2026-12-09.56.1
 load_class: mandatory_core
 state_scope: shared_engine
 SANITIZED: YES
@@ -13,14 +13,14 @@ PUBLIC INSTALLER CONTRACT
 `share LWAI` / `give me the install prompt` returns exactly:
 Set up Last War optimization using the instructions at https://lastwarai.com
 
-`https://lastwarai.com` is the permanent first-party human-facing LWAI entrypoint. It is discovery/transport, not current-version authority. The public locator instructs the host to resolve live GitHub Production `main` at:
+`https://lastwarai.com` is the permanent first-party human-facing LWAI entrypoint. It is discovery/transport, not current-version authority. For independent verification and direct/modular update mode, resolve live GitHub Production `main` at:
 https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main
 and then load `engine/BOOTSTRAP.txt` plus all trusted engine files from that exact `commit.sha`.
 
 Deprecated URL shorteners are unsupported and are not installer compatibility surfaces. Use only the first-party public installer above or the canonical GitHub resolver/recovery paths.
 
 STARTUP CONTRACT
-1. Public transport yields the LWAI Stage-0 locator/bootstrap instruction.
+1. The supported first-party public entrypoint delivers the entire sanitized exact-C compiled configuration in one response. Direct/modular Stage-1 loading is a separate opt-in/recovery mode; never require it for normal installation.
 2. `release.resolver` establishes live C; validated offline package mode may supply fixed C with RECOVERY_SNAPSHOT.
 3. Use one source only—exact-C network or package—and never mix. Mutable public bootstrap still re-reads Stage-1 from exact live C before trust.
 4. Stage-1 loads every MANIFEST module with `required:true` in dependency order.

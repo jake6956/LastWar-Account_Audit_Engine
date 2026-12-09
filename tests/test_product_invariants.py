@@ -98,7 +98,8 @@ class ProductInvariantTests(unittest.TestCase):
         self.assertEqual(onboarding["load_class"], "capability_on_demand")
         self.assertIn("onboarding_required", onboarding["activation"]["system_events"])
         self.assertIn("storage_authorization_return", onboarding["activation"]["system_events"])
-        self.assertIn("adapters.storage", onboarding["dependencies"])
+        self.assertNotIn("adapters.storage", onboarding["dependencies"])
+        self.assertIn("persistence_setup", modules["adapters.storage"]["activation"]["system_events"])
 
     def test_state_freshness_avoids_redundant_recapture(self):
         manifest = json.loads(text("engine/MANIFEST.json"))
@@ -159,7 +160,7 @@ class ProductInvariantTests(unittest.TestCase):
             ):
                 self.assertIn(token, body)
         self.assertIn("not additive inventory", module)
-        self.assertIn("holder and preset are mutable attributes, not physical identity", module.lower())
+        self.assertIn("current holder and preset assignment are mutable attributes and must not be part of the stable physical identity", module.lower())
 
     def test_drone_stage_cost_is_not_promoted_to_whole_level_cost_without_evidence(self):
         body = text("engine/modules/domains/research-drone-progression.txt")

@@ -141,3 +141,6 @@ Test a fresh reference runtime with stale conversation/cache and a newer private
 ## Approved public source integrity
 
 Validate the approved source Gold Asset registration, exact allowed host, conditional publisher/community/comment tiers, URL/date/cohort citation policy, in-game priority, no automatic account fact ingestion, and parity in mandatory core and compiled fallback. Current wiki announcements can be source evidence only after page-level classification; community posts and comments never become official by domain alone.
+
+## Exact source snapshot purity gate (2026-12-09.56)
+The Actions source artifact must be a ZIP of only `git ls-files` at the checked-out exact candidate `HEAD`, not an upload of the test runner's working directory. `scripts/build_source_snapshot.py` and `scripts/validate_source_snapshot.py` verify every archived blob matches the pinned commit and reject generated `__pycache__`, `.pyc`, symlinks, untracked/private working files and dirty tracked sources. GitHub's downloadable Actions artifact is an OUTER ZIP containing this inner deterministic source ZIP. Verify the inner archive, never claim the wrapper itself is the source manifest. Recovery Actions artifact likewise wraps an inner recovery ZIP.

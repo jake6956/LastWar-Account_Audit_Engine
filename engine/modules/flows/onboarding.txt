@@ -1,6 +1,6 @@
 LWAI MODULE — ONBOARDING & PERSISTENCE FLOW
 module_id: flow.onboarding
-module_version: 2026-11-19.51.1
+module_version: 2026-12-09.56.1
 load_class: capability_on_demand
 state_scope: shared_engine+onboarding_flow+persistence_upgrade+onboarding_recovery
 SANITIZED: YES
@@ -12,7 +12,7 @@ Own the phase-specific new-user and persistence-upgrade workflow without making 
 ACTIVATION / OWNERSHIP
 Registered system events: onboarding_required, onboarding_resume, storage_authorization_return, persistence_upgrade_opportunity.
 Registered intents include enable persistence and connect storage.
-release.dispatcher activates this module from MANIFEST metadata. adapters.storage is a dependency and owns provider discovery, workspace isolation, authorization coaching, capability verification and provider-specific fallback mechanics.
+release.dispatcher activates this module from MANIFEST metadata. The flow must run without any installed storage capability: NO selects SESSION_ONLY with no storage dependency. When the user explicitly chooses YES/cloud, release.dispatcher separately activates adapters.storage through the registered persistence_setup / provider_capability_check event, verifies the available capability, and then continues provider setup. adapters.storage owns provider discovery, workspace isolation, authorization coaching, capability verification and provider-specific fallback mechanics.
 Do not duplicate provider UI/scope details here. Do not bypass mandatory core.account/core.persistence/core.flow-continuity invariants.
 
 FIRST-RUN PERSISTENCE GATE

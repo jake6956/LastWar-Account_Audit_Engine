@@ -14,7 +14,7 @@ Do not commit:
 Public Production may contain only generic engine logic, schemas, adapters, tests, release metadata and intentionally public distribution/Gold Asset endpoints.
 
 ## Remote-bootstrap trust boundary
-The preferred human-facing installer is the first-party `https://lastwarai.com` endpoint. It serves only a small sanitized Stage-0 locator. The public domain is **not** current-version authority.
+The preferred human-facing installer is the first-party `https://lastwarai.com` endpoint. It serves the complete sanitized, exact-commit compiled configuration in a single response after server-side live GitHub `main` resolution. The public domain is **delivery infrastructure**, not independent current-version authority.
 
 Current Production is established by resolving live GitHub `main` at `https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main`, obtaining its current `commit.sha`, and pinning trusted engine reads to that exact immutable commit.
 

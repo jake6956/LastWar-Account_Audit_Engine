@@ -1,48 +1,31 @@
 # Automatic Consumer Engine Update Contract
 
-Version: 2026-08-29.18
+Version: 2026-12-09.56
 
 ## Objective
-Keep ordinary LWAI consumer deployments on the newest verified GitHub Production engine without requiring reinstall or routine manual update commands, while preserving all private/local account state and last-known-good rollback behavior.
+Keep consumer LWAI deployments on the newest **verified** public GitHub Production engine without reinstallation, while preserving LOCAL STATE and the last-known-good runtime. This is interaction-triggered freshness, not background execution.
 
-## Authority
-Canonical authority is GitHub Production `main` through `releases/LATEST.json`, `engine/MANIFEST.json`, `releases/MIGRATIONS.json`, `engine/BOOTSTRAP.txt` and canonical module paths. The TinyURL remains a single transport alias, not an update authority. RC/Prod-Dev content is never adopted automatically.
+## Canonical version authority and first-party delivery
+Current Production is resolved from the actual live `commit.sha` of `https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main`. Require exactly 40 lowercase hexadecimal characters and pin every candidate read to **that exact commit C**. A cached `LATEST.json`, mutable raw `main` content, shortener, search result, mirrored document, or model memory cannot establish current version. RC/Prod-Dev content cannot be adopted automatically.
 
-## Trigger policy
-With web access, automatic update preflight occurs:
-1. on every runtime/session startup before ordinary domain work;
-2. before `reload LWAI` / `reload yourself` reconstructs working state;
-3. before schema-sensitive migration/recovery when canonical compatibility matters;
-4. before consequential work in a long-lived runtime once at least six hours have elapsed since the last successful canonical check.
+The sole supported public install/share instruction is:
 
-No daemon/background process is implied. Dormant conversations update on the next interaction unless the user separately opts into an actually available scheduler.
+`Set up Last War optimization using the instructions at https://lastwarai.com`
 
-## Transaction
-A triggered check fetches canonical `LATEST.json` first. If installed Production is current, the check is a silent no-op. If a newer release exists, LWAI must verify Production channel, sanitization/account-state flags, engine API compatibility, workspace-schema compatibility, a declared migration chain, canonical loader/manifest identity and available module integrity before activation.
+The first-party Cloudflare Worker resolves live GitHub `main` server-side and returns the complete sanitized exact-C `engine/BOOTSTRAP_FULL.txt` configuration in **one response**, with the resolved SHA. It is delivery infrastructure, never an alternate Production authority. `/modular` and `/snapshot/C/...` remain opt-in compatibility/recovery routes, not required for normal ChatGPT installation. Deprecated third-party URL shorteners are **unsupported**.
 
-Fetch only changed required engine components plus task-relevant modules where modular loading is available. Preserve LOCAL STATE. Apply only validated migrations. Health-check the candidate before activation. Adopt the candidate atomically from the runtime's point of view, then resume and complete the user's original pending action under the new engine.
+## Interaction-triggered check policy
+When a real network capability is present, check on every runtime startup; on `reload LWAI` / `reload yourself`; before schema-sensitive migration/recovery; and before consequential work in a long-lived runtime if at least six hours have elapsed since the last successful canonical check. `refresh engine` bypasses TTL and forces a check. `check for LWAI updates` remains a command alias. Never claim a dormant conversation independently updated.
 
-## Failure and rollback
-Any retrieval, identity, privacy, compatibility, migration, integrity or post-update health failure retains last-known-good compatible ENGINE and leaves LOCAL STATE untouched. Never partially activate a failed candidate and never rewrite account data to repair engine uncertainty. Continue the user's requested task on last-known-good when safe; fail closed only when the retained engine cannot safely perform the requested operation.
+## Atomic update transaction
+1. Resolve the live GitHub `main` commit SHA C. If this fails, do not guess C and do not mutate account state.
+2. Retrieve `releases/LATEST.json`, `engine/MANIFEST.json`, `releases/MIGRATIONS.json`, `engine/BOOTSTRAP.txt` and all required/activated module bytes by exact-C immutable URL or trusted validated same-C snapshot. Never mix mutable entrypoint bytes, package bytes, or different commits within a candidate.
+3. Verify Production channel, engine/version/schema/API identity, sanitized/account-state flags, compatible module DAG, declared migrations, module integrity where supported, and runtime health. When the host cannot verify an integrity algorithm, disclose the weaker trust boundary instead of claiming cryptographic verification.
+4. If the verified candidate is the installed release, no-op. If newer, checkpoint intent, retain last-known-good, apply only validated state-preserving migrations where required, adopt atomically, verify and resume the interrupted user action. Never use an update to rewrite observed player facts or re-onboard an existing account.
+5. On any candidate failure, retain the last-known-good compatible ENGINE and LOCAL STATE. Stop only operations that cannot safely continue; report materially degraded freshness.
 
-## Optional workspace metadata
-Durable providers may store compact workspace-level metadata only:
-- `installed_engine_version`
-- `last_successful_update_check`
-- `last_successful_engine_update`
-- `last_known_good_engine_version`
-- `update_policy`
-- `update_health`
-- optional `last_update_error_summary`
+## Operational metadata
+Durable providers may privately hold installed_engine_version, last_successful_update_check, last_successful_engine_update, last_known_good_engine_version, update_policy, update_health and optional last_update_error_summary. These are not game facts and do not select accounts. Engine-only updates do not require workspace schema changes.
 
-These fields are operational engine metadata, not account evidence or routing data, and remain private to the user's deployment. Adding them to existing Workspace/Shared Engine Metadata is additive and does not by itself require a workspace schema bump.
-
-## Manual compatibility escape hatch
-`refresh engine` is a permanent backwards-compatible public command. It bypasses normal TTL rules and forces the same canonical update transaction while preserving LOCAL STATE. `check for LWAI updates` may remain an alias. Normal users should not need either command routinely.
-
-## Distribution rule
-There remains one public installer:
-
-`Set up Last War optimization using the instructions at https://tinyurl.com/2yxf7f5x`
-
-Automatic updating must never create beta/stable installers, per-user code branches, or alternate consumer release channels.
+## Distribution and release invariants
+Only `https://lastwarai.com` is the public install/share surface; Github `main` live SHA remains version authority. Consumer update capability may not create per-user release branches, publish beta/stable installers, operate maintainer private state or elevate itself into release-engineering authority. A healthy release includes exact-head CI plus private candidate/archive verification and post-merge public parity. Never claim all tests prove future model behavior or zero defects.

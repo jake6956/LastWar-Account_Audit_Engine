@@ -753,6 +753,17 @@
         "standalone_advisory_contract_parity"
       ],
       "notes": "No user-state rewrite, account migration or re-onboarding. External publisher/community evidence is advice only."
+    },
+    {
+      "from": "2026-12-09.55",
+      "to": "2026-12-09.56",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "type": "engine_only_governance_integrity_ci_hardening_v1",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Only sanitized public instructions, validation, tests, and advisory policy clarified; no player state rewrite."
     }
   ]
 }

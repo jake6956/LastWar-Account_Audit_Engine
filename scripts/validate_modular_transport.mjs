@@ -63,7 +63,7 @@ globalThis.fetch = async (input) => {
     return new Response(mode === "bad-stage1" ? "invalid" : STAGE1, { status: 200 });
   }
   if (url === rawUrl(SHA, "engine/BOOTSTRAP_FULL.txt")) {
-    return new Response(FULL, { status: 200 });
+    return new Response(mode === "bad-full" ? "incorrect fallback" : FULL, { status: 200 });
   }
   if (url === rawUrl(SHA, "engine/MANIFEST.json")) {
     return new Response(MANIFEST, { status: 200 });
@@ -198,6 +198,10 @@ mode = "bad-ref";
 assert.equal((await request("/modular")).status, 503);
 mode = "bad-stage1";
 assert.equal((await request("/modular")).status, 503);
+mode = "bad-full";
+assert.equal((await request("/")).status, 503);
+mode = "bad-ref";
+assert.equal((await request("/")).status, 503);
 mode = "ok";
 
 console.log(
