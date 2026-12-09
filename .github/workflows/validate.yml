@@ -56,12 +56,15 @@ jobs:
           name: lwai-recovery-${{ github.event.pull_request.head.sha || github.sha }}
           path: /tmp/lwai-recovery-${{ github.event.pull_request.head.sha || github.sha }}.zip
           if-no-files-found: error
+      - name: Build and verify exact tracked-source snapshot
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python scripts/build_source_snapshot.py --source-commit "$CANDIDATE_SHA" --output "/tmp/lwai-source-$CANDIDATE_SHA.zip"
+          python scripts/validate_source_snapshot.py "/tmp/lwai-source-$CANDIDATE_SHA.zip" --expected-commit "$CANDIDATE_SHA"
       - name: Preserve exact validated source snapshot
         uses: actions/upload-artifact@v4
         with:
           name: lwai-source-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            .
-            !.git/**
-          include-hidden-files: true
+          path: /tmp/lwai-source-${{ github.event.pull_request.head.sha || github.sha }}.zip
           if-no-files-found: error

@@ -522,7 +522,7 @@ def main() -> None:
     require("workflow", workflow, [
         "python scripts/validate_release.py", "python scripts/validate_instruction_budget.py",
         "python -m unittest discover -s tests -p 'test_*.py' -v",
-        "scripts/build_bootstrap_full.py --check", "scripts/build_recovery_package.py", "scripts/validate_recovery_package.py", "scripts/validate_modular_transport.mjs", "scripts/validate_live_modular_entrypoint.py", "actions/setup-node@v4", "fetch-depth: 0",
+        "scripts/build_bootstrap_full.py --check", "scripts/build_recovery_package.py", "scripts/validate_recovery_package.py", "scripts/build_source_snapshot.py", "scripts/validate_source_snapshot.py", "scripts/validate_modular_transport.mjs", "scripts/validate_live_modular_entrypoint.py", "actions/setup-node@v4", "fetch-depth: 0",
     ])
     if "python -m unittest -v test_runtime_behavior.py" in workflow:
         fail("workflow still uses brittle handwritten unittest module list")
