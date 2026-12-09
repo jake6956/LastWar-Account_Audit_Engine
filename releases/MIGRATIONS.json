@@ -737,6 +737,22 @@
         "test_approved_public_sources"
       ],
       "notes": "Sanitized public source registry and source-quality rules; no private workspace/account change."
+    },
+    {
+      "from": "2026-11-20.54",
+      "to": "2026-12-09.55",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "type": "engine_only_advisory_source_fusion_account_truth_firewall_v1",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "tests": [
+        "advisory_registry_does_not_mutate_account",
+        "material_recommendations_triangulate_sources",
+        "standalone_advisory_contract_parity"
+      ],
+      "notes": "No user-state rewrite, account migration or re-onboarding. External publisher/community evidence is advice only."
     }
   ]
 }

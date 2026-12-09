@@ -1,0 +1,41 @@
+"""Public advisory sources improve LWAI recommendations; never mutate user observations."""
+import json
+from pathlib import Path
+import unittest
+ROOT=Path(__file__).resolve().parents[1]
+def read(p):return (ROOT/p).read_text(encoding="utf-8")
+def obj(p):return json.loads(read(p))
+class AdvisoryFusionTests(unittest.TestCase):
+    def test_public_registry_is_advisory_not_account_database(self):
+        reg=obj("gold-assets/sources/registry.json");a=reg["advisory_policy"]
+        self.assertIs(a["external_sources_may_update_account_state"],False)
+        self.assertIs(reg["default_policy"]["no_external_account_write"],True)
+        self.assertTrue(reg["default_policy"]["recommendation_requires_material_source_synthesis"])
+        self.assertIn("No player inventory",a["publication"])
+        self.assertFalse(reg["account_state_included"])
+    def test_official_and_anecdotal_evidence_have_distinct_roles(self):
+        a=obj("gold-assets/sources/registry.json")["advisory_policy"]
+        self.assertIn("highest weight",a["official_mechanics"])
+        self.assertIn("tactical hypotheses",a["community_strategy"])
+        self.assertIn("referee and interpreter",a["synthesis"])
+        self.assertIn("without silent account mutation",a["conflict_policy"])
+    def test_mandatory_core_and_compiled_share_two_lane_contract(self):
+        core=read("engine/modules/core/operating.txt")
+        gov=read("engine/modules/core/recommendation-governance.txt")
+        compact=read("engine/standalone/02-governance-preferences.txt")
+        full=read("engine/BOOTSTRAP_FULL.txt")
+        self.assertIn("SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL",core)
+        self.assertIn("SYNTHESIZE ALL RELEVANT AVAILABLE EVIDENCE",core)
+        self.assertIn("A single arena outcome",gov)
+        self.assertIn("Evidence improves advice; it NEVER replaces user data.",compact)
+        self.assertIn("Evidence improves advice; it NEVER replaces user data.",full)
+    def test_release_preserves_account_data(self):
+        self.assertIn("G-013 Advisory research cannot overwrite account evidence",read("contracts/recommendation-governance.md"))
+        self.assertIn("G-014 Synthesize sources before recommendations",read("contracts/recommendation-governance.md"))
+        self.assertIn("Absolute data firewall",read("contracts/approved-public-sources.md"))
+        latest=obj("releases/LATEST.json")
+        self.assertEqual(latest["migration"]["type"],"engine_only_advisory_source_fusion_account_truth_firewall_v1")
+        self.assertEqual(latest["migration"]["local_state_action"],"preserve")
+        self.assertFalse(latest["migration"]["requires_account_rewrite"])
+        self.assertFalse(latest["migration"]["requires_user_reonboarding"])
+if __name__=="__main__":unittest.main()

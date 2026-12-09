@@ -1,5 +1,13 @@
 # Production Changelog
 
+## 2026-12-09.55
+
+- Absolute two-lane contract: verified direct player account observations never overwritten, inferred or silently completed from public publisher/community sources.
+- Curated approved registry as an advisory authority hierarchy: official mechanics, maintained models, community field reports and anecdotes with situational/corroboration labels.
+- Expert synthesis of all material evidence, contrary examples, confounders, player battle data and account-wide opportunity costs; Arena outcomes aren't controlled hero proofs.
+- Mandatory core plus compiled fallback parity with new regressions; release is engine-only, sanitization preserved and no re-onboarding.
+
+
 ## 2026-11-20.54
 
 - Conditionally approved the official-hosted Last War Wiki as a public research entrypoint in Gold Assets.
