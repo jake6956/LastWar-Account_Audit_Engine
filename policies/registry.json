@@ -72,6 +72,14 @@
         {
           "path": "tests/update_controller.py",
           "contains": "ENGINE_FRESHNESS_TTL_HOURS = 6"
+        },
+        {
+          "path": "docs/deployment.md",
+          "contains": "six hours since the last successful canonical check"
+        },
+        {
+          "path": "tests/reference_runtime.py",
+          "contains": "ENGINE_FRESHNESS_TTL_HOURS = 6"
         }
       ],
       "tests": [

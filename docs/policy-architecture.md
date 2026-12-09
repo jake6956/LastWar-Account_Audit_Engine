@@ -70,6 +70,14 @@ Pinned `.56` Production, catalogued 23 modules and duplicated update/governance 
 ### Pass 1 — Source-bound shadow governance (implementation underway)
 Introduce registry + strict validator + mutation/negative tests + CI/release-tree enforcement and this RFC. **Zero user-visible runtime change.** Update plan after checking both policy→module and module→policy coverage. CI must reject inconsistent ownership, missing owner/consumer evidence, stale duplicate threshold projections and unregistered modules. Preserve `.56` as deployed Production until separate release gates.
 
+### Pass 1 adversarial re-audit (2026-12-09; shadow revision 2)
+
+Full-repository search found two additional **current** six-hour projections not in the initial mapping: `tests/reference_runtime.py` and `docs/deployment.md`. Both are now in the drift inventory and checked. Historical migration strings remain historical evidence, not current parameter sources. The compiled fallback is separately checked for byte-identical deterministic parity.
+
+A separate *semantic* ambiguity remains: `core.persistence` says startup performs a lightweight `LATEST.json` check, while mandatory `release.resolver` explicitly requires a **live GitHub `main` SHA first, then exact-SHA pinned LATEST/MANIFEST/modules**. This appears to be imprecise shorthand, not proof of a broken loader, but it is unsafe to leave as divergent operating prose. Resolve it in the next **versioned runtime-owner change** with exact-commit module digest, standalone capsule, compiled artifact and source-order regression updates; do not modify a mandatory `.56` module inside this shadow candidate. The Python update-controller reference models version/adoption transitions but does not independently prove real live-ref network behavior. Fresh-host evaluation remains necessary.
+
+The initial crosswalk's 167 control↔module applicability edges are **scope associations**, not 167 successfully executed enforcement checks. Its current validator proves names, ownership, source sentinels, tests and graph consistency; it does not claim formal semantic equivalence, native host interception, or automatic conflict arbitration.
+
 ### Pass 2 — Single-source parameters and deterministic generation
 Decouple selected *parameters* (start with freshness) from duplicated prose by introducing a reviewed, versioned canonical policy spec and deterministic render/validation pipeline for module text, standalone capsule and Python reference. No runtime-fetchable policy toggle. Validate unit conversion/timeout semantics, provider rate limits, long-session vs startup boundaries, degraded fallback and unchanged-version no-op. Adopt a changed threshold only after explicit compatibility and fresh-host evidence; do not sneak a TTL change into a registry migration.
 

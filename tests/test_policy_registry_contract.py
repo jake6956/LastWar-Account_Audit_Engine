@@ -57,6 +57,13 @@ class PolicyRegistryContractTests(unittest.TestCase):
         self.check_bad(lambda d: d["controls"][0]["tests"].append("tests/test_nonexistent_xyz.py"), "missing/outside public source")
         self.check_bad(lambda d: d["controls"][0]["projection_assertions"][0].update(path="../../private-data"), "unsafe path")
 
+    def test_freshness_scope_includes_reference_model_and_deployment_docs(self):
+        controls = {item["id"]: item for item in self.registry["controls"]}
+        paths = {entry["path"] for entry in controls["release.freshness"]["projection_assertions"]}
+        self.assertIn("docs/deployment.md", paths)
+        self.assertIn("tests/reference_runtime.py", paths)
+        self.assertIn("engine/modules/core/persistence.txt", paths)
+
     def test_new_controls_cannot_depend_on_nonexistent_policy(self):
         self.check_bad(lambda d: d["controls"][0].update(depends_on=["release.unknown_control"]), "unknown/self policy dependency")
 
