@@ -16,13 +16,13 @@
     {
       "asset_id": "approved-public-sources-registry",
       "type": "source_registry",
-      "version": "2026-11-20.54.1",
+      "version": "2026-12-09.55.1",
       "path": "gold-assets/sources/registry.json",
       "status": "production-qualified",
       "sanitized": true,
       "account_state_included": false,
       "refresh_policy": "Use index at first material externally researched question; verify specific page live when consequential or patch-sensitive.",
-      "notes": "Official-hosted Last War Wiki is conditional by article provenance; community content not automatically official."
+      "notes": "Curated advisory reference for official mechanics and community strategic evidence; no external source can overwrite observed user account state."
     }
   ],
   "notes": "Gold Assets are sanitized shared Production references and never include consumer account state."

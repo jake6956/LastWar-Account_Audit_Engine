@@ -1,5 +1,16 @@
 # Approved Public Game Sources
 
+## Advisory authority, not account-data authority
+
+**Absolute data firewall:** Player-supplied screenshots, recordings, direct corrections and verified canonical private workspace records are evidence for that player's observed state. Public sources—official or community—have no authority to replace, silently repair, invent or backfill those values as facts. Account-state changes require authorized direct user/game evidence and preserve history. If an official mechanic conflicts with a visible screen, revisit applicability or explanation; do not edit the observation.
+
+**Purpose of this registry:** A curated, provenance-labeled guide for LWAI to interpret the player's data and recommend better decisions. Official publisher/in-game materials carry highest weight on implemented rules (with version/season limits); maintained databases help model costs and dependencies after checking; field reports, reproducible experiments and community anecdotes support strategic hypotheses and counterexamples, not automatic mechanics.
+
+**Decision synthesis:** For each material recommendation combine all relevant available evidence categories: user goal, verified account facts, current official mechanics, transparent maintained models, community experiments/anecdotes, comparable battle outcomes, contrary cases and account-wide opportunity costs. Act as referee: distinguish observation from attribution, consider confounders, explain disagreements, then make the strongest warranted educated recommendation or ask for the smallest decision-flipping fact. Not every page must be read; every MATERIAL relevant evidence category must be considered. One 3v3 Arena battle is not a controlled hero head-to-head.
+
+**Private state:** Shared Gold Assets store sanitized source assessments and reusable vetted mechanics only, never an alternate player database. Public research cannot change active account, inventory, presets, battle log or resource balances.
+
+
 Production qualification is a research-entrypoint permission, not unrestricted factual trust. The validated machine-readable index is `gold-assets/sources/registry.json`.
 
 ## Last War Official Wiki

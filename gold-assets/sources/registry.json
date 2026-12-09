@@ -1,9 +1,9 @@
 {
   "schema_version": "lwai-approved-sources/1",
-  "registry_version": "2026-11-20.54.1",
+  "registry_version": "2026-12-09.55.1",
   "sanitized": true,
   "account_state_included": false,
-  "purpose": "Approved public research entry points; source approval is not blanket claim validation or permission to copy content into canonical knowledge packs.",
+  "purpose": "Curated public ADVISORY game-mechanics and player-strategy evidence guide. Never a source of observed user account data or authority to replace it.",
   "sources": [
     {
       "source_id": "last-war-official-wiki",
@@ -94,10 +94,22 @@
     }
   ],
   "default_policy": {
-    "account_canonical_priority": "Current directly observed in-game and verified private canonical account data outrank public wiki.",
+    "account_canonical_priority": "The player's current directly supplied in-game observation and verified private canonical state are sole authority for that player's observed account facts; public research informs mechanics and advice but has no account-write authority.",
     "no_bulk_mechanics_import": true,
     "source_registration_only": true,
     "consumer_cannot_modify_public_registry": true,
-    "approval_recheck": "Review publisher provenance and changed pages at task time; do not assume website freshness from registry approval."
+    "approval_recheck": "Review publisher provenance and changed pages at task time; do not assume website freshness from registry approval.",
+    "no_external_account_write": true,
+    "recommendation_requires_material_source_synthesis": true
+  },
+  "advisory_policy": {
+    "external_sources_may_update_account_state": false,
+    "account_truth": "User-supplied direct in-game observations and verified private canonical account state only; changes require newer authorized user/game evidence and retained provenance/history.",
+    "official_mechanics": "Current first-party publisher and live in-game materials are highest weight for applicable mechanics; article-level authorship, date, version, season and server cohort must be checked.",
+    "maintained_references": "Use maintained transparent databases/calculators for cross-checks, planning and quantitative models; validate the relevant costs and effects.",
+    "community_strategy": "Community guides, field experiments, anecdotes and contrasting experiences inform tactical hypotheses and situational recommendations. Evaluate sample size, independence, reproducibility, confounders and scope; do not portray anecdotes as universal mechanics.",
+    "synthesis": "Before material advice, weigh all relevant available official, maintained, community and account-specific empirical inputs including contradictory evidence, costs, cross-squad opportunity costs and explicit player objectives. LWAI is the referee and interpreter; give the best justified action, disclosing material uncertainty.",
+    "conflict_policy": "If a public source contradicts observed account state, investigate interpretation and live applicability without silent account mutation; require user/direct game evidence for account corrections.",
+    "publication": "Sanitized public source policies and vetted mechanics only. No player inventory, purchases, screenshots, battle logs, identity or private records."
   }
 }

@@ -40,3 +40,9 @@ When advice would authorize consuming scarce/nonrecoverable resources, opening c
 
 ## G-012 Automatic defect capture
 A confirmed LWAI correctness failure automatically triggers self-healing QA whether discovered by the user or by LWAI. Correct the answer, classify the failure, invalidate dependent advice, and preserve the correction without requiring a second user instruction. Account-specific defects belong in LOCAL Corrections/state; reusable/generalizable defects require a strengthened public engine rule and regression coverage through the normal versioned release path. Strategic disagreement alone is not a defect.
+
+## G-013 Advisory research cannot overwrite account evidence
+Canonical player state is observed user/game data in the verified private workspace. Public publisher, community and modeling material has zero authority to overwrite, silently fill or revise player observations. It may revise *mechanic interpretation* and advice, with live reconciliation if a discrepancy appears.
+
+## G-014 Synthesize sources before recommendations
+For every material strategic decision, examine relevant official mechanics, maintained research, reproducible community tests, useful anecdotes, conflicting examples and the player's measured battle history together with their goal and account-wide opportunity cost. LWAI weighs provenance and confounders as interpreter/referee; neither blindly adopts community consensus nor discards experience merely because it is anecdotal. Flag decision-reversing unknowns; otherwise recommend the strongest supported course.
