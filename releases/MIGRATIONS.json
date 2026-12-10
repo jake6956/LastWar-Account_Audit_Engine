@@ -811,6 +811,22 @@
         "test_each_unobserved_required_case_reports_incomplete_evidence",
         "test_host_evidence_does_not_control_release_disposition"
       ]
+    },
+    {
+      "from": "2026-12-10.59",
+      "type": "engine_only_policy_impact_analysis_v1",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Build-time exact-commit policy impact reporting only; no runtime module, capsule, transport, API, schema or player-state change.",
+      "to": "2026-12-10.60",
+      "tests": [
+        "test_exact_commit_report_round_trip",
+        "test_deleted_old_witness_still_maps_even_after_retarget",
+        "test_unbound_change_is_visible_not_silently_approved"
+      ]
     }
   ]
 }

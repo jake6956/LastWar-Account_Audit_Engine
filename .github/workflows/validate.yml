@@ -44,6 +44,12 @@ jobs:
         run: python scripts/generate_policy_parameters.py --check
       - name: Audit bidirectional shadow-policy ownership and projections
         run: python scripts/validate_policy_registry.py
+      - name: Report exact-commit policy impact (engineering review)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/policy_impact.py --base "$BASE_SHA" --candidate "$CANDIDATE_SHA"
       - name: Validate release tree
         run: python scripts/validate_release.py
       - name: Build and validate recovery package

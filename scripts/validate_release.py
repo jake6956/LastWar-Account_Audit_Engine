@@ -16,6 +16,7 @@ REQUIRED_FILES = [
     "engine/BOOTSTRAP.txt", "engine/BOOTSTRAP_FULL.txt", "engine/MANIFEST.json",
     "policies/registry.json", "policies/parameters.json", "scripts/validate_policy_registry.py",
     "scripts/generate_policy_parameters.py", "tests/test_policy_registry_contract.py",
+    "scripts/policy_impact.py", "tests/test_policy_impact.py",
     "tests/test_policy_parameter_generation.py", "docs/policy-architecture.md",
     "engine/modules/core/operating.txt", "engine/modules/core/persistence.txt",
     "engine/modules/core/accounts.txt", "engine/modules/core/guidance.txt",

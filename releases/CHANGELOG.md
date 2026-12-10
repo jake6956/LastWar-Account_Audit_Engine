@@ -1,3 +1,9 @@
+## 2026-12-10.60 — Omega Pass 4: exact-commit policy impact reporting
+
+- Add build-time-only policy impact analysis for two immutable Git commits; report changed paths, direct/dependent controls, module consumers/dependents, capsule and evidence witnesses, old/new ownership and unbound changes. No runtime policy interpreter or host compliance claim.
+- Run deterministic mutation regressions and generate a PR-scoped impact report in CI. Ordinary release gates remain unchanged; no new approval loop.
+- Preserve all existing runtime modules, capsule behavior, 360-minute freshness, API 1.0, schema 2.3 and local state.
+
 ## 2026-12-10.59 — Release governance correction
 
 - Restore the established exact-head CI, private mirror, expected-head merge, live installer and post-merge reconciliation pipeline. Remove the blanket exact-candidate host-acceptance hold and its expired .58-only exception machinery.
