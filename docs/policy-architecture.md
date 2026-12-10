@@ -68,7 +68,7 @@ The public `policies/registry.json` begins in `shadow` mode and **indexes existi
 Pinned `.56` Production, catalogued 23 modules and duplicated update/governance surfaces, reproduced all 260 existing tests in a Git-equipped test environment, and recorded private checkpoint intent. The downloaded ZIP lacked Git metadata; four tests initially errored for harness reasons and passed once the local test fixture had an initialized Git repository. Do not misclassify this as a Production regression.
 
 ### Pass 1 — Source-bound shadow governance (implementation underway)
-Introduce registry + strict validator + mutation/negative tests + CI/release-tree enforcement and this RFC. **Zero user-visible runtime change.** Update plan after checking both policy→module and module→policy coverage. CI must reject inconsistent ownership, missing owner/consumer evidence, stale duplicate threshold projections and unregistered modules. Preserve `.56` as deployed Production until separate release gates.
+Introduce registry + strict validator + mutation/negative tests + CI/release-tree enforcement and this RFC. **Zero user-visible runtime change.** Update plan after checking both policy→module and module→policy coverage. CI must reject inconsistent ownership, missing owner/consumer evidence, stale duplicate threshold projections and unregistered modules. This work shipped in .57; the earlier .56 baseline is historical.
 
 ### Pass 1 adversarial re-audit (2026-12-09; shadow revision 2)
 
@@ -112,22 +112,26 @@ Exact-head RC/private sanitized mirror attestation → PR/CI → expected-head m
 
 The six-hour to 30-minute change in Issue #98 is a **separate policy decision** requiring measured host/provider impact. Signing policy bundles, remote toggles, autonomous background agents and automatic consumer telemetry are not authorized by this RFC. A formal policy interpreter that permits external mutable instructions is explicitly rejected.
 
-## Pass 2 implementation — versioned candidate 2026-12-09.57 (not host compliance proof)
+## Pass 2 implementation — Production 2026-12-09.57 (not host compliance proof)
 
 - A private, immutable GitHub release candidate may carry a **build-time-only** `policies/parameters.json`: `release.consequential_freshness_minutes = 360`, owned by `release.updater`. It cannot grant overrides, background execution, a new resolver or maintainer rights.
 - `scripts/generate_policy_parameters.py --check` compares nine bounded parameter projections across seven files. `--write` preflights all anchors before writing any file and is used only in Engineering. Historical changelog statements are not regenerated. A changed value requires explicit independent release acceptance changes and a normal versioned PR/CI/mirror promotion.
 - The 360-minute value and existing startup/reload/force semantics remain unchanged in this candidate. The 30-minute option from Issue #98 remains evaluation-only.
 - `core.persistence` startup language now requires `release.resolver` to obtain the live branch SHA **before** reading exact-SHA pinned LATEST; no raw-main LATEST or cached index can establish current Production.
 - All runtime text and compiled fallback retain their existing authority chain. No `core.policy` runtime module is introduced.
-- Re-audit after any parameter or module modification: check every generated projection and all module→policy memberships, run mutation/transaction-failure tests, rebuild compiled output deterministically, and keep live-host behavior as an independently observed acceptance gate.
+- Re-audit after any parameter or module modification: check every generated projection and all module→policy memberships, run mutation/transaction-failure tests, rebuild compiled output deterministically, and track live-host behavior as independent evidence under the regression-scoped release contract.
 
 ### Additional policy↔reference-model reconciliation (Pass 2)
 
 The second functional pass discovered that `tests/reference_runtime.py` previously checked a six-hour age threshold even for inconsequential messages, while the normative `release.updater` contract requires *consequential work* at that boundary. The reference model now takes explicit `consequential`, `reload`, `schema_sensitive` and `force` flags and matches the owning module's trigger semantics. Existing `tests/update_controller.py` also previously recorded a healthy, successful no-op for a malformed, unsanitized, RC-channel, or older *equal/lower-version candidate*. Its state machine now requires a valid sanitized Production identity for a successful no-op and degrades without changing installed or last-known-good engine on invalid/stale candidates. This is a model and regression improvement; real-host behavior still requires separate observed evidence.
 
-## Pass 3 — truthful available/installed state and model invariants (proposed .58)
+## Pass 3 — truthful available/installed state and model invariants (shipped in .58)
 Cross-audit against the verified .57 implementation identified a remaining reference-model defect: equal-version candidates with failed API, workspace, migration, integrity, or health validation were still classified as healthy no-ops. The reference updater now validates all candidate flags before any same-version return. A separate evidence-typed status model tracks live-verified available Production, offline recovery, recorded installed version, and verified local adoption independently.
 
 The policy graph continues to treat `release.updater` as owner, `release.resolver` as source authority, and host/security boundaries as immutable. No new `core.policy` runtime module is introduced. Status fields must not infer that latest available means installed, or that failure to resolve latest means a release is absent from main. The synthetic reference model is not live-host evidence; trusted caller input must be established by actual GitHub `main` and exact-C pinned validation. An equal version with a different verified SHA is a conflict, not an unqualified no-op.
 
 Release review must re-run both policy→module and module→policy mappings, check compilation and instruction budget impact, test malformed evidence, and retain negative host-compliance limitations in Issue #99.
+
+## Release governance correction — .59
+
+Review of .55–.58 identified the late-.58 blanket exact-candidate host gate and version-specific exception as release-process regressions. Restore the established exact-head source, privacy, mirror, CI, endpoint and post-merge gates. Host evidence remains truthful and diagnostic; changed critical surfaces receive proportionate regression testing. Known unchanged host limitations and unavailable native instrumentation are not recurring release blockers. Retain .56 source purity and manifest hardening, .57 shadow ownership and parameter projection, and .58 status/integrity improvements. Do not introduce another policy interpreter, recurring exception or separate approval loop.

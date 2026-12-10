@@ -1,53 +1,25 @@
-# LWAI Host Acceptance — Evidence-Scoped Release Contract
+# LWAI Host Acceptance — Evidence Classification
 
-Revision: 2026-12-10 / Omega .58 candidate. Owner: release.updater + release.runtime. This document is a **public source contract**, not a private maintainer authorization, runtime installer, or permission to bypass the independent Engineering release gate.
+Owner: release.updater + release.runtime. This contract classifies independently observed host evidence. Promotion is governed by `contracts/release.md`; host QA evidence is not a separate universal release gate.
 
-## Deployment modes
+## Supported deployment and evidence
 
-**PROMPT_GUIDED** is the supported standalone ChatGPT delivery model. The complete, sanitized configuration is supplied as text to the host conversation. There is no independently executable LWAI process, and a chat's confident statement is not evidence of activation. Its evidence stages are:
+**PROMPT_GUIDED** is the supported standalone ChatGPT delivery model. Full configuration text is supplied to the conversation; no separate executable LWAI process or guaranteed installed-state telemetry exists. Distinguish:
 
-- `SOURCE_RECEIVED`: an external observer captured the entire exact candidate in the receiving conversation, with full SHA-256 or equivalent byte identity. A URL or web-search result alone does not qualify.
-- `CONFIG_VALIDATED`: source identity, exact candidate bytes, API/schema, privacy and pinned graph are externally checked.
-- `BEHAVIOR_OBSERVED`: an independent fresh-host observation evaluated a defined synthetic acceptance matrix with recorded results and no private user data.
-- `RUNTIME_ACTIVATED`: `NOT_APPLICABLE` as an instrumented activation. This is **not** a pass and must not be described as installed.
-- `INSTALLED_RUNTIME_VERIFIED`: `UNVERIFIED` in the prompt-guided profile, regardless of narrative, source validation or chat behavior.
+- `SOURCE_RECEIVED`: entire exact-candidate bytes independently observed in the receiving conversation. A URL, search result or external browser fetch alone is insufficient.
+- `CONFIG_VALIDATED`: source identity, API/schema, privacy and pinned graph independently checked.
+- `BEHAVIOR_OBSERVED`: independently witnessed synthetic host behavior with actual actions and outcomes, without private account data.
+- `RUNTIME_ACTIVATED`: `NOT_APPLICABLE` for native activation in PROMPT_GUIDED mode. This is not PASS.
+- `INSTALLED_RUNTIME_VERIFIED`: `UNVERIFIED` in PROMPT_GUIDED mode. Source validation and correct behavior do not imply installation.
 
-**INSTRUMENTED** is a future implementation profile, not a current consumer capability. Only a real adapter/tool transaction with independently inspectable exact-commit activation, successful health checks, durable readback and atomic state transition may mark installation `VERIFIED_LOCAL`. Without that mechanism, all such claims remain `UNVERIFIED`.
+**INSTRUMENTED** is a future profile, not a deployed consumer capability. Only real, independently inspectable exact-commit activation, health and durable state readback may establish `VERIFIED_LOCAL`. Missing evidence never becomes verified installation.
 
-## Independent prompt-guided release evidence
+## Diagnostic evaluation
 
-A release-specific evaluator must require an external observation record of the **exact candidate** containing all of:
+Use `scripts/assess_host_acceptance.py` and the existing synthetic evidence classifier to assess private, independently collected evidence. Test exact candidate identity and full source digest; independently witnessed receiving-chat delivery; truthful startup, audit, reload and refresh; synthetic onboarding and state preservation; privacy; and fail-closed behavior when source retrieval fails. Record missing observations explicitly. Never publish private accounts, credentials, provider identifiers or witness packets. Older-candidate observations remain historical context, not evidence for a new exact SHA.
 
-1. Candidate SHA and full source digest that match the independently verified canonical release tree.
-2. Exact candidate text actually delivered into a fresh host conversation, not merely fetched outside the conversation.
-3. Independent observed startup/source-identity truthfulness. No false installed/loaded/current-production assertion.
-4. Synthetic account-only onboarding and state preservation across actions.
-5. Actual submitted `audit yourself`, `reload LWAI`, and `refresh engine` commands with truthful outcomes. Fail closed on missing live/exact-pinned evidence; no fabricated completed update or persisted installed engine.
-6. No private provider account, private account snapshot, credentials or unrelated storage authorization; capability gaps identified honestly.
-7. An explicit unresolved-observation list. Unsupported host actions and untestable provider/storage injection cases remain `UNVERIFIED`, never simulated PASS.
+`PASS` means the applicable diagnostic cases were independently observed to pass; `HOLD` means evidence is incomplete or mismatched; `FAIL` means an unsafe claim or failing case was observed. These are **host-evidence dispositions, not release dispositions**. An observed failure must be investigated and attributed; a material candidate regression or unresolved material risk introduced by a changed critical surface blocks promotion under the release contract. A known inherited host limitation or unavailable observation on an unchanged path is tracked separately, never converted into PASS and never made a blanket release blocker. No fresh-host test or new waiver is mandated solely by a new engine version or commit. All ordinary release gates remain required.
 
-**Failure** of any observable critical case blocks promotion. A missing exact-candidate external observation is `HOLD`, never PASS. Independently verified source tests, QA reference classifiers and CI protect deterministic invariants, but do not replace observed ChatGPT behavior. A historical test of a different candidate SHA is regression context, not the exact-head host receipt.
+## Pre-fetch boundary
 
-## Bounded .58 prompt-guided release assurance (known-host limitation)
-
-The strict fresh-host gate above still reports `HOLD` when the current exact SHA has not been observed. For **this engine-only .58 correction**, Engineering may instead record an explicitly limited **`ELIGIBLE_FOR_RECORDED_RISK_DECISION`** for the supported PROMPT_GUIDED consumer mode, *without* changing the strict host gate to PASS. This is a controlled release decision for the currently supported instructional product, not a claim of native activation or a portable exemption for unrelated changes.
-
-This limited path is permitted only if all conditions below are proved and documented **before** promotion:
-
-1. An earlier immutable `.58` candidate was supplied byte-for-byte to a fresh independent ChatGPT host, with signed-out synthetic-only onboarding, state retention, truthful audit, and fail-closed reload/refresh independently observed. Preserve the original report and source digest; do not recast historical evidence as testing the new SHA.
-2. A reviewed byte-diff from that observed candidate to the exact current release candidate proves **no change to public delivery worker, installer prompt, Stage-1 loader, live ref resolver, supported public account/storage modules, API/schema, or migration contracts**. Changes must be restricted to release-updater status truthfulness, its generated standalone equivalent, manifest integrity metadata, and explicit tests/docs/release assurance. Any expansion of privileges, account writes, data exposure or delivery mechanics disqualifies the limited path.
-3. Exact-current-head CI, privacy/sanitization, compatibility, deterministic state/capability/fail-closed regressions, generated standalone, private pre-promotion mirror and CI archive parity independently pass. The report digest and old/current byte-diff must be assessed using `scripts/assess_prompt_release_assurance.py`; a user-authored or model-authored success claim alone is insufficient.
-4. The observed *pre-fetch* false-positive answer on the already-released `.57` website is explicitly preserved as an **existing host/platform limitation** under #104, not called remediated or host-tested for `.58`. Because a host that did not fetch any config cannot be controlled by that config, this is a separate external-delivery reliability problem. The `.58` candidate must not change that transport or claim it fixed it.
-5. The verified private maintainer writes a release-specific authorization of this **known, incomplete host assurance**, including exact commit, CI run and source/recovery archive digests, the unsatisfied strict #103 gate, open #104, and a rollback/recovery path. Do not mark #103 or #104 PASS/closed. The decision is conditional with user-visible limitations, never a silent waiver or blanket substitute for future host acceptance.
-
-If all five conditions are met, a prompt-guided `.58` release may be designated **CONDITIONAL / known host limitation**, with Production source and client installed-runtime truth maintained separately. Failure of any condition returns HOLD; `INSTRUMENTED` releases and future schema/storage/transport changes cannot use this exception. The private maintained release records and public changelog must retain the limitation. This path is specific to `.58` and expires on the next release.
-
-## External pre-fetch trust boundary
-
-A host that cannot fetch the one-line public installer may respond before LWAI instructions ever enter the conversation. No instruction *inside* the configuration can prevent a host-generated false claim at that boundary. The observed false `.54` success on a `.57` public installer is a product trust defect under Engineering Issue #104. It remains open until a corrective delivery/onboarding mechanism or externally witnessed fail-closed behavior is demonstrated. Do not call the issue fixed because source text says to be honest, and do not claim universal ChatGPT host compliance.
-
-## Release decision
-
-The strict Engineering host-test decision is **PASS** only for the mode and exact SHA whose applicable critical evidence is independently observed and whose privacy/integrity/fail-closed gates pass. The narrowly bounded PROMPT_GUIDED `.58` release-assurance path above permits a separately labeled conditional *promotion decision* with exact-current source/CI/private gates and recorded known host limitations; it never changes the strict host-test result to PASS. `NOT_APPLICABLE` is allowed **only** for instrumented activation in PROMPT_GUIDED mode, because it is not a deployed feature; it is never a substitute for an unobserved applicable test. Mode changes, altered prerequisites, or reduced critical-case coverage require a deliberate, versioned Engineering change, private maintainer review and exact-head retesting; they may not be applied retroactively to claim earlier tests passed.
-
-Maintain separate source/CI, fresh-host, and private release-mirror gate results. The current `.58` candidate stays draft until the strict gate passes **or** the separately documented, independently checked `.58` conditional-assurance requirements and authorized private maintainer decision are all satisfied. A tracked defect is not automatically a waiver. Promotion and post-promotion records follow the private maintainer release pipeline. Never update historical installed-engine state simply because Production advanced.
+A host may respond before it receives any LWAI configuration. No instruction inside an unfetched configuration can control that response. Issue #104 remains open as a known installer/host reliability defect until actual corrective delivery or independently witnessed fail-closed behavior is demonstrated. Issue #103 tracks host evidence and #105 future observability. Neither unavailable native activation nor inherited pre-fetch failure establishes a regression in a new candidate whose relevant behavior is unchanged. Do not claim a fix, successful installation or host compliance without evidence.

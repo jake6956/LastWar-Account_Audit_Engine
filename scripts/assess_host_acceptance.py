@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assess independently gathered LWAI host proof with the versioned evidence gate.
+"""Assess independently gathered LWAI host proof; this is a diagnostic, not a promotion gate.
 
 Exit 0=PASS, 2=HOLD, 1=FAIL/invalid. Never treats the source report itself as an
 independent witness. No network, no private provider calls, no GitHub mutations.
@@ -32,9 +32,9 @@ def main() -> int:
         if unexpected:
             raise ValueError("unexpected fields: " + ", ".join(unexpected))
         if payload.get("expected_commit_sha") != args.expected_commit:
-            raise ValueError("packet expected SHA disagrees with release gate")
+            raise ValueError("packet expected SHA disagrees with diagnostic target")
         if payload.get("expected_source_sha256") != args.expected_sha256:
-            raise ValueError("packet expected source digest disagrees with release gate")
+            raise ValueError("packet expected source digest disagrees with diagnostic target")
         decision = assess_host_acceptance(HostAcceptancePacket(**payload))
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print(json.dumps({"disposition": "FAIL", "reason": f"invalid or missing evidence: {exc}"}, sort_keys=True))

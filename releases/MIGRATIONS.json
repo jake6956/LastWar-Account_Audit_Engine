@@ -796,6 +796,21 @@
         "test_equal_version_with_changed_commit_is_conflict_not_current"
       ],
       "notes": "No local-state migration. Build-time policy parameter unchanged; status truth and reference candidate-validation hardening only."
+    },
+    {
+      "from": "2026-12-09.58",
+      "type": "engine_only_release_governance_scope_v1",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Restore regression-scoped host QA and ordinary release gates; no runtime module, transport, API, schema or player-state change.",
+      "to": "2026-12-10.59",
+      "tests": [
+        "test_each_unobserved_required_case_reports_incomplete_evidence",
+        "test_host_evidence_does_not_control_release_disposition"
+      ]
     }
   ]
 }

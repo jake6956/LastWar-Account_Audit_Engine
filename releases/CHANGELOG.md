@@ -1,3 +1,9 @@
+## 2026-12-10.59 — Release governance correction
+
+- Restore the established exact-head CI, private mirror, expected-head merge, live installer and post-merge reconciliation pipeline. Remove the blanket exact-candidate host-acceptance hold and its expired .58-only exception machinery.
+- Preserve host evidence as an independently evaluated diagnostic. Demonstrated candidate regressions and material unresolved risks introduced by changed critical surfaces remain blocking; inherited host limitations and absent native telemetry do not alone block unrelated releases. Issues #103/#104/#105 remain open; no host PASS or runtime adoption claim.
+- Preserve all .56–.58 functional hardening, module fingerprints, installer transport, 360-minute freshness, API 1.0, schema 2.3 and account state. Version identity and generated fallback header advance; no module or capsule behavior change.
+
 ## 2026-12-09.58 — Truthful verified Production vs installed runtime and same-version fail-closed checks
 
 - Explicitly distinguish live-verified available GitHub Production, historical installed engine metadata, and independently observed runtime adoption; UNKNOWN, RECOVERY_SNAPSHOT and CONFLICT are preserved rather than fabricated states.
