@@ -6,7 +6,7 @@ or a source of verified GitHub data. Its caller must actually verify the live re
 from __future__ import annotations
 
 from dataclasses import dataclass
-from release_identity import version_key as _version_key
+from scripts.release_identity import version_key as _version_key
 import re
 
 _SHA = re.compile(r"^[0-9a-f]{40}$")

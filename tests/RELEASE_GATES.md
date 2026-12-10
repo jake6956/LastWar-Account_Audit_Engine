@@ -172,4 +172,9 @@ For PR review, `scripts/policy_impact.py` compares the event base and exact cand
 
 ## Reference-model release identity consistency
 
-Complete test discovery exercises the shared `tests/release_identity.py` parser across updater, status and reference-runtime models. Malformed date/version inputs cannot advance installed identity or successful-check timestamps; a subsequent valid update can recover normally. This is deterministic reference-model evidence, not a live-host installation or a new release gate.
+Complete test discovery exercises the shared `scripts/release_identity.py` parser across updater, status and reference-runtime models. Malformed date/version inputs cannot advance installed identity or successful-check timestamps; a subsequent valid update can recover normally. This is deterministic reference-model evidence, not a live-host installation or a new release gate.
+
+
+### Engine-only candidate preparation (.63)
+
+Complete discovery tests deterministic read-only planning, exact archive/migration and compiler parity, unchanged module fingerprints, rejection of invalid/stale versions and duplicate archives/edges, and preservation of prior release metadata. Current release-tree validation checks the derived archive and declared predecessor edge. This is a refinement of the existing validation, not a new promotion gate.

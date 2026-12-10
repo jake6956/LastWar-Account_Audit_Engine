@@ -1,3 +1,9 @@
+## 2026-12-10.63 — Omega release-preparation simplification
+
+- Derive seven candidate metadata/artifact files from one explicit engine-only release input using the existing standalone compiler. No implicit module fingerprint approval, API/schema migration, private access or promotion. Preview is read-only.
+- Share the existing calendar-validating version parser between engineering validation and reference models; validate exact current versioned archive and unique declared engine-only predecessor edge in the existing release-tree gate.
+- Preserve runtime modules, capsule bodies, activation, transport, API 1.0, schema 2.3, 360-minute freshness and private local state.
+
 ## 2026-12-10.62 — Omega event-timing ownership
 
 - Consolidate recurring resource timing defaults in `domain.events-vs-arms-race`; gear/hero and building modules delegate timing while retaining progression-specific safeguards. Remove independent copies from standalone progression capsule.

@@ -38,6 +38,10 @@ The audit of manifest optional edges found genuine data/decision dependencies: g
 
 `@source-section <owner-module-id> | <start heading> | <next heading>` is an engineering-only capsule directive. It resolves a unique ordered section in an existing capsule-owned manifest module, verifies the module Git blob digest, rejects ambiguous or repeated sections, and emits only the section text. No directive reaches the host. This is selective exact reuse for a demonstrated duplicate, not a requirement to compile every module verbatim.
 
+### Release-preparation simplification (.63)
+
+The same release identity was manually written into LATEST, MANIFEST, the compiler plan, loader, compiled output, versioned archive and migration graph. Current archive validation checked only selected fields. The engineering-only `scripts/prepare_engine_release.py` now derives those seven files from one explicit predecessor/new-version, engine-only migration type, summary and regression-name input. It previews without writing by default; `--write` prepares an engineering checkout only. It uses the shared calendar-validating release identity parser and the existing standalone compiler. The existing release-tree gate checks exact current archive projection (including installer alias) and one declared predecessor edge matching LATEST for engine-only releases. Historical archives and prior migration edges are retained; module digest reviews, changelog, tests, private mirror, CI and promotion remain separate responsibilities. No new runtime authority or gate; an interrupted local write is reconciled against version control before retry, not claimed atomic. The command deliberately does not handle schema/API changes.
+
 ## System boundary
 LWAI is a conversational application runtime with four deliberately separated planes:
 

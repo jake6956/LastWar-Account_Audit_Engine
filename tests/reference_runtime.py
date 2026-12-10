@@ -8,7 +8,7 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Any, Callable
-from release_identity import version_key as _engine_version_key
+from scripts.release_identity import version_key as _engine_version_key
 
 
 SUPPORTED_SCHEMA_EDGES = {

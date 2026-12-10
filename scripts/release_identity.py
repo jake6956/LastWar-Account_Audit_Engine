@@ -1,4 +1,4 @@
-"""Shared version identity for deterministic release reference models, not host execution."""
+"""Shared version identity for engineering validation and deterministic reference models, not host execution."""
 from datetime import date
 import re
 

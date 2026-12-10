@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import re
-from release_identity import version_key
+from scripts.release_identity import version_key
 
 ENGINE_FRESHNESS_TTL_HOURS = 6
 

@@ -2,7 +2,7 @@
 import unittest
 from copy import deepcopy
 
-from release_identity import version_key
+from scripts.release_identity import version_key
 from update_controller import Candidate, EngineMetadata, candidate_is_acceptable, run_update_transaction
 from engine_status import build_engine_status
 from reference_runtime import canonicalize_installer_identity, resolve_engine_version

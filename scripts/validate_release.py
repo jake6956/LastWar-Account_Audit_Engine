@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from prepare_engine_release import validate_release_projections
 from validate_policy_registry import audit as audit_policy_registry
 from generate_policy_parameters import project as audit_policy_parameter_projections
 import json
@@ -17,6 +18,7 @@ REQUIRED_FILES = [
     "policies/registry.json", "policies/parameters.json", "scripts/validate_policy_registry.py",
     "scripts/generate_policy_parameters.py", "tests/test_policy_registry_contract.py",
     "scripts/policy_impact.py", "tests/test_policy_impact.py",
+    "scripts/prepare_engine_release.py", "scripts/release_identity.py", "tests/test_prepare_engine_release.py",
     "tests/test_policy_parameter_generation.py", "docs/policy-architecture.md",
     "engine/modules/core/operating.txt", "engine/modules/core/persistence.txt",
     "engine/modules/core/accounts.txt", "engine/modules/core/guidance.txt",
@@ -505,6 +507,10 @@ def main() -> None:
     if not (ROOT / archive_rel).is_file():
         fail(f"versioned release manifest missing: {archive_rel}")
     archive = read_json(archive_rel)
+    try:
+        validate_release_projections(latest, archive, migrations)
+    except (ValueError, KeyError, TypeError) as exc:
+        fail(str(exc))
     if archive.get("engine_version") != version or archive.get("schema_version") != schema_version or archive.get("sanitized") is not True or archive.get("account_state_included") is not False:
         fail("versioned release manifest identity/privacy invalid")
     if archive.get("preferred_install_url") != PUBLIC_INSTALL_URL or archive.get("installer") != PUBLIC_INSTALL_INSTRUCTION:
