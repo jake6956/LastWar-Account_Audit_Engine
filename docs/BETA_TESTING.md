@@ -32,7 +32,7 @@ Useful test paths include:
 
 ## What good behavior looks like
 
-LWAI should install from the one-line instruction, receive one transparent complete public configuration, discover supported existing state before onboarding, preserve/migrate supported state, avoid redundant questions, keep accounts isolated, preserve declared upload boundaries, and degrade honestly when a capability is unavailable.
+A supported prompt-guided LWAI chat should retrieve the complete configuration from the one-line instruction without falsely claiming a separately verified installation, receive one transparent complete public configuration, discover supported existing state before onboarding, preserve/migrate supported state, avoid redundant questions, keep accounts isolated, preserve declared upload boundaries, and degrade honestly when a capability is unavailable.
 
 For a genuine new user, cloud persistence is recommended but optional. The initial choice should be simple. If cloud is selected, the user chooses the provider explicitly; Google Drive may be recommended when genuinely available, but it is never silently selected. The workspace-security contract remains strict internally while the user-facing authorization reassurance stays concise.
 
@@ -58,3 +58,5 @@ At test time, record:
 - host/model/device and relevant web/storage capabilities.
 
 The public engine must report `SANITIZED: YES` and `ACCOUNT STATE INCLUDED: NO`. Historical release notes are context only; they are not the current test authority.
+## Source receipt is not installed-runtime proof
+ChatGPT standalone LWAI is a PROMPT_GUIDED configuration. A complete byte-verified source received in a chat, correct behavior and truthful failed reload are meaningful evidence. They are not an independently verified running engine or an installed SHA. If the host cannot fetch the source at all, it must not claim installation; this boundary requires observation because pre-fetch instructions cannot constrain a model that never received them. See `contracts/host-acceptance.md`. Public beta testers are not asked to submit account data to prove host runtime installation.

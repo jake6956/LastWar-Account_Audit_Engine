@@ -77,6 +77,10 @@ The first-party domain is transport/discovery only; deprecated third-party alias
 - Merge with `expected_head_sha`; if GitHub rejects because head moved, do not bypass it.
 - Require post-merge main CI success, including live public-entrypoint health.
 
+## Prompt-guided `.58` conditional host-assurance release
+
+When a ChatGPT consumer is only an instruction-guided configuration, host-installed/runtime telemetry does not exist. A **one-release, mode-specific** conditional promotion may follow the documented bounded .58 profile in `contracts/host-acceptance.md` when independently witnessed prior-.58 behavior, byte-identical unchanged transport/trust/account/compatibility surfaces, exact-current CI, private mirror attestations, and explicit trusted private maintainer acceptance of residual host risks are proven. The strict independent exact-current host gate remains separately **HOLD**, not falsely reported PASS. The old `.57` pre-fetch false-install claim under Issue #104 remains an open inherited host limitation, not an engine code regression or a proof that `.58` installed. Source-only testing must never be described as a successful fresh host run. This conditional route does not change the production privacy, exact-HEAD CI, private PRE_PROMOTION_MIRROR_VERIFIED, post-merge public validation or private projection gates and does not apply to future versions or different deployment modes.
+
 ## Failure behavior
 Any pre-merge gate failure leaves `main` untouched. A post-merge secondary archive/record failure does not silently roll back healthy GitHub Production; record synchronization degradation and retry privately. A broken LastWarAI.com one-response installer is a release-health failure. If trusted LWAI material already provides canonical GitHub coordinates, existing deployments may use the direct live-ref resolver while the public endpoint is repaired; LOCAL STATE is never rewritten to compensate for transport failure.
 

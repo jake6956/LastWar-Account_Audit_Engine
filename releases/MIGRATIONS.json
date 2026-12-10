@@ -780,6 +780,22 @@
         "test_persistence_startup_is_live_ref_first_then_pinned_latest"
       ],
       "notes": "Compiled/runtime identity updated only after deterministic projection checks; 360 minutes unchanged, no schema or account migration."
+    },
+    {
+      "from": "2026-12-09.57",
+      "to": "2026-12-09.58",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "type": "engine_only_verified_status_truth_and_compatibility_hardening_v1",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "tests": [
+        "test_equal_version_nonproduction_or_unsafe_metadata_never_claims_healthy_check",
+        "test_available_production_never_implies_runtime_adoption",
+        "test_equal_version_with_changed_commit_is_conflict_not_current"
+      ],
+      "notes": "No local-state migration. Build-time policy parameter unchanged; status truth and reference candidate-validation hardening only."
     }
   ]
 }

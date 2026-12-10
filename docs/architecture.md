@@ -116,3 +116,6 @@ The public configuration contains sanitized engine material only. Public GitHub 
 
 ## Design objective
 Installation friction is one stable first-party line; first install is one transparent public configuration response; active context stays bounded; domain modules load only when needed; durable users can recover across conversation loss; non-durable users degrade honestly; engine upgrades are centrally maintained; private state remains user-owned and isolated.
+## Current runtime status truth (Production 2026-12-09.58)
+
+`release.resolver` remains the only live-GitHub commit authority, and `release.updater` remains the owner of update/freshness policy. A verified available Production version/SHA is **not** evidence that a given runtime adopted it. Installed/adopted status requires current operational verification; historical Workspace metadata is labeled such. A failed current resolution reports unavailable verification rather than incorrectly stating the verified release does not exist on main. See `contracts/automatic-updates.md`, `policies/registry.json`, and `tests/engine_status.py` for the separate evidence classes. These checks do not create new model middleware.

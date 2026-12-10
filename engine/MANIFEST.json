@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-09.57",
+  "engine_version": "2026-12-09.58",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -722,7 +722,7 @@
     },
     {
       "module_id": "release.updater",
-      "module_version": "2026-09-28.44.1",
+      "module_version": "2026-12-10.58.3",
       "path": "engine/modules/release/updater.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -742,7 +742,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "3b994aa334b58791316fc6f5945530097ca20f36"
+        "digest": "c8f2fb2a31cf0b5c95be506ee382a612074c8af4"
       }
     },
     {

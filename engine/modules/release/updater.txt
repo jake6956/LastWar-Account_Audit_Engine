@@ -1,6 +1,6 @@
 LWAI MODULE — AUTOMATIC ENGINE UPDATER
 module_id: release.updater
-module_version: 2026-09-28.44.1
+module_version: 2026-12-10.58.3
 load_class: mandatory_core
 state_scope: shared_engine+workspace_engine_metadata
 SANITIZED: YES
@@ -35,16 +35,25 @@ Durable writable workspaces may store compact shared-engine metadata:
 - optional compact last_update_error_summary
 These values are operational metadata, not account evidence or routing state. `resolver_health` may be `RECOVERY_SNAPSHOT` when the engine was restored from a validated offline package whose live-current status is not yet verified. Session-only equivalents are ephemeral.
 
+LATEST VERIFIED PRODUCTION VS INSTALLED RUNTIME
+A successful live GitHub main SHA resolution plus exact-C validated LATEST/MANIFEST proves the current AVAILABLE Production identity only. It does not prove this conversation, a persisted workspace, or another host has installed/adopted that engine. Keep three distinct states: (1) available Production {version, exact commit, verified_at, resolver_method}; (2) recorded installed {version, commit, last successful adoption}; (3) whether installed runtime adoption was independently verified in this session. A stale Workspace field is historical evidence, not proof of current adoption.
+If the live-ref or pinned snapshot cannot be verified, report current Production as UNVERIFIED or RECOVERY_SNAPSHOT when appropriate; never assert that a particular release is absent from main merely because current resolution failed. Never announce an update as installed unless candidate activation and its operational metadata were actually committed/read back. Compare exact SHA when available: equal version with a different SHA is a source-identity CONFLICT, not a healthy no-op. A healthy same-version no-op requires channel, sanitization, privacy, API, schema, migration and integrity/health compatibility checks; the version string alone never authorizes skipping verification. If installed adoption is not independently verified, label it UNVERIFIED even if the stored installed version equals available Production.
+A debugging or status response must not combine `latest Production verified` with `release not on main` for the same pinned version/commit. Preserve truthful UNKNOWN/DEGRADED states instead of fabricating certainty. The deterministic reference status model in tests/engine_status.py is a contract test aid, not a live resolver or runtime middleware.
+
+HOST EXECUTION PROFILE / PROOF BOUNDARY
+In a text-only ChatGPT conversation, LWAI is prompt-guided behavior, not a separately instrumented executable engine. Receiving a complete first-party source, obeying its instructions, or restoring conversation context may be described as SOURCE_RECEIVED, CONFIG_VALIDATED (when proven) and BEHAVIOR_OBSERVED (when independently witnessed), but does not prove installation, module activation, atomic adoption, or an installed version/SHA. In prompt-guided mode, runtime activation is NOT_APPLICABLE as an instrumented process, and installed runtime remains UNVERIFIED; never translate this into successful installation. Continue only supported safe session-only work under the already-required privacy/evidence safeguards.
+A VERIFIED_LOCAL installation requires a real instrumented execution adapter with an independently observed successful activation, health and exact-commit state readback. A model-authored success sentence, citation, URL, browser fetch or historical workspace field is not that receipt. If the host exposes no such adapter, report the limit and fail closed on update operations requiring atomic adoption. Never fabricate a background updater. The reference host evidence classifier in tests/host_execution_evidence.py is QA-only and does not make an uninstrumented host verifiable.
+
 AUTOMATIC UPDATE TRANSACTION
 At a trigger:
 1. Preserve current ENGINE identity and last-known-good references.
 2. Call `release.resolver`; obtain verified live C. If live resolution fails, keep last-known-good and follow FAILURE behavior.
-3. Fetch/validate `releases/LATEST.json` at C. If its Production engine_version is not newer than installed, record a successful check (including C) and resume the original user action silently.
-4. If newer, fetch at the SAME C: MANIFEST, MIGRATIONS, BOOTSTRAP and changed required components. Require Production channel, sanitization/privacy flags, API/workspace compatibility, declared migration chain and available integrity.
-5. Fetch only changed mandatory components plus task-relevant modules. Never mix commits.
+3. Validate the candidate BEFORE comparing versions or permitting a same-version no-op: read `releases/LATEST.json`, MANIFEST, MIGRATIONS and BOOTSTRAP from the SAME C; verify matching Production channel, sanitization/account-state exclusion, API/workspace/schema identity, required graph/module compatibility, declared migration chain and available integrity/health evidence. Missing or failed checks mean DEGRADED/UNVERIFIED, never a successful update check. Do not mix commits or silently treat version equality as verified compatibility.
+4. Compare only the validated candidate against installed identity. If older, preserve last-known-good and mark DEGRADED. If same version, require a consistent exact commit identity when one is recorded; a different SHA is CONFLICT, and missing installed evidence is UNKNOWN rather than proof of adoption. Only a validated compatible same-version candidate with nonconflicting identity may record a successful live check and continue silently; runtime adoption remains separately UNVERIFIED without independent activation/readback.
+5. If newer, fetch only changed required components and task-relevant modules at the SAME C. Never mix commits; reject any missing identity/integrity/compatibility evidence required for safe adoption.
 6. Apply only declared validated migrations. Engine-only releases preserve LOCAL STATE. Schema transitions preserve registry, immutable account_id, active_account_id, canonical account facts/history, Corrections, evidence metadata, recovery/session state and provider references.
 7. Health-check the pinned candidate graph before activation.
-8. Atomically adopt the verified engine at C, update compact metadata, then resume the user's original requested action.
+8. Atomically adopt the verified engine at C, verify persisted/observed identity and compact metadata, then resume the user's original requested action.
 
 RECOVERY-SNAPSHOT HANDOFF
 Package recovery preserves fixed ENGINE identity + LOCAL STATE with degraded freshness. When live ref returns, use the ordinary resolver/update transaction before claiming current Production; failure leaves the compatible recovered engine intact.
