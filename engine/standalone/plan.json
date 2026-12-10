@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "engine_version": "2026-12-10.59",
+  "engine_version": "2026-12-10.60",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "output": "engine/BOOTSTRAP_FULL.txt",

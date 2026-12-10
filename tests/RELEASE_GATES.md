@@ -164,3 +164,8 @@ The Actions source artifact must be a ZIP of only `git ls-files` at the checked-
 ## Host evidence (PROMPT_GUIDED versus INSTRUMENTED)
 
 The supported ChatGPT standalone runtime is PROMPT_GUIDED: source delivery and observable chat behavior are testable; native activation is NOT_APPLICABLE and installed identity is UNVERIFIED. The diagnostic `scripts/assess_host_acceptance.py` evaluates independently witnessed private evidence for an exact SHA; 0=PASS, 2=HOLD/incomplete evidence, 1=FAIL. These are evidence dispositions, not release dispositions. Never claim host compliance from CI, old candidate observations or self-report. Promotion follows `contracts/release.md`: block material candidate regressions or material unresolved risk introduced by changed critical surfaces, not unavailable observations on unchanged paths or inherited host limitations. Keep open host defects tracked; do not waive or fabricate their results. All exact-head CI, privacy, mirror, installer and post-merge verification gates remain mandatory.
+
+
+## Omega exact-commit impact analysis
+
+For PR review, `scripts/policy_impact.py` compares the event base and exact candidate commit. It audits both snapshots; reports old/new path and policy bindings, dependency closure, capsule/evidence witnesses and unbound paths; and never asserts live-host compliance. An unbound path is a review signal, not an automatic rejection or approval. Malformed inputs or invalid graphs fail closed. Full contract/CI/mirror/endpoint checks still apply.
