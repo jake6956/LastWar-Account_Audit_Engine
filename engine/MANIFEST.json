@@ -722,7 +722,7 @@
     },
     {
       "module_id": "release.updater",
-      "module_version": "2026-12-09.58.1",
+      "module_version": "2026-12-09.58.2",
       "path": "engine/modules/release/updater.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -742,7 +742,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "65f6ba6617dd31d6e8d9549140c39476eef295cd"
+        "digest": "f84711fdc5443d68be654660874651450faa7fc0"
       }
     },
     {

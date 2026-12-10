@@ -75,6 +75,23 @@ class EngineStatusTruthTests(unittest.TestCase):
         self.assertEqual(x.relationship, "UNKNOWN")
         self.assertFalse(x.can_claim_installed_is_current)
 
+    def test_runtime_updater_validates_before_same_version_noop(self):
+        updater = (ROOT / "engine/modules/release/updater.txt").read_text(encoding="utf-8")
+        steps = updater.split("AUTOMATIC UPDATE TRANSACTION\n", 1)[1].split("RECOVERY-SNAPSHOT HANDOFF", 1)[0]
+        self.assertIn("3. Validate the candidate BEFORE comparing versions", steps)
+        self.assertIn("4. Compare only the validated candidate", steps)
+        self.assertLess(steps.index("3. Validate"), steps.index("4. Compare"))
+        self.assertNotIn("If its Production engine_version is not newer than installed, record a successful check", steps)
+        self.assertIn("a different SHA is CONFLICT", steps)
+
+    def test_standalone_fallback_validates_before_noop(self):
+        fallback = (ROOT / "engine/standalone/01-release-bootstrap.txt").read_text(encoding="utf-8")
+        steps = fallback.split("AUTOMATIC UPDATE CONTROLLER\n", 1)[1].split("CONSUMER / MAINTAINER", 1)[0]
+        self.assertIn("FIRST validate pinned same-C LATEST/MANIFEST", steps)
+        self.assertIn("THEN compare candidate version and exact SHA", steps)
+        self.assertLess(steps.index("FIRST validate"), steps.index("THEN compare"))
+        self.assertNotIn("read LATEST at C, and continue silently if current", steps)
+
     def test_contract_has_live_ref_then_pinned_snapshot_and_status_truth(self):
         contract = (ROOT / "contracts/automatic-updates.md").read_text(encoding="utf-8")
         updater = (ROOT / "engine/modules/release/updater.txt").read_text(encoding="utf-8")
