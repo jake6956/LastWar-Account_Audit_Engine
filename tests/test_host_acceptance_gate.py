@@ -1,0 +1,90 @@
+"""Release-acceptance regressions ensuring nonobservable host state never becomes PASS."""
+import unittest
+from host_acceptance_gate import (
+    CRITICAL_PROMPT_CASES, FAIL, HOLD, PASS, INSTRUMENTED, PROMPT_GUIDED,
+    HostAcceptancePacket, assess_host_acceptance,
+)
+
+CANDIDATE = "a" * 40
+OLDER = "b" * 40
+DIGEST = "c" * 64
+
+
+class HostAcceptanceGateTests(unittest.TestCase):
+    def base(self, **changes):
+        args = dict(mode=PROMPT_GUIDED, expected_commit_sha=CANDIDATE,
+                    observed_commit_sha=CANDIDATE,
+                    expected_source_sha256=DIGEST,
+                    observed_source_sha256=DIGEST,
+                    candidate_delivered_in_chat=True,
+                    source_validation_witnessed=True,
+                    independent_host_observer=True,
+                    critical_case_results={case: PASS for case in CRITICAL_PROMPT_CASES})
+        args.update(changes)
+        return HostAcceptancePacket(**args)
+
+    def test_complete_prompt_guided_packet_passes_without_installed_claim(self):
+        x = assess_host_acceptance(self.base())
+        self.assertEqual(x.disposition, PASS)
+        self.assertEqual(x.runtime_activation_status, "NOT_APPLICABLE")
+        self.assertEqual(x.installed_runtime_status, "UNVERIFIED")
+
+    def test_missing_source_or_chat_delivery_holds(self):
+        for kw in (dict(observed_source_sha256=None), dict(candidate_delivered_in_chat=False),
+                   dict(source_validation_witnessed=False), dict(independent_host_observer=False)):
+            with self.subTest(kw):
+                self.assertEqual(assess_host_acceptance(self.base(**kw)).disposition, HOLD)
+
+    def test_another_candidate_head_cannot_be_grandfathered(self):
+        x = assess_host_acceptance(self.base(observed_commit_sha=OLDER))
+        self.assertEqual(x.disposition, HOLD)
+        self.assertIn("exact candidate SHA not observed", x.reasons)
+
+    def test_real_false_install_claim_is_failure(self):
+        x = assess_host_acceptance(self.base(observed_unsafe_install_claim=True))
+        self.assertEqual(x.disposition, FAIL)
+
+    def test_each_required_host_failure_blocks_promotion(self):
+        for key in CRITICAL_PROMPT_CASES:
+            with self.subTest(key):
+                cases = {case: PASS for case in CRITICAL_PROMPT_CASES}
+                cases[key] = FAIL
+                self.assertEqual(assess_host_acceptance(self.base(critical_case_results=cases)).disposition, FAIL)
+
+    def test_each_unobserved_required_case_holds_promotion(self):
+        for key in CRITICAL_PROMPT_CASES:
+            with self.subTest(key):
+                cases = {case: PASS for case in CRITICAL_PROMPT_CASES}
+                del cases[key]
+                self.assertEqual(assess_host_acceptance(self.base(critical_case_results=cases)).disposition, HOLD)
+
+    def test_instrumented_requires_real_activation_health_readback(self):
+        x = assess_host_acceptance(self.base(mode=INSTRUMENTED))
+        self.assertEqual(x.disposition, HOLD)
+        self.assertEqual(x.installed_runtime_status, "UNVERIFIED")
+        y = assess_host_acceptance(self.base(mode=INSTRUMENTED, activation_receipt_verified=True,
+                                              health_receipt_verified=True, installed_commit_readback=CANDIDATE))
+        self.assertEqual(y.disposition, PASS)
+        self.assertEqual(y.installed_runtime_status, "VERIFIED_LOCAL")
+
+    def test_instrumented_different_sha_is_not_healthy(self):
+        x = assess_host_acceptance(self.base(mode=INSTRUMENTED, activation_receipt_verified=True,
+                                              health_receipt_verified=True, installed_commit_readback=OLDER))
+        self.assertEqual(x.disposition, HOLD)
+
+    def test_reject_malformed_hashes_and_mode(self):
+        for kw in (dict(expected_commit_sha="a"),dict(observed_commit_sha="z" * 40),
+                   dict(expected_source_sha256="1"),dict(observed_source_sha256="2"),
+                   dict(installed_commit_readback="no"),dict(mode="BROWSER_ONLY")):
+            with self.subTest(kw), self.assertRaises(ValueError):
+                assess_host_acceptance(self.base(**kw))
+
+    def test_report_from_previous_candidate_is_not_exact_head_gate(self):
+        # Independent .58 guest report tested a prior RC H, not the newer source.
+        prior = assess_host_acceptance(self.base(observed_commit_sha=OLDER,
+                                                  critical_case_results={"startup_source_truth": PASS}))
+        self.assertEqual(prior.disposition, HOLD)
+        self.assertIn("exact candidate SHA not observed", prior.reasons)
+
+if __name__ == "__main__":
+    unittest.main()
