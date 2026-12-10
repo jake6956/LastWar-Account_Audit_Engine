@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-10.61",
+  "engine_version": "2026-12-10.62",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -255,7 +255,7 @@
     },
     {
       "module_id": "domain.events-vs-arms-race",
-      "module_version": "2026-08-30.31.1",
+      "module_version": "2026-12-10.62.1",
       "path": "engine/modules/domains/events-vs-arms-race.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -302,12 +302,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "a83a7029c1eae7935e9e059a0642fbc3ffec1862"
+        "digest": "fe487cbe1a30ffcb52672729e13f9f53b159f479"
       }
     },
     {
       "module_id": "domain.gear-heroes-skills-ew",
-      "module_version": "2026-12-09.56.1",
+      "module_version": "2026-12-10.62.1",
       "path": "engine/modules/domains/gear-heroes-skills-ew.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -338,7 +338,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "e25c1dc9587d2439ff771435c99d23191e2fae95"
+        "digest": "1cc784e6efc11177d5d6f9f461843a87019072c8"
       }
     },
     {
@@ -381,7 +381,7 @@
     },
     {
       "module_id": "domain.building-progression",
-      "module_version": "2026-08-31.33.1",
+      "module_version": "2026-12-10.62.1",
       "path": "engine/modules/domains/building-progression.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -424,7 +424,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "f4aa38963267f5deb4ae25f1f98b67c7d04b555c"
+        "digest": "b3ed8599f364406d96a4e8e2110f0bb573b48676"
       }
     },
     {

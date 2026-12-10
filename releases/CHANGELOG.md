@@ -1,3 +1,9 @@
+## 2026-12-10.62 — Omega event-timing ownership
+
+- Consolidate recurring resource timing defaults in `domain.events-vs-arms-race`; gear/hero and building modules delegate timing while retaining progression-specific safeguards. Remove independent copies from standalone progression capsule.
+- Inline the bounded canonical timing section from its manifest-owned, digest-verified module during existing standalone compilation. Preserve one-response output and recovery provenance; no runtime include, new module, policy interpreter or release gate.
+- Verify owner reachability and exact projection; keep all dependency and activation metadata, existing gameplay defaults, API 1.0, schema 2.3, 360-minute freshness, installer and local state unchanged. Host adoption remains separately unverified.
+
 ## 2026-12-10.61 — Omega architecture rebaseline
 
 - Define Omega as the permanent whole-system engineering doctrine in the existing architecture document; ease of use, deployment and maintenance drive the work. Align the policy workstream and correct stale current architecture descriptions.

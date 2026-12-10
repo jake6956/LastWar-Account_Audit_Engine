@@ -1,6 +1,6 @@
 LWAI MODULE — BUILDING PROGRESSION
 module_id: domain.building-progression
-module_version: 2026-08-31.33.1
+module_version: 2026-12-10.62.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
@@ -45,7 +45,7 @@ ECONOMY / PRODUCTION BUILDINGS
 Resource producers, warehouses, workshops and similar buildings are not automatic catch-up targets. Upgrade them for a verified prerequisite, capacity bottleneck, season mechanic, or strong economic payback—not because their level is lower than HQ.
 
 EVENT TIMING
-Construction timing follows domain.events-vs-arms-race when active. Prefer Day 2 / Base Expansion or Day 5 / Total Mobilization for major discretionary construction when practical, especially for speedup use, but do not idle builders or delay an important HQ/system unlock solely for VS points. Event timing is an optimization layer, not the objective.
+Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE in the required dependency `domain.events-vs-arms-race` for discretionary construction and speedups; do not idle builders or delay an important HQ/system unlock solely for VS points.
 
 OUTPUT
 Give a ranked next-builder plan with concise rationale: `do now`, `prepare next`, `hold/skip`. Name the gate or account benefit being advanced. If a timer must be refreshed before deciding, request only that timer or building panel.

@@ -13,6 +13,8 @@ class VsTimingContractTests(unittest.TestCase):
         self.events = read("engine/modules/domains/events-vs-arms-race.txt")
         self.gear = read("engine/modules/domains/gear-heroes-skills-ew.txt")
         self.full = read("engine/BOOTSTRAP_FULL.txt")
+        self.buildings = read("engine/modules/domains/building-progression.txt")
+        self.progression_capsule = read("engine/standalone/05-progression-economy.txt")
 
     def test_vs_timing_module_is_registered_and_reachable(self):
         by_id = {m["module_id"]: m for m in self.manifest["modules"]}
@@ -40,12 +42,45 @@ class VsTimingContractTests(unittest.TestCase):
         self.assertIn("not an immutable game constant", self.events)
 
     def test_hero_resources_default_to_day4(self):
-        combined = self.events + "\n" + self.gear + "\n" + self.full
-        for resource in ("Skill Medals", "Hero Shards", "Hero EXP"):
-            self.assertIn(resource, combined)
-        self.assertIn("default Day 4", self.events)
-        self.assertIn("VS Day 4", self.gear)
-        self.assertIn("Day 4 / Train Heroes", self.full)
+        line = next(line for line in self.events.splitlines() if line.startswith("- Skill Medals,"))
+        for resource in ("Skill Medals", "Hero Shards/stars", "Hero EXP", "recruitment tickets", "eligible Exclusive Weapon shards"):
+            self.assertIn(resource, line)
+        for clause in ("default Day 4 / Train Heroes", "when eligible", "waiting does not materially harm", "Hero EXP may score on Day 1", "Verify current eligibility before quoting points"):
+            self.assertIn(clause, line)
+        self.assertIn(line, self.full)
+
+    def test_timing_defaults_have_one_owner_and_exact_projection(self):
+        defaults = self.events.split("\nRESOURCE TIMING DEFAULTS\n", 1)[1].split("\nURGENCY OVERRIDE\n", 1)[0].rstrip("\n")
+        section = "RESOURCE TIMING DEFAULTS\n" + defaults
+        self.assertEqual(self.full.count(section), 1)
+        self.assertNotIn("@source-section", self.full)
+        self.assertIn("@source-section domain.events-vs-arms-race | RESOURCE TIMING DEFAULTS | URGENCY OVERRIDE", read("engine/standalone/04-season-events.txt"))
+        for text in (self.gear, self.buildings, self.progression_capsule):
+            for token in ("RESOURCE TIMING DEFAULTS", "URGENCY OVERRIDE"):
+                self.assertIn(token, text)
+            for duplicate in ("default Day 4", "VS Day 4", "Day 2 or Day 5", "Do not hold Ore", "Do not bank Ore"):
+                self.assertNotIn(duplicate, text)
+        for item in ("Major discretionary construction / Construction Speedups: Day 2 or Day 5", "Research Speedups / Valor Badges: Day 3", "Training Speedups: default Day 5", "Healing Speedups: default Day 6", "current day-specific event panel"):
+            self.assertIn(item, defaults)
+        for text in (self.buildings, self.progression_capsule):
+            self.assertIn("do not idle builders or delay an important hq/system unlock solely for vs points", text.lower())
+
+    def test_required_timing_owner_reachable_from_dependents(self):
+        modules = {m["module_id"]: m for m in self.manifest["modules"]}
+        owner = "domain.events-vs-arms-race"
+        for consumer in ("domain.gear-heroes-skills-ew", "domain.building-progression"):
+            self.assertIn(owner, modules[consumer]["dependencies"])
+        def closure(module_id):
+            seen, pending = set(), [module_id]
+            while pending:
+                current = pending.pop()
+                if current not in seen:
+                    seen.add(current)
+                    pending.extend(modules[current]["dependencies"])
+            return seen
+        self.assertIn(owner, closure("domain.combat-meta-battlefield"))
+        self.assertNotIn(owner, closure("domain.research-drone-progression"))
+        self.assertFalse(modules[owner]["required"])
 
     def test_upgrade_ore_is_not_held_for_current_vs_or_arms_race(self):
         lower = (self.events + "\n" + self.gear + "\n" + self.full).lower()

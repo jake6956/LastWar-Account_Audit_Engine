@@ -843,6 +843,22 @@
         "test_bad_candidate_followed_by_valid_update_then_noop"
       ],
       "notes": "No consumer runtime behavior or local-state changes."
+    },
+    {
+      "from": "2026-12-10.61",
+      "type": "engine_only_event_timing_ownership",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate existing event timing defaults under their canonical domain owner and inline exact section into standalone output at build time; preserve activation, dependencies, transport, API/schema and local state.",
+      "to": "2026-12-10.62",
+      "tests": [
+        "test_timing_defaults_have_one_owner_and_exact_projection",
+        "test_required_timing_owner_reachable_from_dependents",
+        "test_source_section_rejects_invalid_owner_boundary_and_digest"
+      ]
     }
   ]
 }

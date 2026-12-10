@@ -30,6 +30,14 @@ The [policy architecture workstream](policy-architecture.md) is one contribution
 
 No default transport cutover, freshness interval change, runtime governor, schema change, or account migration is implied by this strategy. The six-hour threshold evaluation (#98) and independent host work remain separate decisions under existing contracts. The architecture and its improvement methodology remain open to refinement.
 
+### Responsibility audit — event timing (.62)
+
+The recurring VS/Arms Race timing system owns WHEN through `domain.events-vs-arms-race`; progression modules own WHICH upgrade and specialized execution constraints. The Global objective/evidence floor remains inherited. The audit found repeated Ore, Hero Day and construction defaults in the owner, gear/building consumers and two standalone capsules. Those defaults now have one authored section, RESOURCE TIMING DEFAULTS, included byte-for-byte in the standalone compiler output from the digest-verified owning module. The curated capsule still provides compact surrounding event context. No new runtime governor, policy file or schema is required. Inheritance here is an explicit dependency handoff, not duplicated policy prose.
+
+The audit of manifest optional edges found genuine data/decision dependencies: gear uses event timing; building uses event timing and season-sensitive unlocks; combat uses gear and research/drone candidate evaluation; season stores use season intelligence. Preserve these explicit relationships instead of deleting edges merely because they are transitive or because an invariant is inherited. Mandatory global invariants already load before optional dispatch. No activation or dependency change is made; further conditional activation optimization needs demonstrated preserved behavior, not a smaller graph alone.
+
+`@source-section <owner-module-id> | <start heading> | <next heading>` is an engineering-only capsule directive. It resolves a unique ordered section in an existing capsule-owned manifest module, verifies the module Git blob digest, rejects ambiguous or repeated sections, and emits only the section text. No directive reaches the host. This is selective exact reuse for a demonstrated duplicate, not a requirement to compile every module verbatim.
+
 ## System boundary
 LWAI is a conversational application runtime with four deliberately separated planes:
 
