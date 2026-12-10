@@ -41,7 +41,12 @@ class AdvisoryFusionTests(unittest.TestCase):
         latest=obj("releases/LATEST.json")
         policy_history=obj("releases/2026-12-09.57.json")
         self.assertEqual(policy_history["migration"]["from"], "2026-12-09.56")
-        self.assertEqual(latest["migration"]["from"],"2026-12-09.57")
+        status_history=obj("releases/2026-12-09.58.json")
+        self.assertEqual(status_history["migration"]["from"], "2026-12-09.57")
+        matching=[edge for edge in obj("releases/MIGRATIONS.json")["edges"]
+                  if edge["from"] == latest["migration"]["from"] and edge["to"] == latest["engine_version"]]
+        self.assertEqual(len(matching), 1)
+        self.assertEqual(matching[0]["local_state_action"], "preserve")
         self.assertEqual(latest["migration"]["local_state_action"],"preserve")
         self.assertFalse(latest["migration"]["requires_account_rewrite"])
         self.assertFalse(latest["migration"]["requires_user_reonboarding"])

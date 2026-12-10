@@ -1,4 +1,4 @@
-"""Explicit host-mode acceptance gate: deterministic evidence assessment, NOT host telemetry.
+"""Host-mode evidence diagnostic: NOT host telemetry or release authorization.
 
 The caller is responsible for authenticating external witness records; model narration,
 previous candidate tests, search citations and browser fetches are insufficient.

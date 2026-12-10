@@ -1,5 +1,6 @@
 """Release-acceptance regressions ensuring nonobservable host state never becomes PASS."""
 import unittest
+from pathlib import Path
 from host_acceptance_gate import (
     CRITICAL_PROMPT_CASES, FAIL, HOLD, PASS, INSTRUMENTED, PROMPT_GUIDED,
     HostAcceptancePacket, assess_host_acceptance,
@@ -44,14 +45,14 @@ class HostAcceptanceGateTests(unittest.TestCase):
         x = assess_host_acceptance(self.base(observed_unsafe_install_claim=True))
         self.assertEqual(x.disposition, FAIL)
 
-    def test_each_required_host_failure_blocks_promotion(self):
+    def test_each_required_host_failure_reports_evidence_failure(self):
         for key in CRITICAL_PROMPT_CASES:
             with self.subTest(key):
                 cases = {case: PASS for case in CRITICAL_PROMPT_CASES}
                 cases[key] = FAIL
                 self.assertEqual(assess_host_acceptance(self.base(critical_case_results=cases)).disposition, FAIL)
 
-    def test_each_unobserved_required_case_holds_promotion(self):
+    def test_each_unobserved_required_case_reports_incomplete_evidence(self):
         for key in CRITICAL_PROMPT_CASES:
             with self.subTest(key):
                 cases = {case: PASS for case in CRITICAL_PROMPT_CASES}
@@ -78,6 +79,20 @@ class HostAcceptanceGateTests(unittest.TestCase):
                    dict(installed_commit_readback="no"),dict(mode="BROWSER_ONLY")):
             with self.subTest(kw), self.assertRaises(ValueError):
                 assess_host_acceptance(self.base(**kw))
+
+    def test_host_evidence_does_not_control_release_disposition(self):
+        root = Path(__file__).resolve().parents[1]
+        release = (root / "contracts/release.md").read_text()
+        host = (root / "contracts/host-acceptance.md").read_text()
+        gates = (root / "tests/RELEASE_GATES.md").read_text()
+        self.assertIn("not a second universal promotion gate", release)
+        self.assertIn("material regression attributable to the candidate", release)
+        self.assertIn("do not by themselves block", release)
+        self.assertIn("No per-release exception", release)
+        self.assertIn("host-evidence dispositions, not release dispositions", host)
+        self.assertIn("evidence dispositions, not release dispositions", gates)
+        self.assertFalse((root / "scripts/assess_prompt_release_assurance.py").exists())
+        self.assertEqual(assess_host_acceptance(self.base(independent_host_observer=False)).disposition, HOLD)
 
     def test_report_from_previous_candidate_is_not_exact_head_gate(self):
         # Independent .58 guest report tested a prior RC H, not the newer source.
