@@ -827,6 +827,22 @@
         "test_deleted_old_witness_still_maps_even_after_retarget",
         "test_unbound_change_is_visible_not_silently_approved"
       ]
+    },
+    {
+      "from": "2026-12-10.60",
+      "to": "2026-12-10.61",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "type": "engine_only_omega_architecture_reference_alignment",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "tests": [
+        "test_invalid_identity_rejected_consistently",
+        "test_malformed_updates_preserve_all_committed_fields",
+        "test_bad_candidate_followed_by_valid_update_then_noop"
+      ],
+      "notes": "No consumer runtime behavior or local-state changes."
     }
   ]
 }

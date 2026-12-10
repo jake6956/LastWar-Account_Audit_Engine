@@ -169,3 +169,7 @@ The supported ChatGPT standalone runtime is PROMPT_GUIDED: source delivery and o
 ## Omega exact-commit impact analysis
 
 For PR review, `scripts/policy_impact.py` compares the event base and exact candidate commit. It audits both snapshots; reports old/new path and policy bindings, dependency closure, capsule/evidence witnesses and unbound paths; and never asserts live-host compliance. An unbound path is a review signal, not an automatic rejection or approval. Malformed inputs or invalid graphs fail closed. Full contract/CI/mirror/endpoint checks still apply.
+
+## Reference-model release identity consistency
+
+Complete test discovery exercises the shared `tests/release_identity.py` parser across updater, status and reference-runtime models. Malformed date/version inputs cannot advance installed identity or successful-check timestamps; a subsequent valid update can recover normally. This is deterministic reference-model evidence, not a live-host installation or a new release gate.

@@ -1,3 +1,9 @@
+## 2026-12-10.61 — Omega architecture rebaseline
+
+- Define Omega as the permanent whole-system engineering doctrine in the existing architecture document; ease of use, deployment and maintenance drive the work. Align the policy workstream and correct stale current architecture descriptions.
+- Consolidate release-version parsing across three deterministic reference models, enforce real calendar dates, and test malformed update preservation and recovery. No new runtime governor or release gate.
+- Preserve all runtime module and capsule bodies, 360-minute threshold, installer, API 1.0, schema 2.3 and account state.
+
 ## 2026-12-10.60 — Omega Pass 4: exact-commit policy impact reporting
 
 - Add build-time-only policy impact analysis for two immutable Git commits; report changed paths, direct/dependent controls, module consumers/dependents, capsule and evidence witnesses, old/new ownership and unbound changes. No runtime policy interpreter or host compliance claim.

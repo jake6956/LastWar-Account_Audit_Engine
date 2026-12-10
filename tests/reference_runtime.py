@@ -8,6 +8,7 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import Any, Callable
+from release_identity import version_key as _engine_version_key
 
 
 SUPPORTED_SCHEMA_EDGES = {
@@ -18,17 +19,13 @@ ENGINE_FRESHNESS_TTL_HOURS = 6
 PERSISTENCE_REMINDER_COOLDOWN_DAYS = 7
 
 
-def _engine_version_key(value: str) -> tuple[int, ...]:
-    date_part, release_part = value.rsplit(".", 1)
-    year, month, day = (int(x) for x in date_part.split("-"))
-    return year, month, day, int(release_part)
-
 
 def canonicalize_installer_identity(*, alias_version: str | None, canonical_version: str | None, canonical_verified: bool) -> str | None:
     """Canonical GitHub Production wins over alias/cache content."""
     if canonical_verified:
         if canonical_version is None:
             raise ValueError("verified canonical identity requires a version")
+        _engine_version_key(canonical_version)
         return canonical_version
     return None
 
@@ -70,8 +67,11 @@ def resolve_engine_version(
     """Adopt only a newer verified Production version; otherwise preserve last-known-good."""
     if not canonical_verified or canonical_channel != "Production" or canonical_version is None:
         return current_version
-    if _engine_version_key(canonical_version) > _engine_version_key(current_version):
-        return canonical_version
+    try:
+        if _engine_version_key(canonical_version) > _engine_version_key(current_version):
+            return canonical_version
+    except ValueError:
+        return current_version
     return current_version
 
 

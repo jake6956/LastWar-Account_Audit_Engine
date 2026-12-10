@@ -3,14 +3,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import re
+from release_identity import version_key
 
 ENGINE_FRESHNESS_TTL_HOURS = 6
 
-
-def version_key(value: str) -> tuple[int, ...]:
-    date_part, release_part = value.rsplit(".", 1)
-    year, month, day = (int(x) for x in date_part.split("-"))
-    return year, month, day, int(release_part)
 
 
 @dataclass
@@ -82,7 +78,10 @@ def candidate_is_acceptable(current_version: str, candidate: Candidate) -> bool:
         and candidate.health_check_valid
     ):
         return False
-    return version_key(candidate.version) > version_key(current_version)
+    try:
+        return version_key(candidate.version) > version_key(current_version)
+    except ValueError:
+        return False
 
 
 def run_update_transaction(

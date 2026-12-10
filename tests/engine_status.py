@@ -6,23 +6,10 @@ or a source of verified GitHub data. Its caller must actually verify the live re
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date as calendar_date
+from release_identity import version_key as _version_key
 import re
 
 _SHA = re.compile(r"^[0-9a-f]{40}$")
-_VERSION = re.compile(r"^\d{4}-\d{2}-\d{2}\.\d+$")
-
-
-def _version_key(version: str) -> tuple[int, int, int, int]:
-    if not _VERSION.fullmatch(version):
-        raise ValueError("invalid Production version identity")
-    date, release = version.rsplit(".", 1)
-    try:
-        year, month, day = map(int, date.split("-"))
-        calendar_date(year, month, day)
-    except ValueError as exc:
-        raise ValueError("invalid Production version identity") from exc
-    return year, month, day, int(release)
 
 
 @dataclass(frozen=True)

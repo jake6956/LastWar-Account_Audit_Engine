@@ -1,5 +1,35 @@
 # LWAI Architecture
 
+## Omega — governing engineering philosophy
+
+Omega is the pursuit of LWAI's ultimate architectural state: engineering perfection through simplicity. It is the permanent architectural aspiration, not a finite initiative, policy subsystem, release gate, or temporary development program. Its three foundational principles are **ease of use, ease of deployment, and ease of maintenance**. Maximize intelligence, capability, correctness, reliability, resilience, efficiency, and adaptability with the minimum necessary complexity. Simplicity means organizing capability intelligently, not discarding useful behavior or protection.
+
+### Governance and ownership
+
+The logical hierarchy is Global > Systemic > Module. Global governance defines applicable universal invariants and defaults; systemic governance specializes these for shared functional responsibilities; module governance expresses capability-specific behavior. Applicable invariants are inherited, defaults may be specialized only where authority explicitly permits, and extensions must remain compatible. Authority is hierarchical; applicability may cross systems. Policy dependency edges express actual relationships, not a requirement to force every module into one parent-child tree.
+
+Additive inheritance is holistic: each layer contributes intelligence, precision, capability, or protection to the whole, not necessarily another restriction. Removing, consolidating, or reorganizing mechanisms may be the strongest improvement. Place each policy at the highest appropriate level of applicability, with one authoritative owner and explicit precedence, supersedence, applicability and dependencies. Account preferences and facts remain private local state, not shared engine rules. Existing trust, privacy, evidence, release authorization and recovery contracts retain authority; this doctrine does not grant runtime or maintainer permissions or supersede operating contracts.
+
+Prefer engineering-time resolution, explicit ownership, deterministic derived representations and reusable validation where practical. A maintainer should be able to identify the authoritative location, affected consumers and relevant verification without a scavenger hunt. Avoid duplicate governing implementations, speculative abstraction and avoidable runtime traversal. A registry indexes existing owners; a new interpreter or mandatory module needs demonstrated value.
+
+### Continuous architectural evaluation
+
+Evaluate the whole system, including development, release, testing, validation, recovery and governance. Challenge assumptions, diagnose root causes, examine dependencies and cumulative effects, and reconsider even successful earlier decisions. Select meaningful improvements by observed need and expected whole-system value, verify them under existing change control, and revise the strategy as evidence changes. Reduce user interventions, manual deployment operations, independently maintained representations, ambiguity, avoidable runtime overhead and repeated defects; increase useful intelligence, reliability and ease of extension. Do not equate counts of tests, features or safeguards with excellence. Measure where useful using existing evidence, without inventing a separate measurement bureaucracy. Omega is asymptotic; no issue closure completes it.
+
+### Engineering strategy (baseline .60, rebaseline .61)
+
+The [policy architecture workstream](policy-architecture.md) is one contribution to Omega. Work is prioritized by demonstrated risk and benefit, not by completing a rigid sequence. The present landscape supports the following priorities:
+
+| Area | Observed baseline / next investigation |
+|---|---|
+| Use and intelligence | Preserve the one-line installer, optional private persistence and evidence-driven guidance. Investigate observed pre-fetch false success (#104), independent host behavior (#103), and feasible activation receipts (#105); distinguish prompt-guided behavior from instrumented execution. Improve recommendations using measured evidence and controlled account outcomes. |
+| Governance | The shadow registry maps 12 cross-cutting controls to 23 modules; it is not an exhaustive inventory or runtime interpreter. Audit scope and ownership against the hierarchy above, reuse manifest/registry data, and classify ambiguous or duplicated requirements before changing the schema. |
+| Structure | 13 mandatory modules and seven separately curated standalone capsules; audit responsibility boundaries, mandatory applicability and semantic projection drift. Baseline Stage-1 3,472 B; fallback 58,372 B and mandatory 120,273 B exceed soft budgets but pass hard limits; optional modules 84,020 B. Seek measured reduction without losing behavior or compromising the supported one-response transport. |
+| Behavioral assurance | 331 baseline regression tests; consolidate duplicate release identity parsing and test malformed versions across reference models. Follow with risk-driven transition and fault-injection coverage, preserving state and distinguishing modeled behavior from live host evidence. |
+| Deployment and maintenance | Preserve exact-head CI, private mirror readback, guarded merge and post-merge verification. Audit repeated private projections and release operations for safe derivation or orchestration; do not replace authoritative records or add another mandatory gate. |
+
+No default transport cutover, freshness interval change, runtime governor, schema change, or account migration is implied by this strategy. The six-hour threshold evaluation (#98) and independent host work remain separate decisions under existing contracts. The architecture and its improvement methodology remain open to refinement.
+
 ## System boundary
 LWAI is a conversational application runtime with four deliberately separated planes:
 
@@ -43,8 +73,8 @@ For normal first-party installation, Cloudflare resolves commit C and fetches th
 
 Search/index results, redirects, README snapshots, mutable raw `main`, public aliases and model memory cannot establish current Production.
 
-## Shadow policy architecture (Engineering candidate only)
-`policies/registry.json` is a cross-cutting governance **index in shadow mode**, not a new runtime authority. Every control names its existing mandatory module owner and its projection/test witnesses. `scripts/validate_policy_registry.py` audits policy-to-module and module-to-policy coverage and fails on drift, orphan owners, unresolved selectors and cycles. It must not alter the GitHub resolver, host security constraints, private maintainer authority or account facts. The staged change roadmap, failure analysis and future activation criteria are documented in `docs/policy-architecture.md`. Do not infer a `core.policy` runtime from the existence of the registry; runtime policy promotion is separately gated.
+## Shadow policy architecture (Production engineering tooling)
+`policies/registry.json` is a cross-cutting governance **index in shadow mode**, not a new runtime authority. Every control names its existing mandatory module owner and its projection/test witnesses. `scripts/validate_policy_registry.py` audits policy-to-module and module-to-policy coverage and fails on drift, orphan owners, unresolved selectors and cycles. It must not alter the GitHub resolver, host security constraints, private maintainer authority or account facts. The workstream, evidence limits and impact tooling are documented in `docs/policy-architecture.md`. Do not infer a `core.policy` runtime from the registry; introduce a runtime mechanism only if demonstrated need justifies it under ordinary release governance.
 
 ## Thin loader boundary
 `engine/BOOTSTRAP.txt` remains intentionally orchestration-only and bounded by CI at 4 KiB for direct GitHub/modular operation and recovery paths. It contains live-ref resolution, pinned-snapshot validation, mandatory-module loading, local-state preservation, update/recovery handoff and fallback. It does not carry provider onboarding or Last War domain playbooks.
@@ -56,14 +86,14 @@ Fresh ChatGPT compatibility work established a practical one-fetch bootstrap bou
 
 Accordingly, the supported ChatGPT path is the one-response LastWarAI.com root. The existing `/modular` and exact-SHA `/snapshot/C/<runtime-path>` surfaces remain useful compatibility/recovery/diagnostic mechanisms for hosts that can use them, but they are not a pending default-cutover architecture.
 
-Canonical authoring remains modular. Production .48 compiles the complete one-response runtime deterministically from seven owned standalone capsules plus MANIFEST identity. `scripts/build_bootstrap_full.py --check` must reproduce checked-in `engine/BOOTSTRAP_FULL.txt` byte-for-byte. Module changes are fingerprinted in `engine/standalone/plan.json`, forcing explicit review of the compact projection instead of allowing fallback prose to drift independently.
+Canonical authoring remains modular. Since Production .48, the engine compiles the complete one-response runtime deterministically from seven owned standalone capsules plus MANIFEST identity. `scripts/build_bootstrap_full.py --check` must reproduce checked-in `engine/BOOTSTRAP_FULL.txt` byte-for-byte. Module changes are fingerprinted in `engine/standalone/plan.json`, forcing explicit review of the compact projection instead of allowing fallback prose to drift independently.
 
 This architecture separates authoring modularity from host transport constraints: features grow in modules; the supported fresh-install artifact remains one bounded generated response.
 
 ## Recovery package plane
-Production .44 adds a deterministic sanitized multi-file recovery package around the existing Stage-1 kernel; it does not add another bootstrap implementation. The package carries exact LATEST/MANIFEST/MIGRATIONS, every manifest module, runtime schemas/contracts/assets, RECOVERY_MANIFEST and SHA256SUMS. Package recovery is a fixed exact-commit snapshot with degraded freshness until canonical live GitHub can be checked. One recovery transaction is package-only: package and network candidate bytes are never mixed.
+Since Production .44, LWAI includes a deterministic sanitized multi-file recovery package around the existing Stage-1 kernel; it does not add another bootstrap implementation. The package carries exact LATEST/MANIFEST/MIGRATIONS, every manifest module, runtime schemas/contracts/assets, RECOVERY_MANIFEST and SHA256SUMS. Package recovery is a fixed exact-commit snapshot with degraded freshness until canonical live GitHub can be checked. One recovery transaction is package-only: package and network candidate bytes are never mixed.
 
-The .44 public transport is intentionally unchanged: LastWarAI.com still returns BOOTSTRAP_FULL in one response. The package proves modular offline recovery first; a later separately gated release may switch normal installation to Stage-1 after cross-host compatibility evidence.
+LastWarAI.com still returns BOOTSTRAP_FULL in one response. The package supports modular offline recovery; Stage-1 is a compatibility/recovery path, not a pending default cutover.
 
 ## Manifest, compatibility and integrity
 `engine/MANIFEST.json` is both dependency graph and compatibility/integrity contract. It declares Production engine/schema/API identity; load classes/dependencies; shared vs local state scope; required/optional status; API/schema ranges; activation metadata; and exact Git blob byte identity for each module.
@@ -93,11 +123,12 @@ Input -> resolve account -> parse supported facts -> compare canonical state -> 
 Runtime/release recovery adds: inspect checkpoint intent -> inspect actual durable artifacts -> verify committed writes -> replay only genuinely missing work -> advance safe point -> commit only after intended durable end state is verified.
 
 ## Behavior-as-tested-code
-Production CI has four layers:
+Production CI includes the following complementary checks:
 
 - **public-entrypoint validation** checks that the supported LastWarAI.com root/config path returns one transparent complete sanitized configuration, exposes the resolved SHA, matches live GitHub Production, and is not serving a stale mutable response;
 - **opt-in modular compatibility validation** executes the Worker with mocked upstreams and proves exact-SHA Stage-1/snapshot routing, strict runtime-path allowlisting, fail-closed behavior and root compatibility; these routes are not the supported ChatGPT default;
 - **compiled single-response validation** regenerates `BOOTSTRAP_FULL.txt` from the standalone plan/capsules and fails on any byte mismatch or stale source-module fingerprint;
+- **policy ownership, parameter projection and impact analysis** audit registered owners, applicability, generated parameters and exact PR base/head change scope; they do not prove host compliance;
 - **release-tree validation** checks identity/version/API/schema parity, module DAG, module byte integrity, migration graph, privacy markers, 4 KiB loader boundary and fallback completeness;
 - **instruction-budget validation** reports Stage-1, mandatory-core, optional-module and complete-fallback growth against explicit budgets;
 - **recovery-package validation** builds the same exact candidate twice for determinism, validates checksums/module integrity/privacy/no-mix structure, proves a modular package works without BOOTSTRAP_FULL, and rejects tampering;
@@ -116,6 +147,6 @@ The public configuration contains sanitized engine material only. Public GitHub 
 
 ## Design objective
 Installation friction is one stable first-party line; first install is one transparent public configuration response; active context stays bounded; domain modules load only when needed; durable users can recover across conversation loss; non-durable users degrade honestly; engine upgrades are centrally maintained; private state remains user-owned and isolated.
-## Current runtime status truth (Production 2026-12-09.58)
+## Runtime status truth (introduced in Production 2026-12-09.58)
 
 `release.resolver` remains the only live-GitHub commit authority, and `release.updater` remains the owner of update/freshness policy. A verified available Production version/SHA is **not** evidence that a given runtime adopted it. Installed/adopted status requires current operational verification; historical Workspace metadata is labeled such. A failed current resolution reports unavailable verification rather than incorrectly stating the verified release does not exist on main. See `contracts/automatic-updates.md`, `policies/registry.json`, and `tests/engine_status.py` for the separate evidence classes. These checks do not create new model middleware.

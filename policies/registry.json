@@ -121,11 +121,16 @@
         {
           "path": "tests/engine_status.py",
           "contains": "class EngineStatus:"
+        },
+        {
+          "path": "tests/release_identity.py",
+          "contains": "date.fromisoformat(stamp)"
         }
       ],
       "tests": [
         "tests/test_engine_status_contract.py",
-        "tests/test_auto_update_controller.py"
+        "tests/test_auto_update_controller.py",
+        "tests/test_release_identity.py"
       ]
     },
     {
@@ -156,7 +161,8 @@
         }
       ],
       "tests": [
-        "tests/test_auto_update_controller.py"
+        "tests/test_auto_update_controller.py",
+        "tests/test_release_identity.py"
       ]
     },
     {

@@ -1,12 +1,12 @@
-# LWAI Policy Architecture — Omega Roadmap (sanitized engineering RFC)
+# LWAI Policy Architecture — Omega workstream
 
-Status: **ITERATION 1 / SHADOW REGISTRY**. Not an active policy interpreter, independent governor, runtime upgrade, or Production release. Base design reviewed against Production `2026-12-09.56` and all 23 public modules.
+Status: **SHIPPED ENGINEERING-ONLY SHADOW REGISTRY, PARAMETER PROJECTIONS AND IMPACT ANALYSIS** (through .60). This is one workstream under the permanent [Omega doctrine](architecture.md#omega--governing-engineering-philosophy), not an independent runtime authority or the full Omega roadmap. Historical pass notes below retain their original context.
 
-## Omega goal
+## Policy workstream objective
 
 Make LWAI **policy-consistent by construction, evidence-driven in operation, and provably honest about what the host actually executed**. Every reusable governing requirement should have a single defensible owner, a machine-checkable trace to consumers, executable tests where possible, a documented precedence, immutable release provenance, and safe behavior on uncertainty. Policy configuration should become easy to change without duplicating authority or degrading account privacy, decision quality, recoverability, or user experience.
 
-This is an engineering program, **not** a promise that an LLM always obeys prose or that all defects can be eliminated. Genuine compliance requires deterministic gates wherever tools can enforce them and observed fresh-host evaluation where they cannot.
+This is a bounded engineering workstream, **not** a promise that an LLM always obeys prose or that all defects can be eliminated. Genuine compliance requires deterministic gates wherever tools can enforce them and observed fresh-host evaluation where they cannot.
 
 ## Landscape and what not to rebuild
 
@@ -24,7 +24,7 @@ Consequently, a giant new `core.policy` that restates those contracts would crea
 
 1. Host/system security, authorization and privacy restrictions are external immutable constraints.
 2. Verified live GitHub `main` SHA, commit-pinned sanitized manifest/modules and validated recovery rules establish *which* engine can run. A policy manifest cannot change this bootstrap trust root.
-3. Existing global invariant owners establish minimum acceptable behavior (source/evidence, account isolation, safe update/recovery, decision gates). A specialized module can add restrictions but cannot relax these floors.
+3. Existing global invariant owners establish minimum acceptable behavior (source/evidence, account isolation, safe update/recovery, decision gates). A specialized module inherits applicable invariants; it may extend or specialize compatible behavior and use defaults only as explicitly delegated. Additive governance is not additive restriction.
 4. Domain-specific rules optimize within applicable invariant bounds. User goals and account preferences choose among safe alternatives, never change security or factual authority.
 5. Historical release notes, private workspace projections, model memory and external advisory sources never override the current exact-commit runtime or private canonical account state.
 
@@ -62,12 +62,12 @@ The public `policies/registry.json` begins in `shadow` mode and **indexes existi
 | LLM claims execution it never performed | Traceable observed action/ref/readback evidence; missing signals produce `not verified`, never fabricated success |
 | Canary/host failures under real provider latency | Fail to last-known-good or block unsafe operation; do not turn advisory alarms into account mutations |
 
-## Iterative delivery sequence and gates
+## Historical delivery sequence and ongoing work
 
 ### Pass 0 — Baseline and threat audit (completed)
 Pinned `.56` Production, catalogued 23 modules and duplicated update/governance surfaces, reproduced all 260 existing tests in a Git-equipped test environment, and recorded private checkpoint intent. The downloaded ZIP lacked Git metadata; four tests initially errored for harness reasons and passed once the local test fixture had an initialized Git repository. Do not misclassify this as a Production regression.
 
-### Pass 1 — Source-bound shadow governance (implementation underway)
+### Pass 1 — Source-bound shadow governance (shipped in .57)
 Introduce registry + strict validator + mutation/negative tests + CI/release-tree enforcement and this RFC. **Zero user-visible runtime change.** Update plan after checking both policy→module and module→policy coverage. CI must reject inconsistent ownership, missing owner/consumer evidence, stale duplicate threshold projections and unregistered modules. This work shipped in .57; the earlier .56 baseline is historical.
 
 ### Pass 1 adversarial re-audit (2026-12-09; shadow revision 2)
@@ -81,25 +81,25 @@ The initial crosswalk's 167 control↔module applicability edges are **scope ass
 ### Pass 2 — Single-source parameters and deterministic generation
 Decouple selected *parameters* (start with freshness) from duplicated prose by introducing a reviewed, versioned canonical policy spec and deterministic render/validation pipeline for module text, standalone capsule and Python reference. No runtime-fetchable policy toggle. Validate unit conversion/timeout semantics, provider rate limits, long-session vs startup boundaries, degraded fallback and unchanged-version no-op. Adopt a changed threshold only after explicit compatibility and fresh-host evidence; do not sneak a TTL change into a registry migration.
 
-### Pass 3 — Controlled `core.policy` introduction
+### Pass 3 — Optional `core.policy` evaluation (not implemented)
 Only after shadow audits demonstrate real value: add the smallest mandatory `core.policy` facade for **cross-module applicability, conflict detection and preflight reporting**, not a second implementation of the existing governor modules. Bootstrap trust root remains manifest/resolver; `core.policy` cannot supersede `core.recommendation-governance` or `core.persistence`. Require manifest DAG/API/schema/integrity, compiler owner/capsule mapping, test/budget parity and isolated rollback; if size and ambiguity exceed benefit, *do not add the module*.
 
 ### Pass 4 — State-machine proofs, impact simulation and verification evidence
 Add policy-diff impact maps, property-based transition tests, failure injection, source/sink coverage checks, and verified execution evidence: exact Production SHA checked, loaded/adopted SHA when actually verified, last-known-good, missing provider capability and checkpoint status. Distinguish model narrative from tool-observed actions. Evaluate fresh-host sessions and providers; no fabricated telemetry or silent public collection of private player data.
 
-### Pass 5 — Release automation and continuing governance
+### Pass 5 — Release automation and continuing governance (opportunity, not a new gate)
 Exact-head RC/private sanitized mirror attestation → PR/CI → expected-head merge → post-merge public endpoint parity → private artifact/module/release/Workspace/State Health projection readback. Align with the existing private maintainer release contract. Do not replace private gate records with public policy. Monitor drift on changes and repeat the **full bidirectional audit** at each iteration and after every release.
 
-## Iteration loop (mandatory engineering hygiene)
+## Engineering review approach
 
 1. Re-resolve live Production, checkpoint, active code, outstanding failures and prior verified writes.
 2. Analyze policy→module and module→policy deltas, explicit goals, threat landscape, regressions, host realities and context/budget cost.
 3. Choose the smallest value-producing slice, document the hypothesis, negative cases and no-change boundary.
 4. Implement only the owning surfaces; do not edit generated artifacts directly; rebuild projections deterministically.
 5. Run unit/static/security/privacy/release/compiled tests, repeatability tests, and fresh-host checks when possible. Do not confuse CI success with live model compliance.
-6. Re-audit the entire graph and adjust this roadmap. Promote only after the complete maintainer release pipeline; otherwise preserve a resumable branch/checkpoint with an explicit blocker.
+6. Re-audit the entire graph and adjust this roadmap. Use the existing maintainer release pipeline; preserve a resumable checkpoint if incomplete. Reevaluate the review approach itself for useful simplification.
 
-## Omega success measures (measurable, not marketing)
+## Policy-workstream fitness measures
 
 - **100% of registered cross-cutting controls** have a unique mandatory owner, applicable-module coverage, evidence surfaces and negative regression tests.
 - **100% of public manifest modules** map back to applicable controls; new modules cannot enter without at least one nonblanket control.
@@ -111,6 +111,10 @@ Exact-head RC/private sanitized mirror attestation → PR/CI → expected-head m
 ## Decisions deliberately deferred
 
 The six-hour to 30-minute change in Issue #98 is a **separate policy decision** requiring measured host/provider impact. Signing policy bundles, remote toggles, autonomous background agents and automatic consumer telemetry are not authorized by this RFC. A formal policy interpreter that permits external mutable instructions is explicitly rejected.
+
+## Rebaseline under Omega (.61)
+
+The logical Global > Systemic > Module hierarchy is defined in `docs/architecture.md`. Registry `owner_module` and `applies_to` are ownership/applicability evidence, not a global/systemic/module classification or a complete policy inventory. Audit existing controls and actual consumers first; do not introduce a new schema or runtime traversal solely to label layers. The next implementation slice should follow demonstrated need, including semantic projection simplification, behavioral resilience and release-operation reduction. The existing impact report and registry remain engineering tools.
 
 ## Pass 2 implementation — Production 2026-12-09.57 (not host compliance proof)
 
