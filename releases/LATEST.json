@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-10.60",
+  "engine_version": "2026-12-10.61",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -23,16 +23,16 @@
   "mutable_source_urls_are_authority": false,
   "candidate_read_policy": "normal ChatGPT installation performs one user-supplied bare-origin fetch to LastWarAI.com; the Worker resolves one live main SHA server-side and returns exact-commit compiled BOOTSTRAP_FULL in one response; direct/recovery modular reads pin to one SHA and remain compatibility/recovery paths only; recovery packages are fixed offline snapshots; never mix candidate sources",
   "migration": {
-    "from": "2026-12-10.59",
-    "type": "engine_only_policy_impact_analysis_v1",
+    "from": "2026-12-10.60",
+    "type": "engine_only_omega_architecture_reference_alignment",
     "schema_from": "2.3",
     "schema_to": "2.3",
     "local_state_action": "preserve",
     "requires_user_reonboarding": false,
     "requires_account_rewrite": false,
-    "notes": "Build-time exact-commit policy impact reporting only; no runtime module, capsule, transport, API, schema or player-state change."
+    "notes": "Architecture doctrine and deterministic release reference-model consistency only; no runtime module, capsule, transport, API, schema, TTL or player-state change."
   },
-  "notes": "Omega Pass 4: exact-commit bidirectional impact report, old/new graph and source binding analysis, mutation regressions and CI visibility. No runtime policy authority.",
+  "notes": "Omega architectural rebaseline: permanent doctrine, scoped policy workstream, source-grounded strategy, shared reference release identity validation.",
   "recovery_package": {
     "format_version": "1.0",
     "builder": "scripts/build_recovery_package.py",
