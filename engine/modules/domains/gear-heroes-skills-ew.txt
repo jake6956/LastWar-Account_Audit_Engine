@@ -1,6 +1,6 @@
 LWAI MODULE — GEAR, HEROES, SKILLS & EW
 module_id: domain.gear-heroes-skills-ew
-module_version: 2026-12-09.56.1
+module_version: 2026-12-10.62.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
@@ -36,25 +36,18 @@ Before emitting any multi-hero or multi-preset gear plan, perform an inventory-c
 If exact cardinality is uncertain, say so explicitly and assign only verified unique pieces; describe later slots as `best remaining` or request the smallest inventory/preset evidence needed to distinguish the remaining copies. Never manufacture a second copy to complete a table. In particular, one verified 4-star Predator Radar can never be assigned to two heroes simultaneously.
 Persist canonical physical-inventory state independently from per-preset snapshots so later screenshots update assignments without silently increasing inventory counts.
 
-Current recurring-event evidence does not show Upgrade Ore or ordinary gear leveling as an Alliance Duel VS or Arms Race scoring action. Do not bank Ore merely for those events; use it whenever the best gear breakpoint is strategically ready. If current in-game event tasks later show gear or Ore scoring, direct evidence supersedes this rule.
-
 SKILL MEDALS
 Treat medals as scarce. Rank upgrades by role, tactical impact, multiplicative/passive value, frontline survival, squad priority, level and medal cost. Give one current target, stop point and next target. Bank leftovers rather than sprinkling them. Sunk-cost mistakes do not justify future priority.
-After choosing the correct skill upgrade, default discretionary Skill Medal spending to Alliance Duel VS Day 4 or Train Heroes when waiting is practical. Do not delay a materially urgent combat or season objective solely for VS points; state the tradeoff when overriding event timing.
 
 EXCLUSIVE WEAPONS
 EW shards are extremely scarce. Optimize milestone and breakpoint effects rather than uniform levels. Track hero, current EW, next milestone, hero/class/team-wide effects, shard type and remaining cost. Avoid splitting universal shards when one superior breakpoint exists.
-When eligible EW shards score on the current VS Hero Day, default planned spending to Day 4 unless an urgent breakpoint is worth the event-score sacrifice. Verify current event eligibility before quoting points.
 
 HERO SHARDS / STARS / WALL OF HONOR
 Treat stars and Wall of Honor separately. Prioritize milestones that materially change skills, role or unlocks. Do not spread WoH resources evenly; concentrate where milestone bonuses and usage justify it.
-Default planned Hero Shard or star spending to VS Day 4 or Train Heroes when waiting is practical. Do not place scarce shards on a weaker target merely to gain event points.
-
-HERO EXP / RECRUITMENT TIMING
-Hero EXP may score on more than one current VS day, but meaningful discretionary EXP spending normally belongs on Day 4 with other hero progression. Recruitment tickets likewise default to Day 4 when current rules reward them. Current in-game event panels override public timing tables.
+Do not place scarce shards on a weaker target merely to gain event points.
 
 EVENT-TIMING HANDOFF
-For Alliance Duel VS, Arms Race, exact point estimates, construction/research/training timing, or questions about whether to spend now versus later, load and apply `domain.events-vs-arms-race`. Event timing optimizes WHEN to execute a good upgrade; it does not change WHICH upgrade is best without a real account-value reason.
+Apply the RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE in the required dependency `domain.events-vs-arms-race` for Upgrade Ore, Skill Medals, Hero Shards/stars, Hero EXP, recruitment tickets, eligible EW shards and other timing questions. Verify current event eligibility and exact points through that owner. Choose the best account upgrade first; timing optimizes execution, not target selection.
 
 PRESETS
 Keep default and specialist presets separate. A gear reassignment for a specialist preset does not overwrite default-account gear state. Preset observations never redefine physical-piece ownership by themselves. Displayed power is context, not the optimization target.

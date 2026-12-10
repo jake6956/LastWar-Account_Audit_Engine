@@ -93,6 +93,40 @@ def validate_plan(plan: dict, manifest: dict) -> None:
         fail(f"manifest modules without compact-projection ownership: {unowned}")
 
 
+def render_capsule(body: str, capsule: dict, manifest: dict, seen: set, root: Path = ROOT) -> str:
+    """Inline an exact, bounded owner section at build time; no runtime include."""
+    modules = {module["module_id"]: module for module in manifest["modules"]}
+    rendered = []
+    for line in body.split("\n"):
+        if "@source-section" not in line:
+            rendered.append(line)
+            continue
+        parts = line.removeprefix("@source-section ").split(" | ")
+        if not line.startswith("@source-section ") or len(parts) != 3 or not all(parts):
+            fail(f"malformed source section in {capsule['path']}")
+        owner, start, end = parts
+        key = (owner, start)
+        if owner not in capsule["owners"] or owner not in modules or key in seen:
+            fail(f"unowned or duplicate source section: {key}")
+        module = modules[owner]
+        path = (root / module["path"]).resolve()
+        if not path.is_relative_to(root.resolve()) or not path.is_file():
+            fail(f"invalid source module path: {owner}")
+        data = path.read_bytes()
+        digest = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+        if module["integrity"]["digest"] != digest:
+            fail(f"source section module fingerprint mismatch: {owner}")
+        lines = data.decode("utf-8").split("\n")
+        if lines.count(start) != 1 or lines.count(end) != 1 or lines.index(start) >= lines.index(end):
+            fail(f"missing, duplicate or reversed section boundary: {key}")
+        section = "\n".join(lines[lines.index(start):lines.index(end)]).rstrip("\n")
+        if section == start or "@source-section" in section or "ACCOUNT STATE INCLUDED: YES" in section:
+            fail(f"invalid source section content: {key}")
+        seen.add(key)
+        rendered.append(section)
+    return "\n".join(rendered)
+
+
 def render_header(plan: dict, manifest: dict) -> str:
     header = plan.get("header") or {}
     if header.get("sanitized") is not True or header.get("account_state_included") is not False:
@@ -116,8 +150,10 @@ def compile_bootstrap() -> str:
     validate_plan(plan, manifest)
 
     pieces = [render_header(plan, manifest)]
+    seen_sections: set = set()
     for capsule in plan["capsules"]:
-        pieces.append((ROOT / capsule["path"]).read_text(encoding="utf-8"))
+        body = (ROOT / capsule["path"]).read_text(encoding="utf-8")
+        pieces.append(render_capsule(body, capsule, manifest, seen_sections))
     return "\n\n".join(pieces)
 
 
