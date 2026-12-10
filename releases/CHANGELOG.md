@@ -4,6 +4,9 @@
 - Required release.updater status truth contract and compiled standalone capsule prohibit contradictory current-on-main assertions and adoption claims without verified activation/readback.
 - Reference updater rejects invalid equal-version API, workspace, migration, integrity and health flags before healthy no-op; adds adversarial status-evidence contract tests (recovery, unknown, SHA mismatch, fresh/live).
 - Shadow policy registry maps the new status control to existing release.updater owner; no independent core.policy governor or remote toggles. Engine API 1.0, workspace schema 2.3, 360-minute consequential-work threshold and all LOCAL STATE unchanged. Host execution remains an unverified separate acceptance gate.
+- Host proof model explicitly separates independently witnessed source delivery and prompt-guided conversation behavior from native activation and installed version/SHA. Guest hosts cannot self-certify an executable installation.
+- Bounded **CONDITIONAL / known host limitation** release assurance for this .58 prompt-guided revision only: prior independently witnessed signed-out synthetic .58 baseline plus unchanged trust/transport/account/API/schema surfaces, exact-current CI and private archive parity, and a separately recorded trusted maintainer risk decision. This does not turn the exact-current host gate into PASS and expires after .58.
+- Existing public one-line installer pre-fetch false-success issue (#104) remains OPEN and is not fixed by instruction changes in a document the host may never retrieve. Host-dependent unverified installation remains an explicitly reported limitation; no account, provider or startup changes accompany the release.
 
 ## 2026-12-09.57 — Shadow governance and build-time policy parameter parity
 

@@ -24,7 +24,7 @@ REQUIRED_FILES = [
     "engine/modules/release/updater.txt", "engine/modules/release/bootstrap.txt",
     "engine/modules/adapters/storage.txt",
     "contracts/operating-canon.md", "contracts/export-bootstrap.md", "contracts/storage-adapter.md",
-    "contracts/account-registry.md", "contracts/release.md", "contracts/migration.md",
+    "contracts/account-registry.md", "contracts/release.md", "contracts/migration.md", "scripts/assess_prompt_release_assurance.py", "tests/test_prompt_release_assurance.py",
     "contracts/guided-lifecycle-ingestion.md", "contracts/runtime-checkpoint-recovery.md",
     "contracts/user-experience.md", "contracts/bootstrap-resolution.md", "contracts/instruction-budget.json",
     "contracts/recovery-package.md", "contracts/evidence-ingestion.md", "contracts/modular-transport.md", "contracts/host-acceptance.md",
