@@ -29,6 +29,9 @@ GitHub `main` remains the underlying sanitized Production source and current-ver
 
 Search results, redirects, cached READMEs, mutable raw `main`, shorteners and model memory cannot determine the current version. Direct/modular runtime update transactions pin all trusted reads to one exact GitHub commit.
 
+## What installation claims mean
+Retrieving the complete page in a ChatGPT conversation provides a prompt-guided configuration, not a separately running engine process. The assistant must distinguish source delivery/validation and observed behavior from independently verified runtime installation. In hosts without an instrumented activation/health/exact-commit readback capability, the installed engine remains UNVERIFIED; a correct source SHA alone is not proof of adoption. Existing session-only, privacy and recovery protections still apply. Never treat a model's "installed" statement as a receipt.
+
 ## Staying current
 
 `release.resolver` resolves live GitHub `main`; `release.updater` pins each candidate update transaction to one exact commit and adopts only validated Production. Existing deployments keep last-known-good ENGINE and LOCAL STATE if current Production cannot be resolved safely.

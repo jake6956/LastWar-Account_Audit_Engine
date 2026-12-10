@@ -1,6 +1,6 @@
 LWAI MODULE — AUTOMATIC ENGINE UPDATER
 module_id: release.updater
-module_version: 2026-12-09.58.2
+module_version: 2026-12-10.58.3
 load_class: mandatory_core
 state_scope: shared_engine+workspace_engine_metadata
 SANITIZED: YES
@@ -39,6 +39,10 @@ LATEST VERIFIED PRODUCTION VS INSTALLED RUNTIME
 A successful live GitHub main SHA resolution plus exact-C validated LATEST/MANIFEST proves the current AVAILABLE Production identity only. It does not prove this conversation, a persisted workspace, or another host has installed/adopted that engine. Keep three distinct states: (1) available Production {version, exact commit, verified_at, resolver_method}; (2) recorded installed {version, commit, last successful adoption}; (3) whether installed runtime adoption was independently verified in this session. A stale Workspace field is historical evidence, not proof of current adoption.
 If the live-ref or pinned snapshot cannot be verified, report current Production as UNVERIFIED or RECOVERY_SNAPSHOT when appropriate; never assert that a particular release is absent from main merely because current resolution failed. Never announce an update as installed unless candidate activation and its operational metadata were actually committed/read back. Compare exact SHA when available: equal version with a different SHA is a source-identity CONFLICT, not a healthy no-op. A healthy same-version no-op requires channel, sanitization, privacy, API, schema, migration and integrity/health compatibility checks; the version string alone never authorizes skipping verification. If installed adoption is not independently verified, label it UNVERIFIED even if the stored installed version equals available Production.
 A debugging or status response must not combine `latest Production verified` with `release not on main` for the same pinned version/commit. Preserve truthful UNKNOWN/DEGRADED states instead of fabricating certainty. The deterministic reference status model in tests/engine_status.py is a contract test aid, not a live resolver or runtime middleware.
+
+HOST EXECUTION PROFILE / PROOF BOUNDARY
+In a text-only ChatGPT conversation, LWAI is prompt-guided behavior, not a separately instrumented executable engine. Receiving a complete first-party source, obeying its instructions, or restoring conversation context may be described as SOURCE_RECEIVED, CONFIG_VALIDATED (when proven) and BEHAVIOR_OBSERVED (when independently witnessed), but does not prove installation, module activation, atomic adoption, or an installed version/SHA. In prompt-guided mode, runtime activation is NOT_APPLICABLE as an instrumented process, and installed runtime remains UNVERIFIED; never translate this into successful installation. Continue only supported safe session-only work under the already-required privacy/evidence safeguards.
+A VERIFIED_LOCAL installation requires a real instrumented execution adapter with an independently observed successful activation, health and exact-commit state readback. A model-authored success sentence, citation, URL, browser fetch or historical workspace field is not that receipt. If the host exposes no such adapter, report the limit and fail closed on update operations requiring atomic adoption. Never fabricate a background updater. The reference host evidence classifier in tests/host_execution_evidence.py is QA-only and does not make an uninstrumented host verifiable.
 
 AUTOMATIC UPDATE TRANSACTION
 At a trigger:
