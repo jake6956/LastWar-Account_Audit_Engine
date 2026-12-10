@@ -33,7 +33,7 @@ def expected_module_digests(manifest: dict) -> dict[str, str]:
     return out
 
 
-def validate_plan(plan: dict, manifest: dict) -> None:
+def validate_plan(plan: dict, manifest: dict, root: Path = ROOT) -> None:
     for key in ("engine_version", "engine_api_version", "schema_version"):
         if plan.get(key) != manifest.get(key):
             fail(f"plan {key} does not match MANIFEST")
@@ -79,7 +79,7 @@ def validate_plan(plan: dict, manifest: dict) -> None:
         if unknown:
             fail(f"capsule {path} has unknown owners: {unknown}")
         owned.update(owners)
-        capsule_path = ROOT / path
+        capsule_path = root / path
         if not capsule_path.is_file():
             fail(f"missing capsule: {path}")
         body = capsule_path.read_text(encoding="utf-8")
@@ -144,16 +144,16 @@ def render_header(plan: dict, manifest: dict) -> str:
     return "\n".join(lines)
 
 
-def compile_bootstrap() -> str:
-    plan = read_json(PLAN_PATH)
-    manifest = read_json(MANIFEST_PATH)
-    validate_plan(plan, manifest)
+def compile_bootstrap(plan: dict | None = None, manifest: dict | None = None, root: Path = ROOT) -> str:
+    plan = read_json(root / "engine/standalone/plan.json") if plan is None else plan
+    manifest = read_json(root / "engine/MANIFEST.json") if manifest is None else manifest
+    validate_plan(plan, manifest, root)
 
     pieces = [render_header(plan, manifest)]
     seen_sections: set = set()
     for capsule in plan["capsules"]:
-        body = (ROOT / capsule["path"]).read_text(encoding="utf-8")
-        pieces.append(render_capsule(body, capsule, manifest, seen_sections))
+        body = (root / capsule["path"]).read_text(encoding="utf-8")
+        pieces.append(render_capsule(body, capsule, manifest, seen_sections, root))
     return "\n\n".join(pieces)
 
 

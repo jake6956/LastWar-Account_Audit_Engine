@@ -91,6 +91,10 @@ Engine versions use `YYYY-MM-DD.N`. Production also declares `engine_api_version
 
 Engine-only updates preserve private state in place and must not force re-onboarding. Schema-breaking transitions require explicit migration edge, reversible/snapshot-aware procedure where capabilities exist, and preservation tests before promotion.
 
+## Engine-only candidate preparation
+
+Use `python scripts/prepare_engine_release.py --from <verified-predecessor> --version <new-version> --type engine_only_<scope> --summary "<reviewed-change-summary>" --test <regression-test-name>` for a read-only preview; add `--write` to derive the seven candidate files in the engineering checkout. Multiple `--test` arguments are supported. Review module versions/digests and capsule ownership separately before preparing; the command does not authorize or recalculate reviewed module fingerprints. Maintain the changelog and run all existing release gates. Current versioned archive must equal LATEST plus its installer alias and the declared engine-only predecessor edge must match LATEST apart from destination and test witnesses; other explicitly supported predecessor paths remain allowed. Existing historical archives are not rewritten. This preparation is not a promotion transaction, cannot grant maintainer authority, and is limited to state-preserving engine-only changes. If interrupted, inspect the checkout and reconcile partial writes before retrying. Schema/API changes continue through the explicit migration workflow.
+
 ## Rollback
 Rollback is a new validated RC/PR targeting a known-good release tree. Never mutate private user state merely to make an older engine load. If a schema downgrade is unsafe, remain on last-known-good compatible engine instead of improvising data loss.
 
