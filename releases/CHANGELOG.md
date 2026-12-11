@@ -1,3 +1,9 @@
+## 2026-12-11.72 — Omega domain decision parity
+
+- Treat construction priority as candidate discovery, compare reserving builders near a verified HQ gate, and preserve the no-delay qualification in standalone guidance.
+- Compare jointly affordable store plans after reserves and limits; restore Bounty Hunter counter semantics in the standalone projection and delegate shared season/evidence policy to existing owners. Test both paths and synthetic timing/budget comparisons. No new module, graph, API, schema, TTL, transport or gate.
+- Keep actual private identity denylist values out of public regression source; retain generic privacy assertions and private release scans.
+
 ## 2026-12-11.71 — Omega cross-domain discovery and adaptation
 
 - Treat initial candidates as provisional; discover material alternatives using private account and global evidence, expand existing manifest dispatch within explicit scope, and revisit decisions when new evidence or outcomes change material premises.

@@ -57,5 +57,23 @@ class EventStoreValueContractTests(unittest.TestCase):
         self.assertIn("if the user directly asks what to buy", lower)
         self.assertIn("recommend spending nothing", lower)
 
+    def test_buy_labels_describe_one_jointly_affordable_plan(self):
+        for body in (self.stores, self.full):
+            self.assertIn("BUY decisions must form one jointly affordable plan", body)
+            self.assertIn("verified reserve", body)
+        from test_decision_comparison import compare
+        # Synthetic same-currency roll; both offers independently affordable, not jointly.
+        plans = {"a": (6, 3), "b": (6, 2), "both": (12, 5), "hold": (0, 1)}
+        for budget, winner in ((10, "a"), (5, "hold")):
+            ranks = {name: benefit if cost <= budget else None for name, (cost, benefit) in plans.items()}
+            self.assertEqual(compare(tuple(plans), [ranks], coverage_verified=True, objective_resolved=True),
+                             ("WINNER", (winner,), False))
+
+    def test_bounty_counter_semantics_survive_standalone_projection(self):
+        for body in (self.stores, self.full):
+            for token in ("voucher/ticket balance", "bullet inventory", "300/1000/1800/3000/5000",
+                          "not voucher-spend progress"):
+                self.assertIn(token, body.lower())
+
 if __name__ == "__main__":
     unittest.main()
