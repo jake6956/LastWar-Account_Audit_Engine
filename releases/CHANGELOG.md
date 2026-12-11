@@ -1,3 +1,9 @@
+## 2026-12-11.78 — Source interpretation and formation orientation
+
+- Strengthen observation admission: resolve source semantics and dispatch relevant interpretation even for incidental evidence. Readback proves persistence, not extraction accuracy. Preserve other eligible facts when individual fields remain unresolved.
+- One existing combat owner maps isometric/mirrored slots against the account convention and source landmarks; project its section exactly, delegate the preset capsule, and include synthetic paired views for scoped host evaluation. No new runtime module or gate; no actual host remediation claimed.
+- Standalone 64,485 B (+976), mandatory 115,296 B (+253); 1,051 B standalone headroom. Preserve account state, .76 durability/confirmation and freshness-request semantics.
+
 ## 2026-12-11.77 — Omega shared-governance consolidation
 
 - Route persistence freshness, update metadata and no-op/adoption decisions through the existing release updater and resolver; remove the weaker parallel procedure and two redundant TTL projections. The 360-minute policy and full-candidate validation remain unchanged.

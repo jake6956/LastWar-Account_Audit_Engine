@@ -95,7 +95,7 @@ class HostAcceptanceGateTests(unittest.TestCase):
 
     def test_scoped_ingestion_and_freshness_cases_do_not_infer_success(self):
         base = {key: PASS for key in CRITICAL_PROMPT_CASES}
-        for case in ("durability_first_completion", "freshness_request_transparency"):
+        for case in ("durability_first_completion", "freshness_request_transparency", "formation_source_interpretation"):
             self.assertNotIn(case, CRITICAL_PROMPT_CASES)
             for result, expected in ((PASS, PASS), ("NOT_OBSERVED", HOLD), (FAIL, FAIL)):
                 with self.subTest(case=case, result=result):

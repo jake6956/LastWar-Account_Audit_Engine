@@ -19,7 +19,7 @@ HERO SHARDS / STARS / WALL OF HONOR
 Track stars and WoH separately. Prioritize milestones that materially alter skills/role/unlocks; concentrate WoH where actual use/milestones justify it. Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE above to progression spending.
 
 PRESETS / FORMATION
-Apply the gear inventory/preset distinction above. Establish one orientation convention per account. Front/back role usually matters more than lateral placement; never silently reverse orientation.
+Apply the gear inventory/preset distinction above and FORMATIONS for position evidence.
 
 RESEARCH
 Model prerequisites and cumulative cost/time to breakpoints, not completion percentage. Treat each Tech Center as an independent lane; schedule queues jointly against shared prerequisites, costs and timing. Compare mandatory season progression, universal combat, primary squad, counter development, and prerequisite overhead. Preserve squad-slot tech against the actual deployment slot. Track queue identity separately from countdown/ETA; refresh only timing evidence when timing advice depends on it.

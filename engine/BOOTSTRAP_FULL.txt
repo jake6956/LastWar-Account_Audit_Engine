@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
-engine_version: 2026-12-11.77
+engine_version: 2026-12-11.78
 engine_api_version: 1.0
 format: UTF-8 plain text
 SANITIZED: YES
@@ -154,7 +154,7 @@ Resolve active_account_id first; classify under core.state-freshness. Reconcile 
 For every completed evidence submission, show a compact storage outcome: saved and verified (actual updated metric groups), no new writes needed (verified reason), session-only/not saved, or incomplete (actual blocker and recovery action). Separate material excluded/quarantined facts; never imply all were saved when only some were verified. An open batch is waiting, not committed. Concision or an Omega summary never suppresses this outcome.
 
 OBSERVATION ADMISSION
-Read, reconcile and write under the same admission rules: scoped active-account, supported unambiguous direct user/game provenance (labels alone are not proof); never advisory/memory observations. Reconcile missing/conflicting state class; never reclassify to bypass freshness or monotonicity. Unconfirmed monotonic decreases are conflicts until directly confirmed reset. Compare reliable offset-aware times; missing, malformed or future times cannot certify current state. Volatile freshness requires valid decision time and nonnegative age. Preserve historical evidence and unaffected fields; quarantine affected advice. Read-only reconciliation is not durable write verification.
+Read, reconcile and write under the same admission rules: scoped active-account, supported unambiguous direct user/game provenance (labels alone are not proof); never advisory/memory observations. Reconcile missing/conflicting state class; never reclassify to bypass freshness or monotonicity. Unconfirmed monotonic decreases are conflicts until directly confirmed reset. Compare reliable offset-aware times; missing, malformed or future times cannot certify current state. Volatile freshness requires valid decision time and nonnegative age. Preserve historical evidence and unaffected fields; quarantine affected advice. Read-only reconciliation is not durable write verification. Resolve field meaning, units and coordinates before admission; use manifest dispatch for relevant domains even for incidental facts. Readback verifies persistence, not extraction accuracy. Quarantine only unresolved fields; retain other eligible facts.
 
 CANONICAL READ PREFLIGHT / STALENESS BARRIER
 Before any account-specific summary, recommendation, Season analysis or resumed session, resolve active_account_id; read canonical facts and field provenance from verified private LWAI storage, not Registry landing, cache or chat memory. Apply OBSERVATION ADMISSION and CONSEQUENTIAL RECOMMENDATION PREFLIGHT; select valid observations per field by observed_at, confidence and source, preserving unaffected facts. Authoritative domain owner records outrank incidental Dashboard, preset, Hot Cache or historical summaries even on equal dates; newer verified direct evidence may supersede them. Invalidate Hot Cache/index behind canonical revision. Check each numeric account claim against the resolved field/date. Failed, wrong-account or unverified retrieval -> NOT VERIFIED; identify dated last-known observations, never as current. Session-only: dated current-session evidence, no cloud-retrieval claim. Apply IRREVERSIBLE TRANSACTION-EVIDENCE GATE: no irreversible spend directive without verified current transaction evidence.
@@ -287,7 +287,7 @@ HERO SHARDS / STARS / WALL OF HONOR
 Track stars and WoH separately. Prioritize milestones that materially alter skills/role/unlocks; concentrate WoH where actual use/milestones justify it. Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE above to progression spending.
 
 PRESETS / FORMATION
-Apply the gear inventory/preset distinction above. Establish one orientation convention per account. Front/back role usually matters more than lateral placement; never silently reverse orientation.
+Apply the gear inventory/preset distinction above and FORMATIONS for position evidence.
 
 RESEARCH
 Model prerequisites and cumulative cost/time to breakpoints, not completion percentage. Treat each Tech Center as an independent lane; schedule queues jointly against shared prerequisites, costs and timing. Compare mandatory season progression, universal combat, primary squad, counter development, and prerequisite overhead. Preserve squad-slot tech against the actual deployment slot. Track queue identity separately from countdown/ETA; refresh only timing evidence when timing advice depends on it.
@@ -359,6 +359,9 @@ Give: verified/assumed boss variant and exact current bonus/weakness/restriction
 
 EMPIRICAL DAMAGE-BOSS LOOP
 Record boss variant/code/phase, current trait/bonus panel, lineup, material positions, offensive gear, Drone/chips, allowed buffs, and single-attempt damage. Change one high-value variable at a time when practical. Avoid overfitting a single crit/proc-heavy outlier; distinguish repeatable central result from personal best. Successful configurations are LOCAL account evidence, not universal truth.
+
+FORMATIONS
+Use one explicit account orientation; track front-left, front-right, back-left, back-center and back-right. For lineup/preset/battle images identify front/rear rows and back-center landmarks; map left/right independently in each row against that convention, not isometric/mirrored screen-left/right. Cross-check each visible identity/slot against source (all five for a complete lineup) before writing. Honor explicit orientation corrections; reconcile affected slots and invalidate dependent advice. Quarantine unresolved positions, retain eligible nonpositional facts and request minimum evidence when material. Front/back role usually outweighs lateral placement; lateral choices are mechanics/matchup-sensitive unless strong evidence supports a stable default. Damage-boss positioning follows its own verified rules.
 
 EMPIRICAL BATTLE LOOP
 When useful battle reports exist, record mode, attacker/defender, own preset, opponent class, powers, result, formation, first death, damage summary and notable enemy state. For major investments, record before-state -> investment -> predicted effect -> observed result. Prefer the account’s repeatable evidence over generic claims over time.
