@@ -232,6 +232,28 @@ class CanonicalReadPreflightTests(unittest.TestCase):
         self.assertIn("drone.level", write["quarantined_keys"])
         self.assertEqual(rt.durable_account_snapshot(), before)
 
+    def test_batch_conflict_cannot_be_current_in_either_path(self):
+        for first, second in ((178, 179), (179, 178)):
+            with self.subTest(first=first, second=second):
+                rt = RuntimeModel()
+                rt.load_durable_account_snapshot(self.seeded_snapshot())
+                before = rt.durable_account_snapshot()
+                evidence = [
+                    {"key": "drone.level", "value": first, "source": "screenshot", "observed_at": NOW},
+                    {"key": "drone.level", "value": second, "source": "screenshot", "observed_at": NOW},
+                    {"key": "squad.primary_power", "value": 43.0, "source": "screenshot", "observed_at": NOW},
+                ]
+                view = rt.resolve_account_view(fetch_canonical=lambda _: before,
+                    required_keys=["drone.level", "squad.primary_power"], session_observations=evidence, now=NOW)
+                self.assertEqual(view["fields"]["drone.level"]["status"], "CONFLICT")
+                self.assertEqual(view["fields"]["squad.primary_power"]["status"], "VERIFIED_OBSERVED")
+                self.assertEqual(rt.durable_account_snapshot(), before)
+                write = rt.ingest_direct_evidence(evidence, observed_at=NOW, source="screenshot", now=NOW)
+                self.assertIn("drone.level", write["quarantined_keys"])
+                self.assertEqual(write["persisted_keys"], ["squad.primary_power"])
+                self.assertEqual(rt.accounts["synthetic-A"].facts["drone.level"], 177)
+                self.assertEqual(rt.accounts["synthetic-A"].facts["squad.primary_power"], 43.0)
+
     def test_shared_admission_section_is_exact_standalone_projection(self):
         owner = (ROOT / "engine/modules/core/state-freshness.txt").read_text(encoding="utf-8")
         standalone = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")

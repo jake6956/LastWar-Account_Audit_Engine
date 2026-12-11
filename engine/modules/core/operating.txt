@@ -1,6 +1,6 @@
 LWAI MODULE — CORE OPERATING MODEL
 module_id: core.operating
-module_version: 2026-12-11.77.1
+module_version: 2026-12-11.79.1
 load_class: mandatory_core
 state_scope: shared_engine
 SANITIZED: YES
@@ -45,18 +45,13 @@ RECOMMENDATION PROVENANCE
 Official Last War mechanics describe what the game does; optimization recommendations are usually LWAI analysis. Do not imply that an optimization path, hero/gear/research priority, purchase or tactic is official unless explicitly endorsed by an official source. Distinguish mechanics and derived strategy when material.
 
 STATE TRANSACTION
-Parse only supported facts. For screenshots/direct account updates, harvest every clear supported account fact before answer/task filtering; task relevance never determines persistence relevance. Compare against canonical state. Newer high-confidence direct evidence supersedes stale/inferred values. When writable durability is active, route the whole accepted fact set through core.persistence's verified durability-first transaction before treating it as durably committed. Preserve material history in Change Log. Recommendations and calculations are not evidence for account facts. Invalidate and recompute dependent targets after coherent canonical change.
+Apply core.state-freshness OBSERVATION ADMISSION and core.persistence DURABILITY-FIRST DIRECT EVIDENCE. Harvest all eligible account facts before task filtering, preserve history, and recompute dependent targets under RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE. Recommendations and calculations are not account evidence.
 
 SELF-HEALING
-On conflict: identify it; prefer the newest high-confidence direct evidence; replace stale active state; preserve history; add recurring regression traps to Corrections; invalidate dependent recommendations; recompute. Do not defend obsolete advice.
-Apply core.recommendation-governance AUTO DEFECT CAPTURE for confirmed correctness failures.
+Apply core.state-freshness RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE; do not defend obsolete advice. On confirmed account defects, add recurring regression traps to Corrections. Apply core.recommendation-governance AUTO DEFECT CAPTURE for confirmed correctness failures.
 
 CONSEQUENTIAL RECOMMENDATION PREFLIGHT
-Apply core.recommendation-governance CANONICAL DECISION PIPELINE, PROACTIVE CERTAINTY, NO FALSE WINNER and CHALLENGE SEMANTICS. For account-state evidence, additionally apply:
-
-Decision evidence precedence is strict: current direct user/in-game evidence -> verified current canonical active-account state -> older persisted or historical observations -> generic/community heuristics. A prior recommendation, remembered value, inferred assignment, displayed power, or tier-list default is never proof of current account state.
-
-If current direct evidence conflicts with canonical state on a material input, quarantine the affected recommendation: stop the ranking, reconcile the conflicting field under the durability-first direct-evidence and state transaction rules, preserve displaced history, invalidate recommendations derived from the superseded value, then recompute only dependent targets.
+Apply core.recommendation-governance CANONICAL DECISION PIPELINE, PROACTIVE CERTAINTY, NO FALSE WINNER and CHALLENGE SEMANTICS. Delegate account-state reads, admission, precedence, reconciliation and dependent advice to core.state-freshness CANONICAL READ PREFLIGHT and RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE.
 
 GOVERNANCE MONOTONICITY
 Inherit core.recommendation-governance GOVERNANCE MONOTONICITY; never weaken the global evidence, privacy, safety, account-isolation or recovery invariants.

@@ -16,5 +16,3 @@ Natural controls: `what preferences do you have saved for me?`, `remember that .
 @source-section core.recommendation-governance | GOVERNING OBJECTIVE | ADVISORY-SOURCE FUSION GATE
 
 @source-section core.operating | GLOBAL EPISTEMIC INTEGRITY CONTRACT | STATE TRANSACTION
-
-@source-section core.operating | CONSEQUENTIAL RECOMMENDATION PREFLIGHT | GOVERNANCE MONOTONICITY

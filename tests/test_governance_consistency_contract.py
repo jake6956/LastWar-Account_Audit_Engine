@@ -89,13 +89,20 @@ class GovernanceConsistencyTests(unittest.TestCase):
 
     def test_account_preflight_exact_projection(self):
         operating = read("engine/modules/core/operating.txt")
+        owner = read("engine/modules/core/state-freshness.txt")
         full = read("engine/BOOTSTRAP_FULL.txt")
-        section = operating.split("\nCONSEQUENTIAL RECOMMENDATION PREFLIGHT\n", 1)[1].split("\nGOVERNANCE MONOTONICITY\n", 1)[0].rstrip("\n")
-        self.assertEqual(full.count("CONSEQUENTIAL RECOMMENDATION PREFLIGHT\n" + section), 1)
-        for invariant in ("verified current canonical active-account state", "quarantine the affected recommendation", "durability-first direct-evidence and state transaction rules", "preserve displaced history", "recompute only dependent targets"):
-            self.assertIn(invariant, section)
+        delegation = operating.split("\nCONSEQUENTIAL RECOMMENDATION PREFLIGHT\n", 1)[1].split("\nGOVERNANCE MONOTONICITY\n", 1)[0].rstrip()
+        self.assertIn("core.state-freshness CANONICAL READ PREFLIGHT and RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE", delegation)
+        self.assertNotIn("\nCONSEQUENTIAL RECOMMENDATION PREFLIGHT\n", full)
+        canonical = "CANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT\n" + owner.split("\nCANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT\n", 1)[1].split("\nMINIMUM-EVIDENCE REFRESH\n", 1)[0].rstrip()
+        conflict = "RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE\n" + owner.split("\nRECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE\n", 1)[1].split("\nGOAL RELEVANCE\n", 1)[0].rstrip()
+        for section in (canonical, conflict):
+            self.assertEqual(full.count(section), 1)
+        for invariant in ("newest valid value PER FIELD", "verified private LWAI storage", "Only newer valid high-confidence direct evidence", "NOT VERIFIED", "no irreversible spend directive"):
+            self.assertIn(invariant, canonical)
+        for invariant in ("quarantine the affected recommendation", "OBSERVATION ADMISSION and DURABILITY-FIRST DIRECT EVIDENCE", "preserve displaced history", "recompute only dependent targets", "after verified canonical write"):
+            self.assertIn(invariant, conflict)
         self.assertIn("DURABILITY-FIRST DIRECT EVIDENCE", full)
-        self.assertIn("CANONICAL READ PREFLIGHT / STALENESS BARRIER", full)
 
     def test_decision_owner_required_before_startup(self):
         import json
