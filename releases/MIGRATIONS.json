@@ -968,6 +968,22 @@
         "test_malformed_naive_and_future_observation_times_fail_closed",
         "test_shared_admission_section_is_exact_standalone_projection"
       ]
+    },
+    {
+      "from": "2026-12-11.69",
+      "type": "engine_only_candidate_sufficiency_v1",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Clarify candidate sufficiency, feasibility and comparative decision assurance in the existing decision owner; preserve local state.",
+      "to": "2026-12-11.70",
+      "tests": [
+        "test_authoritative_candidate_and_comparison_contract",
+        "test_order_independent_and_all_supported_scenario_winners_retained",
+        "test_omitted_plausible_candidate_blocks_winner"
+      ]
     }
   ]
 }

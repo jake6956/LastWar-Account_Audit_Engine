@@ -1,3 +1,8 @@
+## 2026-12-11.70 — Omega candidate sufficiency and comparative decision assurance
+
+- Clarify candidate coverage, explicit scope and hard constraints, joint feasibility, opportunity cost, hold/prerequisite alternatives, ties and decision-reversing uncertainty in the existing recommendation-governance owner and its exact standalone projection. No invented numeric game scores or exhaustive search mandate.
+- Add finite synthetic ordinal comparison witnesses, including exhaustive small scenario combinations and ordering invariance, plus source projection checks. They assume supported scenario ranks and candidate coverage; no claim of actual game optimization or live host compliance. Engine-only; preserve API/schema, modules/dependencies, transport, freshness intervals and local state.
+
 ## 2026-12-11.69 — Omega shared observation admission
 
 - Align canonical read and evidence write admission for scope, direct provenance, supported observations, chronology, state class and confirmed monotonic resets. Reject invalid/future freshness claims and preserve unaffected verified fields and legitimate volatile decreases.

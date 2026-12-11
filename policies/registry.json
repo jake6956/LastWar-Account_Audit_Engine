@@ -276,7 +276,8 @@
       "owner_assertions": [
         "GOVERNING OBJECTIVE",
         "CANONICAL DECISION PIPELINE",
-        "GOVERNANCE MONOTONICITY"
+        "GOVERNANCE MONOTONICITY",
+        "CANDIDATE SUFFICIENCY"
       ],
       "projection_assertions": [
         {
@@ -289,7 +290,8 @@
         }
       ],
       "tests": [
-        "tests/test_governance_consistency_contract.py"
+        "tests/test_governance_consistency_contract.py",
+        "tests/test_decision_comparison.py"
       ]
     },
     {
