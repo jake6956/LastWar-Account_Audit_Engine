@@ -892,6 +892,21 @@
         "test_account_preflight_exact_projection",
         "test_decision_owner_required_before_startup"
       ]
+    },
+    {
+      "from": "2026-12-10.64",
+      "type": "engine_only_evidence_governance_ownership_v1",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Unify global evidence, source research and advisory firewall at the existing operating owner; compile the exact compact shared section and retain decision, account and domain safeguards.",
+      "to": "2026-12-10.65",
+      "tests": [
+        "test_global_evidence_owner_exact_projection",
+        "test_research_sources_are_inputs_not_gospel"
+      ]
     }
   ]
 }

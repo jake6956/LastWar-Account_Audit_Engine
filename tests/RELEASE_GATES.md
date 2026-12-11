@@ -178,3 +178,7 @@ Complete test discovery exercises the shared `scripts/release_identity.py` parse
 ### Engine-only candidate preparation (.63)
 
 Complete discovery tests deterministic read-only planning, exact archive/migration and compiler parity, unchanged module fingerprints, rejection of invalid/stale versions and duplicate archives/edges, and preservation of prior release metadata. Current release-tree validation checks the derived archive and declared predecessor edge. This is a refinement of the existing validation, not a new promotion gate.
+
+### Global evidence ownership (.65)
+
+Validate the exact bounded `core.operating` evidence section in the compiled fallback, including named research inputs, conditional article-level wiki approval, external account-write prohibition, material-source synthesis, corroboration, uncertainty routing and provenance. Verify recommendation and flow modules delegate to that owner and remain mandatory. Source assertions follow authority rather than preserving obsolete duplicate prose or pinning a historical module version. The existing compiler and release gates apply; no new gate or host compliance assertion.

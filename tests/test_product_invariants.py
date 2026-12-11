@@ -60,16 +60,19 @@ class ProductInvariantTests(unittest.TestCase):
     def test_research_sources_are_inputs_not_gospel(self):
         flow = text("engine/modules/core/flow-continuity.txt")
         fallback = text("engine/BOOTSTRAP_FULL.txt")
-        for body in (flow, fallback):
+        owner = text("engine/modules/core/operating.txt")
+        for body in (owner, fallback):
             self.assertIn("LastWarTutorial.com", body)
             self.assertIn("cpt-hedge.com", body)
             self.assertIn("LastWarVault.com", body)
             self.assertIn("r/LastWarMobileGame", body)
             self.assertRegex(body, r"(?i)official|in-game")
             self.assertRegex(body, r"(?i)high confidence")
-        self.assertIn("These named community sources are research inputs, never automatic authority", flow)
-        self.assertIn("independently check the claim against current official/in-game evidence", flow)
-        self.assertRegex(flow, r"(?i)verified in-game data.*estimates or recommendations")
+        self.assertIn("These named community sources are research inputs, never automatic authority", owner)
+        self.assertIn("independently check the claim against current official/in-game evidence", owner)
+        self.assertRegex(owner, r"(?i)verified in-game data.*estimates or recommendations")
+        self.assertIn("Apply core.operating's GLOBAL EPISTEMIC INTEGRITY CONTRACT through RECOMMENDATION PROVENANCE", flow)
+        self.assertNotIn("LastWarTutorial.com", flow)
 
     def test_no_dead_air_contract_still_dominates_setup(self):
         flow = text("engine/modules/core/flow-continuity.txt")
@@ -88,7 +91,7 @@ class ProductInvariantTests(unittest.TestCase):
         modules = {m["module_id"]: m for m in manifest["modules"]}
         mod = modules["core.flow-continuity"]
         self.assertTrue(mod["required"])
-        self.assertEqual(mod["module_version"], "2026-09-28.43.1")
+        self.assertIn(f'module_version: {mod["module_version"]}\n', text(mod["path"]))
         self.assertIn("expert_experience", mod["state_scope"])
         self.assertIn("research_source_policy", mod["state_scope"])
         self.assertIn("data_placement", mod["state_scope"])
