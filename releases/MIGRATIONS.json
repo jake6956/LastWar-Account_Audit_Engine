@@ -1045,6 +1045,20 @@
         "test_user_experience_contract",
         "test_host_acceptance_gate"
       ]
+    },
+    {
+      "from": "2026-12-11.74",
+      "type": "engine_only_standalone_governance_consolidation",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate redundant standalone evidence, state and domain guidance under existing shared owners; retain specialized constraints and preserve local state.",
+      "to": "2026-12-11.75",
+      "tests": [
+        "test_compacted_domains_delegate_shared_governance_without_losing_local_constraints"
+      ]
     }
   ]
 }

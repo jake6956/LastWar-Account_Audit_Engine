@@ -1,3 +1,8 @@
+## 2026-12-11.75 — Omega standalone governance consolidation
+
+- Delegate repeated evidence admission, recommendation preflight, workspace privacy, transaction-step verification and empirical comparison rules to existing exact shared governance. Preserve field chronology, authority, account isolation and specialized gear, construction and boss constraints; do not add a runtime component or change any module body.
+- Reduce compiled fallback from 63,806 B to 62,086 B (1,720 B reclaimed, 3,450 B hard headroom); keep all budgets, API/schema, transport and account state unchanged. Focused regression checks owner uniqueness, handoffs and local constraints. Source parity is not independent host execution proof.
+
 ## 2026-12-11.74 — Omega recommendation identity and behavioral diagnostics
 
 - Add adaptive `LWAI: Omega — Recommendations` summaries with truthful source-version attribution under the existing guidance owner and exact standalone projection. Preserve material uncertainty and conditions; no extra lookup or installation claims.

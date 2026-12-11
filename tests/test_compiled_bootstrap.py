@@ -89,6 +89,35 @@ class CompiledBootstrapTests(unittest.TestCase):
         self.assertIn("New -> FIRST-RUN PERSISTENCE GATE then GUIDED NEW-USER FLOW", full)
         self.assertIn("context loss is never implicit done", full)
 
+    def test_compacted_domains_delegate_shared_governance_without_losing_local_constraints(self):
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
+        def block(start, end):
+            return full.split("\n" + start + "\n", 1)[1].split("\n" + end + "\n", 1)[0]
+        for owner in ("OBSERVATION ADMISSION", "CONSEQUENTIAL RECOMMENDATION PREFLIGHT",
+                      "IRREVERSIBLE TRANSACTION-EVIDENCE GATE", "PROACTIVE CERTAINTY",
+                      "NO FALSE WINNER", "SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL",
+                      "CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", "DISCOVERY / ADAPTIVE COMPARISON"):
+            self.assertEqual(full.splitlines().count(owner), 1, owner)
+        for start, end, clauses in (
+            ("CANONICAL READ PREFLIGHT / STALENESS BARRIER", "STATE FRESHNESS / MINIMUM-EVIDENCE REFRESH",
+             ("OBSERVATION ADMISSION", "CONSEQUENTIAL RECOMMENDATION PREFLIGHT", "observed_at, confidence and source",
+              "Authoritative domain owner records outrank", "Hot Cache/index behind canonical revision", "NOT VERIFIED",
+              "no irreversible spend directive without verified current transaction evidence")),
+            ("PUBLIC / PRIVATE DATA PLACEMENT", "ACCOUNT REGISTRY / ISOLATION",
+             ("CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", "never public GitHub, maintainer storage or another user’s workspace")),
+            ("EVIDENCE WRITE ACCEPTANCE / CONFLICT QUARANTINE", "SEASON INTELLIGENCE",
+             ("OBSERVATION ADMISSION", "SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL", "latest persisted observation",
+              "same-time contradictions", "conflicting batch duplicate keys", "newer volatile decreases")),
+            ("GEAR TRANSACTION-STEP EVIDENCE GATE", "GEAR SCREENSHOT RARITY",
+             ("IRREVERSIBLE TRANSACTION-EVIDENCE GATE", "current Promote/Upgrade screen", "current sub-stage/segment",
+              "exact Upgrade Ore cost", "regular/Mythic blueprint requirements", "current spendable balances")),
+            ("MINIMUM-EVIDENCE GATE", "BOSS OUTPUT CONTRACT",
+             ("PROACTIVE CERTAINTY", "NO FALSE WINNER", "Extra Bonus panel", "squad-slot tech", "decision-reversing evidence gaps")),
+        ):
+            body = block(start, end)
+            for clause in clauses:
+                self.assertIn(clause, body, (start, clause))
+
     def test_compacted_boot_status_cannot_bypass_proof_boundary(self):
         full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
         proof = full.split("\nHOST EXECUTION PROOF BOUNDARY\n", 1)[1].split("\n\nAUTOMATIC UPDATE CONTROLLER\n", 1)[0]
