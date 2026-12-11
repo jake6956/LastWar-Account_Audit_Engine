@@ -1,3 +1,9 @@
+## 2026-12-10.66 — Omega update identity resilience
+
+- Equal version/different SHA and same immutable SHA/different version both constitute a release identity conflict. Reject adoption without advancing last-known-good or successful-check metadata; preserve independently verified live availability.
+- Share exact SHA validation and identity conflict detection across deterministic status/update models; reject malformed SHA types and nonliteral verification flags without partial activation. Test repeated failures followed by valid adoption and no-op.
+- Preserve one-response installer transport, 360-minute freshness threshold, API 1.0, schema 2.3, module graph and local state. Independent host behavior remains unverified.
+
 ## 2026-12-10.65 — Omega global evidence ownership
 
 - Consolidate independently authored research, provenance and advisory-source firewall semantics in the existing global `core.operating` owner. Recommendation governance and flow continuity delegate research rules; preserve their decision and UX specialization. Exact bounded projection replaces the separate standalone copy.

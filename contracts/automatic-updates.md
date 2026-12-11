@@ -1,6 +1,6 @@
 # Automatic Consumer Engine Update Contract
 
-Version: 2026-12-09.58
+Version: 2026-12-10.66
 
 ## Objective
 Keep consumer LWAI deployments on the newest **verified** public GitHub Production engine without reinstallation, while preserving LOCAL STATE and the last-known-good runtime. This is interaction-triggered freshness, not background execution.
@@ -29,7 +29,7 @@ The consequential-work interval is declared once in `policies/parameters.json` (
 
 ## LATEST VERIFIED PRODUCTION VS INSTALLED RUNTIME
 `latest_verified_production_version` and `latest_verified_production_commit_sha` describe AVAILABLE GitHub Production only after live-ref resolution **followed by** exact-C LATEST/MANIFEST validation. `installed_engine_version` and `installed_production_commit_sha` describe a recorded installation, which may be historical; active runtime adoption remains UNVERIFIED unless confirmed by actual candidate activation and metadata readback in the relevant session/workspace. Do not infer that an available release is installed or that a release is absent from main when live verification is unavailable. Offline recovery is RECOVERY_SNAPSHOT, not current-version authority. No cached/indexed alias or historical private registry can supply fresh live proof.
-Equal-version no-ops are healthy **only after** Production channel, sanitization, account-state exclusion, API/workspace compatibility, valid migration and integrity/health checks. When exact SHAs are observed, equal version with different commit means CONFLICT, not “already current.” A status report must never say “current verified Production .X” and simultaneously “.X is not reflected in main.” Unknown or degraded evidence must remain explicitly UNKNOWN/DEGRADED rather than being presented as a failed or successful installation.
+Equal-version no-ops are healthy **only after** Production channel, sanitization, account-state exclusion, API/workspace compatibility, valid migration and integrity/health checks. When exact SHAs are observed, equal version with different commit or the same immutable SHA with different versions means CONFLICT, not “already current” or a valid update. Reject adoption, preserve last-known-good identity and successful-check timestamps, and distinguish verified live availability from conflicting installed metadata. A status report must never say “current verified Production .X” and simultaneously “.X is not reflected in main.” Unknown or degraded evidence must remain explicitly UNKNOWN/DEGRADED rather than being presented as a failed or successful installation.
 This status contract is evaluated in deterministic tests, but model tests are not evidence that a ChatGPT host invoked the resolver or adopted the candidate. Independent fresh-host validation is a separate evidence activity; release scope and regression handling follow `contracts/release.md`.
 
 ## Host execution observability contract
