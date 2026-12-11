@@ -1,3 +1,8 @@
+## 2026-12-11.74 — Omega recommendation identity and behavioral diagnostics
+
+- Add adaptive `LWAI: Omega — Recommendations` summaries with truthful source-version attribution under the existing guidance owner and exact standalone projection. Preserve material uncertainty and conditions; no extra lookup or installation claims.
+- Extend existing independent host diagnostic guidance with a paired synthetic decision challenge and unknown-identity checks. Branding alone is not attestation; no new critical case, module, telemetry, API/schema, transport, budget or release gate.
+
 ## 2026-12-11.73 — Omega combat and progression decision parity
 
 - Project the existing combat owner's counter/meta model, battlefield-versus-dueling distinction and empirical battle loop exactly; consolidate repeated boss-evidence ranking without removing boss-specific rules.

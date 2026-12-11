@@ -1030,6 +1030,21 @@
         "test_joint_research_and_profession_timing",
         "test_chip_choice_requires_resolved_feasibility"
       ]
+    },
+    {
+      "from": "2026-12-11.73",
+      "type": "engine_only_omega_recommendation_identity",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Adaptive branded Omega recommendation summary with evidence-bound source identity and scoped synthetic host diagnostics; preserve local state.",
+      "to": "2026-12-11.74",
+      "tests": [
+        "test_user_experience_contract",
+        "test_host_acceptance_gate"
+      ]
     }
   ]
 }
