@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-11.71",
+  "engine_version": "2026-12-11.72",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -23,16 +23,16 @@
   "mutable_source_urls_are_authority": false,
   "candidate_read_policy": "normal ChatGPT installation performs one user-supplied bare-origin fetch to LastWarAI.com; the Worker resolves one live main SHA server-side and returns exact-commit compiled BOOTSTRAP_FULL in one response; direct/recovery modular reads pin to one SHA and remain compatibility/recovery paths only; recovery packages are fixed offline snapshots; never mix candidate sources",
   "migration": {
-    "from": "2026-12-11.70",
-    "type": "engine_only_cross_domain_discovery_v1",
+    "from": "2026-12-11.71",
+    "type": "engine_only_domain_decision_parity_v1",
     "schema_from": "2.3",
     "schema_to": "2.3",
     "local_state_action": "preserve",
     "requires_user_reonboarding": false,
     "requires_account_rewrite": false,
-    "notes": "Strengthen evidence-driven cross-domain discovery, adaptive comparison and empirical learning in existing decision and dispatch owners; preserve local state."
+    "notes": "Restore domain decision parity for builder timing, jointly feasible store purchases and Bounty Hunter counter semantics; delegate shared evidence policy; preserve local state."
   },
-  "notes": "Strengthen evidence-driven cross-domain discovery, adaptive comparison and empirical learning in existing decision and dispatch owners; preserve local state.",
+  "notes": "Restore domain decision parity for builder timing, jointly feasible store purchases and Bounty Hunter counter semantics; delegate shared evidence policy; preserve local state.",
   "recovery_package": {
     "format_version": "1.0",
     "builder": "scripts/build_recovery_package.py",

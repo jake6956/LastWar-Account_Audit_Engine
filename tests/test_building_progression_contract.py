@@ -41,5 +41,27 @@ class BuildingProgressionContractTests(unittest.TestCase):
         self.assertIn("day 5", lower)
         self.assertIn("do not idle builders", lower)
 
+    def test_builder_hold_and_runway_are_explicit_in_both_paths(self):
+        module_section = self.buildings.split("\nPRIORITY ORDER\n", 1)[1].split("\nFUTURE-CHAIN PLANNING\n", 1)[0]
+        compiled_section = self.full.split("\nBUILDING PROGRESSION\n", 1)[1].split("\nDRONE / COMPONENTS / CHIPS\n", 1)[0]
+        for body in (module_section, compiled_section):
+            for token in ("not a fixed ranking", "governing objective", "reserv", "near-term hq gate"):
+                self.assertIn(token, body.lower())
+        self.assertIn("does not delay the current hq unlock", module_section.lower())
+        self.assertIn("without delaying current hq", compiled_section.lower())
+
+    def test_builder_timing_can_change_comparison(self):
+        from test_decision_comparison import compare
+        candidates = ("build_now", "reserve")
+        # One free builder; no speedups; earliest current HQ start is the objective.
+        def ranks(gate_hours, optional_hours):
+            return {"build_now": -max(gate_hours, optional_hours), "reserve": -gate_hours}
+        flags = dict(coverage_verified=True, objective_resolved=True)
+        self.assertEqual(compare(candidates, [ranks(1, 48)], **flags), ("WINNER", ("reserve",), False))
+        self.assertEqual(compare(candidates, [ranks(60, 48)], **flags), ("ALTERNATIVES", candidates, False))
+        self.assertEqual(compare(candidates, [ranks(1, 48), ranks(60, 48)], **flags), ("ALTERNATIVES", candidates, False))
+        self.assertEqual(compare(candidates, [ranks(1, 48)], coverage_verified=False,
+                                 objective_resolved=True), ("EVIDENCE_REQUIRED", (), False))
+
 if __name__ == "__main__":
     unittest.main()

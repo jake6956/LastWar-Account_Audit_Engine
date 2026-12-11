@@ -1,6 +1,6 @@
 LWAI MODULE — BUILDING PROGRESSION
 module_id: domain.building-progression
-module_version: 2026-12-10.62.1
+module_version: 2026-12-11.72.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
@@ -17,16 +17,16 @@ Track durable building level separately from volatile construction state. Useful
 Building levels are MONOTONIC minimum-known state unless a reset mechanic is known. Active construction timers are VOLATILE and use core.state-freshness rules.
 
 PRIORITY ORDER
-Rank candidate construction approximately as:
+Use this approximate candidate-discovery order, not a fixed ranking; compare against the governing objective under core.recommendation-governance:
 1. immediate HQ / troop-tier / Tech Center / season-system prerequisites and research-unlock blockers;
-2. next-HQ prerequisite runway that can be prepared without delaying the current HQ unlock;
-3. account-wide or major combat value, including troop-type centers relevant to the player's real squads, meaningful research capacity/speed, march/troop capacity, or another demonstrated bottleneck;
-4. event-timed useful upgrades that the account should make anyway;
+2. next-HQ prerequisite runway that does not delay the current HQ unlock;
+3. account-wide or major combat value, including relevant troop centers, research capacity/speed, march/troop capacity and demonstrated bottlenecks;
+4. useful event-timed upgrades;
 5. secondary capacity/economy/filler and prerequisite cleanup.
-Do not recommend equalizing buildings for aesthetics. Do not consume weeks of builder time on a low-impact structure while a material HQ/unlock path is open.
+Do not recommend equalizing buildings for aesthetics. Do not consume weeks of builder time on low-impact cleanup while a material HQ/unlock path is open.
 
 HQ GATE CHECK
-Before recommending a long discretionary build, determine whether the next HQ is blocked by buildings, research, season resource, another unlock, or only time/resources. If building prerequisites are already satisfied, say so and do not invent additional cleanup requirements. Preserve a builder slot or avoid a conflicting long build when the expected next-HQ unlock is near enough that doing so materially improves progression.
+Before recommending a long discretionary build, determine whether the next HQ is blocked by buildings, research, season resource, another unlock, or only time/resources. If building prerequisites are already satisfied, say so and do not invent additional cleanup requirements. Compare starting work now against reserving a builder slot; preserve the slot when a near-term HQ gate makes waiting materially better for the governing objective.
 
 FUTURE-CHAIN PLANNING
 When current-HQ building gates are satisfied but a research/season gate remains, use spare builder time to prepare verified prerequisites for the next one or two HQ levels when that work has clear future value. Reverify the live prerequisite graph before an irreversible/high-cost commitment.

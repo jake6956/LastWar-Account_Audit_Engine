@@ -998,6 +998,21 @@
       "tests": [
         "test_cross_domain_discovery"
       ]
+    },
+    {
+      "from": "2026-12-11.71",
+      "type": "engine_only_domain_decision_parity_v1",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Restore domain decision parity for builder timing, jointly feasible store purchases and Bounty Hunter counter semantics; delegate shared evidence policy; preserve local state.",
+      "to": "2026-12-11.72",
+      "tests": [
+        "test_building_progression_contract",
+        "test_event_store_value_contract"
+      ]
     }
   ]
 }

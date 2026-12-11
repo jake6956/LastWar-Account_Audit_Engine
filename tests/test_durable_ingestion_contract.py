@@ -140,8 +140,10 @@ class DurableEvidenceIngestionTests(unittest.TestCase):
             "shared GitHub Production",
         ):
             self.assertIn(token, body)
-        self.assertNotIn("Jake", body)
-        self.assertNotIn("Server 1901", body)
+        # Actual private identity denylist values belong to private release validation.
+        self.assertIn("No account values, screenshot content, account identifiers, provider-local references", body)
+        self.assertNotRegex(body, r"(?i)\bserver\s*[:#]?\s*\d{3,}\b")
+        self.assertNotRegex(body, r"(?i)\b(?:game_uid|uid)\s*[:=]\s*\d{6,}\b")
 
 
 if __name__ == "__main__":

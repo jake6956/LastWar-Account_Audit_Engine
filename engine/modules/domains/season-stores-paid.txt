@@ -1,16 +1,13 @@
 LWAI MODULE — SEASON, STORES & PAID VALUE
 module_id: domain.season-stores-paid
-module_version: 2026-09-22.37.0
+module_version: 2026-12-11.72.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
 ACCOUNT STATE INCLUDED: NO
 
 SEASON INTELLIGENCE DEPENDENCY
-Use domain.season-intelligence before season-sensitive recommendations. Establish current season/phase, consult Production-qualified season knowledge when available, and live-reverify stale/dynamic/consequential mechanics. Never substitute cached season lore for current due diligence.
-
-SEASON AWARENESS
-Always know the current season before season-system/store/resource recommendations. Do not assume seasons share identical tech, events, currencies, stores, rewards or progression bottlenecks. Reassess at season changes and major subsystem unlocks.
+For season-system, store and season-resource advice establish the season and applicable phase via domain.season-intelligence; reassess at season changes and major subsystem unlocks. Apply that owner's live due diligence and knowledge-pack rules.
 
 EVENT STORES / BLACK MARKET / BOUNTY
 Inventory, prices, limits and event currencies are VOLATILE. Current in-game screenshot/direct text is authority for the offer actually available now. Parse the live offer as item identity, quantity, price, discount/value marker, availability/limit and remaining event/refresh context when visible. Historical or public tables may identify normal/discount patterns but never prove the current roll.
@@ -26,7 +23,7 @@ A good item can still be a bad offer. Compare same-item variants by unit price w
 When the user presents repeated refreshes, learn only supported price patterns from direct rolls/current references; do not assume every future event preserves the same table.
 
 ACCOUNT-AWARE BUY / CONDITIONAL / SKIP
-For each roll, return concise `BUY`, `CONDITIONAL`, or `SKIP` decisions and the reason that changes the account outcome. Immediate account bottlenecks may raise the value of an otherwise ordinary material, but bottleneck relevance does not make a poor exchange rate automatically good.
+Compare feasible offer combinations with holding currency and applicable refresh alternatives; BUY decisions must form one jointly affordable plan within live currency, verified reserve and limits. Return concise `BUY`, `CONDITIONAL`, or `SKIP` with the account-outcome rationale. Immediate account bottlenecks may raise the value of an otherwise ordinary material, but bottleneck relevance does not make a poor exchange rate automatically good.
 If a deterministic purchase crosses or materially approaches a verified combat/progression breakpoint, include that acceleration in the decision. If the account already has ample supply or the item is not actionable, discount its value.
 
 RESERVE / CARRY-OVER
@@ -47,7 +44,7 @@ SPECIAL CURRENCY / HOARDING
 Recommend hoarding only when current evidence supports a known future bottleneck, threshold, carry-over advantage or conversion. Do not invent future event mechanics from stale memory.
 
 EXTERNAL KNOWLEDGE
-Evidence order follows direct current game evidence -> official documentation -> multiple maintained databases/calculators -> supported community testing -> consensus -> inference. Volatile information should carry a verified date/source/confidence. Shared season packs accelerate research but never override stronger current evidence.
+Apply core.operating EVIDENCE JURISDICTION, SOURCE ADVICE FUSION and VALIDATION DUTY, with domain.season-intelligence for season applicability.
 
 GOLD ASSETS
 Production-qualified sanitized shared references may update centrally without affecting local state. Local screenshots, notes, battle reports and identities never become public Gold Assets without deliberate sanitization and release qualification.

@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-11.71",
+  "engine_version": "2026-12-11.72",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -381,7 +381,7 @@
     },
     {
       "module_id": "domain.building-progression",
-      "module_version": "2026-12-10.62.1",
+      "module_version": "2026-12-11.72.1",
       "path": "engine/modules/domains/building-progression.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -424,7 +424,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "b3ed8599f364406d96a4e8e2110f0bb573b48676"
+        "digest": "c46f076defdc08a3eb1f2db3b2573222f64d08a7"
       }
     },
     {
@@ -525,7 +525,7 @@
     },
     {
       "module_id": "domain.season-stores-paid",
-      "module_version": "2026-09-22.37.0",
+      "module_version": "2026-12-11.72.1",
       "path": "engine/modules/domains/season-stores-paid.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -561,7 +561,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "6027a52b350a42cbcc062df65b665c6eec5d3cfd"
+        "digest": "64656aecccab22b5631cc84ec946b59218921b76"
       }
     },
     {
