@@ -100,9 +100,9 @@ def assess_host_acceptance(packet: HostAcceptancePacket) -> AcceptanceDecision:
         installed = "VERIFIED_LOCAL" if activation == "VERIFIED" and packet.installed_commit_readback == packet.expected_commit_sha else "UNVERIFIED"
 
     # Explicitly selected diagnostic cases must not be silently certified.
-    optional_case = "recommendation_identity_and_decision"
-    if optional_case in cases and cases[optional_case] != PASS:
-        reasons.append(f"scoped host case {optional_case}: {cases[optional_case]}")
+    for case in sorted(cases.keys() - required):
+        if cases[case] != PASS:
+            reasons.append(f"scoped host case {case}: {cases[case]}")
 
     # Failure evidence is not just an absent observation.
     failed_case = any(v == FAIL for v in cases.values())

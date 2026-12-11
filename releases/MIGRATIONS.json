@@ -1059,6 +1059,22 @@
       "tests": [
         "test_compacted_domains_delegate_shared_governance_without_losing_local_constraints"
       ]
+    },
+    {
+      "from": "2026-12-11.75",
+      "type": "engine_only_evidence_completion",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Make durability-first completion and compact verified storage outcomes explicit before final advice; explain necessary freshness requests; preserve local state and evidence gates.",
+      "to": "2026-12-11.76",
+      "tests": [
+        "test_durable_ingestion_contract",
+        "test_state_freshness_contract",
+        "test_host_acceptance_gate"
+      ]
     }
   ]
 }

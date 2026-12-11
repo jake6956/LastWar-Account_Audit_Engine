@@ -32,6 +32,12 @@ class StateFreshnessContractTests(unittest.TestCase):
         self.assertIn("timer_freshness", combined)
         self.assertIn("separate", combined.lower())
 
+    def test_request_transparency_is_exact_owner_projection(self):
+        section = "NO-REDUNDANT-CAPTURE UX\n" + self.fresh.split("\nNO-REDUNDANT-CAPTURE UX\n", 1)[1].split("\nPRIVACY / ACCOUNT ISOLATION\n", 1)[0].strip()
+        self.assertEqual(self.full.count(section), 1)
+        for text in ("Attempt the scoped canonical read", "reuse sufficient verified facts", "missing, stale, contradictory or transaction-level unverified", "last observed date if known", "why it can change this decision", "smallest resolving evidence", "actual access limitation", "DURABILITY-FIRST DIRECT EVIDENCE"):
+            self.assertIn(text, section)
+
     def test_no_redundant_refresh_and_no_fake_eta(self):
         lower = (self.fresh + "\n" + self.research + "\n" + self.full).lower()
         self.assertIn("do not ask for a new screenshot merely because time passed", lower)

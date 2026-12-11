@@ -1,3 +1,8 @@
+## 2026-12-11.76 — Evidence completion and freshness-request transparency
+
+- Clarify same-turn durable evidence completion, compact truthful storage outcomes and recovery reporting, with exact owner projection. Read scoped canonical evidence before asking for a minimal refresh and state the actual material gap. The reference model never labels session-only ingestion a durable commit.
+- Extend existing scoped host diagnostics for evidence completion and request transparency. No new runtime module, schema/API, budget or universal release gate.
+
 ## 2026-12-11.75 — Omega standalone governance consolidation
 
 - Delegate repeated evidence admission, recommendation preflight, workspace privacy, transaction-step verification and empirical comparison rules to existing exact shared governance. Preserve field chronology, authority, account isolation and specialized gear, construction and boss constraints; do not add a runtime component or change any module body.

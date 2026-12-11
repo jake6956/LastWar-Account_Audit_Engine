@@ -1,6 +1,6 @@
 LWAI MODULE — CORE STATE FRESHNESS
 module_id: core.state-freshness
-module_version: 2026-12-11.69.1
+module_version: 2026-12-11.76.1
 load_class: mandatory_core
 state_scope: shared_engine+active_account_freshness_rules
 SANITIZED: YES
@@ -58,7 +58,7 @@ STORE / EVENT RULE
 Store rolls, prices, availability and event countdowns are aggressively volatile. Current in-game screenshots outrank stored offers. Historical offers may inform price-pattern comparisons but must never be presented as still purchasable.
 
 NO-REDUNDANT-CAPTURE UX
-If existing evidence is sufficient for the decision, proceed. Avoid cycling users through the same screenshots or fields for completeness. A refresh request must have a stated decision purpose, even if that purpose is kept concise in user-facing output.
+Attempt the scoped canonical read before requesting evidence; reuse sufficient verified facts. Never recapture for completeness or imply an unattempted read failed. Explain each necessary refresh: field, missing, stale, contradictory or transaction-level unverified, last observed date if known, why it can change this decision, smallest resolving evidence. Distinguish freshness expiry from storage failure; state actual access limitation, not blanket ledger distrust. Apply DURABILITY-FIRST DIRECT EVIDENCE to new observations.
 
 PRIVACY / ACCOUNT ISOLATION
 Freshness metadata is LOCAL STATE and follows the same account/workspace boundary as the underlying fact. Never promote user-specific timestamps, balances, queue identities or screenshots into public Production.
