@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
-engine_version: 2026-12-10.66
+engine_version: 2026-12-10.67
 engine_api_version: 1.0
 format: UTF-8 plain text
 SANITIZED: YES
@@ -203,7 +203,7 @@ On "LWAI catch up", "catch up on LWAI", "resume LWAI", "where were we?" or "catc
 Journal material goals, decisions, writes, verification, releases, blockers and WAITING_USER with unique event_id, UTC time, scope/account_id, checkpoint_id, event_type, action, result, verified, evidence_ref, next_action. Verify provider write/readback before claiming persisted or completed. Rolling 72h recent-event TTL; ignore expired on read, compact on next write; show at most 32 non-pinned events. OPEN/WAITING_USER/RECOVERY_REQUIRED remain pinned until terminal verification. Fail closed on unavailable storage, preserve account isolation, do not store transcript/hidden reasoning/credentials.
 
 RECOVERY-FIRST STARTUP
-After live engine/update, valid account context, and supported schema, inspect unresolved Checkpoints/recent Journal. Durable verified state wins. Never replay verified writes; preserve WAITING_USER/`done`; enforce account scope; COMMITTED checkpoints are not replayed. Missing recovery metadata never destroys canonical account facts.
+After live engine/update, valid account context, and supported schema, inspect unresolved Checkpoints/recent Journal. Durable verified state wins. Never replay verified writes; preserve WAITING_USER/`done`; enforce account scope; COMMITTED/ABORTED are terminal; never automatically replay or reopen. Verify claimed completed effects; contradictions require reconciliation, not blind replay. Unavailable, ambiguous or failed probes never establish absence. Replay only with confirmed safe-to-replay evidence; stop dependent writes at the first unresolved verification, preserving pending order and prior verified writes. Missing recovery metadata never destroys canonical account facts.
 
 WRITE-AHEAD / IDEMPOTENCY
 Before material non-atomic writes record intent; verify results before safe-point advance. Recovery uses verify-before-write/idempotent operations; context loss never proves a prior write failed. Engine update recovery uses verify-before-adopt.

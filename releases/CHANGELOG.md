@@ -1,3 +1,8 @@
+## 2026-12-10.67 — Omega ordered checkpoint recovery
+
+- Preserve terminal COMMITTED/ABORTED checkpoints, account scope and WAITING_USER boundaries. Distinguish confirmed safe replay from unresolved durable verification; stop dependent writes at the first unresolved action.
+- Revalidate completed-effect claims and test interrupted writes, unavailable readback, stale claims and ordered retry without duplicate effects. Strengthen existing persistence owner and compiled fallback; no new runtime mechanism, provider interface, API/schema, TTL, transport or local-state migration. Independent host execution remains unverified.
+
 ## 2026-12-10.66 — Omega update identity resilience
 
 - Equal version/different SHA and same immutable SHA/different version both constitute a release identity conflict. Reject adoption without advancing last-known-good or successful-check metadata; preserve independently verified live availability.

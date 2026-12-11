@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-10.66",
+  "engine_version": "2026-12-10.67",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -59,7 +59,7 @@
     },
     {
       "module_id": "core.persistence",
-      "module_version": "2026-12-09.57.1",
+      "module_version": "2026-12-10.67.1",
       "path": "engine/modules/core/persistence.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -78,7 +78,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "8056958527b93e101ce5b8068054a3752caddd22"
+        "digest": "b1ec52cba73f386d3fb83ef8b9076fb5672bf570"
       }
     },
     {
