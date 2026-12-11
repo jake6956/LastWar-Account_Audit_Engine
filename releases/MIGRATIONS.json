@@ -1013,6 +1013,23 @@
         "test_building_progression_contract",
         "test_event_store_value_contract"
       ]
+    },
+    {
+      "from": "2026-12-11.72",
+      "type": "engine_only_combat_progression_parity_v1",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Restore combat and progression decision parity in standalone, reuse exact combat owner sections and consolidate repeated boss evidence; preserve local state.",
+      "to": "2026-12-11.73",
+      "tests": [
+        "test_domain_specialization_survives_compilation",
+        "test_battlefield_goal_and_counter_investment_can_change_winner",
+        "test_joint_research_and_profession_timing",
+        "test_chip_choice_requires_resolved_feasibility"
+      ]
     }
   ]
 }

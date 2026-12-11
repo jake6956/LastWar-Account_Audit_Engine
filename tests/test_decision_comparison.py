@@ -116,6 +116,51 @@ class DecisionComparisonTests(unittest.TestCase):
             for order in permutations(c):
                 self.assertEqual(self.compare(order, [y, x]), result)
 
+    def test_domain_specialization_survives_compilation(self):
+        combat = (ROOT / "engine/modules/domains/combat-meta-battlefield.txt").read_text().lower()
+        research = (ROOT / "engine/modules/domains/research-drone-progression.txt").read_text().lower()
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text().lower()
+        for token in ("garrison survival", "mobility", "repeated engagements", "healing economy",
+                      "building control", "attacker/defender", "predicted effect", "observed result"):
+            for body in (combat, full):
+                self.assertIn(token, body)
+        for token in ("deterministic selection resources", "respec"):
+            for body in (research, full):
+                self.assertIn(token, body)
+        for token in ("schedule queues jointly", "nominal counter class", "imminent profession unlock"):
+            self.assertIn(token, full)
+        self.assertNotIn("controlled damage-boss optimization above is the account-specific exception", full)
+        for start, end in (("counter / meta model", "pve damage-boss optimizer"),
+                           ("empirical battle loop", "battlefield vs dueling"),
+                           ("battlefield vs dueling", "power / confidence")):
+            section = combat.split("\n" + start + "\n", 1)[1].split("\n" + end + "\n", 1)[0].rstrip()
+            self.assertEqual(full.count(start + "\n" + section), 1)
+
+    def test_battlefield_goal_and_counter_investment_can_change_winner(self):
+        # Synthetic ordinal ranks, not inferred combat coefficients or actual game outcomes.
+        squads = ("duel_specialist", "garrison_specialist")
+        self.assertEqual(self.compare(squads, [{"duel_specialist": 2, "garrison_specialist": 1}])[1], ("duel_specialist",))
+        self.assertEqual(self.compare(squads, [{"duel_specialist": 1, "garrison_specialist": 2}])[1], ("garrison_specialist",))
+        investments = ("retain_mature", "rebuild_counter")
+        self.assertEqual(self.compare(investments, [{"retain_mature": 2, "rebuild_counter": 1}])[1], ("retain_mature",))
+        self.assertEqual(self.compare(investments, [{"retain_mature": 2, "rebuild_counter": 1},
+                                                   {"retain_mature": 1, "rebuild_counter": 2}])[0], "ALTERNATIVES")
+
+    def test_joint_research_and_profession_timing(self):
+        # Two independently legal research targets may exceed their shared budget.
+        plans = {"one_queue": (6, 2), "both_queues": (12, 3), "hold": (0, 1)}
+        ranks = {name: rank if cost <= 10 else None for name, (cost, rank) in plans.items()}
+        self.assertEqual(self.compare(tuple(plans), [ranks])[1], ("one_queue",))
+        plans = ("respec_now", "wait_for_unlock")
+        self.assertEqual(self.compare(plans, [{"respec_now": 1, "wait_for_unlock": 2}])[1], ("wait_for_unlock",))
+
+    def test_chip_choice_requires_resolved_feasibility(self):
+        # A random acquisition is not a verified deterministic choice.
+        plans = ("select_chip", "hold")
+        self.assertEqual(self.compare(plans, [{"select_chip": None, "hold": 1}])[1], ("hold",))
+        self.assertEqual(self.compare(plans, [{"select_chip": 2, "hold": 1},
+                                             {"select_chip": None, "hold": 1}])[0], "ALTERNATIVES")
+
     def test_authoritative_candidate_and_comparison_contract(self):
         owner = (ROOT / "engine/modules/core/recommendation-governance.txt").read_text()
         full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text()
