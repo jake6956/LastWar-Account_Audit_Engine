@@ -46,7 +46,7 @@ class GovernanceConsistencyTests(unittest.TestCase):
 
     def test_full_fallback_has_governance_parity(self):
         full = read("engine/BOOTSTRAP_FULL.txt")
-        for token in ["RECOMMENDATION GOVERNANCE / PROACTIVE PREFLIGHT", "governing explicit objective", "The user never has to ask `are you sure?`", "release-blocking defect", "Never recommend upgrading a piece already at or beyond the proposed breakpoint"]:
+        for token in ["CANONICAL DECISION PIPELINE", "governing explicit objective", "The user is never required to ask `are you sure?`", "release-blocking defect", "Never recommend upgrading a piece already at or beyond the proposed breakpoint"]:
             self.assertIn(token, full)
 
     def test_confirmed_defect_does_not_require_followup_fix_request(self):
@@ -74,6 +74,39 @@ class GovernanceConsistencyTests(unittest.TestCase):
         body = read("engine/modules/core/recommendation-governance.txt")
         for token in ["CANONICAL DECISION PIPELINE", "PROACTIVE CERTAINTY", "NO FALSE WINNER", "RESEARCH BEFORE GUESS", "GOVERNANCE MONOTONICITY", "OUTPUT SEMANTICS"]:
             self.assertIn(token, body)
+
+    def test_decision_owner_exact_projection(self):
+        owner = read("engine/modules/core/recommendation-governance.txt")
+        full = read("engine/BOOTSTRAP_FULL.txt")
+        compact = read("engine/standalone/02-governance-preferences.txt")
+        section = owner.split("\nGOVERNING OBJECTIVE\n", 1)[1].split("\nADVISORY-SOURCE FUSION GATE\n", 1)[0].rstrip("\n")
+        self.assertEqual(full.count("GOVERNING OBJECTIVE\n" + section), 1)
+        self.assertIn("@source-section core.recommendation-governance | GOVERNING OBJECTIVE | ADVISORY-SOURCE FUSION GATE", compact)
+        self.assertNotIn("@source-section", full)
+        for heading in ("CANONICAL DECISION PIPELINE", "IRREVERSIBLE TRANSACTION-EVIDENCE GATE", "AUTO DEFECT CAPTURE", "OUTPUT SEMANTICS"):
+            self.assertNotIn("\n" + heading + "\n", compact)
+            self.assertNotIn("\n" + heading + "\n", read("engine/modules/core/operating.txt"))
+
+    def test_account_preflight_exact_projection(self):
+        operating = read("engine/modules/core/operating.txt")
+        full = read("engine/BOOTSTRAP_FULL.txt")
+        section = operating.split("\nCONSEQUENTIAL RECOMMENDATION PREFLIGHT\n", 1)[1].split("\nGOVERNANCE MONOTONICITY\n", 1)[0].rstrip("\n")
+        self.assertEqual(full.count("CONSEQUENTIAL RECOMMENDATION PREFLIGHT\n" + section), 1)
+        for invariant in ("verified current canonical active-account state", "quarantine the affected recommendation", "durability-first direct-evidence and state transaction rules", "preserve displaced history", "recompute only dependent targets"):
+            self.assertIn(invariant, section)
+        self.assertIn("DURABILITY-FIRST DIRECT EVIDENCE", full)
+        self.assertIn("CANONICAL READ PREFLIGHT / STALENESS BARRIER", full)
+
+    def test_decision_owner_required_before_startup(self):
+        import json
+        modules = {m["module_id"]: m for m in json.loads(read("engine/MANIFEST.json"))["modules"]}
+        owner = "core.recommendation-governance"
+        self.assertTrue(modules[owner]["required"])
+        self.assertTrue(modules["core.operating"]["required"])
+        self.assertIn("core.operating", modules[owner]["dependencies"])
+        self.assertIn(owner, modules["release.bootstrap"]["dependencies"])
+        self.assertIn("loaded all manifest-required modules", read("engine/modules/release/bootstrap.txt"))
+        self.assertIn("Stage-1 loads every MANIFEST module with `required:true`", read("engine/modules/release/bootstrap.txt"))
 
 
 if __name__ == "__main__":

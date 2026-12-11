@@ -16,13 +16,12 @@ class RecommendationPreflightContractTests(unittest.TestCase):
             "AUTO DEFECT CAPTURE",
             "without waiting for another instruction",
             "Account-specific corrections belong in LOCAL account state/Corrections",
-            "Reusable/generalizable failures belong in the public engine",
+            "reusable/generalizable failures belong in the public engine",
         ]:
             self.assertIn(token, governance)
         for token in [
-            "A confirmed LWAI miss automatically enters defect-capture handling",
-            "Do not wait for the user to separately request documentation or a code fix",
-            "If the defect is reusable across users",
+            "Apply core.recommendation-governance AUTO DEFECT CAPTURE for confirmed correctness failures.",
+            "add recurring regression traps to Corrections",
         ]:
             self.assertIn(token, operating)
 
@@ -52,20 +51,21 @@ class RecommendationPreflightContractTests(unittest.TestCase):
         core = read("engine/modules/core/operating.txt")
         for token in [
             "CONSEQUENTIAL RECOMMENDATION PREFLIGHT",
-            "Preflight is proactive",
-            "The user must never be required to challenge the expert to trigger validation",
+            "Apply core.recommendation-governance CANONICAL DECISION PIPELINE, PROACTIVE CERTAINTY, NO FALSE WINNER and CHALLENGE SEMANTICS",
             "current direct user/in-game evidence -> verified current canonical active-account state",
             "quarantine the affected recommendation",
             "invalidate recommendations derived from the superseded value",
-            "The prior answer is never evidence for itself",
         ]:
             self.assertIn(token, core)
+        owner = read("engine/modules/core/recommendation-governance.txt")
+        for token in ("Preflight is proactive", "The user is never required to ask `are you sure?`", "The prior answer is never evidence for itself", "active-account identity", "costs/resources"):
+            self.assertIn(token, owner)
 
     def test_goal_first_contract_controls_every_recommendation(self):
-        core = read("engine/modules/core/operating.txt")
+        core = read("engine/modules/core/recommendation-governance.txt")
         for token in [
-            "GOAL-FIRST OPTIMIZATION CONTRACT",
-            "Every recommendation MUST be ranked against the user's stated goal(s)",
+            "GOVERNING OBJECTIVE",
+            "Every recommendation MUST be ranked against the user's governing explicit objective",
             "Never silently replace the user's objective",
             "ask the smallest goal/priority question required before ranking",
             "present that bounded selection",
@@ -74,10 +74,10 @@ class RecommendationPreflightContractTests(unittest.TestCase):
             self.assertIn(token, core)
 
     def test_material_unknown_blocks_false_single_winner(self):
-        core = read("engine/modules/core/operating.txt")
-        self.assertIn("If yes, ask for the smallest current user evidence capable of resolving it before naming a definitive winner", core)
+        core = read("engine/modules/core/recommendation-governance.txt")
+        self.assertIn("requesting only the smallest current fact or screen capable of resolving it", core)
         self.assertIn("Never use a low-confidence single recommendation where a material unknown could reasonably reverse it", core)
-        self.assertIn("The user must never be required to challenge the expert to trigger validation", core)
+        self.assertIn("The user is never required to ask `are you sure?`", core)
 
     def test_state_freshness_is_proactive_and_goal_relative(self):
         state = read("engine/modules/core/state-freshness.txt")

@@ -1,12 +1,12 @@
 # LWAI Recommendation Governance Contract
 
-Version: 2026-09-25.42
-Status: Release-candidate invariant contract
+Version: 2026-12-10.64
+Status: Production invariant contract
 
-This contract is cross-cutting and fail-closed. Domain modules may specialize it but may not weaken it.
+This contract describes the cross-cutting, fail-closed decision invariants. The mandatory runtime owner is `core.recommendation-governance`; the standalone compiler projects the bounded governing objective through output semantics directly from that owner. `core.operating` retains global epistemic integrity, account-state evidence precedence and reconciliation, and delegates shared decision policy. Domain modules may specialize it but may not weaken it.
 
 ## G-001 Goal-first
-Every recommendation is ranked against the user’s governing explicit objective. Current explicit instruction wins; otherwise the latest active explicit account objective applies. Generic growth, displayed power, VS score, PvP, PvE, tier lists, maintainer preferences and defaults are not substitute objectives.
+Every recommendation is ranked against the user’s governing explicit objective. Current explicit instruction wins; otherwise the latest active explicit account objective applies, then an applicable explicit workspace objective only if no account objective overrides it. Generic growth, displayed power, VS score, PvP, PvE, tier lists, maintainer preferences and defaults are not substitute objectives.
 
 ## G-002 Proactive validation
 Recommendation validation occurs before the first answer. User challenge is never required to activate evidence checking.
