@@ -1,3 +1,8 @@
+## 2026-12-11.69 — Omega shared observation admission
+
+- Align canonical read and evidence write admission for scope, direct provenance, supported observations, chronology, state class and confirmed monotonic resets. Reject invalid/future freshness claims and preserve unaffected verified fields and legitimate volatile decreases.
+- Share existing reference-model predicates and project the bounded owner section exactly into standalone. Engine-only, no new module, graph, API/schema, provider format, freshness interval or transport change. Reference-model behavior is not independently observed host compliance.
+
 ## 2026-12-11.68 — Omega standalone installer redundancy revision
 
 - Consolidate repeated handoff, state/freshness, gear/preset and boss-candidate instructions across the seven existing standalone capsules; make boot UX explicitly defer to verified host/storage evidence. Preserve exact canonical projections, protected critical policy blocks and the one-response delivery path.

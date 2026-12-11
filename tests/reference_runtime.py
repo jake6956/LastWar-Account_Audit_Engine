@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import dataclass, field
+from datetime import datetime
+from math import isfinite
 from typing import Any, Callable
 from scripts.release_identity import version_key as _engine_version_key
 
@@ -17,6 +19,42 @@ SUPPORTED_SCHEMA_EDGES = {
 }
 ENGINE_FRESHNESS_TTL_HOURS = 6
 PERSISTENCE_REMINDER_COOLDOWN_DAYS = 7
+
+
+# The reference read and write paths share observation admission; neither is a
+# provider authentication mechanism. Callers supply genuinely scoped evidence.
+DIRECT_EVIDENCE_SOURCES = frozenset({"direct", "screenshot", "user_correction", "in_game",
+                                     "battle_report", "video", "recording", "document_evidence"})
+STATE_CLASSES = ("INVARIANT", "CORRECTION", "INVARIANT / CORRECTION", "MONOTONIC", "VOLATILE")
+
+
+def direct_source(source: Any) -> bool:
+    return isinstance(source, str) and source in DIRECT_EVIDENCE_SOURCES
+
+
+def observation_time(value: Any) -> datetime | None:
+    """Only a parseable offset-aware timestamp can establish observation order."""
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value)
+        return parsed if parsed.utcoffset() is not None else None
+    except (ValueError, OverflowError):
+        return None
+
+
+def clear_account_observation(raw: dict[str, Any], account_id: str) -> bool:
+    return (isinstance(raw, dict) and isinstance(raw.get("key"), str) and bool(raw["key"]) and "value" in raw
+            and raw.get("account_id", account_id) == account_id
+            and raw.get("supported", True) is True
+            and not raw.get("ambiguous", False) and not raw.get("decorative", False))
+
+
+def unconfirmed_monotonic_decrease(state_class: str, prior: Any, value: Any,
+                                   reset_confirmed: Any) -> bool:
+    return (state_class == "MONOTONIC" and isinstance(prior, (int, float))
+            and not isinstance(prior, bool) and isinstance(value, (int, float))
+            and not isinstance(value, bool) and value < prior and reset_confirmed is not True)
 
 
 
@@ -389,6 +427,7 @@ class RuntimeModel:
         source: str = "direct",
         task_keys: set[str] | None = None,
         fail_after: str | None = None,
+        now: str | None = None,
     ) -> dict[str, Any]:
         """Harvest every clear supported fact; task relevance never filters persistence."""
         if self.active_account_id is None:
@@ -399,38 +438,49 @@ class RuntimeModel:
         quarantined: list[str] = []
         # This executable model explicitly rejects external advice as observed account evidence.
         # Real provider adapters must implement the same guard before canonical mutations.
-        allowed_sources = {"direct", "screenshot", "user_correction", "in_game", "battle_report", "video", "recording", "document_evidence"}
-        if source not in allowed_sources:
+        if not direct_source(source):
             raise ValueError("external/advisory source cannot mutate canonical account facts")
-        from datetime import datetime
-        incoming_at = datetime.fromisoformat(observed_at)
+        incoming_at = observation_time(observed_at)
+        decision_time = observation_time(now)
+        if incoming_at is None or (now is not None and decision_time is None):
+            raise ValueError("observation and supplied decision times must be offset-aware and parseable")
+        if decision_time is not None and incoming_at > decision_time:
+            raise ValueError("future observation time cannot establish current state")
         seen_in_batch = {}
         for raw in observations:
-            key = raw.get("key")
-            if not raw.get("supported", True) or raw.get("ambiguous", False) or raw.get("decorative", False) or not key:
-                skipped.append(key or "<ambiguous>")
+            if (not clear_account_observation(raw, account.account_id)
+                    or raw.get("source", source) != source):
+                key = raw.get("key") if isinstance(raw, dict) else None
+                skipped.append(key if isinstance(key, str) and key else "<ambiguous>")
                 continue
-            value = raw.get("value")
-            if key in seen_in_batch and seen_in_batch[key] != value:
-                quarantined.append(key)
-                continue
-            seen_in_batch[key] = value
+            key = raw["key"]
+            value = raw["value"]
             prior_meta = account.fact_metadata.get(key, {})
+            prior_class = prior_meta.get("state_class")
+            state_class = raw.get("state_class", prior_class or "MONOTONIC")
+            if key in seen_in_batch:
+                if seen_in_batch[key] != (value, state_class):
+                    quarantined.append(key)
+                else:
+                    skipped.append(key)
+                continue
+            seen_in_batch[key] = (value, state_class)
             existing_at = prior_meta.get("observed_at")
-            if existing_at:
-                delta = (incoming_at - datetime.fromisoformat(existing_at)).total_seconds()
+            if existing_at is not None:
+                prior_at = observation_time(existing_at)
+                if prior_at is None or (decision_time is not None and prior_at > decision_time):
+                    quarantined.append(key)
+                    continue
+                delta = (incoming_at - prior_at).total_seconds()
                 if delta < 0:
                     skipped.append(key)
                     continue
                 if delta == 0 and key in account.facts and account.facts[key] != value:
                     quarantined.append(key)
                     continue
-            state_class = raw.get("state_class", prior_meta.get("state_class", "MONOTONIC"))
             prior_value = account.facts.get(key)
-            if (state_class == "MONOTONIC" and isinstance(prior_value, (int,float))
-                and not isinstance(prior_value, bool) and isinstance(value, (int,float))
-                and not isinstance(value, bool) and value < prior_value
-                and not raw.get("reset_confirmed", False)):
+            if (state_class not in STATE_CLASSES or (prior_class is not None and state_class != prior_class)
+                    or unconfirmed_monotonic_decrease(state_class, prior_value, value, raw.get("reset_confirmed"))):
                 quarantined.append(key)
                 continue
             if (
@@ -569,7 +619,9 @@ class RuntimeModel:
         This is a test reference model, not a real provider adapter or an assertion
         that ChatGPT successfully accessed cloud storage.
         """
-        from datetime import datetime
+        decision_time = observation_time(now)
+        if now is not None and decision_time is None:
+            return {"status": "NOT_VERIFIED", "reason": "invalid decision time", "fields": {}}
 
         account_id = self.active_account_id
         if account_id is None or self.persistence_mode != "DURABLE":
@@ -578,13 +630,15 @@ class RuntimeModel:
             snapshot = fetch_canonical(account_id)
         except Exception:
             return {"status": "NOT_VERIFIED", "reason": "canonical storage read failed", "fields": {}}
-        if snapshot is None:
+        if not isinstance(snapshot, dict):
             return {"status": "NOT_VERIFIED", "reason": "canonical account unavailable", "fields": {}}
-        if snapshot.get("account_id") != account_id:
+        if self.active_account_id != account_id or snapshot.get("account_id") != account_id:
             return {"status": "NOT_VERIFIED", "reason": "canonical account mismatch", "fields": {}}
 
-        facts = snapshot.get("facts") or {}
-        metadata = snapshot.get("fact_metadata") or {}
+        facts = snapshot.get("facts", {})
+        metadata = snapshot.get("fact_metadata", {})
+        if not isinstance(facts, dict) or not isinstance(metadata, dict):
+            return {"status": "NOT_VERIFIED", "reason": "malformed canonical records", "fields": {}}
         result = {}
         for key in required_keys:
             if key not in facts:
@@ -592,30 +646,57 @@ class RuntimeModel:
                 continue
             value = facts[key]
             meta = metadata.get(key) or {}
+            if not isinstance(meta, dict):
+                result[key] = {"status": "HISTORICAL_UNVERIFIED", "value": value, "reason": "malformed provenance"}
+                continue
             observed_at = meta.get("observed_at")
-            state_class = meta.get("state_class", "MONOTONIC")
+            state_class = meta.get("state_class")
             source = meta.get("source", "unknown")
-            status = "VERIFIED_OBSERVED" if observed_at and meta.get("confidence") == "HIGH" else "HISTORICAL_UNVERIFIED"
+            prior_at = observation_time(observed_at)
+            valid_prior_time = prior_at is not None and (decision_time is None or prior_at <= decision_time)
+            status = ("VERIFIED_OBSERVED" if valid_prior_time and direct_source(source)
+                      and state_class in STATE_CLASSES and meta.get("confidence") == "HIGH"
+                      else "HISTORICAL_UNVERIFIED")
 
-            # Explicit new session direct observations can supersede a dated fact,
-            # but older observations and conversation summaries cannot.
-            candidates = [o for o in (session_observations or [])
-                          if o.get("key") == key and o.get("source") in {"direct", "screenshot"}
-                          and o.get("confidence", "HIGH") == "HIGH" and o.get("observed_at")]
-            candidates.sort(key=lambda o: datetime.fromisoformat(o["observed_at"]))
-            for candidate in candidates:
-                incoming_at = candidate["observed_at"]
-                if observed_at is not None and datetime.fromisoformat(incoming_at) < datetime.fromisoformat(observed_at):
+            # Reuse the ingestion admission rules for read-only reconciliation.
+            # A contradictory direct observation with unestablished chronology
+            # cannot certify either value. Unscoped/unsupported input is ignored.
+            candidates = []
+            for candidate in session_observations or []:
+                if (not clear_account_observation(candidate, account_id)
+                        or candidate["key"] != key or not direct_source(candidate.get("source"))
+                        or candidate.get("confidence", "HIGH") != "HIGH"):
                     continue
-                if observed_at is not None and datetime.fromisoformat(incoming_at) == datetime.fromisoformat(observed_at) and candidate["value"] != value:
-                    status = "CONFLICT"
+                incoming = observation_time(candidate.get("observed_at"))
+                if incoming is None or (decision_time is not None and incoming > decision_time):
+                    if candidate["value"] != value:
+                        status = "CONFLICT"
+                    continue
+                candidates.append((incoming, candidate))
+            candidates.sort(key=lambda pair: pair[0])
+            for incoming, candidate in candidates:
+                if prior_at is not None and incoming < prior_at:
                     continue
                 if status == "CONFLICT":
                     continue
-                value, observed_at, source, status = candidate["value"], incoming_at, candidate["source"], "VERIFIED_OBSERVED"
+                if ((observed_at is not None and not valid_prior_time)
+                        or state_class not in STATE_CLASSES or candidate.get("state_class", state_class) != state_class
+                        or (prior_at is not None and incoming == prior_at and candidate["value"] != value)
+                        or unconfirmed_monotonic_decrease(state_class, value, candidate["value"],
+                                                          candidate.get("reset_confirmed"))):
+                    status = "CONFLICT"
+                    continue
+                value, observed_at, source, status = (candidate["value"], candidate["observed_at"],
+                                                       candidate["source"], "VERIFIED_OBSERVED")
+                prior_at = incoming
+                valid_prior_time = True
 
-            if status == "VERIFIED_OBSERVED" and state_class == "VOLATILE" and now is not None:
-                if observed_at is None or ((datetime.fromisoformat(now) - datetime.fromisoformat(observed_at)).total_seconds() / 3600) > max_volatile_age_hours:
+            if status == "VERIFIED_OBSERVED" and state_class == "VOLATILE":
+                if (decision_time is None or not isinstance(max_volatile_age_hours, (int, float))
+                        or isinstance(max_volatile_age_hours, bool) or not isfinite(max_volatile_age_hours)
+                        or max_volatile_age_hours < 0):
+                    status = "FRESHNESS_UNVERIFIED"
+                elif (decision_time - prior_at).total_seconds() / 3600 > max_volatile_age_hours:
                     status = "STALE"
             result[key] = {"status": status, "value": value, "observed_at": observed_at, "source": source}
         complete = all(field["status"] == "VERIFIED_OBSERVED" for field in result.values())

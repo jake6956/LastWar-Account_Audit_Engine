@@ -115,6 +115,129 @@ class CanonicalReadPreflightTests(unittest.TestCase):
             required_keys=["drone.level"])
         self.assertEqual(view["fields"]["drone.level"]["status"], "HISTORICAL_UNVERIFIED")
 
+    def test_advisory_and_missing_canonical_provenance_are_not_verified(self):
+        for source in ("community", "official_wiki", "model_memory", None):
+            with self.subTest(source=source):
+                snapshot = self.seeded_snapshot()
+                snapshot["fact_metadata"]["drone.level"]["source"] = source
+                view = self.runtime().resolve_account_view(
+                    fetch_canonical=lambda _: snapshot, required_keys=["drone.level"])
+                self.assertEqual(view["status"], "PARTIAL")
+                self.assertEqual(view["fields"]["drone.level"]["status"], "HISTORICAL_UNVERIFIED")
+
+    def test_out_of_scope_or_unsupported_session_evidence_cannot_override(self):
+        for invalid in ({"account_id": "synthetic-B"}, {"ambiguous": True},
+                        {"supported": False}, {"decorative": True}, {"source": "community"},
+                        {"confidence": "LOW"}):
+            with self.subTest(invalid=invalid):
+                rt = self.runtime()
+                observation = {"key": "drone.level", "value": 999, "observed_at": NOW,
+                               "source": "direct", **invalid}
+                view = rt.resolve_account_view(fetch_canonical=lambda _: self.seeded_snapshot(),
+                    required_keys=["drone.level"], session_observations=[observation])
+                self.assertEqual(view["fields"]["drone.level"]["value"], 177)
+
+    def test_monotonic_reset_admission_matches_ingestion(self):
+        for reset in (False, "true", True):
+            with self.subTest(reset=reset):
+                rt = self.runtime()
+                rt.ingest_direct_evidence([{"key": "drone.level", "value": 177}], observed_at=NEW)
+                before = rt.durable_account_snapshot()
+                obs = {"key": "drone.level", "value": 150, "source": "direct", "observed_at": NOW,
+                       "reset_confirmed": reset}
+                view = rt.resolve_account_view(fetch_canonical=lambda _: before,
+                    required_keys=["drone.level"], session_observations=[obs], now=NOW)
+                self.assertEqual(rt.durable_account_snapshot(), before)  # read is not a write receipt
+                write = rt.ingest_direct_evidence([obs], observed_at=NOW)
+                field = view["fields"]["drone.level"]
+                self.assertEqual(write["committed"], reset is True)
+                self.assertEqual(field["status"], "VERIFIED_OBSERVED" if reset is True else "CONFLICT")
+                self.assertEqual(field["value"], rt.accounts["synthetic-A"].facts["drone.level"])
+
+    def test_malformed_naive_and_future_observation_times_fail_closed(self):
+        for timestamp in ("garbage", "2026-10-12", "2026-10-12T10:00:00", 123,
+                          "2026-10-14T10:00:00-05:00"):
+            with self.subTest(timestamp=timestamp):
+                snapshot = self.seeded_snapshot()
+                snapshot["fact_metadata"]["squad.primary_power"]["observed_at"] = timestamp
+                view = self.runtime().resolve_account_view(fetch_canonical=lambda _: snapshot,
+                    required_keys=["squad.primary_power", "drone.level"], now=NOW, max_volatile_age_hours=48)
+                self.assertEqual(view["status"], "PARTIAL")
+                self.assertEqual(view["fields"]["squad.primary_power"]["status"], "HISTORICAL_UNVERIFIED")
+                self.assertEqual(view["fields"]["drone.level"]["status"], "VERIFIED_OBSERVED")
+
+    def test_bad_session_time_cannot_certify_new_value(self):
+        for timestamp in ("invalid", "2026-10-12T10:00:00", "2026-10-14T10:00:00-05:00"):
+            with self.subTest(timestamp=timestamp):
+                view = self.runtime().resolve_account_view(fetch_canonical=lambda _: self.seeded_snapshot(),
+                    required_keys=["drone.level"], session_observations=[{"key": "drone.level", "value": 200,
+                    "observed_at": timestamp, "source": "direct"}], now=NOW)
+                self.assertEqual(view["status"], "PARTIAL")
+                self.assertEqual(view["fields"]["drone.level"]["value"], 177)
+
+    def test_volatile_requires_a_valid_decision_clock(self):
+        for clock in (None, "bad", "2026-10-13T10:00:00"):
+            with self.subTest(clock=clock):
+                view = self.runtime().resolve_account_view(fetch_canonical=lambda _: self.seeded_snapshot(),
+                    required_keys=["squad.primary_power"], now=clock)
+                self.assertNotEqual(view["status"], "VERIFIED")
+
+    def test_legitimate_direct_sources_and_volatile_decrease_remain_usable(self):
+        for source in ("user_correction", "in_game", "battle_report", "video", "recording", "document_evidence"):
+            with self.subTest(source=source):
+                view = self.runtime().resolve_account_view(fetch_canonical=lambda _: self.seeded_snapshot(),
+                    required_keys=["squad.primary_power"], session_observations=[{"key": "squad.primary_power",
+                    "value": 10, "observed_at": NOW, "source": source}], now=NOW)
+                self.assertEqual(view["status"], "VERIFIED")
+                self.assertEqual(view["fields"]["squad.primary_power"]["value"], 10)
+
+    def test_field_classification_cannot_bypass_freshness_or_reset(self):
+        snapshot = self.seeded_snapshot()
+        snapshot["fact_metadata"]["squad.primary_power"].pop("state_class")
+        rt = self.runtime()
+        view = rt.resolve_account_view(fetch_canonical=lambda _: snapshot,
+            required_keys=["squad.primary_power"], now=NOW)
+        self.assertEqual(view["fields"]["squad.primary_power"]["status"], "HISTORICAL_UNVERIFIED")
+        view = rt.resolve_account_view(fetch_canonical=lambda _: snapshot, required_keys=["drone.level"],
+            session_observations=[{"key": "drone.level", "value": 178, "source": "direct",
+                "observed_at": NOW, "state_class": "VOLATILE"}])
+        self.assertEqual(view["fields"]["drone.level"]["status"], "CONFLICT")
+
+    def test_account_switch_during_read_invalidates_snapshot(self):
+        rt = self.runtime()
+        rt.create_account("synthetic-B", activate=False)
+        def provider(_):
+            rt.switch_account("synthetic-B")
+            return self.seeded_snapshot()
+        view = rt.resolve_account_view(fetch_canonical=provider, required_keys=["drone.level"])
+        self.assertEqual(view["status"], "NOT_VERIFIED")
+        self.assertEqual(view["fields"], {})
+
+    def test_equal_instant_in_different_offsets_remains_conflict(self):
+        view = self.runtime().resolve_account_view(fetch_canonical=lambda _: self.seeded_snapshot(),
+            required_keys=["drone.level"], session_observations=[{"key": "drone.level", "value": 180,
+                "source": "direct", "observed_at": "2026-10-12T15:00:00+00:00"}])
+        self.assertEqual(view["fields"]["drone.level"]["status"], "CONFLICT")
+
+    def test_malformed_prior_chronology_requires_reconciliation_before_override(self):
+        rt = self.runtime()
+        rt.ingest_direct_evidence([{"key": "drone.level", "value": 177}], observed_at=NEW)
+        rt.accounts["synthetic-A"].fact_metadata["drone.level"]["observed_at"] = "invalid"
+        before = rt.durable_account_snapshot()
+        observation = {"key": "drone.level", "value": 178, "observed_at": NOW, "source": "direct"}
+        view = rt.resolve_account_view(fetch_canonical=lambda _: before, required_keys=["drone.level"],
+            session_observations=[observation], now=NOW)
+        write = rt.ingest_direct_evidence([observation], observed_at=NOW, now=NOW)
+        self.assertEqual(view["fields"]["drone.level"]["status"], "CONFLICT")
+        self.assertIn("drone.level", write["quarantined_keys"])
+        self.assertEqual(rt.durable_account_snapshot(), before)
+
+    def test_shared_admission_section_is_exact_standalone_projection(self):
+        owner = (ROOT / "engine/modules/core/state-freshness.txt").read_text(encoding="utf-8")
+        standalone = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
+        section = owner.split("\nOBSERVATION ADMISSION\n", 1)[1].split("\nCANONICAL READ PREFLIGHT", 1)[0].rstrip()
+        self.assertEqual(standalone.count("OBSERVATION ADMISSION\n" + section), 1)
+
     def test_standalone_and_modular_contain_same_guardrail(self):
         module = (ROOT / "engine/modules/core/state-freshness.txt").read_text(encoding="utf-8")
         bootstrap = (ROOT / "engine/modules/release/bootstrap.txt").read_text(encoding="utf-8")

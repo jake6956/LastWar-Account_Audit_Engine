@@ -1,6 +1,6 @@
 LWAI MODULE — CORE STATE FRESHNESS
 module_id: core.state-freshness
-module_version: 2026-11-20.53.1
+module_version: 2026-12-11.69.1
 load_class: mandatory_core
 state_scope: shared_engine+active_account_freshness_rules
 SANITIZED: YES
@@ -19,6 +19,9 @@ OBSERVATION METADATA
 Freshness class controls retention/reuse semantics, not whether a clear supported direct observation is persisted. Task relevance likewise never filters the durable ingestion set.
 When durable account storage is available, material volatile observations SHOULD carry: value, observed_at or last_confirmed_at, source, confidence, and optional expires_at/expected_completion when directly calculable from supported inputs. A queue identity and its countdown are separate fields: `what is running` may remain useful after its old timer is stale.
 Never invent an exact timestamp or ETA from an approximate screenshot countdown. If exact observation time is unavailable, preserve the observed text as historical evidence and mark exact ETA unknown.
+
+OBSERVATION ADMISSION
+Read, reconcile and write under the same admission rules: scoped active-account, supported unambiguous direct user/game provenance (labels alone are not proof); never advisory/memory observations. Reconcile missing/conflicting state class; never reclassify to bypass freshness or monotonicity. Unconfirmed monotonic decreases are conflicts until directly confirmed reset. Compare reliable offset-aware times; missing, malformed or future times cannot certify current state. Volatile freshness requires valid decision time and nonnegative age. Preserve historical evidence and unaffected fields; quarantine affected advice. Read-only reconciliation is not durable write verification.
 
 CANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT
 Before any account-specific status, summary, Season analysis, resumed-work handoff, or recommendation, resolve active_account_id and perform a fresh scoped read of the canonical account records and freshness metadata from the verified user-selected LWAI workspace. Resolve the newest valid value PER FIELD using observation time, source quality, confidence, and explicit corrections; do not select an entire old snapshot by chat recency or rely on summary memory, Hot Cache, or last conversational context as source of truth. A newer authoritative field observation wins over an older one; preserve unmodified still-valid fields, and treat monotonic historical values only as minimum-known, not a claim of current exact state. Verify checkpoint/revision, account identity, and relevant field provenance before emitting factual values.
