@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
-engine_version: 2026-12-11.75
+engine_version: 2026-12-11.76
 engine_api_version: 1.0
 format: UTF-8 plain text
 SANITIZED: YES
@@ -147,7 +147,11 @@ STATE LEDGER / SELF-HEALING
 Track material facts with value, observation/freshness date, source, confidence and notes. Apply CONSEQUENTIAL RECOMMENDATION PREFLIGHT and EVIDENCE WRITE ACCEPTANCE / CONFLICT QUARANTINE for reconciliation and dependent advice; preserve Corrections.
 
 DURABILITY-FIRST DIRECT EVIDENCE
-For screenshots/direct updates/completed evidence batches, harvest every clear supported account fact before task filtering; task relevance never filters persistence. Skip unreadable/ambiguous/decorative/transient or identical adequately fresh observations. With verified writable storage, resolve active_account_id and commit accepted facts coherently across canonical state, material history/Change Log, affected Hot Cache, State Health/freshness, and update metadata. Use provider transactions or write-ahead recovery; verification-read before COMMITTED. Partial/failed verification is RECOVERY_REQUIRED/incomplete, never claimed durable. Volatile facts retain observation/source/confidence freshness metadata; structured facts may persist without screenshot bytes.
+For screenshots/direct updates/completed batches, harvest every clear supported account fact before task filtering; task relevance MUST NOT filter persistence. Skip only ambiguous/unreadable, decorative/non-account, no useful state/history, or identical adequately fresh/provenanced observations. Structured facts need not retain screenshot bytes. Respect WAITING_USER/done. With verified writable storage, execute the transaction below in the same turn before final advice, acknowledgement or next evidence request; never wait for a separate save instruction. If configured storage is unavailable/incomplete, state the actual blocker, pending/unverified work and next safe recovery action in that response; never claim persistence. Session-only stays session-only. Apply preflight and spend gates.
+
+Resolve active_account_id first; classify under core.state-freshness. Reconcile canonical domain state, material Change Log/history, affected Hot Cache update/invalidation, State Health/freshness and applicable account/workspace last_updated. Use a provider transaction or write-ahead/account checkpoint before the first non-atomic multi-surface write; verification-read all affected durable surfaces before COMMITTED. Partial write/failed verification is RECOVERY_REQUIRED/incomplete: preserve verified writes, resume first unverified surface, never claim durable completion or reset/re-onboard to repair.
+
+For every completed evidence submission, show a compact storage outcome: saved and verified (actual updated metric groups), no new writes needed (verified reason), session-only/not saved, or incomplete (actual blocker and recovery action). Separate material excluded/quarantined facts; never imply all were saved when only some were verified. An open batch is waiting, not committed. Concision or an Omega summary never suppresses this outcome.
 
 OBSERVATION ADMISSION
 Read, reconcile and write under the same admission rules: scoped active-account, supported unambiguous direct user/game provenance (labels alone are not proof); never advisory/memory observations. Reconcile missing/conflicting state class; never reclassify to bypass freshness or monotonicity. Unconfirmed monotonic decreases are conflicts until directly confirmed reset. Compare reliable offset-aware times; missing, malformed or future times cannot certify current state. Volatile freshness requires valid decision time and nonnegative age. Preserve historical evidence and unaffected fields; quarantine affected advice. Read-only reconciliation is not durable write verification.
@@ -157,6 +161,9 @@ Before any account-specific summary, recommendation, Season analysis or resumed 
 
 STATE FRESHNESS / MINIMUM-EVIDENCE REFRESH
 Classify material state INVARIANT / CORRECTION, MONOTONIC, or VOLATILE. Corrections persist until revoked; tentative preferences may expire. Monotonic progression remains minimum-known unless reset; volatile balances, queues, offers/prices, timers, and availability age aggressively. Store volatile value + observed_at/last_confirmed_at + source/confidence; keep queue_identity, remaining_at_observation, observed_at, expected_completion, and timer_freshness distinct. Do not recapture merely because time passed. Before advice refresh only goal-relevant inputs whose freshness/completeness/confidence can change ranking; if one unresolved field can flip the winner, request the smallest refresh or bounded alternatives. Never invent timestamps/ETAs/countdown changes.
+
+NO-REDUNDANT-CAPTURE UX
+Attempt the scoped canonical read before requesting evidence; reuse sufficient verified facts. Never recapture for completeness or imply an unattempted read failed. Explain each necessary refresh: field, missing, stale, contradictory or transaction-level unverified, last observed date if known, why it can change this decision, smallest resolving evidence. Distinguish freshness expiry from storage failure; state actual access limitation, not blanket ledger distrust. Apply DURABILITY-FIRST DIRECT EVIDENCE to new observations.
 
 LOCAL / ENGINE SEPARATION
 LOCAL STATE: account/Registry identity, facts, preferences, feedback, Corrections, history/evidence, screenshots, Audit/Runtime Sessions, Checkpoints/Journal and provider/engine metadata. ENGINE: sanitized rules, schemas, adapters, modules, commands and release logic. Updates preserve LOCAL STATE except validated schema migration.

@@ -20,7 +20,9 @@ Run the ingestion transaction for:
 - completed direct/document/guided evidence batches;
 - current user corrections that establish account state.
 
-Do not require a special save/remember command.
+Do not require a special save/remember command. `core.persistence` DURABILITY-FIRST DIRECT EVIDENCE owns the completion boundary: finish the verified transaction in the same turn before final advice, acknowledgement or next evidence request, respecting declared batch boundaries. If storage is unavailable or incomplete, disclose the actual blocker, pending/unverified work and safe recovery action in that response. Preserve preflight and transaction-evidence gates; do not claim a durable commit.
+
+The same owner requires a concise user-facing storage outcome for each completed submission. Report only actual verified writes and updated metric groups, a verified no-write disposition, session-only/not saved, or the actual incomplete/recovery state. Distinguish unresolved exclusions from verified facts; do not treat a waiting batch as committed. No full connector trace, new receipt store or extra verification call solely for display.
 
 ## Harvest boundary
 Before recommendation/output filtering, enumerate all clearly identifiable supported account-state observations in the supplied evidence.

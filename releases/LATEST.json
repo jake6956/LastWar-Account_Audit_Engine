@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-11.75",
+  "engine_version": "2026-12-11.76",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -23,16 +23,16 @@
   "mutable_source_urls_are_authority": false,
   "candidate_read_policy": "normal ChatGPT installation performs one user-supplied bare-origin fetch to LastWarAI.com; the Worker resolves one live main SHA server-side and returns exact-commit compiled BOOTSTRAP_FULL in one response; direct/recovery modular reads pin to one SHA and remain compatibility/recovery paths only; recovery packages are fixed offline snapshots; never mix candidate sources",
   "migration": {
-    "from": "2026-12-11.74",
-    "type": "engine_only_standalone_governance_consolidation",
+    "from": "2026-12-11.75",
+    "type": "engine_only_evidence_completion",
     "schema_from": "2.3",
     "schema_to": "2.3",
     "local_state_action": "preserve",
     "requires_user_reonboarding": false,
     "requires_account_rewrite": false,
-    "notes": "Consolidate redundant standalone evidence, state and domain guidance under existing shared owners; retain specialized constraints and preserve local state."
+    "notes": "Make durability-first completion and compact verified storage outcomes explicit before final advice; explain necessary freshness requests; preserve local state and evidence gates."
   },
-  "notes": "Consolidate redundant standalone evidence, state and domain guidance under existing shared owners; retain specialized constraints and preserve local state.",
+  "notes": "Make durability-first completion and compact verified storage outcomes explicit before final advice; explain necessary freshness requests; preserve local state and evidence gates.",
   "recovery_package": {
     "format_version": "1.0",
     "builder": "scripts/build_recovery_package.py",

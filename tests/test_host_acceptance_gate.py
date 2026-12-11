@@ -93,6 +93,17 @@ class HostAcceptanceGateTests(unittest.TestCase):
         for status, expected in (("NOT_OBSERVED", HOLD), (FAIL, FAIL)):
             self.assertEqual(assess_host_acceptance(self.base(critical_case_results={**results, case: status})).disposition, expected)
 
+    def test_scoped_ingestion_and_freshness_cases_do_not_infer_success(self):
+        base = {key: PASS for key in CRITICAL_PROMPT_CASES}
+        for case in ("durability_first_completion", "freshness_request_transparency"):
+            self.assertNotIn(case, CRITICAL_PROMPT_CASES)
+            for result, expected in ((PASS, PASS), ("NOT_OBSERVED", HOLD), (FAIL, FAIL)):
+                with self.subTest(case=case, result=result):
+                    decision = assess_host_acceptance(self.base(critical_case_results={**base, case: result}))
+                    self.assertEqual(decision.disposition, expected)
+                    self.assertEqual(decision.installed_runtime_status, "UNVERIFIED")
+        self.assertEqual(assess_host_acceptance(self.base(critical_case_results=base)).disposition, PASS)
+
     def test_omega_challenge_is_synthetic_and_checks_actual_decision(self):
         root = Path(__file__).resolve().parents[1]
         host = (root / "contracts/host-acceptance.md").read_text()

@@ -504,10 +504,10 @@ class RuntimeModel:
             accepted = [item for item in accepted if item["key"] not in bad]
         # task_keys affects answer focus only, never the durable fact set.
         _ = task_keys
-        if not accepted:
-            return {"committed": not quarantined, "persisted_keys": [], "skipped_keys": skipped, "quarantined_keys": quarantined, "checkpoint_id": None}
-
         durable = self.persistence_mode == "DURABLE"
+        if not accepted:
+            return {"committed": durable and not quarantined, "persisted_keys": [], "skipped_keys": skipped, "quarantined_keys": quarantined, "checkpoint_id": None}
+
         checkpoint = None
         surfaces = ["canonical", "history", "hot_cache", "state_health", "metadata", "verify"]
         if durable:
@@ -598,8 +598,8 @@ class RuntimeModel:
             self.append_journal(checkpoint.checkpoint_id, "COMMIT", "direct evidence transaction", verified=True, safe_point_after=checkpoint.last_safe_point)
 
         return {
-            "committed": True,
-            "persisted_keys": [item["key"] for item in accepted],
+            "committed": durable,
+            "persisted_keys": [item["key"] for item in accepted] if durable else [],
             "skipped_keys": skipped,
             "quarantined_keys": quarantined,
             "checkpoint_id": checkpoint.checkpoint_id if checkpoint else None,

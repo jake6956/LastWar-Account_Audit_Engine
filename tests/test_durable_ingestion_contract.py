@@ -82,6 +82,49 @@ class DurableEvidenceIngestionTests(unittest.TestCase):
         self.assertFalse(any(event.event_type == "COMMIT" for event in rt.journal if event.checkpoint_id == "INGEST-1"))
         self.assertIn("history", cp.pending_actions)
 
+    def test_every_interrupted_surface_remains_recoverable(self):
+        surfaces = ("canonical", "history", "hot_cache", "state_health", "metadata", "verify")
+        for surface in surfaces:
+            with self.subTest(surface=surface):
+                rt = self.durable_runtime()
+                with self.assertRaises(RuntimeError):
+                    rt.ingest_direct_evidence(
+                        [{"key": "synthetic.metric", "value": 7}],
+                        observed_at="2026-12-11T10:00:00-06:00", fail_after=surface)
+                cp = rt.checkpoints["INGEST-1"]
+                self.assertEqual(cp.status, "RECOVERY_REQUIRED")
+                self.assertTrue(cp.pending_actions)
+                self.assertFalse(any(e.event_type == "COMMIT" for e in rt.journal))
+
+    def test_completion_boundary_is_exact_owner_projection(self):
+        owner = (ROOT / "engine/modules/core/persistence.txt").read_text()
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text()
+        section = "DURABILITY-FIRST DIRECT EVIDENCE\n" + owner.split("\nDURABILITY-FIRST DIRECT EVIDENCE\n", 1)[1].split("\nONBOARDING PERSISTENCE ROUTING\n", 1)[0].strip()
+        self.assertEqual(full.count(section), 1)
+        for text in ("same turn before final advice", "never wait for a separate save instruction", "WAITING_USER/done", "actual blocker", "next safe recovery action", "verification-read", "RECOVERY_REQUIRED/incomplete"):
+            self.assertIn(text, section)
+
+    def test_session_only_never_claims_durable_commit_or_persisted_keys(self):
+        rt = self.durable_runtime()
+        rt.persistence_mode = "SESSION_ONLY"
+        observed = [{"key": "synthetic.metric", "value": 7}]
+        for _ in range(2):  # initial and unchanged observation
+            result = rt.ingest_direct_evidence(observed, observed_at="2026-12-11T10:00:00-06:00")
+            self.assertFalse(result["committed"])
+            self.assertEqual(result["persisted_keys"], [])
+            self.assertIsNone(result["checkpoint_id"])
+        self.assertEqual(rt.accounts["A"].facts["synthetic.metric"], 7)
+        self.assertFalse(rt.checkpoints)
+        self.assertFalse(any(e.event_type == "COMMIT" for e in rt.journal))
+
+    def test_storage_outcome_is_owned_and_projected(self):
+        owner = (ROOT / "engine/modules/core/persistence.txt").read_text()
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text()
+        section = owner.split("\nDURABILITY-FIRST DIRECT EVIDENCE\n", 1)[1].split("\nONBOARDING PERSISTENCE ROUTING\n", 1)[0]
+        for token in ("every completed evidence submission", "actual updated metric groups", "verified reason", "session-only/not saved", "excluded/quarantined facts", "open batch is waiting", "never suppresses this outcome"):
+            self.assertIn(token, section)
+        self.assertIn(section, full)
+
     def test_successful_transaction_is_verified_before_commit(self):
         rt = self.durable_runtime()
         result = rt.ingest_direct_evidence(

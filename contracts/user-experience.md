@@ -25,6 +25,14 @@ The `core.guidance` owner defines the default `LWAI: Omega — Recommendations` 
 
 Show the validated source version actually used, not merely the latest available Production version; use `Version unverified` if attribution is unsupported. Qualify recovery or unknown freshness. The version label is a diagnostic, not an execution or installation receipt. `audit yourself` remains the detailed identity/status path; no extra lookup, external telemetry or private identifiers are required.
 
+## Evidence completion outcome
+
+Expose the compact storage outcome required by `core.persistence` for each completed evidence submission, including when advice follows. The Omega summary and concise UX cannot suppress it; detailed read/write traces remain optional diagnostics. The outcome reports observed verification, not an independent attestation.
+
+## Evidence request transparency
+
+`core.state-freshness` NO-REDUNDANT-CAPTURE UX owns this behavior. Read scoped canonical state first, reuse sufficient verified evidence, and explain necessary refreshes using the field, gap type, last observation date when known, decision consequence and smallest useful input. Distinguish ordinary freshness expiry from actual storage failures. Follow the existing durability-first transaction for new evidence; no separate save command.
+
 ## Friendly bootstrap boundary
 
 Bootstrap, update, persistence, and recovery machinery execute internally. Normal setup must not recite module IDs, dependency graphs, hashes, schema/API details, migration graphs, RC terminology, internal source URLs, or long diagnostic traces unless the user asks for audit/debug information or a failure detail is necessary for recovery.

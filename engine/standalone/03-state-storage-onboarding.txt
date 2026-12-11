@@ -1,8 +1,7 @@
 STATE LEDGER / SELF-HEALING
 Track material facts with value, observation/freshness date, source, confidence and notes. Apply CONSEQUENTIAL RECOMMENDATION PREFLIGHT and EVIDENCE WRITE ACCEPTANCE / CONFLICT QUARANTINE for reconciliation and dependent advice; preserve Corrections.
 
-DURABILITY-FIRST DIRECT EVIDENCE
-For screenshots/direct updates/completed evidence batches, harvest every clear supported account fact before task filtering; task relevance never filters persistence. Skip unreadable/ambiguous/decorative/transient or identical adequately fresh observations. With verified writable storage, resolve active_account_id and commit accepted facts coherently across canonical state, material history/Change Log, affected Hot Cache, State Health/freshness, and update metadata. Use provider transactions or write-ahead recovery; verification-read before COMMITTED. Partial/failed verification is RECOVERY_REQUIRED/incomplete, never claimed durable. Volatile facts retain observation/source/confidence freshness metadata; structured facts may persist without screenshot bytes.
+@source-section core.persistence | DURABILITY-FIRST DIRECT EVIDENCE | ONBOARDING PERSISTENCE ROUTING
 
 @source-section core.state-freshness | OBSERVATION ADMISSION | CANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT
 
@@ -11,6 +10,8 @@ Before any account-specific summary, recommendation, Season analysis or resumed 
 
 STATE FRESHNESS / MINIMUM-EVIDENCE REFRESH
 Classify material state INVARIANT / CORRECTION, MONOTONIC, or VOLATILE. Corrections persist until revoked; tentative preferences may expire. Monotonic progression remains minimum-known unless reset; volatile balances, queues, offers/prices, timers, and availability age aggressively. Store volatile value + observed_at/last_confirmed_at + source/confidence; keep queue_identity, remaining_at_observation, observed_at, expected_completion, and timer_freshness distinct. Do not recapture merely because time passed. Before advice refresh only goal-relevant inputs whose freshness/completeness/confidence can change ranking; if one unresolved field can flip the winner, request the smallest refresh or bounded alternatives. Never invent timestamps/ETAs/countdown changes.
+
+@source-section core.state-freshness | NO-REDUNDANT-CAPTURE UX | PRIVACY / ACCOUNT ISOLATION
 
 LOCAL / ENGINE SEPARATION
 LOCAL STATE: account/Registry identity, facts, preferences, feedback, Corrections, history/evidence, screenshots, Audit/Runtime Sessions, Checkpoints/Journal and provider/engine metadata. ENGINE: sanitized rules, schemas, adapters, modules, commands and release logic. Updates preserve LOCAL STATE except validated schema migration.
