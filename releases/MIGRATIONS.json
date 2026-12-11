@@ -1075,6 +1075,24 @@
         "test_state_freshness_contract",
         "test_host_acceptance_gate"
       ]
+    },
+    {
+      "from": "2026-12-11.76",
+      "type": "engine_only_shared_decision_governance_consolidation",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Delegate persistence update triggers, complete pinned validation and status claims to the existing updater; remove redundant TTL projections and consolidate shared source and decision governance. Preserve ingestion and local state.",
+      "to": "2026-12-11.77",
+      "tests": [
+        "test_auto_update_controller",
+        "test_policy_parameter_generation",
+        "test_epistemic_integrity_contract",
+        "test_governance_consistency_contract",
+        "test_product_invariants"
+      ]
     }
   ]
 }

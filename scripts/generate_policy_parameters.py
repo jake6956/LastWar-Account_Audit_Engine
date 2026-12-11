@@ -48,12 +48,6 @@ PROJECTIONS = (
     Projection("engine/standalone/01-release-bootstrap.txt",
                "before consequential work after >=",
                " since the last successful live check; not every trivial message.", "compact", r"\d+(?:\.\d+)?h"),
-    Projection("engine/modules/core/persistence.txt",
-               "a consequential preflight repeats the check when at least ",
-               " have elapsed since the last successful canonical check.", "digit_words", r"\d+ (?:hours?|minutes?)"),
-    Projection("engine/modules/core/persistence.txt",
-               "Apply the engine freshness preflight above when its ",
-               " TTL has expired.", "hyphenated", r"\d+(?:\.\d+)?-(?:hour|minute)"),
     Projection("contracts/automatic-updates.md",
                "if at least ",
                " have elapsed since the last successful canonical check.", "words", r"[a-z0-9-]+ (?:hours?|minutes?)"),
@@ -116,18 +110,12 @@ def render_value(minutes: int, style: str) -> str:
         digit = str(h)
         words = _WORDS.get(h, digit)
         unit = "hour" if h == 1 else "hours"
-        singular = "hour"
     else:
         digit = str(minutes)
         words = _WORDS.get(minutes, digit)
         unit = "minute" if minutes == 1 else "minutes"
-        singular = "minute"
-    if style == "digit_words":
-        return f"{digit} {unit}"
     if style == "words":
         return f"{words} {unit}"
-    if style == "hyphenated":
-        return f"{digit}-{singular}"
     raise PolicyParameterError("unsupported parameter projection style")
 
 
