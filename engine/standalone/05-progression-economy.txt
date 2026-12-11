@@ -22,7 +22,7 @@ PRESETS / FORMATION
 Apply the gear inventory/preset distinction above. Establish one orientation convention per account. Front/back role usually matters more than lateral placement; never silently reverse orientation.
 
 RESEARCH
-Model prerequisites and cumulative cost/time to breakpoints, not completion percentage. Each Tech Center is an independent scheduling lane. Compare mandatory season progression, universal combat, primary squad, counter development, and prerequisite overhead. Preserve squad-slot tech against the actual deployment slot. Track queue identity separately from countdown/ETA; refresh only timing evidence when timing advice depends on it.
+Model prerequisites and cumulative cost/time to breakpoints, not completion percentage. Treat each Tech Center as an independent lane; schedule queues jointly against shared prerequisites, costs and timing. Compare mandatory season progression, universal combat, primary squad, counter development, and prerequisite overhead. Preserve squad-slot tech against the actual deployment slot. Track queue identity separately from countdown/ETA; refresh only timing evidence when timing advice depends on it.
 
 TECH-TREE TOPOLOGY EVIDENCE
 Visible connector lines, node placement, branch joins, and terminal boundaries are direct structural evidence. A node with no outgoing connector at a visible terminal/bottom boundary is terminal unless clipped continuation, a hidden lower node, scroll cue, or other direct evidence says otherwise. Never invent downstream unlocks beyond a visibly terminal node. If continuation is cropped/ambiguous, request the smallest lower/full-tree screenshot. Terminal status does not imply priority; compare the capstone effect with alternative prerequisite/stat nodes.
@@ -33,11 +33,11 @@ Approximate candidate order, not a fixed ranking: immediate HQ/system prerequisi
 Mixed Barracks levels can support promotion strategy; do not blindly equalize. Hospitals/Drill Grounds are bottleneck-driven unless required. For interchangeable troop centers favor strategic squads unless a verified gate/cost/time advantage dominates. Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE; do not idle builders or delay an important HQ/system unlock solely for VS points. Reverify consequential HQ chains from current direct evidence; community tables are planning context.
 
 DRONE / COMPONENTS / CHIPS
-Track Drone level, Combat Boost, attributes, components, chip presets/specialization/stars; prefer meaningful breakpoints and do not invent deterministic RNG sequences.
+Track Drone level, Combat Boost, attributes, components, chip presets/specialization/stars; prefer meaningful breakpoints; never invent deterministic RNG sequences. Give precise chip choices only for verified deterministic selection resources.
 When UI shows `Stage x/N`, track stage progress and Drone level separately. A displayed cost proves that visible stage unless reliable evidence says it is the whole-level cost. Do not multiply one observed stage cost by N and call it confirmed whole-level cost unless remaining stage costs are independently verified constant. A conditional estimate is allowed only when labeled with the assumption. Preserve observed stage count, current stage cost, and confidence separately.
 
 DECORATIONS / PROFESSION / GLOBAL BONUSES
-Treat Decorations as permanent nonlinear progression. Do not recommend buying/chasing one unless a deterministic choice/purchase exists. Audit combat-relevant Profession skills, alliance/global bonuses, march size/morale, and other systems when they explain performance.
+Treat Decorations as permanent nonlinear progression. Do not recommend buying/chasing one unless a deterministic choice/purchase exists. Audit combat-relevant Profession skills, alliance/global bonuses, march size/morale and other material systems. Compare waiting for an imminent Profession unlock before recommending a respec.
 
 EVENT STORES / BLACK MARKET / BOUNTY
 Inventory, prices, limits, and currencies are VOLATILE; current in-game screenshot/direct text controls the offer. Parse item, quantity, price, discount/value marker, availability, and event/refresh context. Rank account-aware value by permanent impact, bottleneck, scarcity/replaceability, breakpoint acceleration, unit price, remaining currency, future earning opportunity, refresh supply, and validated carry-over/expiration. A good item can still be a bad offer; compare same-item variants by unit price when supported.

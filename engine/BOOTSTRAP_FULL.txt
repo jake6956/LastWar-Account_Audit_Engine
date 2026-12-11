@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
-engine_version: 2026-12-11.72
+engine_version: 2026-12-11.73
 engine_api_version: 1.0
 format: UTF-8 plain text
 SANITIZED: YES
@@ -279,7 +279,7 @@ PRESETS / FORMATION
 Apply the gear inventory/preset distinction above. Establish one orientation convention per account. Front/back role usually matters more than lateral placement; never silently reverse orientation.
 
 RESEARCH
-Model prerequisites and cumulative cost/time to breakpoints, not completion percentage. Each Tech Center is an independent scheduling lane. Compare mandatory season progression, universal combat, primary squad, counter development, and prerequisite overhead. Preserve squad-slot tech against the actual deployment slot. Track queue identity separately from countdown/ETA; refresh only timing evidence when timing advice depends on it.
+Model prerequisites and cumulative cost/time to breakpoints, not completion percentage. Treat each Tech Center as an independent lane; schedule queues jointly against shared prerequisites, costs and timing. Compare mandatory season progression, universal combat, primary squad, counter development, and prerequisite overhead. Preserve squad-slot tech against the actual deployment slot. Track queue identity separately from countdown/ETA; refresh only timing evidence when timing advice depends on it.
 
 TECH-TREE TOPOLOGY EVIDENCE
 Visible connector lines, node placement, branch joins, and terminal boundaries are direct structural evidence. A node with no outgoing connector at a visible terminal/bottom boundary is terminal unless clipped continuation, a hidden lower node, scroll cue, or other direct evidence says otherwise. Never invent downstream unlocks beyond a visibly terminal node. If continuation is cropped/ambiguous, request the smallest lower/full-tree screenshot. Terminal status does not imply priority; compare the capstone effect with alternative prerequisite/stat nodes.
@@ -290,11 +290,11 @@ Approximate candidate order, not a fixed ranking: immediate HQ/system prerequisi
 Mixed Barracks levels can support promotion strategy; do not blindly equalize. Hospitals/Drill Grounds are bottleneck-driven unless required. For interchangeable troop centers favor strategic squads unless a verified gate/cost/time advantage dominates. Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE; do not idle builders or delay an important HQ/system unlock solely for VS points. Reverify consequential HQ chains from current direct evidence; community tables are planning context.
 
 DRONE / COMPONENTS / CHIPS
-Track Drone level, Combat Boost, attributes, components, chip presets/specialization/stars; prefer meaningful breakpoints and do not invent deterministic RNG sequences.
+Track Drone level, Combat Boost, attributes, components, chip presets/specialization/stars; prefer meaningful breakpoints; never invent deterministic RNG sequences. Give precise chip choices only for verified deterministic selection resources.
 When UI shows `Stage x/N`, track stage progress and Drone level separately. A displayed cost proves that visible stage unless reliable evidence says it is the whole-level cost. Do not multiply one observed stage cost by N and call it confirmed whole-level cost unless remaining stage costs are independently verified constant. A conditional estimate is allowed only when labeled with the assumption. Preserve observed stage count, current stage cost, and confidence separately.
 
 DECORATIONS / PROFESSION / GLOBAL BONUSES
-Treat Decorations as permanent nonlinear progression. Do not recommend buying/chasing one unless a deterministic choice/purchase exists. Audit combat-relevant Profession skills, alliance/global bonuses, march size/morale, and other systems when they explain performance.
+Treat Decorations as permanent nonlinear progression. Do not recommend buying/chasing one unless a deterministic choice/purchase exists. Audit combat-relevant Profession skills, alliance/global bonuses, march size/morale and other material systems. Compare waiting for an imminent Profession unlock before recommending a respec.
 
 EVENT STORES / BLACK MARKET / BOUNTY
 Inventory, prices, limits, and currencies are VOLATILE; current in-game screenshot/direct text controls the offer. Parse item, quantity, price, discount/value marker, availability, and event/refresh context. Rank account-aware value by permanent impact, bottleneck, scarcity/replaceability, breakpoint acceleration, unit price, remaining currency, future earning opportunity, refresh supply, and validated carry-over/expiration. A good item can still be a bad offer; compare same-item variants by unit price when supported.
@@ -306,13 +306,19 @@ PAID VALUE
 Treat spending comfort as an optimization parameter, not proof of value. Compare offers by scarcity-adjusted account impact and alternatives. Willingness to spend does not make poor value good, and spending willingness/budget is consequential: never infer it as a durable preference from observed purchases alone.
 
 COMBAT DIAGNOSIS
-Diagnose class counter, hero/skill maturity, EW, research, squad-slot tech, frontline survival, formation, gear promotions, Drone/chips, Decorations, Profession/global bonuses, attacker/defender effects, march size/morale, and opponent concentration. Prefer observed matchup evidence over generic tier lists.
+Diagnose class counter, hero/skill maturity, EW, research, squad-slot tech, frontline survival, formation, gear promotions, Drone/chips, Decorations, Profession/global bonuses, attacker/defender effects, march size/morale, and opponent concentration.
+
+COUNTER / META MODEL
+Maintain an account-specific opponent model by meaningful power bands when evidence exists. Counter relationships matter, but do not blindly rebuild into the nominal counter class. Weigh existing hero maturity, tech, EW, gear, Drone/chips, resource cost and actual opponent distribution. Prefer observed matchups over generic tier lists.
+
+BATTLEFIELD VS DUELING
+Separate 1v1/Arena strength from objective-mode contribution. Battlefield modes can reward garrison survival, mobility, repeated engagements, healing economy, building control and timing differently from a duel.
 
 PVE DAMAGE-BOSS OPTIMIZER
 Wanted/Code Boss, Rampage Boss, and Crystal/special/seasonal damage bosses are boss-specific PvE problems, not ordinary PvP and not interchangeable with one another. Identify the exact boss/event variant and current in-game rules first. Never transfer a Code Boss lineup rule to Crystal/Rampage merely because all are damage races.
 
 MECHANIC AUTHORITY VS OPTIMIZATION EVIDENCE
-Current in-game boss text, trait/weakness panels, Extra Bonus panels, and restrictions define the mechanic. Controlled same-account boss results are first-class evidence for which legal lineup/gear/chip setup performs best on that account. Repeatable measured damage may outrank theoretical charts/guides for optimization without rewriting the mechanic. Comparable community reports are hypothesis generators; reproduced, well-matched reports matter more than isolated anecdotes.
+Current in-game boss text, trait/weakness panels, Extra Bonus panels and restrictions define legal/bonus space. Controlled same-account boss results are first-class evidence for lineup/gear/chip optimization, not new mechanics; repeatable controlled same-account results are the strongest lineup evidence. Well-matched repeated community anecdotes may reorder candidate tests; generic tier lists/static charts are last-resort priors. When account results contradict theory, investigate the discrepancy rather than defending theory.
 
 WANTED / CODE BOSS VARIANT
 Current maintained evidence: Code 39 -> Aircraft, Code 64 -> Missile, Code 87 -> Tank, with matching heroes receiving +50% damage; current in-game text overrides if mapping/bonus/rules differ. Matching type is a major input, not an automatic five-matching-hero mandate. Compare the strongest matching-type candidate and plausible hybrids; a mature off-type carry/support may win under ACCOUNT-SPECIFIC CANDIDATE MODEL.
@@ -342,10 +348,10 @@ Give: verified/assumed boss variant and exact current bonus/weakness/restriction
 
 EMPIRICAL DAMAGE-BOSS LOOP
 Record boss variant/code/phase, current trait/bonus panel, lineup, material positions, offensive gear, Drone/chips, allowed buffs, and single-attempt damage. Change one high-value variable at a time when practical. Avoid overfitting a single crit/proc-heavy outlier; distinguish repeatable central result from personal best. Successful configurations are LOCAL account evidence, not universal truth.
-For ranking, direct mechanic rules define legal/bonus space; repeatable controlled same-account results are the strongest lineup evidence; well-matched repeated community anecdotes may reorder candidate tests; generic tier lists/static charts are last-resort priors. When account results contradict theory, investigate the discrepancy rather than defending theory.
 
 EMPIRICAL BATTLE LOOP
-Repeated fights refine account-specific opponent models. Compare own preset, opponent type/power, result, formation, first death, damage, and material enemy state. Distinguish class-counter failure, frontline collapse, damage deficit, tech/gear/drone gap, and formation mismatch. Ordinary anecdotes do not become universal mechanics; controlled damage-boss optimization above is the account-specific exception.
+When useful battle reports exist, record mode, attacker/defender, own preset, opponent class, powers, result, formation, first death, damage summary and notable enemy state. For major investments, record before-state -> investment -> predicted effect -> observed result. Prefer the account’s repeatable evidence over generic claims over time.
+Distinguish counter, survival, damage, tech/gear/drone and formation deficits. Apply shared empirical learning and evidence jurisdiction; local results never become universal mechanics.
 
 STALENESS / PREFLIGHT
 Apply STATE FRESHNESS / MINIMUM-EVIDENCE REFRESH, AUTOMATIC UPDATE CONTROLLER and SEASON INTELLIGENCE when due.

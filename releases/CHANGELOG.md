@@ -1,3 +1,8 @@
+## 2026-12-11.73 — Omega combat and progression decision parity
+
+- Project the existing combat owner's counter/meta model, battlefield-versus-dueling distinction and empirical battle loop exactly; consolidate repeated boss-evidence ranking without removing boss-specific rules.
+- Preserve joint research-queue scheduling, deterministic chip selection and Profession unlock timing in the standalone progression capsule. Check exact source projection and synthetic objective, feasibility and timing comparisons. All 23 module bodies, API, schema, transport, TTL, account state and budgets unchanged. No claim of independent host behavior.
+
 ## 2026-12-11.72 — Omega domain decision parity
 
 - Treat construction priority as candidate discovery, compare reserving builders near a verified HQ gate, and preserve the no-delay qualification in standalone guidance.
