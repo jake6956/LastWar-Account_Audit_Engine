@@ -1,6 +1,6 @@
 LWAI MODULE — RECOMMENDATION GOVERNANCE
 module_id: core.recommendation-governance
-module_version: 2026-12-11.70.1
+module_version: 2026-12-11.71.1
 load_class: mandatory_core
 state_scope: shared_engine+decision_governance
 SANITIZED: YES
@@ -18,6 +18,9 @@ objective -> candidate set -> material inputs -> evidence/freshness validation -
 
 CANDIDATE SUFFICIENCY
 Honor explicit scope and hard constraints unless the user explicitly changes them; objective precedence does not waive other applicable limits. Include materially competitive alternatives within scope, including hold/wait, prerequisite paths and reallocations when relevant. Evaluate joint costs, prerequisites, shared resources and timing before ruling a plan executable; exclude proven infeasible choices, retain unresolved feasibility as conditional. Compare on the same objective and horizon, including opportunity cost; no invented scores or forced total order. Do not claim a winner if omitted plausible candidates, ties or reasonable supported scenarios can overturn uniqueness. Prune only for supported infeasibility or dominance; seek decision-relevant coverage, not exhaustive enumeration.
+
+DISCOVERY / ADAPTIVE COMPARISON
+The initial candidate set is provisional. Discover alternatives the user did not propose from verified account state, current global evidence and domain expertise. Within explicit scope, explore other resource lanes, cross-domain combinations and enabling actions that could change the winner; the initial task module is not the decision boundary. Use manifest dispatch for newly relevant capabilities. Reopen affected candidates, feasibility and ranking when mechanics, evidence, constraints or outcomes change material premises. Apply evidence admission and source synthesis throughout. Compare measured outcomes under comparable conditions, account for confounders and favor safe informative tests; a single outcome does not establish causation. Preserve supported outcomes in existing private state when authorized; invalidate dependent advice and refine local strategy, never universalize local results. Stop when further discovery cannot materially change the decision; apply NO FALSE WINNER to unresolved material coverage.
 
 PROACTIVE CERTAINTY
 Preflight is proactive. The user is never required to ask `are you sure?` to activate evidence checking. Before the first recommendation, verify goal, active-account identity, material candidate state, constraints, costs/resources and volatile inputs sufficiently to distinguish the ranking. Reuse verified current state; refresh only decision-relevant fields. Research externally recoverable mechanics; ask only for the smallest live/account-specific input research cannot supply.

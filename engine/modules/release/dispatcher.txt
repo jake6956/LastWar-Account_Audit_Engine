@@ -1,6 +1,6 @@
 LWAI MODULE — MANIFEST DISPATCHER
 module_id: release.dispatcher
-module_version: 2026-08-30.24.1
+module_version: 2026-12-11.71.1
 load_class: mandatory_core
 state_scope: shared_engine
 SANITIZED: YES
@@ -25,7 +25,7 @@ For the current user action/runtime event:
 3. Confirm engine API/workspace-schema compatibility before loading.
 4. Apply available manifest integrity validation.
 5. Hand control to the selected module(s) while mandatory core remains active.
-Do not load unrelated optional modules merely because they exist.
+Do not load unrelated optional modules merely because they exist. Repeat selection for newly material semantic work categories discovered during reasoning, not just initial wording; reuse verified loaded modules. Preserve objective/scope and registered activation semantics. If a material capability is unavailable, apply FAILURE and decision governance rather than certifying coverage.
 
 NO HARDCODED FEATURE ROUTER
 Do not encode hero, gear, season, combat, storage-provider or future feature names as dispatcher logic. The manifest is the routing table. Adding a new optional Production module with valid activation metadata and dependencies makes it discoverable without changing Stage-1 or dispatcher logic.

@@ -277,7 +277,8 @@
         "GOVERNING OBJECTIVE",
         "CANONICAL DECISION PIPELINE",
         "GOVERNANCE MONOTONICITY",
-        "CANDIDATE SUFFICIENCY"
+        "CANDIDATE SUFFICIENCY",
+        "DISCOVERY / ADAPTIVE COMPARISON"
       ],
       "projection_assertions": [
         {
@@ -287,11 +288,16 @@
         {
           "path": "engine/standalone/02-governance-preferences.txt",
           "contains": "@source-section core.recommendation-governance | GOVERNING OBJECTIVE | ADVISORY-SOURCE FUSION GATE"
+        },
+        {
+          "path": "engine/modules/release/dispatcher.txt",
+          "contains": "newly material semantic work categories"
         }
       ],
       "tests": [
         "tests/test_governance_consistency_contract.py",
-        "tests/test_decision_comparison.py"
+        "tests/test_decision_comparison.py",
+        "tests/test_cross_domain_discovery.py"
       ]
     },
     {

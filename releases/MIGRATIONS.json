@@ -984,6 +984,20 @@
         "test_order_independent_and_all_supported_scenario_winners_retained",
         "test_omitted_plausible_candidate_blocks_winner"
       ]
+    },
+    {
+      "from": "2026-12-11.70",
+      "type": "engine_only_cross_domain_discovery_v1",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Strengthen evidence-driven cross-domain discovery, adaptive comparison and empirical learning in existing decision and dispatch owners; preserve local state.",
+      "to": "2026-12-11.71",
+      "tests": [
+        "test_cross_domain_discovery"
+      ]
     }
   ]
 }

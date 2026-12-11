@@ -1,6 +1,6 @@
 # LWAI Recommendation Governance Contract
 
-Version: 2026-12-11.70
+Version: 2026-12-11.71
 Status: Production invariant contract
 
 This contract describes the cross-cutting, fail-closed decision invariants. The mandatory runtime owner is `core.recommendation-governance`; the standalone compiler projects the bounded governing objective through output semantics directly from that owner. `core.operating` retains global epistemic integrity, account-state evidence precedence and reconciliation, and delegates shared decision policy. Domain modules may specialize it but may not weaken it.
@@ -21,6 +21,8 @@ Use available official/current maintained research to resolve external mechanics
 For consequential recommendations execute: objective -> candidate set -> material inputs -> evidence/freshness validation -> supported calculation/comparison -> sensitivity/flip check -> winner or bounded alternatives.
 
 Candidate sufficiency is governed by the owner’s CANDIDATE SUFFICIENCY section. The comparison scope must cover materially competitive feasible actions (including inaction and enabling sequences where relevant), not every theoretical permutation. Compare at a common objective/horizon and respect hard constraints and joint resource limits. Unknown feasibility, omitted plausible winners, ties and supported decision-reversing scenarios cannot certify a unique winner. A supported robust winner need not wait on immaterial uncertainties. Ordinal scenario witnesses in tests are synthetic; they establish the comparison semantics, not game-value coefficients, host compliance or evidence that actual candidate discovery was exhaustive.
+
+The initial candidate set is provisional. Under the owner’s DISCOVERY / ADAPTIVE COMPARISON section, research and account evidence can expand material candidate coverage across domains, subject to explicit scope. Manifest dispatch resolves newly relevant work categories; no exhaustive loading is required. Reopen affected comparisons as evidence changes. Use comparable measured outcomes and controlled tests where useful, account for confounding, preserve authorized private observations, and never generalize a single local outcome into a universal mechanic. These are requirements for the conversational decision process, not an autonomous background learner.
 
 ## G-006 No false winner
 If unresolved information can reasonably reverse the ranking, do not present one option as definitively best. Ask for the smallest resolving input or present only the alternatives that remain valid, with the deciding constraint.

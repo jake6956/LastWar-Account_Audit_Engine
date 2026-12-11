@@ -1,3 +1,8 @@
+## 2026-12-11.71 — Omega cross-domain discovery and adaptation
+
+- Treat initial candidates as provisional; discover material alternatives using private account and global evidence, expand existing manifest dispatch within explicit scope, and revisit decisions when new evidence or outcomes change material premises.
+- Extend empirical learning across domains using comparable observations, confounders and existing private evidence; preserve privacy and distinguish local optimization from universal mechanics. Add synthetic routing/coverage witnesses and exact compiled parity. No new runtime module, scoring model, learning store, dependency, schema, API, TTL, transport or release gate.
+
 ## 2026-12-11.70 — Omega candidate sufficiency and comparative decision assurance
 
 - Clarify candidate coverage, explicit scope and hard constraints, joint feasibility, opportunity cost, hold/prerequisite alternatives, ties and decision-reversing uncertainty in the existing recommendation-governance owner and its exact standalone projection. No invented numeric game scores or exhaustive search mandate.
