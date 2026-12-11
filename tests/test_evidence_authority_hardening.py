@@ -46,4 +46,32 @@ class EvidenceAuthorityHardeningTests(unittest.TestCase):
         out=r.ingest_direct_evidence([{"key":"metric","value":15},{"key":"metric","value":16},{"key":"other","value":99}],observed_at="2026-12-10T12:00:00-06:00")
         self.assertEqual(out["persisted_keys"],["other"]);self.assertIn("metric",out["quarantined_keys"])
         self.assertEqual(r.accounts["synthetic"].facts["other"],99)
+    def test_cross_account_observation_cannot_mutate_active_account(self):
+        r=self.runtime();self.seed(r);before=r.durable_account_snapshot()
+        out=r.ingest_direct_evidence([{"key":"metric","value":200,"account_id":"other-synthetic"}],observed_at="2026-12-10T12:00:00-06:00")
+        self.assertEqual(out["persisted_keys"],[])
+        self.assertEqual(before,r.durable_account_snapshot())
+    def test_invalid_timestamp_rejected_before_any_write(self):
+        for timestamp in ("garbage", "2026-12-10", "2026-12-10T12:00:00", 123):
+            with self.subTest(timestamp=timestamp):
+                r=self.runtime();before=r.durable_account_snapshot()
+                with self.assertRaises(ValueError):
+                    r.ingest_direct_evidence([{"key":"metric","value":150}],observed_at=timestamp)
+                self.assertEqual(before,r.durable_account_snapshot())
+    def test_reclassification_cannot_bypass_monotonicity(self):
+        r=self.runtime();self.seed(r);before=r.durable_account_snapshot()
+        out=r.ingest_direct_evidence([{"key":"metric","value":151,"state_class":"VOLATILE"}],observed_at="2026-12-10T12:00:00-06:00")
+        self.assertIn("metric",out["quarantined_keys"])
+        self.assertEqual(before,r.durable_account_snapshot())
+    def test_future_observation_rejected_when_decision_time_known(self):
+        r=self.runtime();before=r.durable_account_snapshot()
+        with self.assertRaises(ValueError):
+            r.ingest_direct_evidence([{"key":"metric","value":150}],observed_at="2026-12-11T12:00:00-06:00",now="2026-12-10T12:00:00-06:00")
+        self.assertEqual(before,r.durable_account_snapshot())
+    def test_batch_cannot_launder_external_provenance_or_conflicting_class(self):
+        r=self.runtime();before=r.durable_account_snapshot()
+        out=r.ingest_direct_evidence([{"key":"metric","value":150,"state_class":"VOLATILE"},{"key":"metric","value":150,"state_class":"MONOTONIC"},{"key":"external","value":200,"source":"community"}],observed_at="2026-12-10T12:00:00-06:00")
+        self.assertEqual(out["persisted_keys"],[])
+        self.assertIn("metric",out["quarantined_keys"])
+        self.assertEqual(before,r.durable_account_snapshot())
 if __name__=="__main__":unittest.main()
