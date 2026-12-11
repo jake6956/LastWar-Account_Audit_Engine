@@ -24,10 +24,10 @@ class PolicyParameterGenerationTests(unittest.TestCase):
     def test_exact_baseline_and_checked_projection_coverage(self):
         self.assertEqual(load_parameter(ROOT), 360)  # A deliberate change-control tripwire.
         report = project(ROOT)
-        self.assertEqual(report["projection_count"], 9)
-        self.assertEqual(report["projected_files"], 7)
+        self.assertEqual(report["projection_count"], 7)
+        self.assertEqual(report["projected_files"], 6)
         self.assertEqual(report["changed"], [])
-        self.assertEqual(len({(p.path, p.left) for p in PROJECTIONS}), 9)
+        self.assertEqual(len({(p.path, p.left) for p in PROJECTIONS}), 7)
 
     def test_duration_styles_are_deterministic_and_handle_partial_hours(self):
         self.assertEqual(render_value(360, "numeric_hours"), "6")
@@ -67,7 +67,7 @@ class PolicyParameterGenerationTests(unittest.TestCase):
             with self.assertRaisesRegex(PolicyParameterError, "out of sync"):
                 project(root)
             result = project(root, write=True)
-            self.assertEqual(len(result["changed"]), 7)
+            self.assertEqual(len(result["changed"]), 6)
             self.assertEqual(project(root)["changed"], [])
             self.assertEqual(project(root, write=True)["changed"], [])
             self.assertIn("0.5h", (root / "engine/modules/release/updater.txt").read_text())

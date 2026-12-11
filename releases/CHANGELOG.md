@@ -1,3 +1,9 @@
+## 2026-12-11.77 — Omega shared-governance consolidation
+
+- Route persistence freshness, update metadata and no-op/adoption decisions through the existing release updater and resolver; remove the weaker parallel procedure and two redundant TTL projections. The 360-minute policy and full-candidate validation remain unchanged.
+- Delegate repeated research and decision requirements to existing operating and recommendation-governance owners; keep explicit source ranking, immutable identity conflicts and proof boundaries. Preserve .76 durability-first completion, compact outcome and freshness-request behavior. No new runtime module, dependency, schema/API, provider, transport, budget or gate.
+- Standalone 63,509 B (-216), mandatory modules 115,043 B (-1,238); 2,027 B standalone hard headroom. Local source/reference validation is not host execution proof.
+
 ## 2026-12-11.76 — Evidence completion and freshness-request transparency
 
 - Clarify same-turn durable evidence completion, compact truthful storage outcomes and recovery reporting, with exact owner projection. Read scoped canonical evidence before asking for a minimal refresh and state the actual material gap. The reference model never labels session-only ingestion a durable commit.

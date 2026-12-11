@@ -227,12 +227,19 @@ class AutomaticUpdateControllerTests(unittest.TestCase):
         self.assertIn("resume the user's original", updater)
         self.assertIn("last_known_good_engine_version", updater)
 
-    def test_persistence_startup_is_live_ref_first_then_pinned_latest(self):
+    def test_persistence_preflight_delegates_complete_update_transaction(self):
         persistence = (ROOT / "engine/modules/core/persistence.txt").read_text(encoding="utf-8")
-        self.assertIn("first resolve the live GitHub `main` commit SHA C", persistence)
-        self.assertIn("then validate commit-pinned `releases/LATEST.json` at C", persistence)
-        self.assertIn("release.updater` through `release.resolver", persistence)
-        self.assertNotIn("canonical GitHub `LATEST.json` check", persistence)
+        preflight = persistence.split("\nENGINE FRESHNESS PREFLIGHT\n", 1)[1].split("\nUSER-FACING BOOT STATUS\n", 1)[0]
+        for clause in ("At startup, reload and consequential boundaries", "release.updater` through `release.resolver", "under UPDATE POLICY and AUTOMATIC UPDATE TRANSACTION", "Validate the complete pinned candidate before any same-version no-op or adoption", "HOST EXECUTION PROFILE / PROOF BOUNDARY", "Preserve LOCAL STATE, last-known-good and the original pending action"):
+            self.assertIn(clause, preflight)
+        self.assertNotIn("releases/LATEST.json", preflight)
+        self.assertNotRegex(preflight, r"(?i)\b(?:6 hours|6-hour|6h)\b")
+        updater = (ROOT / "engine/modules/release/updater.txt").read_text(encoding="utf-8")
+        tx = updater.split("AUTOMATIC UPDATE TRANSACTION\n", 1)[1].split("RECOVERY-SNAPSHOT HANDOFF", 1)[0]
+        self.assertLess(tx.index("2. Call `release.resolver`"), tx.index("3. Validate the candidate BEFORE"))
+        self.assertLess(tx.index("3. Validate the candidate BEFORE"), tx.index("4. Compare only the validated candidate"))
+        for clause in ("LATEST.json`, MANIFEST, MIGRATIONS and BOOTSTRAP", "declared migration chain", "integrity/health evidence", "never a successful update check"):
+            self.assertIn(clause, tx)
 
     def test_install_and_update_share_live_ref_resolver(self):
         loader = (ROOT / "engine/BOOTSTRAP.txt").read_text(encoding="utf-8")

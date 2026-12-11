@@ -67,7 +67,7 @@
         },
         {
           "path": "engine/modules/core/persistence.txt",
-          "contains": "a consequential preflight repeats the check when at least "
+          "contains": "under UPDATE POLICY and AUTOMATIC UPDATE TRANSACTION"
         },
         {
           "path": "tests/update_controller.py",
