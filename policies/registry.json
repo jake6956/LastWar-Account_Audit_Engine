@@ -348,6 +348,10 @@
         {
           "path": "contracts/recommendation-governance.md",
           "contains": "account evidence"
+        },
+        {
+          "path": "engine/standalone/02-governance-preferences.txt",
+          "contains": "@source-section core.operating | GLOBAL EPISTEMIC INTEGRITY CONTRACT | STATE TRANSACTION"
         }
       ],
       "tests": [

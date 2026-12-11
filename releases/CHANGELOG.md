@@ -1,3 +1,9 @@
+## 2026-12-10.65 — Omega global evidence ownership
+
+- Consolidate independently authored research, provenance and advisory-source firewall semantics in the existing global `core.operating` owner. Recommendation governance and flow continuity delegate research rules; preserve their decision and UX specialization. Exact bounded projection replaces the separate standalone copy.
+- Mandatory instructions decrease 5,733 B to 111,237 B, below the unchanged soft budget; complete fallback decreases 187 B to 60,761 B, with one existing soft warning remaining. Preserve .64 decision/spending and account conflict sections, all privacy and evidence invariants, module graph, transport, API/schema, freshness and local state.
+- Extend exact source/compiled parity coverage and relocate source assertions to their authoritative owner. Independent host execution remains unverified.
+
 ## 2026-12-10.64 — Omega mandatory decision-governance ownership
 
 - Consolidate shared goal precedence, decision pipeline, proactive evidence, irreversible transaction, defect capture and recommendation certainty in the existing required recommendation-governance owner. Keep global epistemic integrity, account-state precedence and conflict reconciliation in core operating.

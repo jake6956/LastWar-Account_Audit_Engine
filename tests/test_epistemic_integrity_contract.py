@@ -63,10 +63,24 @@ class EpistemicIntegrityContractTests(unittest.TestCase):
             "SOURCE QUALITY / COMMUNITY VALIDATION",
             "VALIDATION DUTY",
             "UNVALIDATED-FACT HANDLING",
-            "CALCULATION / RECOMMENDATION PROVENANCE",
+            "CALCULATION PROVENANCE",
+            "RECOMMENDATION PROVENANCE",
             "exhaust reasonably available official and reputable current community sources",
         ]:
             self.assertIn(token, full)
+
+
+    def test_global_evidence_owner_exact_projection(self):
+        core = read("engine/modules/core/operating.txt")
+        full = read("engine/BOOTSTRAP_FULL.txt")
+        capsule = read("engine/standalone/02-governance-preferences.txt")
+        section = "GLOBAL EPISTEMIC INTEGRITY CONTRACT\n" + core.split("\nGLOBAL EPISTEMIC INTEGRITY CONTRACT\n", 1)[1].split("\nSTATE TRANSACTION\n", 1)[0].rstrip("\n")
+        self.assertEqual(full.count(section), 1)
+        self.assertIn("@source-section core.operating | GLOBAL EPISTEMIC INTEGRITY CONTRACT | STATE TRANSACTION", capsule)
+        self.assertNotIn("\nSOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL\n", capsule)
+        for token in ("article-level publisher authorship/category", "player-contributed guides need corroboration", "player comments/stories/replies never establish mechanics", "No bulk copying source pages into Gold Assets, bulk mechanics import", "can NEVER write, overwrite, fill in as observed, silently correct or replace player facts", "newer authenticated direct evidence, retaining history", "SYNTHESIZE ALL RELEVANT AVAILABLE EVIDENCE", "Seek contrary evidence", "A single arena outcome is diagnostic, not a controlled proof", "independently check the claim against current official/in-game evidence when available", "multiple independent current community sources", "Apply NO FALSE WINNER", "explicit assumptions", "Never back-solve unknown mechanics"):
+            self.assertIn(token, section)
+        self.assertNotIn("@source-section", full)
 
 
 if __name__ == "__main__":

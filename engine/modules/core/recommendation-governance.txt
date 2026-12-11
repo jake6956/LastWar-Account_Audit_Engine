@@ -1,6 +1,6 @@
 LWAI MODULE — RECOMMENDATION GOVERNANCE
 module_id: core.recommendation-governance
-module_version: 2026-12-10.64.1
+module_version: 2026-12-10.65.1
 load_class: mandatory_core
 state_scope: shared_engine+decision_governance
 SANITIZED: YES
@@ -44,4 +44,4 @@ OUTPUT SEMANTICS
 `Decisive` means a validated goal-aligned winner, a concise request for the smallest resolving evidence, or bounded goal-aligned alternatives when no safe single winner exists; never forced certainty.
 
 ADVISORY-SOURCE FUSION GATE
-For every material strategic decision, distinguish protected account facts from external gameplay advice. Consult the relevant official current mechanics, maintained references, community experiments/anecdotes and account-specific battle evidence; assess provenance, version relevance, independence, sample quality, role and confounders, then derive the best goal-aligned LWAI recommendation. An official rule carries more weight for the MECHANIC; a player's field observation may be useful for TACTICAL HYPOTHESES; a user's direct account screenshot is authoritative for THAT USER'S OBSERVED STATE. External material may refine interpretation and proposed tests but NEVER silently write or overwrite canonical account observations. If empirical observations disagree, explain competing hypotheses and obtain decision-flipping evidence where practical. A single arena outcome is diagnostic, not a controlled proof.
+Apply core.operating EVIDENCE JURISDICTION, SOURCE ADVICE FUSION and VALIDATION DUTY for every material decision. Advisory evidence cannot become canonical account observations. The decision pipeline and NO FALSE WINNER remain applicable.

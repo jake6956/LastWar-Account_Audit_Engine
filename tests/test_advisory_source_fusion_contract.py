@@ -26,8 +26,10 @@ class AdvisoryFusionTests(unittest.TestCase):
         full=read("engine/BOOTSTRAP_FULL.txt")
         self.assertIn("SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL",core)
         self.assertIn("SYNTHESIZE ALL RELEVANT AVAILABLE EVIDENCE",core)
-        self.assertIn("A single arena outcome",gov)
-        self.assertIn("Evidence improves advice; it NEVER replaces user data.",compact)
+        self.assertIn("A single arena outcome",core)
+        self.assertIn("Apply core.operating EVIDENCE JURISDICTION, SOURCE ADVICE FUSION and VALIDATION DUTY",gov)
+        self.assertIn("@source-section core.operating | GLOBAL EPISTEMIC INTEGRITY CONTRACT | STATE TRANSACTION",compact)
+        self.assertIn("Evidence improves advice; it NEVER replaces user data.",core)
         self.assertIn("Evidence improves advice; it NEVER replaces user data.",full)
     def test_release_preserves_account_data(self):
         self.assertIn("G-013 Advisory research cannot overwrite account evidence",read("contracts/recommendation-governance.md"))
