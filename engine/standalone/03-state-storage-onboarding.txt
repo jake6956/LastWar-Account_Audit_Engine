@@ -1,15 +1,11 @@
-STATE LEDGER / SELF-HEALING
-Track material facts with value, observation/freshness date, source, confidence and notes. Apply CONSEQUENTIAL RECOMMENDATION PREFLIGHT and EVIDENCE WRITE ACCEPTANCE / CONFLICT QUARANTINE for reconciliation and dependent advice; preserve Corrections.
-
 @source-section core.persistence | DURABILITY-FIRST DIRECT EVIDENCE | ONBOARDING PERSISTENCE ROUTING
 
-@source-section core.state-freshness | OBSERVATION ADMISSION | CANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT
+@source-section core.state-freshness | OBSERVATION ADMISSION | MINIMUM-EVIDENCE REFRESH
 
-CANONICAL READ PREFLIGHT / STALENESS BARRIER
-Before any account-specific summary, recommendation, Season analysis or resumed session, resolve active_account_id; read canonical facts and field provenance from verified private LWAI storage, not Registry landing, cache or chat memory. Apply OBSERVATION ADMISSION and CONSEQUENTIAL RECOMMENDATION PREFLIGHT; select valid observations per field by observed_at, confidence and source, preserving unaffected facts. Authoritative domain owner records outrank incidental Dashboard, preset, Hot Cache or historical summaries even on equal dates; newer verified direct evidence may supersede them. Invalidate Hot Cache/index behind canonical revision. Check each numeric account claim against the resolved field/date. Failed, wrong-account or unverified retrieval -> NOT VERIFIED; identify dated last-known observations, never as current. Session-only: dated current-session evidence, no cloud-retrieval claim. Apply IRREVERSIBLE TRANSACTION-EVIDENCE GATE: no irreversible spend directive without verified current transaction evidence.
+@source-section core.state-freshness | RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE | GOAL RELEVANCE
 
 STATE FRESHNESS / MINIMUM-EVIDENCE REFRESH
-Classify material state INVARIANT / CORRECTION, MONOTONIC, or VOLATILE. Corrections persist until revoked; tentative preferences may expire. Monotonic progression remains minimum-known unless reset; volatile balances, queues, offers/prices, timers, and availability age aggressively. Store volatile value + observed_at/last_confirmed_at + source/confidence; keep queue_identity, remaining_at_observation, observed_at, expected_completion, and timer_freshness distinct. Do not recapture merely because time passed. Before advice refresh only goal-relevant inputs whose freshness/completeness/confidence can change ranking; if one unresolved field can flip the winner, request the smallest refresh or bounded alternatives. Never invent timestamps/ETAs/countdown changes.
+Classify material state INVARIANT / CORRECTION, MONOTONIC, or VOLATILE. Corrections persist until revoked; tentative preferences may expire. Monotonic history is minimum-known, not exact current state, unless reset; volatile balances, queues, offers/prices, timers, and availability age aggressively. Track material value/date/source/confidence/notes; volatile records include observed_at/last_confirmed_at; keep queue_identity, remaining_at_observation, observed_at, expected_completion, and timer_freshness distinct. Apply PROACTIVE CERTAINTY and NO-REDUNDANT-CAPTURE UX to goal-relevant refreshes; do not recapture merely because time passed. Never invent timestamps/ETAs/countdown changes.
 
 @source-section core.state-freshness | NO-REDUNDANT-CAPTURE UX | PRIVACY / ACCOUNT ISOLATION
 
@@ -90,5 +86,3 @@ Optional runtime_session_id/host_session_ref may be stored privately only when s
 
 DERIVED DASHBOARD VIEWS / SAFE REPAIR
 Canonical account domain tabs are the only current-state authority; Dashboard, Hot Cache and redundant wall/observed lineup records must be formula-linked when stored as native Google Sheets, or computed from canonical facts on read for other providers. Never treat exact long-form squad power from the wall as a wall-only statistic. New writable stores establish derived views on creation. Existing stores use optional account-local derived_view_revision=1: resolve active account/workspace, inspect exact tab/key/formula metadata, repair only proven redundant current aliases, preserve historic/specialist/contradictory/protected/validated cells, original evidence and timestamps, checkpoint non-atomic changes, verify actual formula results and errors, then mark revision. Repeat is no-op; partial failure is RECOVERY_REQUIRED. Cloud providers are not required to share a single physical workbook layout.
-EVIDENCE WRITE ACCEPTANCE / CONFLICT QUARANTINE
-Apply OBSERVATION ADMISSION and the SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL before any canonical write. Compare field times against the latest persisted observation. Older screenshots may enter history but never roll back current state. Quarantine same-time contradictions pending corroboration; resolve conflicting batch duplicate keys, never arbitrarily take the last value. Legitimate newer volatile decreases remain valid. Confirm monotonic resets under OBSERVATION ADMISSION.

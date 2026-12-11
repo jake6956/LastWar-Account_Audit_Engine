@@ -93,20 +93,23 @@ class CompiledBootstrapTests(unittest.TestCase):
         full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
         def block(start, end):
             return full.split("\n" + start + "\n", 1)[1].split("\n" + end + "\n", 1)[0]
-        for owner in ("OBSERVATION ADMISSION", "CONSEQUENTIAL RECOMMENDATION PREFLIGHT",
+        for owner in ("OBSERVATION ADMISSION", "CANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT",
+                      "DOMAIN OWNERSHIP PRECEDENCE", "OUTPUT STALENESS BARRIER", "RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE",
                       "IRREVERSIBLE TRANSACTION-EVIDENCE GATE", "PROACTIVE CERTAINTY",
                       "NO FALSE WINNER", "SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL",
                       "CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", "DISCOVERY / ADAPTIVE COMPARISON"):
             self.assertEqual(full.splitlines().count(owner), 1, owner)
+        self.assertNotIn("\nEVIDENCE WRITE ACCEPTANCE / CONFLICT QUARANTINE\n", full)
+        self.assertNotIn("\nCONSEQUENTIAL RECOMMENDATION PREFLIGHT\n", full)
         for start, end, clauses in (
-            ("CANONICAL READ PREFLIGHT / STALENESS BARRIER", "STATE FRESHNESS / MINIMUM-EVIDENCE REFRESH",
-             ("OBSERVATION ADMISSION", "CONSEQUENTIAL RECOMMENDATION PREFLIGHT", "observed_at, confidence and source",
+            ("CANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT", "RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE",
+             ("OBSERVATION ADMISSION", "observation time, source quality, confidence", "newest valid value PER FIELD",
               "Authoritative domain owner records outrank", "Hot Cache/index behind canonical revision", "NOT VERIFIED",
               "no irreversible spend directive without verified current transaction evidence")),
             ("PUBLIC / PRIVATE DATA PLACEMENT", "ACCOUNT REGISTRY / ISOLATION",
              ("CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", "never public GitHub, maintainer storage or another user’s workspace")),
-            ("EVIDENCE WRITE ACCEPTANCE / CONFLICT QUARANTINE", "SEASON INTELLIGENCE",
-             ("OBSERVATION ADMISSION", "SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL", "latest persisted observation",
+            ("OBSERVATION ADMISSION", "CANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT",
+             ("SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL", "latest persisted observation",
               "same-time contradictions", "conflicting batch duplicate keys", "newer volatile decreases")),
             ("GEAR TRANSACTION-STEP EVIDENCE GATE", "GEAR SCREENSHOT RARITY",
              ("IRREVERSIBLE TRANSACTION-EVIDENCE GATE", "current Promote/Upgrade screen", "current sub-stage/segment",

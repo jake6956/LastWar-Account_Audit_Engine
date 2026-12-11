@@ -52,11 +52,12 @@ class RecommendationPreflightContractTests(unittest.TestCase):
         for token in [
             "CONSEQUENTIAL RECOMMENDATION PREFLIGHT",
             "Apply core.recommendation-governance CANONICAL DECISION PIPELINE, PROACTIVE CERTAINTY, NO FALSE WINNER and CHALLENGE SEMANTICS",
-            "current direct user/in-game evidence -> verified current canonical active-account state",
-            "quarantine the affected recommendation",
-            "invalidate recommendations derived from the superseded value",
+            "core.state-freshness CANONICAL READ PREFLIGHT and RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE",
         ]:
             self.assertIn(token, core)
+        state = read("engine/modules/core/state-freshness.txt")
+        for token in ("Only newer valid high-confidence direct evidence", "quarantine the affected recommendation", "invalidate recommendations derived from the superseded value"):
+            self.assertIn(token, state)
         owner = read("engine/modules/core/recommendation-governance.txt")
         for token in ("Preflight is proactive", "The user is never required to ask `are you sure?`", "The prior answer is never evidence for itself", "active-account identity", "costs/resources"):
             self.assertIn(token, owner)
@@ -84,7 +85,7 @@ class RecommendationPreflightContractTests(unittest.TestCase):
         for token in [
             "Recommendation preflight is mandatory before the recommendation is emitted",
             "proactively rather than waiting for the user to challenge the answer",
-            "A user should not need to ask `are you sure?` to activate validation",
+            "apply PROACTIVE CERTAINTY, NO FALSE WINNER and CHALLENGE SEMANTICS",
             "GOAL RELEVANCE",
             "Do not silently optimize for displayed power, generic progression, event score, PvP, PvE",
         ]:

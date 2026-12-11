@@ -1109,6 +1109,23 @@
         "test_host_acceptance_gate",
         "test_canonical_state_read_contract"
       ]
+    },
+    {
+      "from": "2026-12-11.78",
+      "type": "engine_only_shared_admission_consolidation",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate read/write evidence admission, canonical selection and conflict quarantine at the existing freshness owner; delegate shared decision preflight and preserve verified durability, source interpretation, privacy and local state.",
+      "to": "2026-12-11.79",
+      "tests": [
+        "test_canonical_state_read_contract",
+        "test_evidence_authority_hardening",
+        "test_governance_consistency_contract",
+        "test_compiled_bootstrap"
+      ]
     }
   ]
 }

@@ -1,3 +1,9 @@
+## 2026-12-11.79 — Omega shared admission and reconciliation
+
+- Move the remaining standalone-only write-acceptance semantics into the shared observation admission owner; project canonical read, domain precedence, output barrier and conflict reconciliation exactly. Delegate operating and gear preflight to existing owners rather than duplicating the state transaction.
+- Preserve durability, source interpretation, evidence requests and recommendation-summary semantics. Add a paired reference-model batch-conflict case; no claim of live host remediation.
+- Standalone 64,062 B (-423), mandatory 112,189 B (-3,107); 1,474 B standalone hard headroom, mandatory soft budget satisfied. Engine-only preserve migration, unchanged module graph and budgets.
+
 ## 2026-12-11.78 — Source interpretation and formation orientation
 
 - Strengthen observation admission: resolve source semantics and dispatch relevant interpretation even for incidental evidence. Readback proves persistence, not extraction accuracy. Preserve other eligible facts when individual fields remain unresolved.
