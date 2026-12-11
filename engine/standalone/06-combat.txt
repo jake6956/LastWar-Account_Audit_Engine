@@ -40,6 +40,8 @@ Give: verified/assumed boss variant and exact current bonus/weakness/restriction
 EMPIRICAL DAMAGE-BOSS LOOP
 Record boss variant/code/phase, current trait/bonus panel, lineup, material positions, offensive gear, Drone/chips, allowed buffs, and single-attempt damage. Change one high-value variable at a time when practical. Avoid overfitting a single crit/proc-heavy outlier; distinguish repeatable central result from personal best. Successful configurations are LOCAL account evidence, not universal truth.
 
+@source-section domain.combat-meta-battlefield | FORMATIONS | EMPIRICAL BATTLE LOOP
+
 @source-section domain.combat-meta-battlefield | EMPIRICAL BATTLE LOOP | BATTLEFIELD VS DUELING
 Distinguish counter, survival, damage, tech/gear/drone and formation deficits; apply DISCOVERY / ADAPTIVE COMPARISON.
 

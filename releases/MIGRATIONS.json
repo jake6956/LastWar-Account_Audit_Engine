@@ -1093,6 +1093,22 @@
         "test_governance_consistency_contract",
         "test_product_invariants"
       ]
+    },
+    {
+      "from": "2026-12-11.77",
+      "type": "engine_only_source_interpretation",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Verify source semantics before admission, including mirrored formation coordinates; retain incidental facts and quarantine only unresolved fields. Preserve local state.",
+      "to": "2026-12-11.78",
+      "tests": [
+        "test_formation_source_interpretation",
+        "test_host_acceptance_gate",
+        "test_canonical_state_read_contract"
+      ]
     }
   ]
 }

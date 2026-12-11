@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-11.77",
+  "engine_version": "2026-12-11.78",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -23,16 +23,16 @@
   "mutable_source_urls_are_authority": false,
   "candidate_read_policy": "normal ChatGPT installation performs one user-supplied bare-origin fetch to LastWarAI.com; the Worker resolves one live main SHA server-side and returns exact-commit compiled BOOTSTRAP_FULL in one response; direct/recovery modular reads pin to one SHA and remain compatibility/recovery paths only; recovery packages are fixed offline snapshots; never mix candidate sources",
   "migration": {
-    "from": "2026-12-11.76",
-    "type": "engine_only_shared_decision_governance_consolidation",
+    "from": "2026-12-11.77",
+    "type": "engine_only_source_interpretation",
     "schema_from": "2.3",
     "schema_to": "2.3",
     "local_state_action": "preserve",
     "requires_user_reonboarding": false,
     "requires_account_rewrite": false,
-    "notes": "Delegate persistence update triggers, complete pinned validation and status claims to the existing updater; remove redundant TTL projections and consolidate shared source and decision governance. Preserve ingestion and local state."
+    "notes": "Verify source semantics before admission, including mirrored formation coordinates; retain incidental facts and quarantine only unresolved fields. Preserve local state."
   },
-  "notes": "Delegate persistence update triggers, complete pinned validation and status claims to the existing updater; remove redundant TTL projections and consolidate shared source and decision governance. Preserve ingestion and local state.",
+  "notes": "Verify source semantics before admission, including mirrored formation coordinates; retain incidental facts and quarantine only unresolved fields. Preserve local state.",
   "recovery_package": {
     "format_version": "1.0",
     "builder": "scripts/build_recovery_package.py",

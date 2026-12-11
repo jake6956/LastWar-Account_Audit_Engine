@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-11.77",
+  "engine_version": "2026-12-11.78",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -108,7 +108,7 @@
     },
     {
       "module_id": "core.state-freshness",
-      "module_version": "2026-12-11.76.1",
+      "module_version": "2026-12-11.78.1",
       "path": "engine/modules/core/state-freshness.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -129,7 +129,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "520e3e83bbc6b9312edc4d382ee190b8d8965ae6"
+        "digest": "f2e17eebd85d9edf62e59f713d57f1ad4a583d60"
       }
     },
     {
@@ -429,7 +429,7 @@
     },
     {
       "module_id": "domain.combat-meta-battlefield",
-      "module_version": "2026-09-01.35.2",
+      "module_version": "2026-12-11.78.1",
       "path": "engine/modules/domains/combat-meta-battlefield.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -477,7 +477,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "3efd7126b72443c08f7259addb1adcc92ea428bc"
+        "digest": "e2ccd6a475e2d002fc78f7b77ce2963abaab6d86"
       }
     },
     {

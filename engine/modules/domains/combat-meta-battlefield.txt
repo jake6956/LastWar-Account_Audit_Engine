@@ -1,6 +1,6 @@
 LWAI MODULE — COMBAT, META & BATTLEFIELD
 module_id: domain.combat-meta-battlefield
-module_version: 2026-09-01.35.2
+module_version: 2026-12-11.78.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
@@ -60,7 +60,7 @@ Use repeated boss attempts as account-specific optimization evidence. Record bos
 For optimization ranking: current direct mechanic rules define the legal/bonus landscape; repeatable controlled same-account results are the strongest lineup evidence; well-matched repeated community anecdotes can reorder candidate tests; generic tier lists/static lineup charts are last-resort priors. When empirical account results contradict theory, investigate the discrepancy rather than defending the theory.
 
 FORMATIONS
-Use one explicit orientation per account. Track front-left, front-right, back-left, back-center and back-right. Front/back role is generally more important than lateral placement in ordinary combat; lateral choices are mechanics/matchup-sensitive unless strong evidence supports a stable default. Damage-boss positioning follows the identified boss-specific rules rather than ordinary frontline-survival defaults.
+Use one explicit account orientation; track front-left, front-right, back-left, back-center and back-right. For lineup/preset/battle images identify front/rear rows and back-center landmarks; map left/right independently in each row against that convention, not isometric/mirrored screen-left/right. Cross-check each visible identity/slot against source (all five for a complete lineup) before writing. Honor explicit orientation corrections; reconcile affected slots and invalidate dependent advice. Quarantine unresolved positions, retain eligible nonpositional facts and request minimum evidence when material. Front/back role usually outweighs lateral placement; lateral choices are mechanics/matchup-sensitive unless strong evidence supports a stable default. Damage-boss positioning follows its own verified rules.
 
 EMPIRICAL BATTLE LOOP
 When useful battle reports exist, record mode, attacker/defender, own preset, opponent class, powers, result, formation, first death, damage summary and notable enemy state. For major investments, record before-state -> investment -> predicted effect -> observed result. Prefer the account’s repeatable evidence over generic claims over time.
