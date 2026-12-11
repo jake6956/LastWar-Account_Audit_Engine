@@ -74,6 +74,34 @@ class CompiledBootstrapTests(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     render_capsule(marker, capsule, manifest, set(), root)
 
+    def test_compacted_onboarding_has_one_handoff_and_preserves_boundaries(self):
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
+        lines = full.splitlines()
+        for heading in ("FIRST-RUN PERSISTENCE GATE", "CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY",
+                        "NO-DEAD-AIR / DURABLE ONBOARDING CONTINUITY", "GUIDED NEW-USER FLOW",
+                        "WAITING_USER / DONE BOUNDARY", "RECOVERY-FIRST STARTUP"):
+            self.assertEqual(lines.count(heading), 1, heading)
+        handoff = full.split("\nNO-DEAD-AIR / DURABLE ONBOARDING CONTINUITY\n", 1)[1].split("\n\nGUIDED NEW-USER FLOW\n", 1)[0]
+        for clause in ("infrastructure status alone is never terminal", "same user-facing response",
+                       "new -> identity", "existing -> account resume", "bind nondestructively and resume original work",
+                       "WAITING_USER", "context loss", "Never require `next`"):
+            self.assertIn(clause.lower(), handoff.lower(), clause)
+        self.assertIn("New -> FIRST-RUN PERSISTENCE GATE then GUIDED NEW-USER FLOW", full)
+        self.assertIn("context loss is never implicit done", full)
+
+    def test_compacted_boot_status_cannot_bypass_proof_boundary(self):
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
+        proof = full.split("\nHOST EXECUTION PROOF BOUNDARY\n", 1)[1].split("\n\nAUTOMATIC UPDATE CONTROLLER\n", 1)[0]
+        ux = full.split("\nFRIENDLY BOOT UX\n", 1)[1].split("\n\nEXPERT TECHNICIAN EXPERIENCE\n", 1)[0]
+        for token in ("PROMPT_GUIDED", "UNVERIFIED", "NOT_APPLICABLE", "activation/health/exact-SHA readback", "VERIFIED_LOCAL"):
+            self.assertIn(token, proof)
+        self.assertIn("Apply HOST EXECUTION PROOF BOUNDARY", ux)
+        self.assertIn("only after STORAGE ADAPTER API verification", ux)
+        self.assertIn("NO-DEAD-AIR / DURABLE ONBOARDING CONTINUITY", ux)
+        for claim in ("`Ready.`", "`LWAI updated successfully.`", "`Cloud storage connected and verified.`"):
+            self.assertNotIn(claim, ux)
+
+
 
 if __name__ == "__main__":
     unittest.main()

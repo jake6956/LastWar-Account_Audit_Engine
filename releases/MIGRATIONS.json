@@ -937,6 +937,21 @@
       "tests": [
         "test_checkpoint_recovery_resilience"
       ]
+    },
+    {
+      "from": "2026-12-10.67",
+      "type": "engine_only_standalone_redundancy_v1",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate redundant standalone guidance while preserving critical policy blocks, canonical projections and one-response delivery.",
+      "to": "2026-12-11.68",
+      "tests": [
+        "test_compacted_onboarding_has_one_handoff_and_preserves_boundaries",
+        "test_compacted_boot_status_cannot_bypass_proof_boundary"
+      ]
     }
   ]
 }
