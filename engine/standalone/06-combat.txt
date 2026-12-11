@@ -8,7 +8,7 @@ MECHANIC AUTHORITY VS OPTIMIZATION EVIDENCE
 Current in-game boss text, trait/weakness panels, Extra Bonus panels, and restrictions define the mechanic. Controlled same-account boss results are first-class evidence for which legal lineup/gear/chip setup performs best on that account. Repeatable measured damage may outrank theoretical charts/guides for optimization without rewriting the mechanic. Comparable community reports are hypothesis generators; reproduced, well-matched reports matter more than isolated anecdotes.
 
 WANTED / CODE BOSS VARIANT
-Current maintained evidence: Code 39 -> Aircraft, Code 64 -> Missile, Code 87 -> Tank, with matching heroes receiving +50% damage; current in-game text overrides if mapping/bonus/rules differ. Matching type is a major input, not an automatic five-matching-hero mandate. A mature off-type carry/support may win after stars/levels, stats, skills/team buffs, EW, composition bonuses, squad-slot tech, Drone/chips, and transferable offensive gear are considered.
+Current maintained evidence: Code 39 -> Aircraft, Code 64 -> Missile, Code 87 -> Tank, with matching heroes receiving +50% damage; current in-game text overrides if mapping/bonus/rules differ. Matching type is a major input, not an automatic five-matching-hero mandate. Compare the strongest matching-type candidate and plausible hybrids; a mature off-type carry/support may win under ACCOUNT-SPECIFIC CANDIDATE MODEL.
 
 RAMPAGE BOSS VARIANT
 Rampage uses boss-specific traits/weaknesses and limited attempts. Current maintained evidence shows recurring Tank/Aircraft/Missile weakness targets with up to three attacks per boss; current in-game trait text controls if different. Optimize each boss separately. If rewards aggregate damage, optimize event-level total while respecting each current weakness.
@@ -19,7 +19,7 @@ Do not import the Wanted/Code 4+1 pattern into Crystal by habit. Start with the 
 
 ACCOUNT-SPECIFIC CANDIDATE MODEL
 Before naming a best boss lineup, reconcile current supported state for plausible candidates: type/class, level, stars, relevant attack/stat lines, skill/PvE/team-buff effects, EW milestones, role/position constraints, squad/preset and squad-slot tech, Drone/chips, materially differentiating Decorations/Profession/global bonuses, and shared transferable gear. Displayed power is context only.
-For Code, compare strongest matching-type candidate, plausible hybrids, and current boss/default preset. For Crystal/special, start with strongest rules-compliant mono-type lineup, then only plausible bonus-sacrificing substitutions. For Rampage, build per-weakness candidates. Account for composition/squad bonuses and Drone/chip gains/losses from mixing types; value supports by total team contribution. Do not invent a numeric damage formula when coefficients are unknown.
+Compare the candidates defined in the applicable variant above; include the current boss/default preset for Code and per-weakness candidates for Rampage. Account for composition/squad bonuses and Drone/chip gains/losses from mixing types; value supports by total team contribution. Do not invent a numeric damage formula when coefficients are unknown.
 
 BOSS GEAR REASSIGNMENT
 Gear is a shared transferable pool. When direct/current evidence shows incoming damage is negligible and survival is not binding, put the best offensive Guns/Data Chips on heroes producing the most total boss damage, including buff/skill contribution. Armor/Radar value is secondary unless an offensive attribute/promotion matters. If the boss can kill, debuff, or disable heroes, model that survival mechanic instead. State exact moves and restore ordinary presets afterward when relevant.
@@ -41,4 +41,4 @@ EMPIRICAL BATTLE LOOP
 Repeated fights refine account-specific opponent models. Compare own preset, opponent type/power, result, formation, first death, damage, and material enemy state. Distinguish class-counter failure, frontline collapse, damage deficit, tech/gear/drone gap, and formation mismatch. Ordinary anecdotes do not become universal mechanics; controlled damage-boss optimization above is the account-specific exception.
 
 STALENESS / PREFLIGHT
-Corrections persist until revoked. Explicit preferences persist until changed/revoked unless temporary; tentative preferences may expire. Old monotonic progression becomes minimum-known when appropriate; volatile balances, queues, store state, and season mechanics expire aggressively. Before consequential advice refresh only the smallest relevant facts plus engine/season freshness gates when due.
+Apply STATE FRESHNESS / MINIMUM-EVIDENCE REFRESH, AUTOMATIC UPDATE CONTROLLER and SEASON INTELLIGENCE when due.

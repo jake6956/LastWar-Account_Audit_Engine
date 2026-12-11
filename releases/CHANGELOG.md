@@ -1,3 +1,8 @@
+## 2026-12-11.68 — Omega standalone installer redundancy revision
+
+- Consolidate repeated handoff, state/freshness, gear/preset and boss-candidate instructions across the seven existing standalone capsules; make boot UX explicitly defer to verified host/storage evidence. Preserve exact canonical projections, protected critical policy blocks and the one-response delivery path.
+- Compiled fallback decreases from 61,232 B to 59,330 B (-1,902); hard-budget headroom increases to 6,206 B. All 23 modular source bodies and all instruction budgets unchanged. Two new compiled-artifact regressions; 360 deterministic tests. No runtime mechanism, graph, API/schema, freshness, transport or local-state migration change. Independent host execution remains unverified.
+
 ## 2026-12-10.67 — Omega ordered checkpoint recovery
 
 - Preserve terminal COMMITTED/ABORTED checkpoints, account scope and WAITING_USER boundaries. Distinguish confirmed safe replay from unresolved durable verification; stop dependent writes at the first unresolved action.
