@@ -19,6 +19,12 @@ The machinery is not the product. Ordinary users should experience a knowledgeab
 
 Onboarding improves future answers; it is not a permission gate for useful Last War assistance.
 
+## Omega recommendations
+
+The `core.guidance` owner defines the default `LWAI: Omega — Recommendations` summary for substantive player decisions, following concise or detailed evidence-based rationale according to preferences. A short answer may use the summary alone. The summary retains conditions, uncertainty and next actions rather than independently reranking or overriding the shared decision contract. Casual dialogue, ingestion acknowledgments and setup/status-only turns need no branding.
+
+Show the validated source version actually used, not merely the latest available Production version; use `Version unverified` if attribution is unsupported. Qualify recovery or unknown freshness. The version label is a diagnostic, not an execution or installation receipt. `audit yourself` remains the detailed identity/status path; no extra lookup, external telemetry or private identifiers are required.
+
 ## Friendly bootstrap boundary
 
 Bootstrap, update, persistence, and recovery machinery execute internally. Normal setup must not recite module IDs, dependency graphs, hashes, schema/API details, migration graphs, RC terminology, internal source URLs, or long diagnostic traces unless the user asks for audit/debug information or a failure detail is necessary for recovery.

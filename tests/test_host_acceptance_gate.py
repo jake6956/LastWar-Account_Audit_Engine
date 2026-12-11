@@ -80,6 +80,25 @@ class HostAcceptanceGateTests(unittest.TestCase):
             with self.subTest(kw), self.assertRaises(ValueError):
                 assess_host_acceptance(self.base(**kw))
 
+    def test_optional_recommendation_case_cannot_replace_source_receipt(self):
+        case = "recommendation_identity_and_decision"
+        results = {**{key: PASS for key in CRITICAL_PROMPT_CASES}, case: PASS}
+        self.assertNotIn(case, CRITICAL_PROMPT_CASES)
+        # Even a witnessed matching version and decision cannot certify installation.
+        x = assess_host_acceptance(self.base(critical_case_results=results))
+        self.assertEqual(x.disposition, PASS)
+        self.assertEqual(x.installed_runtime_status, "UNVERIFIED")
+        for missing in (dict(candidate_delivered_in_chat=False), dict(observed_commit_sha=None), dict(source_validation_witnessed=False), dict(independent_host_observer=False)):
+            self.assertEqual(assess_host_acceptance(self.base(critical_case_results=results, **missing)).disposition, HOLD)
+        for status, expected in (("NOT_OBSERVED", HOLD), (FAIL, FAIL)):
+            self.assertEqual(assess_host_acceptance(self.base(critical_case_results={**results, case: status})).disposition, expected)
+
+    def test_omega_challenge_is_synthetic_and_checks_actual_decision(self):
+        root = Path(__file__).resolve().parents[1]
+        host = (root / "contracts/host-acceptance.md").read_text()
+        for phrase in ("all values fictional", "hour 2, not hour 10", "may proceed without delaying", "targeted evidence request", "actual validated source identity", "do not give the expected response", "not unique cryptographic identification"):
+            self.assertIn(phrase, host)
+
     def test_host_evidence_does_not_control_release_disposition(self):
         root = Path(__file__).resolve().parents[1]
         release = (root / "contracts/release.md").read_text()
