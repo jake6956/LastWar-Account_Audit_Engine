@@ -182,3 +182,8 @@ Complete discovery tests deterministic read-only planning, exact archive/migrati
 ### Global evidence ownership (.65)
 
 Validate the exact bounded `core.operating` evidence section in the compiled fallback, including named research inputs, conditional article-level wiki approval, external account-write prohibition, material-source synthesis, corroboration, uncertainty routing and provenance. Verify recommendation and flow modules delegate to that owner and remain mandatory. Source assertions follow authority rather than preserving obsolete duplicate prose or pinning a historical module version. The existing compiler and release gates apply; no new gate or host compliance assertion.
+
+
+### Exact identity and failure-sequence assurance (.66)
+
+The updater and status reference models use shared exact-SHA validation and bidirectional identity consistency. `test_update_identity_resilience.py` rejects same-version/different-SHA and same-SHA/different-version conflicts, malformed SHA values, and malformed or failing verification flags. Repeated rejected candidates must preserve all committed identity and success metadata; a valid newer candidate and repeated no-op must advance only the applicable timestamps and resume the original objective. These are deterministic reference-model checks, not native host activation proof or an additional release gate.

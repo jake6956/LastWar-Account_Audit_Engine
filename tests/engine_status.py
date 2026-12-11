@@ -6,10 +6,7 @@ or a source of verified GitHub data. Its caller must actually verify the live re
 from __future__ import annotations
 
 from dataclasses import dataclass
-from scripts.release_identity import version_key as _version_key
-import re
-
-_SHA = re.compile(r"^[0-9a-f]{40}$")
+from scripts.release_identity import version_key as _version_key, valid_commit_sha, exact_identity_conflicts
 
 
 @dataclass(frozen=True)
@@ -53,7 +50,7 @@ def build_engine_status(
         if live_version is None or live_commit_sha is None:
             raise ValueError("verified live Production requires version and exact SHA")
         _version_key(live_version)
-        if not _SHA.fullmatch(live_commit_sha):
+        if not valid_commit_sha(live_commit_sha):
             raise ValueError("invalid or unpinned live Production commit SHA")
         availability = "VERIFIED_LIVE"
         available_version, available_sha = live_version, live_commit_sha
@@ -69,7 +66,7 @@ def build_engine_status(
 
     if stored_installed_version is not None:
         _version_key(stored_installed_version)
-    if stored_installed_commit_sha is not None and not _SHA.fullmatch(stored_installed_commit_sha):
+    if stored_installed_commit_sha is not None and not valid_commit_sha(stored_installed_commit_sha):
         raise ValueError("invalid stored installed commit SHA")
     if installed_runtime_verified and (stored_installed_version is None or stored_installed_commit_sha is None):
         raise ValueError("verified installation requires observed version and commit identity")
@@ -77,8 +74,10 @@ def build_engine_status(
     installation = "VERIFIED_LOCAL" if installed_runtime_verified else "UNVERIFIED"
     relationship = "UNKNOWN"
     if availability == "VERIFIED_LIVE" and installation == "VERIFIED_LOCAL":
-        if available_version == stored_installed_version:
-            relationship = "CURRENT" if available_sha == stored_installed_commit_sha else "COMMIT_CONFLICT"
+        if exact_identity_conflicts(available_version, available_sha, stored_installed_version, stored_installed_commit_sha):
+            relationship = "COMMIT_CONFLICT"
+        elif available_version == stored_installed_version:
+            relationship = "CURRENT"
         elif _version_key(available_version) > _version_key(stored_installed_version):
             relationship = "OUTDATED"
         else:

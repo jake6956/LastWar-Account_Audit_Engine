@@ -907,6 +907,22 @@
         "test_global_evidence_owner_exact_projection",
         "test_research_sources_are_inputs_not_gospel"
       ]
+    },
+    {
+      "from": "2026-12-10.65",
+      "type": "engine_only_update_identity_resilience_v1",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Reject contradictory version/SHA identities and malformed verification inputs; preserve committed metadata through failures and subsequent valid adoption.",
+      "to": "2026-12-10.66",
+      "tests": [
+        "test_exact_identity_conflicts_both_directions",
+        "test_malformed_sha_types_fail_closed",
+        "test_rejected_candidates_then_valid_adoption_and_noop_preserve_timestamps"
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       ],
       "owner_assertions": [
         "LATEST VERIFIED PRODUCTION VS INSTALLED RUNTIME",
-        "equal version with a different SHA is a source-identity CONFLICT",
+        "equal version with a different SHA or the same immutable SHA with different versions is a source-identity CONFLICT",
         "label it UNVERIFIED"
       ],
       "projection_assertions": [
@@ -130,7 +130,8 @@
       "tests": [
         "tests/test_engine_status_contract.py",
         "tests/test_auto_update_controller.py",
-        "tests/test_release_identity.py"
+        "tests/test_release_identity.py",
+        "tests/test_update_identity_resilience.py"
       ]
     },
     {
