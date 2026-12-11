@@ -1,6 +1,6 @@
 LWAI MODULE — CORE PERSISTENCE, RELOAD & PRIVACY
 module_id: core.persistence
-module_version: 2026-12-09.57.1
+module_version: 2026-12-10.67.1
 load_class: mandatory_core
 state_scope: shared_engine+local_workspace_rules+runtime_recovery+session_provenance
 SANITIZED: YES
@@ -52,7 +52,7 @@ ACCOUNT events require immutable account_id and are filtered by active_account_i
 
 RECOVERY-FIRST RELOAD
 Support `reload yourself` / `reload LWAI`. Run the automatic engine freshness/update preflight first, then load current engine/module metadata -> Workspace Registry -> active_account_id -> unresolved Runtime Checkpoints + recent Runtime Journal entries relevant to the workspace/active account -> inspect their affected durable artifacts -> active account identity -> Hot Cache -> Corrections -> State Health -> relevant canonical state -> Audit Session when applicable -> recent material Change Log -> relevant domain modules. Runtime Session provenance may be attached for traceability but never changes this ordering.
-For every OPEN, WAITING_USER or RECOVERY_REQUIRED checkpoint: (1) read checkpoint/journal; (2) inspect actual durable artifacts; (3) treat verified durable state as authoritative over checkpoint or provenance claims; (4) classify what truly committed; (5) do not replay verified successful writes; (6) resume at the first unverified/pending action or ask the smallest necessary user question; (7) advance safe point/journal as recovery proceeds; (8) mark COMMITTED only after intended durable end state is verified.
+For every OPEN, WAITING_USER or RECOVERY_REQUIRED checkpoint: (1) read checkpoint/journal; (2) inspect actual durable artifacts; (3) treat verified durable state as authoritative over checkpoint or provenance claims; (4) classify what truly committed; (5) do not replay verified successful writes; (6) resume at the first unverified/pending action or ask the smallest necessary user question; (7) advance safe point/journal as recovery proceeds; (8) mark COMMITTED only after intended durable end state is verified. COMMITTED and ABORTED are terminal; do not replay or reopen them automatically. Verify claimed completed effects against durable artifacts; contradictions require reconciliation, not blind replay. An unavailable, ambiguous or failed probe is not proof of absence. Replay only after confirmed safe-to-replay evidence; stop the dependent sequence at the first unresolved verification, retaining pending order and prior verified writes.
 
 WRITE-AHEAD / IDEMPOTENCY
 Before the first material non-atomic write, record intent. After each material successful write, append a journal event and advance last_safe_point only when the result is verified enough to make replay safe. Recovery actions SHOULD be idempotent or verify-before-write. Never assume an earlier call failed merely because chat context vanished. Create operations verify equivalent objects do not already exist; updates compare current durable value/version before replacing it. host_session_ref is never an idempotency key.

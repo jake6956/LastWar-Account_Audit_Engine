@@ -668,6 +668,7 @@ class RuntimeModel:
         if checkpoint_id in self.checkpoints:
             raise ValueError("checkpoint already exists")
         cp = Checkpoint(checkpoint_id, scope, account_id, objective, self.current_runtime_session_id, pending_actions=list(pending_actions or []))
+        self._assert_checkpoint_scope(cp)
         self.checkpoints[checkpoint_id] = cp
         self.append_journal(checkpoint_id, "BEGIN", "checkpoint", verified=True)
         return cp
@@ -675,6 +676,8 @@ class RuntimeModel:
     def enter_waiting_user(self, checkpoint_id: str, boundary: str) -> None:
         cp = self.checkpoints[checkpoint_id]
         self._assert_checkpoint_scope(cp)
+        if cp.status not in {"OPEN", "RECOVERY_REQUIRED", "WAITING_USER"}:
+            raise RuntimeError("terminal or invalid checkpoint cannot enter WAITING_USER")
         cp.status = "WAITING_USER"
         cp.pending_user_input = boundary
         self.append_journal(checkpoint_id, "WAITING_USER", boundary, verified=True)
@@ -685,40 +688,67 @@ class RuntimeModel:
         self._journal.append(event)
         return event
 
-    def resume_checkpoint(self, checkpoint_id: str, *, durable_probe: Callable[[str], bool], apply_action: Callable[[str], None]) -> None:
+    def resume_checkpoint(self, checkpoint_id: str, *, durable_probe: Callable[[str], bool | None], apply_action: Callable[[str], None]) -> None:
+        """Recover in order. True = verified effect; False = confirmed safe to replay;
+        None, nonliteral responses and exceptions = unresolved evidence, not absence.
+        The probe must inspect actual durable artifacts, not checkpoint claims.
+        """
         cp = self.checkpoints[checkpoint_id]
         self._assert_checkpoint_scope(cp)
-        if cp.status in {"WAITING_USER", "COMMITTED"}:
+        if cp.status in {"WAITING_USER", "COMMITTED", "ABORTED"}:
             return
-        remaining: list[str] = []
-        for action in cp.pending_actions:
-            if durable_probe(action):
-                if action not in cp.completed_actions:
-                    cp.completed_actions.append(action)
-                self.append_journal(checkpoint_id, "VERIFY", action, verified=True)
-                continue
+        if cp.status not in {"OPEN", "RECOVERY_REQUIRED"}:
+            raise RuntimeError("invalid checkpoint status")
+
+        def stop(action: str, event: str = "VERIFY") -> None:
+            cp.status = "RECOVERY_REQUIRED"
+            self.append_journal(checkpoint_id, event, action, verified=False)
+
+        def probe(action: str) -> bool | None:
             try:
-                apply_action(action)
+                self._assert_checkpoint_scope(cp)
+                result = durable_probe(action)
+                self._assert_checkpoint_scope(cp)
             except Exception:
-                cp.status = "RECOVERY_REQUIRED"
-                remaining.append(action)
-                self.append_journal(checkpoint_id, "WRITE_FAILURE", action, verified=False)
-                remaining.extend(a for a in cp.pending_actions if a not in cp.completed_actions and a != action)
-                cp.pending_actions = list(dict.fromkeys(remaining))
+                return None
+            return result if result is True or result is False else None
+
+        # Completed claims may be stale or only acknowledged, not verified.
+        # A contradictory completed effect requires reconciliation, not blind replay.
+        for action in cp.completed_actions:
+            if probe(action) is not True:
+                stop(action)
                 return
-            if not durable_probe(action):
-                cp.status = "RECOVERY_REQUIRED"
-                remaining.append(action)
-                self.append_journal(checkpoint_id, "VERIFY", action, verified=False)
-                continue
-            cp.completed_actions.append(action)
+
+        while cp.pending_actions:
+            action = cp.pending_actions[0]
+            observed = probe(action)
+            if observed is None:
+                stop(action)
+                return
+            event = "VERIFY"
+            if observed is False:
+                try:
+                    self._assert_checkpoint_scope(cp)
+                    apply_action(action)
+                except Exception:
+                    stop(action, "WRITE_FAILURE")
+                    return
+                if probe(action) is not True:
+                    stop(action)
+                    return
+                event = "WRITE_SUCCESS"
+            if action not in cp.completed_actions:
+                cp.completed_actions.append(action)
+            cp.pending_actions.pop(0)
             cp.last_safe_point = action
-            self.append_journal(checkpoint_id, "WRITE_SUCCESS", action, verified=True, safe_point_after=action)
-        cp.pending_actions = remaining
-        if not cp.pending_actions:
-            cp.status = "COMMITTED"
-            self.append_journal(checkpoint_id, "COMMIT", "checkpoint", verified=True)
+            self.append_journal(checkpoint_id, event, action, verified=True, safe_point_after=action)
+
+        cp.status = "COMMITTED"
+        self.append_journal(checkpoint_id, "COMMIT", "checkpoint", verified=True)
 
     def _assert_checkpoint_scope(self, cp: Checkpoint) -> None:
-        if cp.account_id is not None and cp.account_id != self.active_account_id:
+        if cp.scope in {"ACCOUNT", "AUDIT"} and not cp.account_id:
+            raise RuntimeError("account-scoped checkpoint requires account_id")
+        if cp.account_id is not None and (cp.account_id != self.active_account_id or cp.account_id not in self.accounts):
             raise RuntimeError("account-scoped checkpoint cannot cross active_account_id")

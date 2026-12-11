@@ -923,6 +923,20 @@
         "test_malformed_sha_types_fail_closed",
         "test_rejected_candidates_then_valid_adoption_and_noop_preserve_timestamps"
       ]
+    },
+    {
+      "from": "2026-12-10.66",
+      "type": "engine_only_ordered_checkpoint_recovery_v1",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Preserve terminal checkpoints, verify claimed durable effects and stop ordered recovery at the first unresolved verification.",
+      "to": "2026-12-10.67",
+      "tests": [
+        "test_checkpoint_recovery_resilience"
+      ]
     }
   ]
 }
