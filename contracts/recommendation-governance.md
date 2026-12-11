@@ -1,6 +1,6 @@
 # LWAI Recommendation Governance Contract
 
-Version: 2026-12-10.64
+Version: 2026-12-11.70
 Status: Production invariant contract
 
 This contract describes the cross-cutting, fail-closed decision invariants. The mandatory runtime owner is `core.recommendation-governance`; the standalone compiler projects the bounded governing objective through output semantics directly from that owner. `core.operating` retains global epistemic integrity, account-state evidence precedence and reconciliation, and delegates shared decision policy. Domain modules may specialize it but may not weaken it.
@@ -19,6 +19,8 @@ Use available official/current maintained research to resolve external mechanics
 
 ## G-005 Decision procedure
 For consequential recommendations execute: objective -> candidate set -> material inputs -> evidence/freshness validation -> supported calculation/comparison -> sensitivity/flip check -> winner or bounded alternatives.
+
+Candidate sufficiency is governed by the owner’s CANDIDATE SUFFICIENCY section. The comparison scope must cover materially competitive feasible actions (including inaction and enabling sequences where relevant), not every theoretical permutation. Compare at a common objective/horizon and respect hard constraints and joint resource limits. Unknown feasibility, omitted plausible winners, ties and supported decision-reversing scenarios cannot certify a unique winner. A supported robust winner need not wait on immaterial uncertainties. Ordinal scenario witnesses in tests are synthetic; they establish the comparison semantics, not game-value coefficients, host compliance or evidence that actual candidate discovery was exhaustive.
 
 ## G-006 No false winner
 If unresolved information can reasonably reverse the ranking, do not present one option as definitively best. Ask for the smallest resolving input or present only the alternatives that remain valid, with the deciding constraint.

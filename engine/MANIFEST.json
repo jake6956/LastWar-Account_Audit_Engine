@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-11.69",
+  "engine_version": "2026-12-11.70",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -35,7 +35,7 @@
     },
     {
       "module_id": "core.recommendation-governance",
-      "module_version": "2026-12-10.65.1",
+      "module_version": "2026-12-11.70.1",
       "path": "engine/modules/core/recommendation-governance.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -54,7 +54,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "5339043b4c468b7cda2b7781d4eae17572bb9e8f"
+        "digest": "0e7acaf5d3cc9a8641338b75e8372ebe51bf19ad"
       }
     },
     {
