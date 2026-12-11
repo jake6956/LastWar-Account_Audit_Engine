@@ -284,7 +284,7 @@
         },
         {
           "path": "engine/standalone/02-governance-preferences.txt",
-          "contains": "governing explicit objective"
+          "contains": "@source-section core.recommendation-governance | GOVERNING OBJECTIVE | ADVISORY-SOURCE FUSION GATE"
         }
       ],
       "tests": [
@@ -316,7 +316,7 @@
         },
         {
           "path": "engine/standalone/02-governance-preferences.txt",
-          "contains": "transaction"
+          "contains": "@source-section core.recommendation-governance | GOVERNING OBJECTIVE | ADVISORY-SOURCE FUSION GATE"
         }
       ],
       "tests": [

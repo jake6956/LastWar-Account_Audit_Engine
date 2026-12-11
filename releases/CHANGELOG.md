@@ -1,3 +1,9 @@
+## 2026-12-10.64 — Omega mandatory decision-governance ownership
+
+- Consolidate shared goal precedence, decision pipeline, proactive evidence, irreversible transaction, defect capture and recommendation certainty in the existing required recommendation-governance owner. Keep global epistemic integrity, account-state precedence and conflict reconciliation in core operating.
+- Reuse exact build-time section projection for decision governance and account preflight; remove independently maintained standalone decision paraphrases. Mandatory instructions decrease 3,303 B; exact standalone projection increases 2,667 B, with existing hard budgets passing. Three new ownership/reachability/projection regressions; no runtime interpreter or additional release gate.
+- Preserve module dependency/activation graph, domain safeguards, API 1.0, schema 2.3, 360-minute freshness, transport and private local state. Independent host behavior/adoption remains unverified.
+
 ## 2026-12-10.63 — Omega release-preparation simplification
 
 - Derive seven candidate metadata/artifact files from one explicit engine-only release input using the existing standalone compiler. No implicit module fingerprint approval, API/schema migration, private access or promotion. Preview is read-only.

@@ -876,6 +876,22 @@
         "test_archive_and_migration_drift_rejected",
         "test_stale_fingerprints_not_silently_accepted"
       ]
+    },
+    {
+      "from": "2026-12-10.63",
+      "type": "engine_only_decision_governance_ownership_v1",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate mandatory recommendation decision rules under their existing owner and project exact sections at build time; preserve account evidence, domain specialization, API/schema and local state.",
+      "to": "2026-12-10.64",
+      "tests": [
+        "test_decision_owner_exact_projection",
+        "test_account_preflight_exact_projection",
+        "test_decision_owner_required_before_startup"
+      ]
     }
   ]
 }
