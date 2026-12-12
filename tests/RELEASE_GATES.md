@@ -180,7 +180,7 @@ Complete test discovery exercises the shared `scripts/release_identity.py` parse
 
 ### Engine-only candidate preparation (.63)
 
-Complete discovery tests deterministic read-only planning, exact archive/migration and compiler parity, unchanged module fingerprints, rejection of invalid/stale versions and duplicate archives/edges, and preservation of prior release metadata. Current release-tree validation checks the derived archive and declared predecessor edge. This is a refinement of the existing validation, not a new promotion gate.
+Complete discovery tests deterministic read-only planning, exact archive/migration and compiler parity, unchanged module fingerprints, rejection of invalid/stale versions and duplicate archives/edges, and preservation of prior release metadata. Current release-tree validation checks the derived archive and declared predecessor edge. The .84 preparation regressions exercise all-module raw-byte checks (including modules without exact-section projections), deterministic derivation from explicit reviewed blob fingerprints and module version headers, stale/extra/duplicate/unknown approvals, and changed/ambiguous identity rejection without writes. Existing compiler and release-tree validations still execute independently. This is a refinement of existing preparation and validation, not a new promotion gate.
 
 ### Global evidence ownership (.65)
 
