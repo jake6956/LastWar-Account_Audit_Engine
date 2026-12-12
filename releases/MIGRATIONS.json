@@ -1177,6 +1177,22 @@
         "test_optional_spend_respects_user_preference",
         "test_fresh_install_confirms_even_single_existing_account"
       ]
+    },
+    {
+      "from": "2026-12-12.82",
+      "type": "engine_only_archive_provenance",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Use one immutable committed Git-tree inventory for source/recovery packaging and source validation. Fix reproduced index-deletion, uncommitted Gold Asset and modified non-module payload defects; verify exact selected bytes and source ZIP modes. Existing runtime modules, capsules, schema/API, package format and release gates unchanged; engine-only preserve.",
+      "to": "2026-12-12.83",
+      "tests": [
+        "test_source_inventory_cannot_be_redefined_by_staged_changes",
+        "test_dirty_bytes_and_tampered_zip_modes_fail_closed",
+        "test_recovery_payload_is_selected_and_verified_against_committed_tree"
+      ]
     }
   ]
 }

@@ -31,7 +31,7 @@ The historical manifest field `legacy_fallback_included` is retained for package
 Private account/workspace state is never embedded in the sanitized engine package. A full user recovery export pairs the sanitized engine package with a separate private account snapshot.
 
 ## Deterministic construction
-The package MUST be built from a clean exact Git checkout whose HEAD equals the declared `source_commit_sha`.
+The package MUST be built from a verified exact Git checkout whose HEAD equals the declared `source_commit_sha`. Select every source payload path (including Gold Assets) from that immutable commit tree and verify the selected working bytes against its Git blob identity before packaging. Untracked or staged-only additions cannot enter the package; index deletions cannot omit committed assets. Missing, redirected or modified selected files fail closed. Generated package metadata remains derived from the verified payload.
 All payload paths are sorted and ZIP metadata is normalized so identical source bytes + options produce byte-identical ZIP bytes.
 Each payload file has SHA-256 and byte length recorded in `RECOVERY_MANIFEST.json`.
 `SHA256SUMS` covers every payload file plus `RECOVERY_MANIFEST.json`.

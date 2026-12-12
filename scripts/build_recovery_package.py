@@ -6,13 +6,9 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import re
-import subprocess
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
-HEX40 = re.compile(r"^[0-9a-f]{40}$")
-ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)
+from build_source_snapshot import ROOT, ZIP_EPOCH, committed_blobs, exact_source_bytes, git_blob_sha1
 
 RUNTIME_CONTRACTS = [
     "contracts/account-registry.md",
@@ -55,24 +51,8 @@ STATIC_RUNTIME = [
 ]
 
 
-def read_json(rel: str) -> dict:
-    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
-
-
-def git_head() -> str:
-    return subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=ROOT, check=True,
-        capture_output=True, text=True
-    ).stdout.strip()
-
-
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
-
-
-def git_blob_sha1(data: bytes) -> str:
-    header = f"blob {len(data)}\0".encode("ascii")
-    return hashlib.sha1(header + data).hexdigest()
 
 
 def role_for(path: str, module_paths: set[str]) -> str:
@@ -143,15 +123,12 @@ If validation fails, do not partially activate this package.
     return body.encode("utf-8")
 
 
-def collect_payload(source_commit: str, include_legacy_fallback: bool) -> tuple[dict[str, bytes], dict]:
-    if not HEX40.fullmatch(source_commit):
-        raise SystemExit("source commit must be 40 lowercase hex")
-    head = git_head()
-    if head != source_commit:
-        raise SystemExit(f"checkout HEAD {head} does not match declared source commit {source_commit}")
-
-    latest = read_json("releases/LATEST.json")
-    manifest = read_json("engine/MANIFEST.json")
+def collect_payload(source_commit: str, include_legacy_fallback: bool, *, root: Path = ROOT) -> tuple[dict[str, bytes], dict]:
+    blobs = committed_blobs(source_commit, root=root)
+    payload = {rel: exact_source_bytes(rel, blobs, root=root)
+               for rel in ("releases/LATEST.json", "engine/MANIFEST.json")}
+    latest = json.loads(payload["releases/LATEST.json"])
+    manifest = json.loads(payload["engine/MANIFEST.json"])
     if latest.get("engine_version") != manifest.get("engine_version"):
         raise SystemExit("LATEST/MANIFEST engine version mismatch")
     if latest.get("engine_api_version") != manifest.get("engine_api_version"):
@@ -167,20 +144,13 @@ def collect_payload(source_commit: str, include_legacy_fallback: bool) -> tuple[
     paths = set(STATIC_RUNTIME + RUNTIME_CONTRACTS + [version_rel])
     paths.update(module_paths)
 
-    gold_root = ROOT / "gold-assets"
-    for item in gold_root.rglob("*"):
-        if item.is_file():
-            paths.add(item.relative_to(ROOT).as_posix())
-
+    # Gold Assets are selected from C, never the working directory or index.
+    paths.update(rel for rel in blobs if rel.startswith("gold-assets/"))
     if include_legacy_fallback:
         paths.add("engine/BOOTSTRAP_FULL.txt")
 
-    payload: dict[str, bytes] = {}
-    for rel in sorted(paths):
-        path = ROOT / rel
-        if not path.is_file():
-            raise SystemExit(f"required recovery payload missing: {rel}")
-        payload[rel] = path.read_bytes()
+    for rel in sorted(paths - payload.keys()):
+        payload[rel] = exact_source_bytes(rel, blobs, root=root)
 
     for mod in manifest.get("modules", []):
         rel = mod["path"]
@@ -197,7 +167,7 @@ def collect_payload(source_commit: str, include_legacy_fallback: bool) -> tuple[
 
 def build(output: Path, source_commit: str, include_legacy_fallback: bool) -> None:
     payload, module_manifest = collect_payload(source_commit, include_legacy_fallback)
-    latest = read_json("releases/LATEST.json")
+    latest = json.loads(payload["releases/LATEST.json"])
     module_paths = {m["path"] for m in module_manifest.get("modules", [])}
 
     records = []
@@ -240,6 +210,7 @@ def build(output: Path, source_commit: str, include_legacy_fallback: bool) -> No
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for rel in sorted(members):
             info = zipfile.ZipInfo(rel, ZIP_EPOCH)
+            info.create_system = 3
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             zf.writestr(info, members[rel], compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)

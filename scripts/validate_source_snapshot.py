@@ -1,31 +1,37 @@
 #!/usr/bin/env python3
-"""Verify source ZIP entries equal one exact Git commit without runner artifacts."""
+"""Verify source ZIP inventory, bytes and modes against one exact Git commit."""
 from __future__ import annotations
-import argparse,hashlib,subprocess,zipfile
+
+import argparse
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-def git(*args):return subprocess.run(["git",*args],cwd=ROOT,check=True,capture_output=True).stdout
+import zipfile
 
-def validate(archive: str, expected_commit: str):
-    sha=git("rev-parse","HEAD").decode().strip()
-    if sha!=expected_commit:raise RuntimeError("source checkout SHA mismatch")
-    paths=[x.decode() for x in git("ls-files","-z").split(b"\0") if x]
+from build_source_snapshot import ROOT, committed_blobs, git_blob_sha1
+
+
+def validate(archive: str, expected_commit: str, *, root: Path = ROOT) -> int:
+    blobs = committed_blobs(expected_commit, root=root)
     with zipfile.ZipFile(archive) as z:
-        names=z.namelist()
-        if len(names)!=len(set(names)) or sorted(names)!=sorted(paths):
-            raise RuntimeError("snapshot does not match tracked Git tree paths")
-        for name in names:
-            p=Path(name)
-            if p.is_absolute() or ".." in p.parts or "__pycache__" in p.parts or name.endswith((".pyc",".pyo")):
-                raise RuntimeError(f"unsafe/generated file in source archive: {name}")
-            body=z.read(name)
-            digest=hashlib.sha1(f"blob {len(body)}\0".encode()+body).hexdigest()
-            if git("rev-parse",f"HEAD:{name}").decode().strip()!=digest:
-                raise RuntimeError(f"blob SHA mismatch: {name}")
-    return len(paths)
+        names = z.namelist()
+        if len(names) != len(set(names)) or set(names) != set(blobs):
+            raise RuntimeError("snapshot does not match committed Git tree paths")
+        for info in z.infolist():
+            mode, digest = blobs[info.filename]
+            if info.create_system != 3 or info.external_attr >> 16 != mode:
+                raise RuntimeError(f"source mode mismatch: {info.filename}")
+            if git_blob_sha1(z.read(info)) != digest:
+                raise RuntimeError(f"blob SHA mismatch: {info.filename}")
+    return len(blobs)
 
-def main():
-    p=argparse.ArgumentParser();p.add_argument("archive");p.add_argument("--expected-commit",required=True)
-    a=p.parse_args();count=validate(a.archive,a.expected_commit)
-    print(f"PASS: exact source tree ({count} Git blobs), no generated Python bytecode, at {a.expected_commit}")
-if __name__=="__main__":main()
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("archive")
+    parser.add_argument("--expected-commit", required=True)
+    args = parser.parse_args()
+    count = validate(args.archive, args.expected_commit)
+    print(f"PASS: exact committed source tree ({count} Git blobs), no generated Python bytecode, at {args.expected_commit}")
+
+
+if __name__ == "__main__":
+    main()

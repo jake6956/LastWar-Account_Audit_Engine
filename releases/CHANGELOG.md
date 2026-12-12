@@ -1,3 +1,9 @@
+## 2026-12-12.83 — Omega immutable release archive provenance
+
+- Fix two reproduced archive defects: staged index deletions could omit committed source files from both builder and validator; recovery packaging could include uncommitted Gold Assets and changed non-module payloads under a pinned commit label.
+- Derive one immutable committed path/mode/blob inventory from the exact HEAD for both builders and source validation. Verify every selected source byte before packaging; retain committed inventory despite index-only deletions, exclude uncommitted additions, preserve source file modes, and reject missing or modified selected bytes. Eliminate per-file Git subprocesses in source archive construction/validation.
+- Extend existing archive regressions. No runtime behavior, module digest, capsule, schema/API, transport, package format, or release gate changes; engine-only preserve. Offline recovery consistency does not attest independent host behavior or live source authenticity.
+
 ## 2026-12-12.82 — Omega gear and store decision evidence parity
 
 - Project shared next-click gear transaction evidence, background rarity, current holder/preset distinction and physical inventory cardinality exactly from the gear owner into standalone. Reconcile only evidenced same-item observations and retain separate verified count buckets.
