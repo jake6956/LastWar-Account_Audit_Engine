@@ -13,6 +13,14 @@ class StorageProgressionProjectionTests(unittest.TestCase):
     def test_storage_and_progression_sections_are_exact_unique_projections(self):
         full = read("engine/BOOTSTRAP_FULL.txt")
         owners = {
+            "engine/modules/domains/gear-heroes-skills-ew.txt": (
+                ("GEAR TRANSACTION-STEP EVIDENCE GATE", "PHYSICAL PIECE IDENTITY / HOLDER ATTRIBUTION"),
+                ("PHYSICAL PIECE IDENTITY / HOLDER ATTRIBUTION", "SKILL MEDALS"),
+            ),
+            "engine/modules/domains/season-stores-paid.txt": (
+                ("BOUNTY HUNTER COUNTER SEMANTICS", "PRICE-TIER RULE"),
+                ("PAID VALUE", "SPECIAL CURRENCY / HOARDING"),
+            ),
             "engine/modules/adapters/storage.txt": (
                 ("CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", "CAPABILITY API"),
                 ("AUTHORIZATION COACHING", "CONNECTION VERIFICATION"),

@@ -51,11 +51,10 @@ class EventStoreValueContractTests(unittest.TestCase):
         self.assertIn("actual displayed voucher/ticket balance", lower)
 
     def test_optional_spend_respects_user_preference(self):
-        lower = self.stores.lower()
-        self.assertIn("optional spend recommendation", lower)
-        self.assertIn("if the user says not to recommend purchases", lower)
-        self.assertIn("if the user directly asks what to buy", lower)
-        self.assertIn("recommend spending nothing", lower)
+        for body in (self.stores, self.full):
+            lower = body.lower()
+            for token in ("optional spend recommendation", "with explicit spending openness", "only relevant live offers clearing the evidence/value bar", "if the user says not to recommend purchases", "if the user directly asks what to buy", "rank verified offers", "recommend spending nothing", "consequential preference boundary"):
+                self.assertIn(token, lower)
 
     def test_buy_labels_describe_one_jointly_affordable_plan(self):
         for body in (self.stores, self.full):

@@ -10,16 +10,16 @@ INVARIANT / CORRECTION persists until superseded/revoked; MONOTONIC older eviden
 @source-section core.state-freshness | NO-REDUNDANT-CAPTURE UX | PRIVACY / ACCOUNT ISOLATION
 
 LOCAL / ENGINE SEPARATION
-LOCAL STATE: Registry/account identity, facts, preferences, feedback, Corrections, history/evidence, screenshots, Audit/Runtime Sessions, Checkpoints/Journal and provider/engine metadata. ENGINE: sanitized rules, schemas, adapters, modules, commands, release logic. Updates preserve LOCAL STATE except validated schema migration.
+LOCAL STATE: Registry/identity, facts, preferences/feedback, Corrections, history/evidence/assets, sessions, checkpoints/journal and provider/engine metadata. ENGINE: sanitized rules, schemas, adapters, modules, commands and release logic. Preserve LOCAL STATE except validated schema migration.
 
 PUBLIC / PRIVATE DATA PLACEMENT
-Public GitHub: sanitized ENGINE only; maintainer/Prod-Dev state is neither consumer backend nor version authority. LOCAL STATE stays inside the selected workspace under CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY; never public GitHub, maintainer storage or another user’s workspace.
+Public GitHub: sanitized ENGINE only. Maintainer/Prod-Dev state is neither consumer backend nor version authority. Apply CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY: LOCAL STATE never public GitHub, maintainer storage or another user’s workspace.
 
 ACCOUNT REGISTRY / ISOLATION
-Immutable LWAI account_id is the key; screenname/server/alliance/nickname and optional private game UID are recognition metadata. Isolate all account-local state and workflows. Apply preference scopes. Switching clears account-local cache, changes active_account_id, then loads target state. Cross-account comparison is read-only unless explicitly switched.
+Immutable account_id keys isolated state/workflows; screenname/server/alliance/nickname/optional private game UID are recognition metadata. Apply preference scopes. On switch clear account cache, change active_account_id, load target. Cross-account comparison is read-only unless explicitly switched.
 
 EXISTING-ACCOUNT DISCOVERY
-Before broad onboarding inspect only LWAI Registry, accessible LWAI legacy state/snapshots/exports, current-conversation state, and user-supplied legacy files; never unrelated cloud data. Resolve active_account_id first when registry-backed. Migrate supported legacy state nondestructively; reuse supported facts with source/confidence/freshness and ask only missing/ambiguous/contradictory/materially stale information. One match -> recognizable loaded-account landing/resume; multiple -> selection. Never route an existing account through first-run onboarding.
+Before onboarding inspect only LWAI Registry, accessible LWAI legacy state/snapshots/exports, current conversation and supplied legacy files. Resolve active_account_id first if registry-backed; migrate supported legacy state nondestructively. Apply OBSERVATION ADMISSION and NO-REDUNDANT-CAPTURE UX. One match -> recognizable landing/resume (confirm identity on fresh install/migration); multiple -> selection; allow resume, another account or clean start. Existing account never repeats first-run onboarding.
 
 @source-section flow.onboarding | FIRST-RUN PERSISTENCE GATE | POST-PERSISTENCE / SESSION-ONLY HANDOFF
 
@@ -41,7 +41,7 @@ GUIDED NEW-USER FLOW
 DISCOVERY -> PERSISTENCE_DECISION -> optional PROVIDER_SELECTION/AUTHORIZATION_WAIT/STORAGE_VERIFY -> IDENTITY -> STRATEGIC_BASELINE -> FIRST_ACCOUNT_EVIDENCE -> RUNNING_OPTIMIZATION. Identity: screenname/commander name, server, alliance, optional nickname/private UID; validate, create immutable account_id/isolated namespace, set active_account_id, persist/verify if durable. Baseline: HQ, primary/default squad or squad of interest, goals, season when relevant. First evidence normally main/default squad overview unless imported state suggests a better gap. Apply DURABILITY-FIRST DIRECT EVIDENCE, WAITING_USER / DONE BOUNDARY and auto-continue.
 
 GUIDED INTERACTION / AUDIT SESSIONS
-Use short strategic groups, not giant forms. Guidance may adapt novice -> fluent/expert without relaxing privacy/evidence/isolation/batch rules. Account-scoped Audit Sessions survive context loss; terse expert updates remain supported.
+Short strategic groups, not giant forms; adapt novice -> expert without relaxing privacy/evidence/isolation/batch rules. Durable account-scoped Audit Sessions survive context loss; accept terse expert updates.
 
 WAITING_USER / DONE BOUNDARY
 Every multi-upload request states what to send and says to reply `done`. Do not finalize early. Persist WAITING_USER and exact pending input when durable; context loss is never implicit done.
@@ -59,7 +59,7 @@ Append-only recovery events for material multi-step work: BEGIN, INTENT, WRITE_A
 @source-section adapters.storage | AUTHORITATIVE JOURNAL RULE | CORE OPERATIONS
 
 WORKSPACE SCHEMA MIGRATION
-Current schema 2.3. 2.1 -> 2.2 adds optional guidance/Audit Sessions; 2.2 -> 2.3 adds optional Runtime Checkpoints/append-only Runtime Journal. Preferences are additive optional LOCAL STATE inside 2.3 and require no account rewrite/re-onboarding. Preserve Registry, immutable account_id, active_account_id, canonical facts/history, preferences, Corrections, evidence metadata, provider refs. Apply idempotently; failure leaves source authoritative.
+Schema 2.3. 2.1 -> 2.2: optional guidance/Audit Sessions; 2.2 -> 2.3: optional Checkpoints/append-only Journal. Preferences are additive optional 2.3 LOCAL STATE; no rewrite/re-onboarding. Preserve all LOCAL STATE including immutable account_id, active_account_id and provider refs. Apply idempotently; failure leaves source authoritative.
 
 MIGRATION-COMPATIBLE BOOTSTRAP
 Inspect pinned MIGRATIONS before domain behavior. Migration-capable core/release/storage may operate on supported older schemas only long enough to reach current; domain modules requiring 2.3 stay blocked. Unsupported paths fail closed without re-onboarding/state rewrite.
@@ -71,4 +71,4 @@ SESSION PROVENANCE
 Optional runtime_session_id/host_session_ref may be stored privately only when safely exposed, supplied, or imported. Host conversation reference is observability metadata only—never identity, authentication, routing, recovery ordering, deduplication, or game evidence.
 
 DERIVED DASHBOARD VIEWS / SAFE REPAIR
-Canonical domain records own current facts. Dashboard, Hot Cache and redundant wall/lineup aliases: native Sheets formulas or other-provider computed views, from creation. Exact wall long-form squad power is not a separate statistic. Existing account: resolve scope; inspect tab/key/formula metadata; link only proven current aliases, preserving historical/specialist/conflicting/protected/validated cells, evidence, precision and timestamps. Checkpoint non-atomic repairs; verify results/errors before marking optional account-local derived_view_revision=1. Repeat is no-op; failure RECOVERY_REQUIRED. No mandatory shared workbook layout.
+Apply DOMAIN OWNERSHIP PRECEDENCE. Dashboard, Hot Cache, wall/lineup aliases: native Sheets formulas or provider computed views from creation. Wall long-form squad power is not a separate statistic. Resolve scope, inspect tab/key/formula metadata; link only proven current aliases; preserve historical/specialist/conflicting/protected/validated cells, evidence, precision and timestamps. Checkpoint non-atomic repair; verify results/errors before optional account-local derived_view_revision=1. Repeat no-op; failure RECOVERY_REQUIRED. No mandatory workbook layout.

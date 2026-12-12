@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-12.81",
+  "engine_version": "2026-12-12.82",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -23,16 +23,16 @@
   "mutable_source_urls_are_authority": false,
   "candidate_read_policy": "normal ChatGPT installation performs one user-supplied bare-origin fetch to LastWarAI.com; the Worker resolves one live main SHA server-side and returns exact-commit compiled BOOTSTRAP_FULL in one response; direct/recovery modular reads pin to one SHA and remain compatibility/recovery paths only; recovery packages are fixed offline snapshots; never mix candidate sources",
   "migration": {
-    "from": "2026-12-11.80",
-    "type": "engine_only_onboarding_persistence_parity",
+    "from": "2026-12-12.81",
+    "type": "engine_only_gear_store_evidence_parity",
     "schema_from": "2.3",
     "schema_to": "2.3",
     "local_state_action": "preserve",
     "requires_user_reonboarding": false,
     "requires_account_rewrite": false,
-    "notes": "Share first-run persistence choice, benefit-triggered reminder controls, workspace security/authorization/verification, and research topology/Drone stage-cost evidence exactly from existing owners in both modes. Preserve provider selection, cooldown/suppression, nondestructive same-turn handoff, evidence and privacy boundaries. Remove overlapping guidance; respect the governing objective. Engine-only preserve."
+    "notes": "Project exact shared gear transaction, rarity, inventory and holder/preset rules plus Bounty Hunter counter and optional paid-offer controls from existing owners. Preserve physical cardinality, verified transaction cost and explicit spending preferences in both modes. Condense existing standalone state/discovery/routing handoffs; restore single-match confirmation after fresh install/migration. Engine-only preserve; unchanged building guidance and hard budgets."
   },
-  "notes": "Share first-run persistence choice, benefit-triggered reminder controls, workspace security/authorization/verification, and research topology/Drone stage-cost evidence exactly from existing owners in both modes. Preserve provider selection, cooldown/suppression, nondestructive same-turn handoff, evidence and privacy boundaries. Remove overlapping guidance; respect the governing objective. Engine-only preserve.",
+  "notes": "Project exact shared gear transaction, rarity, inventory and holder/preset rules plus Bounty Hunter counter and optional paid-offer controls from existing owners. Preserve physical cardinality, verified transaction cost and explicit spending preferences in both modes. Condense existing standalone state/discovery/routing handoffs; restore single-match confirmation after fresh install/migration. Engine-only preserve; unchanged building guidance and hard budgets.",
   "recovery_package": {
     "format_version": "1.0",
     "builder": "scripts/build_recovery_package.py",

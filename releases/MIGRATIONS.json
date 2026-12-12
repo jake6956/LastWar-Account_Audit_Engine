@@ -1160,6 +1160,23 @@
         "test_storage_and_progression_sections_are_exact_unique_projections",
         "test_storage_scope_and_connection_claim_are_independently_present"
       ]
+    },
+    {
+      "from": "2026-12-12.81",
+      "type": "engine_only_gear_store_evidence_parity",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Project exact shared gear transaction, rarity, inventory and holder/preset rules plus Bounty Hunter counter and optional paid-offer controls from existing owners. Preserve physical cardinality, verified transaction cost and explicit spending preferences in both modes. Condense existing standalone state/discovery/routing handoffs; restore single-match confirmation after fresh install/migration. Engine-only preserve; unchanged building guidance and hard budgets.",
+      "to": "2026-12-12.82",
+      "tests": [
+        "test_storage_and_progression_sections_are_exact_unique_projections",
+        "test_shared_gear_cardinality_prevents_double_allocation",
+        "test_optional_spend_respects_user_preference",
+        "test_fresh_install_confirms_even_single_existing_account"
+      ]
     }
   ]
 }

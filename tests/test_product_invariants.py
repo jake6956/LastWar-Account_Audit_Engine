@@ -104,6 +104,16 @@ class ProductInvariantTests(unittest.TestCase):
         self.assertNotIn("adapters.storage", onboarding["dependencies"])
         self.assertIn("persistence_setup", modules["adapters.storage"]["activation"]["system_events"])
 
+    def test_fresh_install_confirms_even_single_existing_account(self):
+        owner = text("engine/modules/core/accounts.txt")
+        full = text("engine/BOOTSTRAP_FULL.txt")
+        section = full.split("\nEXISTING-ACCOUNT DISCOVERY\n", 1)[1].split("\n\nFIRST-RUN PERSISTENCE GATE\n", 1)[0]
+        self.assertIn("After fresh install/migration, briefly confirm even a single strongly matching account", owner)
+        self.assertIn("One match -> recognizable landing/resume (confirm identity on fresh install/migration)", section)
+        self.assertIn("multiple -> selection", section)
+        self.assertIn("allow resume, another account or clean start", section)
+        self.assertIn("Existing account never repeats first-run onboarding", section)
+
     def test_state_freshness_avoids_redundant_recapture(self):
         manifest = json.loads(text("engine/MANIFEST.json"))
         modules = {m["module_id"]: m for m in manifest["modules"]}
@@ -145,11 +155,12 @@ class ProductInvariantTests(unittest.TestCase):
                 "classify each physical piece independently",
             ):
                 self.assertIn(token, body)
-        self.assertIn("a red card background is direct evidence of mythic / m6 rarity", module)
-        self.assertIn("must not by themselves be used to infer mythic rarity", module)
-        self.assertIn("an orange lv40 item remains legendary even with four or five gold promotion marks", module)
-        self.assertIn("red gear-card background establishes mythic/m6 rarity", fallback)
-        self.assertIn("orange background establishes legendary rarity even with four or five gold promotion marks", fallback)
+        for body in (module, fallback):
+            for token in ("red gear-card background establishes mythic/m6 rarity",
+                          "must not by themselves be used to infer mythic rarity",
+                          "orange background establishes legendary rarity even with four or five gold promotion marks",
+                          "read background first, then promotion"):
+                self.assertIn(token, body)
 
     def test_shared_gear_cardinality_prevents_double_allocation(self):
         module = text("engine/modules/domains/gear-heroes-skills-ew.txt")
@@ -162,8 +173,11 @@ class ProductInvariantTests(unittest.TestCase):
                 "simultaneously executable loadout",
             ):
                 self.assertIn(token, body)
-        self.assertIn("not additive inventory", module)
-        self.assertIn("current holder and preset assignment are mutable attributes and must not be part of the stable physical identity", module.lower())
+        for body in (module, fallback):
+            self.assertIn("not additive inventory", body)
+            self.assertIn("holder/preset are mutable attributes, not stable identity", body)
+            self.assertIn("deduplicate evidenced same-item observations", body.lower())
+            self.assertIn("verified count buckets for indistinguishable copies", body)
 
     def test_drone_stage_cost_is_not_promoted_to_whole_level_cost_without_evidence(self):
         body = text("engine/modules/domains/research-drone-progression.txt")

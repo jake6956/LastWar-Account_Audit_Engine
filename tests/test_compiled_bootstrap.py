@@ -112,8 +112,8 @@ class CompiledBootstrapTests(unittest.TestCase):
              ("SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL", "latest persisted observation",
               "same-time contradictions", "conflicting batch duplicate keys", "newer volatile decreases")),
             ("GEAR TRANSACTION-STEP EVIDENCE GATE", "GEAR SCREENSHOT RARITY",
-             ("IRREVERSIBLE TRANSACTION-EVIDENCE GATE", "current Promote/Upgrade screen", "current sub-stage/segment",
-              "exact Upgrade Ore cost", "regular/Mythic blueprint requirements", "current spendable balances")),
+             ("IRREVERSIBLE TRANSACTION-EVIDENCE GATE", "current Promote/Upgrade screen", "current promotion sub-stage/segment",
+              "exact Upgrade Ore cost", "regular blueprint requirement", "Mythic blueprint requirement", "current spendable balances")),
             ("MINIMUM-EVIDENCE GATE", "BOSS OUTPUT CONTRACT",
              ("PROACTIVE CERTAINTY", "NO FALSE WINNER", "Extra Bonus panel", "squad-slot tech", "decision-reversing evidence gaps")),
         ):

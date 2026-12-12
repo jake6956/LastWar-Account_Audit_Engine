@@ -1,3 +1,10 @@
+## 2026-12-12.82 — Omega gear and store decision evidence parity
+
+- Project shared next-click gear transaction evidence, background rarity, current holder/preset distinction and physical inventory cardinality exactly from the gear owner into standalone. Reconcile only evidenced same-item observations and retain separate verified count buckets.
+- Project Bounty Hunter counter semantics and explicit paid-offer consent, opt-out and no-purchase outcome from the existing store owner. Check each execution mode and exact shared sections using existing regressions. Preserve building guidance and all existing hard budgets; no new runtime component or gate. Engine-only preserve. Source/reference validation is not independent host execution evidence.
+
+- Compact existing state/discovery/routing handoffs, including explicit single-account confirmation on fresh installation or migration. Preserve ordinary resume behavior and exact owner sections.
+
 ## 2026-12-12.81 — Omega shared onboarding, storage and progression evidence
 
 - Share first-run persistence choice and benefit-triggered reminder controls from `flow.onboarding`; restore standalone single-provider/session-only alternatives, cooldown, cap and suppression. Preserve verified nondestructive persistence and same-turn handoff.
