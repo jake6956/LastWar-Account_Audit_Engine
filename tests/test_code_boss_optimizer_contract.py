@@ -102,6 +102,26 @@ class DamageBossOptimizerContractTests(unittest.TestCase):
         ]:
             self.assertIn(token, self.module)
 
+    def test_damage_boss_owner_is_exact_unique_projection(self):
+        start, end = "PVE DAMAGE-BOSS OPTIMIZER", "FORMATIONS"
+        lines = self.module.splitlines()
+        self.assertEqual(lines.count(start), 1)
+        self.assertEqual(lines.count(end), 1)
+        self.assertLess(lines.index(start), lines.index(end))
+        shared = "\n".join(lines[lines.index(start):lines.index(end)]).rstrip("\n")
+        self.assertEqual(self.full.count(shared), 1)
+        for heading in (
+            start, "MECHANIC AUTHORITY VS OPTIMIZATION EVIDENCE",
+            "WANTED / CODE BOSS VARIANT", "RAMPAGE BOSS VARIANT",
+            "CRYSTAL / SPECIAL BOSS VARIANT", "ACCOUNT-SPECIFIC CANDIDATE MODEL",
+            "BOSS GEAR REASSIGNMENT", "BOSS POSITIONING", "MINIMUM-EVIDENCE GATE",
+            "BOSS OUTPUT CONTRACT", "EMPIRICAL DAMAGE-BOSS LOOP",
+        ):
+            self.assertEqual(self.full.splitlines().count(heading), 1, heading)
+        capsule = (ROOT / "engine/standalone/06-combat.txt").read_text(encoding="utf-8")
+        self.assertIn("@source-section domain.combat-meta-battlefield | PVE DAMAGE-BOSS OPTIMIZER | FORMATIONS", capsule)
+        self.assertNotIn("\nPVE DAMAGE-BOSS OPTIMIZER\n", capsule)
+
     def test_standalone_fallback_has_equivalent_damage_boss_behavior(self):
         for token in [
             "PVE DAMAGE-BOSS OPTIMIZER", "RAMPAGE BOSS VARIANT", "CRYSTAL / SPECIAL BOSS VARIANT",

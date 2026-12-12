@@ -392,7 +392,7 @@
         },
         {
           "path": "engine/standalone/02-governance-preferences.txt",
-          "contains": "preference"
+          "contains": "@source-section core.preferences | PREFERENCES / PERSONALIZED UX | CAPTURE / MANAGEMENT ROUTING"
         }
       ],
       "tests": [

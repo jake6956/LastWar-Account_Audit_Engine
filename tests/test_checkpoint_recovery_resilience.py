@@ -93,11 +93,36 @@ class CheckpointRecoveryResilienceTests(unittest.TestCase):
         self.assertEqual(effects, {'one', 'two', 'three'})
 
     def test_owner_contract_and_compiled_recovery_preserve_semantics(self):
-        for path in ('engine/modules/core/persistence.txt', 'engine/standalone/03-state-storage-onboarding.txt', 'engine/BOOTSTRAP_FULL.txt', 'contracts/runtime-checkpoint-recovery.md'):
+        for path in ('engine/modules/core/persistence.txt', 'engine/BOOTSTRAP_FULL.txt', 'contracts/runtime-checkpoint-recovery.md'):
             text = (ROOT/path).read_text()
             with self.subTest(path=path):
                 for token in ('ABORTED', 'claimed completed effects', 'safe-to-replay evidence', 'first unresolved verification', 'prior verified writes'):
                     self.assertIn(token, text)
+
+
+    def test_recovery_sections_are_exact_unique_projections(self):
+        core = (ROOT / 'engine/modules/core/persistence.txt').read_text()
+        adapter = (ROOT / 'engine/modules/adapters/storage.txt').read_text()
+        full = (ROOT / 'engine/BOOTSTRAP_FULL.txt').read_text()
+        for owner, start, end in (
+            (core, 'HOT RECOVERY LEDGER / CATCH-UP', 'RECOVERY-FIRST RELOAD'),
+            (core, 'RECOVERY-FIRST STARTUP', 'WAITING_USER / BATCH RECOVERY'),
+            (adapter, 'AUTHORITATIVE JOURNAL RULE', 'CORE OPERATIONS'),
+        ):
+            lines = owner.splitlines()
+            self.assertEqual(lines.count(start), 1)
+            self.assertEqual(lines.count(end), 1)
+            self.assertLess(lines.index(start), lines.index(end))
+            exact = '\n'.join(lines[lines.index(start):lines.index(end)]).rstrip('\n')
+            self.assertEqual(full.count(exact), 1)
+            self.assertEqual(full.splitlines().count(start), 1)
+        for mode in (core, full):
+            for token in ('Never purge canonical history/Corrections by ledger TTL',
+                          'workspace/release events exclude account-private values',
+                          'Missing ledger: reconstruct only verified artifacts',
+                          'COMMITTED only after intended durable end state verified',
+                          'host_session_ref is never an idempotency key'):
+                self.assertIn(token, mode)
 
 
 if __name__ == '__main__':

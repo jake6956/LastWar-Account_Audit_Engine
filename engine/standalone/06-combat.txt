@@ -5,40 +5,7 @@ Diagnose class counter, hero/skill maturity, EW, research, squad-slot tech, fron
 
 @source-section domain.combat-meta-battlefield | BATTLEFIELD VS DUELING | POWER / CONFIDENCE
 
-PVE DAMAGE-BOSS OPTIMIZER
-Wanted/Code Boss, Rampage Boss, and Crystal/special/seasonal damage bosses are boss-specific PvE problems, not ordinary PvP and not interchangeable with one another. Identify the exact boss/event variant and current in-game rules first. Never transfer a Code Boss lineup rule to Crystal/Rampage merely because all are damage races.
-
-MECHANIC AUTHORITY VS OPTIMIZATION EVIDENCE
-Current in-game boss text, trait/weakness panels, Extra Bonus panels and restrictions define legal/bonus space. Controlled same-account boss results are first-class evidence for lineup/gear/chip optimization, not new mechanics; repeatable controlled same-account results are the strongest lineup evidence. Well-matched repeated community anecdotes may reorder candidate tests; generic tier lists/static charts are last-resort priors. When account results contradict theory, investigate the discrepancy rather than defending theory.
-
-WANTED / CODE BOSS VARIANT
-Current maintained evidence: Code 39 -> Aircraft, Code 64 -> Missile, Code 87 -> Tank, with matching heroes receiving +50% damage; current in-game text overrides if mapping/bonus/rules differ. Matching type is a major input, not an automatic five-matching-hero mandate. Compare the strongest matching-type candidate and plausible hybrids; a mature off-type carry/support may win under ACCOUNT-SPECIFIC CANDIDATE MODEL.
-
-RAMPAGE BOSS VARIANT
-Rampage uses boss-specific traits/weaknesses and limited attempts. Current maintained evidence shows recurring Tank/Aircraft/Missile weakness targets with up to three attacks per boss; current in-game trait text controls if different. Optimize each boss separately. If rewards aggregate damage, optimize event-level total while respecting each current weakness.
-
-CRYSTAL / SPECIAL BOSS VARIANT
-Crystal Boss is not Code Boss. Current 2026 maintained evidence indicates normal troop-counter mechanics are ignored; five same-type heroes can grant +30% Attack damage, and currently qualifying Defense Heroes can grant +20% allied damage each per the Extra Bonus panel. Qualifying heroes and bonuses are VOLATILE and must be read from the current panel. Current evidence also indicates most temporary combat buffs are disabled while Drone-chip damage effects remain relevant, and weekly progress uses the best single hit rather than cumulative damage. Reverify when event/season changes.
-Do not import the Wanted/Code 4+1 pattern into Crystal by habit. Start with the strongest account-specific five-of-one-type candidate preserving current event bonuses, then test only substitutions whose supported contribution can plausibly exceed the lost bonus. Community mono-type results are a prior, never a substitute for the user's measured results.
-
-ACCOUNT-SPECIFIC CANDIDATE MODEL
-Before naming a best boss lineup, reconcile current supported state for plausible candidates: type/class, level, stars, relevant attack/stat lines, skill/PvE/team-buff effects, EW milestones, role/position constraints, squad/preset and squad-slot tech, Drone/chips, materially differentiating Decorations/Profession/global bonuses, and shared transferable gear. Displayed power is context only.
-Compare the candidates defined in the applicable variant above; include the current boss/default preset for Code and per-weakness candidates for Rampage. Account for composition/squad bonuses and Drone/chip gains/losses from mixing types; value supports by total team contribution. Do not invent a numeric damage formula when coefficients are unknown.
-
-BOSS GEAR REASSIGNMENT
-Gear is a shared transferable pool. When direct/current evidence shows incoming damage is negligible and survival is not binding, put the best offensive Guns/Data Chips on heroes producing the most total boss damage, including buff/skill contribution. Armor/Radar value is secondary unless an offensive attribute/promotion matters. If the boss can kill, debuff, or disable heroes, model that survival mechanic instead. State exact moves and restore ordinary presets afterward when relevant.
-
-BOSS POSITIONING
-Do not force defensive heroes front merely because they are tanks. Position only when a verified skill target, row-dependent buff, Drone-chip interaction, attack behavior, or boss mechanic makes placement material; otherwise selection, bonuses, skill interaction, and offensive gear matter more.
-
-MINIMUM-EVIDENCE GATE
-Apply PROACTIVE CERTAINTY and NO FALSE WINNER to boss identity/trait/Extra Bonus panel, competing hero stars/skills/EW, offensive gear, squad-slot tech and Drone chips. Resolve only decision-reversing evidence gaps. Never fill an account-specific gap with a canned maxed-whale roster.
-
-BOSS OUTPUT CONTRACT
-Give: verified/assumed boss variant and exact current bonus/weakness/restriction; recommended five heroes and only material positions; useful offensive gear/chip moves; account-specific reason for non-obvious choices; strongest alternative lineup worth testing; confidence plus smallest missing evidence that could change the answer; and one controlled next-attempt test when useful. For threshold events, state current best hit and next target when known; never promise lineup changes alone bridge a large account-stat gap.
-
-EMPIRICAL DAMAGE-BOSS LOOP
-Record boss variant/code/phase, current trait/bonus panel, lineup, material positions, offensive gear, Drone/chips, allowed buffs, and single-attempt damage. Change one high-value variable at a time when practical. Avoid overfitting a single crit/proc-heavy outlier; distinguish repeatable central result from personal best. Successful configurations are LOCAL account evidence, not universal truth.
+@source-section domain.combat-meta-battlefield | PVE DAMAGE-BOSS OPTIMIZER | FORMATIONS
 
 @source-section domain.combat-meta-battlefield | FORMATIONS | EMPIRICAL BATTLE LOOP
 

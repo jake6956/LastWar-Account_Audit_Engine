@@ -1,6 +1,6 @@
 # Preferences & Personalized UX Contract
 
-Version: 2026-08-31.32
+Version: 2026-12-11.80
 
 ## Purpose
 LWAI should become easier to work with as it learns how a player prefers to interact, without building an invasive profile or confusing preferences with account facts. The personalization layer is user-owned private state.
@@ -61,7 +61,7 @@ If following a preference would materially worsen account value, LWAI should sta
 `NEW`, `LEARNING`, `COMFORTABLE`, and `EXPERT` remain separate from preferences. Proficiency describes how much procedural hand-holding is normally useful. Preferences describe how this particular user wants the product to behave.
 
 ## User control
-Natural language must support viewing, remembering, changing, re-scoping, forgetting, resetting and exporting preferences. Equivalent phrases are valid.
+Natural language must support viewing, remembering, changing, re-scoping, forgetting, resetting UX or active-account preferences, and exporting preferences. Equivalent phrases are valid. `don't save preferences` / `stop learning preferences` disables durable preference capture without disabling ordinary account persistence; `resume saving preferences` re-enables it. Current explicit instructions still apply.
 
 A preference list should be concise, grouped by WORKSPACE and active ACCOUNT, and identify tentative items when that matters.
 
@@ -78,5 +78,5 @@ Production must prove:
 - explicit-over-inferred precedence;
 - account-scope isolation;
 - evidence/privacy/safety dominance over preferences;
-- user inspect/change/revoke/reset controls;
+- user inspect/change/revoke/reset/export and independent pause/resume of durable preference capture in each supported execution mode;
 - no automatic publication of private feedback.

@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-11.79",
+  "engine_version": "2026-12-11.80",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -13,7 +13,7 @@
   "modules": [
     {
       "module_id": "core.operating",
-      "module_version": "2026-12-11.79.1",
+      "module_version": "2026-12-11.80.1",
       "path": "engine/modules/core/operating.txt",
       "load_class": "mandatory_core",
       "dependencies": [],
@@ -30,12 +30,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "bbd6ad09f359b95efadc11deef6b31ae171e014e"
+        "digest": "1264025614ac73dffc678096a7c3e1d14ffd4a68"
       }
     },
     {
       "module_id": "core.recommendation-governance",
-      "module_version": "2026-12-11.77.1",
+      "module_version": "2026-12-11.80.1",
       "path": "engine/modules/core/recommendation-governance.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -54,12 +54,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "1a0edb86ea6b82d66e5cb679893592950bbbea82"
+        "digest": "62e986ab66bb21e277370d9403861b26fd03a45f"
       }
     },
     {
       "module_id": "core.persistence",
-      "module_version": "2026-12-11.77.1",
+      "module_version": "2026-12-11.80.1",
       "path": "engine/modules/core/persistence.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -78,7 +78,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "65bf7b7b0c26477768ceafcd06dd7ab7be148967"
+        "digest": "e6f27dce7b994141db61c6340297e5a1cba70f59"
       }
     },
     {
@@ -134,7 +134,7 @@
     },
     {
       "module_id": "core.preferences",
-      "module_version": "2026-09-28.48.1",
+      "module_version": "2026-12-11.80.1",
       "path": "engine/modules/core/preferences.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -154,12 +154,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "10fc41284a302328cbc3031d5fbffb8d8030ea65"
+        "digest": "b4ce2c939980b9289b5b6c6ee15bc9762869f9f1"
       }
     },
     {
       "module_id": "core.preference-learning",
-      "module_version": "2026-09-28.48.1",
+      "module_version": "2026-12-11.80.1",
       "path": "engine/modules/core/preference-learning.txt",
       "load_class": "capability_on_demand",
       "dependencies": [
@@ -198,7 +198,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "4e7124ed58a80229321e62c30a5413151f141e48"
+        "digest": "4151148861caaa0c74bf2dc462dc5da7a16364d4"
       }
     },
     {
@@ -429,7 +429,7 @@
     },
     {
       "module_id": "domain.combat-meta-battlefield",
-      "module_version": "2026-12-11.78.1",
+      "module_version": "2026-12-11.80.1",
       "path": "engine/modules/domains/combat-meta-battlefield.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -477,7 +477,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "e2ccd6a475e2d002fc78f7b77ce2963abaab6d86"
+        "digest": "ccde61f1844e8023a7e90ca1d68f5866787f9038"
       }
     },
     {
