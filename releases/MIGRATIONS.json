@@ -1193,6 +1193,24 @@
         "test_dirty_bytes_and_tampered_zip_modes_fail_closed",
         "test_recovery_payload_is_selected_and_verified_against_committed_tree"
       ]
+    },
+    {
+      "from": "2026-12-12.83",
+      "type": "engine_only_reviewed_module_metadata",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Verify all registered source bytes during release preparation and derive manifest versions/digests and compiler-plan fingerprints from explicitly reviewed existing-module bytes and source headers; preserve independent gates and local state.",
+      "to": "2026-12-12.84",
+      "tests": [
+        "test_all_module_bytes_checked_before_preparation",
+        "test_exact_review_derives_both_metadata_projections",
+        "test_review_cannot_authorize_other_bytes_or_modules",
+        "test_review_requires_new_version_and_unambiguous_identity",
+        "test_review_cli_requires_unique_exact_hashes"
+      ]
     }
   ]
 }

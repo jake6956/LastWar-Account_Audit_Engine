@@ -1,3 +1,9 @@
+## 2026-12-12.84 — Omega reviewed module metadata derivation
+
+- Reproduce a release-preparation blind spot: a modified module without exact-section projection passed preparation with stale metadata, although later release validation would catch it. Verify all registered module source bytes before generating candidate files.
+- Extend the existing preparation helper to derive manifest module version/digest and compiler-plan fingerprint together from an edited source header and explicitly reviewed exact Git blob. Reject stale/unknown/extra review entries, unchanged versions and projection drift; preserve unchanged module metadata and explicit semantic review. No automatic approval or promotion.
+- Add focused existing-suite regressions. No module/capsule body, runtime, schema/API, transport, budget, package format or release gate change; engine-only preserve.
+
 ## 2026-12-12.83 — Omega immutable release archive provenance
 
 - Fix two reproduced archive defects: staged index deletions could omit committed source files from both builder and validator; recovery packaging could include uncommitted Gold Assets and changed non-module payloads under a pinned commit label.

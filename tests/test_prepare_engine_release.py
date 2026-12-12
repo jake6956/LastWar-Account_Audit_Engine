@@ -9,8 +9,9 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from prepare_engine_release import plan_release, validate_release_projections, LATEST, MANIFEST, PLAN, MIGRATIONS, FULL, LOADER
+from prepare_engine_release import parse_reviews, plan_release, validate_release_projections, LATEST, MANIFEST, PLAN, MIGRATIONS, FULL, LOADER
 from build_bootstrap_full import compile_bootstrap
+from build_source_snapshot import git_blob_sha1
 
 
 class ReleasePreparationTests(unittest.TestCase):
@@ -69,9 +70,83 @@ class ReleasePreparationTests(unittest.TestCase):
         plan["source_module_digests"][owner] = "0" * 40
         (self.root / PLAN).write_text(json.dumps(plan))
         before = self.snapshot()
-        with self.assertRaises(SystemExit):
+        with self.assertRaisesRegex(ValueError, "manifest/plan fingerprint disagreement"):
             plan_release(self.root, **self.args)
         self.assertEqual(before, self.snapshot())
+
+    def edit_module(self, owner, *, bump=True):
+        entry = next(m for m in self.read(MANIFEST)["modules"] if m["module_id"] == owner)
+        path = self.root / entry["path"]
+        body = path.read_text()
+        if bump:
+            body = body.replace(f"module_version: {entry['module_version']}",
+                                f"module_version: {self.version}.1", 1)
+        path.write_text(body + "\nSYNTHETIC REVIEW FIXTURE\n")
+        return path, git_blob_sha1(path.read_bytes())
+
+    def test_all_module_bytes_checked_before_preparation(self):
+        # core.accounts has no exact source-section in the current fallback.
+        owner = "core.accounts"
+        path, digest = self.edit_module(owner)
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, f"{owner}={digest}"):
+            plan_release(self.root, **self.args)
+        self.assertEqual(before, self.snapshot())
+
+    def test_exact_review_derives_both_metadata_projections(self):
+        owners = ("core.accounts", "core.operating")
+        reviewed = {owner: self.edit_module(owner)[1] for owner in owners}
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, "core.accounts") as exc:
+            plan_release(self.root, **self.args)
+        self.assertIn("core.operating", str(exc.exception))
+        result = plan_release(self.root, **self.args, reviewed_modules=reviewed)
+        self.assertEqual(result, plan_release(self.root, **self.args, reviewed_modules=reviewed))
+        self.assertEqual(before, self.snapshot())
+        prior = self.read(MANIFEST)
+        for old, new in zip(prior["modules"], json.loads(result[MANIFEST])["modules"]):
+            expected = copy.deepcopy(old)
+            if old["module_id"] in owners:
+                expected["module_version"] = f"{self.version}.1"
+                expected["integrity"]["digest"] = reviewed[old["module_id"]]
+            self.assertEqual(new, expected)
+        plan = self.read(PLAN)
+        self.assertEqual(json.loads(result[PLAN])["source_module_digests"],
+                         {**plan["source_module_digests"], **reviewed})
+        for rel, data in result.items():
+            (self.root / rel).write_bytes(data)
+        self.assertEqual(compile_bootstrap(root=self.root).encode(), result[FULL])
+
+    def test_review_cannot_authorize_other_bytes_or_modules(self):
+        owner = "core.accounts"
+        path, digest = self.edit_module(owner)
+        path.write_bytes(path.read_bytes() + b"later edit\n")
+        unchanged = next(m for m in self.read(MANIFEST)["modules"] if m["module_id"] == "core.operating")
+        actual = git_blob_sha1(path.read_bytes())
+        before = self.snapshot()
+        for review in ({owner: digest}, {"unknown": actual},
+                       {owner: actual, "core.operating": unchanged["integrity"]["digest"]}):
+            with self.subTest(review=review), self.assertRaises(ValueError):
+                plan_release(self.root, **self.args, reviewed_modules=review)
+            self.assertEqual(before, self.snapshot())
+
+    def test_review_requires_new_version_and_unambiguous_identity(self):
+        owner = "core.accounts"
+        path, digest = self.edit_module(owner, bump=False)
+        with self.assertRaisesRegex(ValueError, "distinct module version"):
+            plan_release(self.root, **self.args, reviewed_modules={owner: digest})
+        path.write_bytes(path.read_bytes() + b"\nmodule_id: other.module\n")
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, "ambiguous module_id"):
+            plan_release(self.root, **self.args, reviewed_modules={owner: git_blob_sha1(path.read_bytes())})
+        self.assertEqual(before, self.snapshot())
+
+    def test_review_cli_requires_unique_exact_hashes(self):
+        item = "core.accounts=" + "a" * 40
+        self.assertEqual(parse_reviews([item]), {"core.accounts": "a" * 40})
+        for values in ([item, item], ["core.accounts"], ["core.accounts=HEAD"], ["=" + "a" * 40]):
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                parse_reviews(values)
 
     def test_archive_and_migration_drift_rejected(self):
         archive = self.read(f"releases/{self.base}.json")
