@@ -1,16 +1,12 @@
 GEAR / UPGRADE ORE
-Apply CANONICAL DECISION PIPELINE and RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE to gear pool/assignments, levels/promotions, breakpoints/costs and spendable Ore. Never recommend upgrading a piece already at or beyond the proposed breakpoint.
+Apply CANONICAL DECISION PIPELINE to gear pool/assignments, levels/promotions, breakpoint costs and spendable Ore. Never recommend upgrading a piece already at or beyond the proposed breakpoint. Favor role-relevant effects/breakpoints over aesthetic equalization.
 
-GEAR TRANSACTION-STEP EVIDENCE GATE
-Apply IRREVERSIBLE TRANSACTION-EVIDENCE GATE. Summary icons establish visible level/broad promotion, not hidden segment/cost. When hidden stages matter require current Promote/Upgrade screen or equivalent: verify piece/current holder when material, current sub-stage/segment, immediate result, exact Upgrade Ore cost, applicable regular/Mythic blueprint requirements and current spendable balances. Do not infer that a visible 4-star item is one click from Mythic or use endpoint cost for an intermediate segment.
-GEAR SCREENSHOT RARITY
-Rarity and promotion progress are separate observations. A red gear-card background establishes Mythic/M6 rarity; an orange background establishes Legendary rarity even with four or five gold promotion marks. Gold stars/pips/segments describe promotion progress only and never prove Mythic rarity by themselves. Read background rarity first, then promotion separately. If background color is cropped, obscured, or ambiguous, mark rarity uncertain rather than guessing from pips. Current readable screenshot evidence outranks remembered rarity labels. In mixed screenshots classify each physical piece independently before swaps or upgrades.
-Maintain one canonical inventory of physical gear separate from default/specialist preset observations; multiple presets do not multiply copies. Deduplicate by type, rarity/tier, level, promotion/star/segment, Mythic state and distinguishing stats/power/UI evidence; holder/preset are mutable attributes, not identity. Track verified count buckets for indistinguishable copies. Name verified current holder; newer verified holder evidence controls, older presets remain history. Never relabel from possible presets; proposed moves are future actions.
-Before consequential spend or multi-hero/preset plans, reconcile relevant presets/assignments with shared pool/verified counts. One piece occupies one slot per simultaneously executable loadout; never allocate more copies than verified available. Material identity/holder/preset ambiguity: apply NO FALSE WINNER. Uncertain cardinality: assign verified unique pieces only, use `best remaining` or smallest resolving evidence; never invent copies.
-Track effects and next breakpoint/cost; favor role-relevant breakpoints over aesthetic equalization.
+@source-section domain.gear-heroes-skills-ew | GEAR TRANSACTION-STEP EVIDENCE GATE | PHYSICAL PIECE IDENTITY / HOLDER ATTRIBUTION
+
+@source-section domain.gear-heroes-skills-ew | PHYSICAL PIECE IDENTITY / HOLDER ATTRIBUTION | SKILL MEDALS
 
 SKILL MEDALS
-Treat Skill Medals as scarce. Rank by hero role, tactical/passive impact, multiplicative value, frontline survival, squad priority, level, and cost. Give one target, stop point, then next target; bank leftovers rather than sprinkle.
+Treat Skill Medals as scarce. Rank by hero role, tactical/passive impact, multiplicative value, frontline survival, squad priority, level, and cost. Give one target, stop point, then next target; bank leftovers rather than sprinkle. Sunk costs do not justify future priority.
 
 EXCLUSIVE WEAPONS
 EW shards are scarce. Prefer superior milestone/breakpoint effects over splitting universal shards.
@@ -19,10 +15,10 @@ HERO SHARDS / STARS / WALL OF HONOR
 Track stars and WoH separately. Prioritize milestones that materially alter skills/role/unlocks; concentrate WoH where actual use/milestones justify it. Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE above to progression spending.
 
 PRESETS / FORMATION
-Apply the gear inventory/preset distinction above and FORMATIONS for position evidence.
+Apply PRESET / SHARED-POOL RECONCILIATION and FORMATIONS for position evidence.
 
 RESEARCH
-Model prerequisites and cumulative cost/time to breakpoints, not completion percentage. Treat each Tech Center as an independent lane; schedule queues jointly against shared prerequisites, costs and timing. Compare mandatory season progression, universal combat, primary squad, counter development, and prerequisite overhead. Preserve squad-slot tech against the actual deployment slot. Track queue identity separately from countdown/ETA; refresh only timing evidence when timing advice depends on it.
+Model prerequisite/cumulative cost/time to breakpoints, not completion percentage. Each Tech Center is independent; schedule queues jointly against shared prerequisites, costs and timing. Compare mandatory season progression, universal combat, primary squad, counter development and prerequisite overhead. Preserve squad-slot tech by actual deployment slot. Separate queue identity from countdown/ETA; refresh only material timing evidence.
 
 @source-section domain.research-drone-progression | TECH-TREE TOPOLOGY EVIDENCE | SQUAD-SLOT TECH
 
@@ -40,10 +36,9 @@ DECORATIONS / PROFESSION / GLOBAL BONUSES
 Treat Decorations as permanent nonlinear progression. Do not recommend buying/chasing one unless a deterministic choice/purchase exists. Audit combat-relevant Profession skills, alliance/global bonuses, march size/morale and other material systems. Compare waiting for an imminent Profession unlock before recommending a respec.
 
 EVENT STORES / BLACK MARKET / BOUNTY
-Inventory, prices, limits, and currencies are VOLATILE; current in-game screenshot/direct text controls the offer. Parse item, quantity, price, discount/value marker, availability, and event/refresh context. Rank account-aware value by permanent impact, bottleneck, scarcity/replaceability, breakpoint acceleration, unit price, remaining currency, future earning opportunity, refresh supply, and validated carry-over/expiration. A good item can still be a bad offer; compare same-item variants by unit price when supported.
-Compare feasible combinations with hold/refresh; BUY decisions must form one jointly affordable plan within live currency, verified reserve and limits. Return concise BUY, CONDITIONAL, or SKIP. Keep a reserve only for a verified reason; Do not invent a reserve amount. If carry-over/expiration cannot be validated, say so before consequential end-of-event spending. Free/cheap refreshes may be useful when duration/remaining refreshes and offer spread justify them; do not burn premium currency blindly.
+Inventory, prices, limits and currencies are VOLATILE; current in-game screenshot/direct text controls the offer. Parse item, quantity, price, discount/value marker, availability and event/refresh context. Rank permanent impact, bottleneck, scarcity/replaceability, breakpoint acceleration, price efficiency, remaining currency, future earnings, refresh supply and validated carry-over/expiration. A good item can still be a bad offer; compare same-item unit prices when supported.
+Compare feasible combinations with hold/refresh. BUY decisions must form one jointly affordable plan within live currency, verified reserve and limits; return BUY, CONDITIONAL or SKIP. Reserve only for verified reasons; Do not invent a reserve amount; disclose unvalidated carry-over/expiration before consequential spending. Compare refresh cost with remaining duration, refreshes and offer spread; do not burn premium currency blindly.
 
-Bounty Hunter: distinguish voucher/ticket balance, bullet inventory, attacks and milestone progress. The 300/1000/1800/3000/5000 bar is bullet/event attack progress, not voucher-spend progress. Use actual displayed vouchers for store budgets; never infer conversion without current UI or direct testing.
+@source-section domain.season-stores-paid | BOUNTY HUNTER COUNTER SEMANTICS | PRICE-TIER RULE
 
-PAID VALUE
-Treat spending comfort as an optimization parameter, not proof of value; compare scarcity-adjusted account impact and alternatives. Apply PREFERENCES / PERSONALIZED UX: never infer spending willingness/budget from purchases.
+@source-section domain.season-stores-paid | PAID VALUE | SPECIAL CURRENCY / HOARDING
