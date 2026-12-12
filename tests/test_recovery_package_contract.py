@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from validate_recovery_package import validate
+from build_recovery_package import collect_payload
+from build_source_snapshot import git
 
 
 def git_head() -> str:
@@ -76,6 +78,30 @@ class RecoveryPackageContractTests(unittest.TestCase):
             engine_manifest = json.loads((ROOT / "engine/MANIFEST.json").read_text(encoding="utf-8"))
             for module in engine_manifest["modules"]:
                 self.assertIn(module["path"], names)
+
+    def test_recovery_payload_is_selected_and_verified_against_committed_tree(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "repo"
+            git("clone", "-q", "--local", str(ROOT), str(root))
+            sha = git("rev-parse", "HEAD", root=root).decode().strip()
+            baseline, _ = collect_payload(sha, True, root=root)
+            asset = "gold-assets/untracked-synthetic.txt"
+            (root / asset).write_text("synthetic non-release payload", encoding="utf-8")
+            # Untracked and staged-but-uncommitted assets cannot enter the package.
+            self.assertEqual(collect_payload(sha, True, root=root)[0], baseline)
+            git("add", asset, root=root)
+            git("rm", "--cached", "gold-assets/README.md", root=root)
+            self.assertEqual(collect_payload(sha, True, root=root)[0], baseline)
+            for rel in ("contracts/operating-canon.md", "engine/standalone/plan.json", "releases/LATEST.json", "gold-assets/README.md"):
+                path = root / rel
+                original = path.read_bytes()
+                path.write_bytes(original + b"\nsynthetic dirty bytes\n")
+                with self.subTest(path=rel), self.assertRaisesRegex(RuntimeError, "dirty committed source"):
+                    collect_payload(sha, True, root=root)
+                path.write_bytes(original)
+            (root / "gold-assets/README.md").unlink()
+            with self.assertRaisesRegex(RuntimeError, "missing/symlink committed source"):
+                collect_payload(sha, True, root=root)
 
     def test_tampered_payload_fails_validation(self):
         with tempfile.TemporaryDirectory() as td:
