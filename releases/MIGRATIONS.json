@@ -1126,6 +1126,23 @@
         "test_governance_consistency_contract",
         "test_compiled_bootstrap"
       ]
+    },
+    {
+      "from": "2026-12-11.79",
+      "type": "engine_only_preference_recovery_parity",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate preference resolution/learning and recovery replay under existing owners; project shared controls, ledger and authoritative journal rules exactly into standalone. Test preference controls per mode and shared recovery projections. Condense overlapping decision/source and gear preflight wording while preserving evidence boundaries, account/preference state and update semantics. Consolidate the damage-boss optimizer into one exact shared combat-owner projection with variant-specific behavior and unique projection regression.",
+      "to": "2026-12-11.80",
+      "tests": [
+        "test_preference_user_controls_exist",
+        "test_preference_shared_sections_are_exact_unique_projections",
+        "test_recovery_sections_are_exact_unique_projections",
+        "test_damage_boss_owner_is_exact_unique_projection"
+      ]
     }
   ]
 }

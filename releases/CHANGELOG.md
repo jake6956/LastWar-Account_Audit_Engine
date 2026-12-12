@@ -1,3 +1,11 @@
+## 2026-12-11.80 — Omega shared preference resolution and learning
+
+- Preserve the mandatory preference-resolution shell and on-demand learning companion; project their shared scope, consent, privacy, notebook lifecycle, user controls, mutation and recovery sections exactly into standalone. Restore explicit pause/resume of durable preference capture without affecting ordinary account persistence. Current instructions remain applicable.
+- Correct the cross-mode test blind spot: inspect controls and lifecycle within each execution configuration independently and validate unique exact owner sections. Consolidate overlapping fallback startup/status/routing prose by delegating to existing policies; preserve update, ingestion, admission, orientation and Omega summary semantics.
+- Project the shared recovery ledger, recovery-first startup and write-ahead/idempotency from core.persistence and the authoritative journal rule from adapters.storage; retain failed-attempt journaling separately from verified safe-point advance. Add exact projection regression. Condense overlapping decision/source and gear preflight wording.
+- Consolidate the damage-boss optimizer at its existing combat owner; project its complete variant-specific decision/empirical section exactly, without a second fallback implementation. Preserve the source interpretation/formation section. Add exact unique boss projection coverage.
+- Standalone 64,027 B (-35), mandatory 107,576 B (-4,613), optional 75,287 B (-7,175); 1,509 B standalone hard headroom. Engine-only preserve migration, unchanged module graph, budgets and schema/API. Source/reference checks do not establish live host execution.
+
 ## 2026-12-11.79 — Omega shared admission and reconciliation
 
 - Move the remaining standalone-only write-acceptance semantics into the shared observation admission owner; project canonical read, domain precedence, output barrier and conflict reconciliation exactly. Delegate operating and gear preflight to existing owners rather than duplicating the state transaction.

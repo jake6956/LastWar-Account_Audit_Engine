@@ -13,7 +13,6 @@ class PreferenceContractTests(unittest.TestCase):
     def setUp(self):
         self.module = read("engine/modules/core/preferences.txt")
         self.learning = read("engine/modules/core/preference-learning.txt")
-        self.combined_modules = "\n".join((self.module, self.learning))
         self.contract = read("contracts/preferences.md")
         self.fallback = read("engine/BOOTSTRAP_FULL.txt")
         self.manifest = json.loads(read("engine/MANIFEST.json"))
@@ -39,7 +38,7 @@ class PreferenceContractTests(unittest.TestCase):
         self.assertIn("SESSION", self.module)
 
     def test_explicit_preferences_beat_tentative_and_defaults(self):
-        for body in (self.combined_modules, self.contract, self.fallback):
+        for body in (self.module, self.contract, self.bounded(self.fallback, "PREFERENCES / PERSONALIZED UX", "PREFERENCE NOTEBOOK")):
             self.assertRegex(body, r"(?i)current explicit")
             self.assertRegex(body, r"(?i)tentative")
             self.assertRegex(body, r"(?i)(LWAI default|defaults)")
@@ -49,7 +48,9 @@ class PreferenceContractTests(unittest.TestCase):
         for body in (self.module, self.contract, self.fallback):
             self.assertIn("account_id", body)
             self.assertRegex(body, r"(?i)account.*override.*workspace|workspace.*account")
-        self.assertIn("account preferences never are", self.fallback.lower())
+        for body in (self.module, self.fallback):
+            self.assertIn("ACCOUNT is isolated to one immutable account_id", body)
+            self.assertIn("ACCOUNT overrides WORKSPACE only for that account", body)
         self.assertIn("active account", self.contract.lower())
 
     def test_session_only_preferences_are_ephemeral(self):
@@ -66,17 +67,53 @@ class PreferenceContractTests(unittest.TestCase):
                 self.assertIn(token, normalized)
             self.assertRegex(lower, r"may not|never override|never:")
 
+    def bounded(self, body, start, end):
+        lines = body.splitlines()
+        self.assertEqual(lines.count(start), 1, start)
+        self.assertEqual(lines.count(end), 1, end)
+        self.assertLess(lines.index(start), lines.index(end))
+        return "\n".join(lines[lines.index(start)+1:lines.index(end)]).strip()
+
     def test_preference_user_controls_exist(self):
-        combined = "\n".join((self.combined_modules, self.contract, self.fallback)).lower()
-        for token in (
-            "what preferences do you have saved",
-            "remember that",
-            "forget that preference",
-            "reset my ux preferences",
-            "reset preferences for this account",
-            "export my preferences",
+        # Never join modes: a missing control in one must fail independently.
+        for mode, body in (("modular", self.learning), ("standalone", self.fallback)):
+            controls = self.bounded(body, "USER CONTROL", "CORRECTION / REVOCATION")
+            for token in (
+                "show/list", "remember", "forget", "change", "re-scope account/workspace",
+                "reset UX or active account preferences", "export", "WORKSPACE and active ACCOUNT",
+                "don't save preferences", "stop learning preferences", "resume saving preferences",
+                "without disabling ordinary account persistence", "Current instructions still apply",
+            ):
+                with self.subTest(mode=mode, control=token):
+                    self.assertIn(token, controls)
+        for token in ("viewing", "remembering", "changing", "re-scoping", "forgetting",
+                      "resetting UX or active-account preferences", "exporting preferences",
+                      "stop learning preferences", "resume saving preferences",
+                      "without disabling ordinary account persistence"):
+            self.assertIn(token, self.contract)
+        learning = next(m for m in self.manifest["modules"] if m["module_id"] == "core.preference-learning")
+        for intent in ("stop learning preferences", "resume saving preferences"):
+            self.assertIn(intent, learning["activation"]["intents"])
+        self.assertIn("preference_persistence_required", learning["activation"]["system_events"])
+
+    def test_preference_shared_sections_are_exact_unique_projections(self):
+        for body, start, end in (
+            (self.module, "PREFERENCES / PERSONALIZED UX", "CAPTURE / MANAGEMENT ROUTING"),
+            (self.learning, "PREFERENCE NOTEBOOK", "PREFERENCE LEARNING HANDOFF"),
         ):
-            self.assertIn(token, combined)
+            section = start + "\n" + self.bounded(body, start, end)
+            self.assertEqual(self.fallback.count(section), 1, start)
+            self.assertEqual(self.fallback.splitlines().count(start), 1)
+        # Lifecycle obligations must exist in each projected execution mode, not just the source.
+        for mode, body in (("modular", self.learning), ("standalone", self.fallback)):
+            for start, end, clauses in (
+                ("PREFERENCE NOTEBOOK", "MINIMUM ENTRY MODEL", ("no re-onboarding", "capture enabled and writable", "write/verify smallest affected notebook")),
+                ("CORRECTION / REVOCATION", "ATOMICITY / RECOVERY", ("Stop applying challenged tentative entries", "superseded/revoked", "persist until changed/revoked")),
+                ("ATOMICITY / RECOVERY", "PREFERENCE LEARNING HANDOFF" if mode == "modular" else "GOVERNING OBJECTIVE", ("verify durable content before retrying", "retain current-session behavior", "never claim success", "must not block/corrupt account facts")),
+            ):
+                for clause in clauses:
+                    with self.subTest(mode=mode, section=start, clause=clause):
+                        self.assertIn(clause, self.bounded(body, start, end))
 
     def test_private_feedback_is_not_auto_published(self):
         for body in (self.module, self.contract, self.fallback):
