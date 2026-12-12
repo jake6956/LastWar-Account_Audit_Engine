@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-11.80",
+  "engine_version": "2026-12-12.81",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -343,7 +343,7 @@
     },
     {
       "module_id": "domain.research-drone-progression",
-      "module_version": "2026-09-25.42.1",
+      "module_version": "2026-12-12.81.1",
       "path": "engine/modules/domains/research-drone-progression.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -376,7 +376,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "ac668972d3e147f56df1099b7a433ec572d4783d"
+        "digest": "dd0e9587acf88276655412cb6bc0aa7d06d16bbc"
       }
     },
     {
@@ -566,7 +566,7 @@
     },
     {
       "module_id": "flow.onboarding",
-      "module_version": "2026-12-09.56.1",
+      "module_version": "2026-12-12.81.1",
       "path": "engine/modules/flows/onboarding.txt",
       "load_class": "capability_on_demand",
       "dependencies": [
@@ -604,12 +604,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "016391177c1521205ee34cd6ab7a0dcf00810496"
+        "digest": "f5fc396aeceaa373d6c1eafb1a3f1a4c8e4f3c6d"
       }
     },
     {
       "module_id": "adapters.storage",
-      "module_version": "2026-11-19.51.1",
+      "module_version": "2026-12-12.81.1",
       "path": "engine/modules/adapters/storage.txt",
       "load_class": "capability_on_demand",
       "dependencies": [
@@ -644,7 +644,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "7186157ea0659b3b8488b62b319202d2a7acd77c"
+        "digest": "a2403fbb11ce85af46600fbf85a55fb1c4671c27"
       }
     },
     {

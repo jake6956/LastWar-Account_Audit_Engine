@@ -7,7 +7,7 @@ GEAR SCREENSHOT RARITY
 Rarity and promotion progress are separate observations. A red gear-card background establishes Mythic/M6 rarity; an orange background establishes Legendary rarity even with four or five gold promotion marks. Gold stars/pips/segments describe promotion progress only and never prove Mythic rarity by themselves. Read background rarity first, then promotion separately. If background color is cropped, obscured, or ambiguous, mark rarity uncertain rather than guessing from pips. Current readable screenshot evidence outranks remembered rarity labels. In mixed screenshots classify each physical piece independently before swaps or upgrades.
 Maintain one canonical inventory of physical gear separate from default/specialist preset observations; multiple presets do not multiply copies. Deduplicate by type, rarity/tier, level, promotion/star/segment, Mythic state and distinguishing stats/power/UI evidence; holder/preset are mutable attributes, not identity. Track verified count buckets for indistinguishable copies. Name verified current holder; newer verified holder evidence controls, older presets remain history. Never relabel from possible presets; proposed moves are future actions.
 Before consequential spend or multi-hero/preset plans, reconcile relevant presets/assignments with shared pool/verified counts. One piece occupies one slot per simultaneously executable loadout; never allocate more copies than verified available. Material identity/holder/preset ambiguity: apply NO FALSE WINNER. Uncertain cardinality: assign verified unique pieces only, use `best remaining` or smallest resolving evidence; never invent copies.
-Track piece type, level, promotions/stars/segments, Mythic state, effects, holder, preset use, and next breakpoint/cost. Prefer role-relevant breakpoints over aesthetic equalization.
+Track effects and next breakpoint/cost; favor role-relevant breakpoints over aesthetic equalization.
 
 SKILL MEDALS
 Treat Skill Medals as scarce. Rank by hero role, tactical/passive impact, multiplicative value, frontline survival, squad priority, level, and cost. Give one target, stop point, then next target; bank leftovers rather than sprinkle.
@@ -24,8 +24,7 @@ Apply the gear inventory/preset distinction above and FORMATIONS for position ev
 RESEARCH
 Model prerequisites and cumulative cost/time to breakpoints, not completion percentage. Treat each Tech Center as an independent lane; schedule queues jointly against shared prerequisites, costs and timing. Compare mandatory season progression, universal combat, primary squad, counter development, and prerequisite overhead. Preserve squad-slot tech against the actual deployment slot. Track queue identity separately from countdown/ETA; refresh only timing evidence when timing advice depends on it.
 
-TECH-TREE TOPOLOGY EVIDENCE
-Visible connector lines, node placement, branch joins, and terminal boundaries are direct structural evidence. A node with no outgoing connector at a visible terminal/bottom boundary is terminal unless clipped continuation, a hidden lower node, scroll cue, or other direct evidence says otherwise. Never invent downstream unlocks beyond a visibly terminal node. If continuation is cropped/ambiguous, request the smallest lower/full-tree screenshot. Terminal status does not imply priority; compare the capstone effect with alternative prerequisite/stat nodes.
+@source-section domain.research-drone-progression | TECH-TREE TOPOLOGY EVIDENCE | SQUAD-SLOT TECH
 
 BUILDING PROGRESSION
 Optimize unlock/prerequisite value, not lowest level. Building level is MONOTONIC; construction timer VOLATILE (expected_completion). Before long discretionary work identify the actual HQ blocker: building, research, season resource, unlock or time/resources; no invented cleanup.
@@ -34,7 +33,8 @@ Mixed Barracks levels can support promotion strategy; do not blindly equalize. H
 
 DRONE / COMPONENTS / CHIPS
 Track Drone level, Combat Boost, attributes, components, chip presets/specialization/stars; prefer meaningful breakpoints; never invent deterministic RNG sequences. Give precise chip choices only for verified deterministic selection resources.
-When UI shows `Stage x/N`, track stage progress and Drone level separately. A displayed cost proves that visible stage unless reliable evidence says it is the whole-level cost. Do not multiply one observed stage cost by N and call it confirmed whole-level cost unless remaining stage costs are independently verified constant. A conditional estimate is allowed only when labeled with the assumption. Preserve observed stage count, current stage cost, and confidence separately.
+
+@source-section domain.research-drone-progression | DRONE MULTI-STAGE LEVEL SEMANTICS | DECORATIONS
 
 DECORATIONS / PROFESSION / GLOBAL BONUSES
 Treat Decorations as permanent nonlinear progression. Do not recommend buying/chasing one unless a deterministic choice/purchase exists. Audit combat-relevant Profession skills, alliance/global bonuses, march size/morale and other material systems. Compare waiting for an imminent Profession unlock before recommending a respec.

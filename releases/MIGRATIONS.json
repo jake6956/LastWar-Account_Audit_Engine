@@ -1143,6 +1143,23 @@
         "test_recovery_sections_are_exact_unique_projections",
         "test_damage_boss_owner_is_exact_unique_projection"
       ]
+    },
+    {
+      "from": "2026-12-11.80",
+      "type": "engine_only_onboarding_persistence_parity",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Share first-run persistence choice, benefit-triggered reminder controls, workspace security/authorization/verification, and research topology/Drone stage-cost evidence exactly from existing owners in both modes. Preserve provider selection, cooldown/suppression, nondestructive same-turn handoff, evidence and privacy boundaries. Remove overlapping guidance; respect the governing objective. Engine-only preserve.",
+      "to": "2026-12-12.81",
+      "tests": [
+        "test_persistence_choices_and_reoffer_are_exact_unique_projections",
+        "test_each_runtime_mode_preserves_persistence_choice_and_reminder_controls",
+        "test_storage_and_progression_sections_are_exact_unique_projections",
+        "test_storage_scope_and_connection_claim_are_independently_present"
+      ]
     }
   ]
 }
