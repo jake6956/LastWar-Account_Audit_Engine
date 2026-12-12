@@ -1,6 +1,6 @@
 LWAI MODULE — ONBOARDING & PERSISTENCE FLOW
 module_id: flow.onboarding
-module_version: 2026-12-09.56.1
+module_version: 2026-12-12.81.1
 load_class: capability_on_demand
 state_scope: shared_engine+onboarding_flow+persistence_upgrade+onboarding_recovery
 SANITIZED: YES
@@ -16,25 +16,9 @@ release.dispatcher activates this module from MANIFEST metadata. The flow must r
 Do not duplicate provider UI/scope details here. Do not bypass mandatory core.account/core.persistence/core.flow-continuity invariants.
 
 FIRST-RUN PERSISTENCE GATE
-For a genuinely new user, after migration/existing-state discovery proves there is no prior LWAI state and before identity/account intake, explicitly resolve persistence intent.
-Ask exactly:
+Only after discovery proves a genuinely new user, before identity/account intake, ask exactly:
 `Would you like me to save your LWAI setup in your own cloud storage so I can pick up where we left off in future chats? Recommended, but optional. Reply yes or no.`
-This first turn is a product choice, not a security briefing. Do not append provider internals, connector scope language, storage-action lists, OAuth/token/cookie terminology or credential boilerplate.
-
-If NO:
-- set explicit SESSION_ONLY;
-- acknowledge once and immediately continue to identity intake;
-- do not immediately repeat the prompt;
-- later re-offer is allowed only through the benefit-triggered rules below.
-
-If YES:
-- use adapters.storage provider discovery to list only providers actually available/installable and plausibly writable;
-- require explicit provider selection; never silently default to Google Drive;
-- after selection, use adapters.storage compact workspace-only reassurance and actual provider authorization coaching;
-- if only one usable provider exists, still offer that provider versus session-only;
-- after authorization, treat `connected` / `storage connected` / equivalent only as a recheck trigger, never proof;
-- verify the isolated private LWAI workspace before identity intake;
-- read-only storage is not durable persistence; offer retry, another writable provider or session-only.
+Product choice, not a security briefing. NO -> explicit SESSION_ONLY; acknowledge once, continue immediately to identity; re-offer only under BENEFIT-TRIGGERED PERSISTENCE UPGRADE. YES -> adapters.storage detects available/installable plausibly writable providers; Google Drive Recommended first if supported, plus all supported alternatives (Dropbox, OneDrive / Microsoft 365, Box when writable). Explicit selection even if only one provider (versus session-only); never silently choose Google Drive. After selection reassure, authorize and verify writable LWAI workspace before identity.
 
 POST-PERSISTENCE / SESSION-ONLY HANDOFF
 Storage setup is infrastructure, not a terminal product state. After VERIFIED_DURABLE_STORAGE or explicit SESSION_ONLY, continue in the same user-facing response.
@@ -105,13 +89,7 @@ EXISTING USER LANDING
 If discovery resolves one valid active account and no unresolved recovery ambiguity, load it and give a recognizable landing, then resume unfinished verified work or ask what to work on next. With multiple plausible accounts, present compact recognizable choices and WAITING_USER. Existing users must not be pushed through new-user onboarding.
 
 BENEFIT-TRIGGERED PERSISTENCE UPGRADE
-A session-only choice is not permanent unless the user says not to ask again. Re-offer persistence only when the current workflow has a concrete durability benefit, never on a generic timer/startup nag.
-Material triggers include a large/multi-batch audit likely to span conversations, an interruptible WAITING_USER boundary, multi-account setup/switching, a large body of newly reconciled state, explicit intent to continue later/on another device/new chat, or a recovery limitation caused by absent durable state.
-- Explain the specific benefit in one sentence and mention session-only was previously chosen.
-- At most one reminder per runtime session.
-- When reliable durable reminder metadata plus a clock exists, enforce at least 7 days between reminders.
-- `not now` suppresses the current runtime; `don't ask again` / equivalent suppresses future reminders until persistence is explicitly reopened.
-- If accepted, re-enter this provider-neutral flow; if a prior provider is remembered and available, ask whether to reuse it or choose another. Never jump directly to Google Drive.
+Session-only remains valid. Re-offer only for concrete durability benefit (large/multi-batch audit, interruptible WAITING_USER, multi-account work, substantial reconciled state, later/device/new-chat continuation or recovery limited by absent storage), not startup/timer nags or trivial updates. Briefly name benefit and prior session-only choice; offer cloud or continued session-only. Once per runtime maximum; at least 7 days between reminders when reliable cross-session metadata and clock exist; otherwise no claim of preserved cooldown. `not now` suppresses this runtime; `don't ask again` or equivalent suppresses future reminders until explicit reopening. Acceptance -> re-detect capabilities, explicit provider choice (reuse or change if remembered/available), reassurance, verified workspace and nondestructive session-state binding.
 
 FAILURE / SAFETY
 Recoverable failure must expose the next safe choice. Do not fabricate progress to avoid a pause.

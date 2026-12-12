@@ -111,7 +111,7 @@ class UserExperienceContractTests(unittest.TestCase):
 
     def test_workspace_boundary_remains_absolute_internally(self):
         combined = "\n".join((self.full, self.storage, self.storage_contract))
-        self.assertIn("ABSOLUTE WORKSPACE BOUNDARY", self.storage)
+        self.assertIn("CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", self.storage)
         self.assertIn("outside that workspace", combined)
         self.assertIn("other ChatGPT/app workspaces", combined)
         self.assertIn("broader connector", combined)

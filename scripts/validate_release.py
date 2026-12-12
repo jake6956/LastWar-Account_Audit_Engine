@@ -323,7 +323,7 @@ def validate_storage_security(full: str) -> None:
     internal = "\n".join([storage, contract, full]).lower()
     combined = "\n".join([storage, contract, ux, full])
     require("storage adapter", storage, [
-        "ABSOLUTE WORKSPACE BOUNDARY", "COMPACT USER-VISIBLE SECURITY REASSURANCE", "storage-api/1",
+        "CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", "COMPACT USER-VISIBLE SECURITY REASSURANCE", "storage-api/1",
         "Never silently choose Google Drive", "Allow always", "CONNECTION VERIFICATION",
         "Workspace-only guardrail is active", "Dropbox", "OneDrive", "Box",
     ])

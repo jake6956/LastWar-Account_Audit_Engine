@@ -1,3 +1,9 @@
+## 2026-12-12.81 — Omega shared onboarding, storage and progression evidence
+
+- Share first-run persistence choice and benefit-triggered reminder controls from `flow.onboarding`; restore standalone single-provider/session-only alternatives, cooldown, cap and suppression. Preserve verified nondestructive persistence and same-turn handoff.
+- Project the existing storage owner's workspace security, reassurance, authorization and connection verification exactly; consolidate repeated provider authorization. Share research topology and Drone stage-cost evidence exactly from the existing progression owner. Compact overlapping standalone state, handoff, derived-view, gear and event wording; preserve the governing objective.
+- Add independent per-mode and unique exact-projection regressions. Standalone 64,688 B (+661), mandatory 107,576 B (unchanged), optional 71,420 B (-3,867); 848 B hard standalone headroom. Engine-only preserve, unchanged module graph, schema/API, transport and budgets. Source/reference validation is not independent host execution evidence.
+
 ## 2026-12-11.80 — Omega shared preference resolution and learning
 
 - Preserve the mandatory preference-resolution shell and on-demand learning companion; project their shared scope, consent, privacy, notebook lifecycle, user controls, mutation and recovery sections exactly into standalone. Restore explicit pause/resume of durable preference capture without affecting ordinary account persistence. Current instructions remain applicable.

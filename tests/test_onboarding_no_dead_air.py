@@ -99,6 +99,32 @@ class OnboardingNoDeadAirTests(unittest.TestCase):
         ):
             self.assertIn(token, onboarding)
 
+    def test_persistence_choices_and_reoffer_are_exact_unique_projections(self):
+        owner = (ROOT / "engine/modules/flows/onboarding.txt").read_text(encoding="utf-8")
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
+        for heading, end in (
+            ("FIRST-RUN PERSISTENCE GATE", "POST-PERSISTENCE / SESSION-ONLY HANDOFF"),
+            ("BENEFIT-TRIGGERED PERSISTENCE UPGRADE", "FAILURE / SAFETY"),
+        ):
+            with self.subTest(section=heading):
+                exact = owner.split("\n" + heading + "\n", 1)[1].split("\n" + end + "\n", 1)[0].rstrip()
+                section = heading + "\n" + exact
+                self.assertEqual(owner.splitlines().count(heading), 1)
+                self.assertEqual(full.splitlines().count(heading), 1)
+                self.assertEqual(full.count(section), 1)
+
+    def test_each_runtime_mode_preserves_persistence_choice_and_reminder_controls(self):
+        owner = (ROOT / "engine/modules/flows/onboarding.txt").read_text(encoding="utf-8")
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
+        for mode, body in (("modular", owner), ("standalone", full)):
+            with self.subTest(mode=mode):
+                gate = body.split("\nFIRST-RUN PERSISTENCE GATE\n", 1)[1].split("\n\n", 1)[0]
+                for token in ("SESSION_ONLY", "continue immediately to identity", "Explicit selection even if only one provider (versus session-only)", "never silently choose Google Drive", "After selection reassure, authorize and verify writable LWAI workspace before identity"):
+                    self.assertIn(token, gate)
+                reminder = body.split("\nBENEFIT-TRIGGERED PERSISTENCE UPGRADE\n", 1)[1].split("\n\n", 1)[0]
+                for token in ("concrete durability benefit", "not startup/timer nags or trivial updates", "continued session-only", "Once per runtime maximum", "at least 7 days", "reliable cross-session metadata and clock", "no claim of preserved cooldown", "`not now` suppresses this runtime", "`don't ask again` or equivalent suppresses future reminders until explicit reopening", "re-detect capabilities", "explicit provider choice", "nondestructive session-state binding"):
+                    self.assertIn(token, reminder)
+
 
 if __name__ == "__main__":
     unittest.main()

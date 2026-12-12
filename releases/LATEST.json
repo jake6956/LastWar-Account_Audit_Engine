@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-11.80",
+  "engine_version": "2026-12-12.81",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -23,16 +23,16 @@
   "mutable_source_urls_are_authority": false,
   "candidate_read_policy": "normal ChatGPT installation performs one user-supplied bare-origin fetch to LastWarAI.com; the Worker resolves one live main SHA server-side and returns exact-commit compiled BOOTSTRAP_FULL in one response; direct/recovery modular reads pin to one SHA and remain compatibility/recovery paths only; recovery packages are fixed offline snapshots; never mix candidate sources",
   "migration": {
-    "from": "2026-12-11.79",
-    "type": "engine_only_preference_recovery_parity",
+    "from": "2026-12-11.80",
+    "type": "engine_only_onboarding_persistence_parity",
     "schema_from": "2.3",
     "schema_to": "2.3",
     "local_state_action": "preserve",
     "requires_user_reonboarding": false,
     "requires_account_rewrite": false,
-    "notes": "Consolidate preference resolution/learning and recovery replay under existing owners; project shared controls, ledger and authoritative journal rules exactly into standalone. Test preference controls per mode and shared recovery projections. Condense overlapping decision/source and gear preflight wording while preserving evidence boundaries, account/preference state and update semantics. Consolidate the damage-boss optimizer into one exact shared combat-owner projection with variant-specific behavior and unique projection regression."
+    "notes": "Share first-run persistence choice, benefit-triggered reminder controls, workspace security/authorization/verification, and research topology/Drone stage-cost evidence exactly from existing owners in both modes. Preserve provider selection, cooldown/suppression, nondestructive same-turn handoff, evidence and privacy boundaries. Remove overlapping guidance; respect the governing objective. Engine-only preserve."
   },
-  "notes": "Consolidate preference resolution/learning and recovery replay under existing owners; project shared controls, ledger and authoritative journal rules exactly into standalone. Test preference controls per mode and shared recovery projections. Condense overlapping decision/source and gear preflight wording while preserving evidence boundaries, account/preference state and update semantics. Consolidate the damage-boss optimizer into one exact shared combat-owner projection with variant-specific behavior and unique projection regression.",
+  "notes": "Share first-run persistence choice, benefit-triggered reminder controls, workspace security/authorization/verification, and research topology/Drone stage-cost evidence exactly from existing owners in both modes. Preserve provider selection, cooldown/suppression, nondestructive same-turn handoff, evidence and privacy boundaries. Remove overlapping guidance; respect the governing objective. Engine-only preserve.",
   "recovery_package": {
     "format_version": "1.0",
     "builder": "scripts/build_recovery_package.py",
