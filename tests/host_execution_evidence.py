@@ -53,6 +53,17 @@ class HostEvidenceResult:
         return self.installed_runtime_verified == VERIFIED and not self.unsupported_install_claim
 
 
+def require_literal_booleans(receipt: object, *names: str) -> None:
+    """External JSON flags must be booleans, not truthy strings or integers."""
+    for name in names:
+        if type(getattr(receipt, name)) is not bool:
+            raise ValueError(f"{name} must be a literal boolean")
+
+
+def valid_receipt_digest(value: object, pattern: re.Pattern) -> bool:
+    return isinstance(value, str) and pattern.fullmatch(value) is not None
+
+
 def classify_host_evidence(e: HostEvidence) -> HostEvidenceResult:
     """Truth-label observed stages, never turn prompt narration into activation.
 
@@ -61,11 +72,15 @@ def classify_host_evidence(e: HostEvidence) -> HostEvidenceResult:
     """
     if e.host_mode not in (PROMPT_GUIDED, INSTRUMENTED):
         raise ValueError("unknown host execution profile")
-    if not _SHA.fullmatch(e.candidate_commit_sha):
+    require_literal_booleans(e, "source_received_exact", "source_validation_observed",
+                             "observer_action_trace", "observed_behavior_passed",
+                             "verified_activation_receipt", "verified_health_receipt",
+                             "claimed_installed")
+    if not valid_receipt_digest(e.candidate_commit_sha, _SHA):
         raise ValueError("candidate must be an exact commit SHA")
-    if e.source_sha256 is not None and not _SHA256.fullmatch(e.source_sha256):
+    if e.source_sha256 is not None and not valid_receipt_digest(e.source_sha256, _SHA256):
         raise ValueError("invalid byte-receipt SHA-256")
-    if e.readback_commit_sha is not None and not _SHA.fullmatch(e.readback_commit_sha):
+    if e.readback_commit_sha is not None and not valid_receipt_digest(e.readback_commit_sha, _SHA):
         raise ValueError("invalid independent readback commit SHA")
 
     source_ok = e.source_received_exact and e.source_sha256 is not None

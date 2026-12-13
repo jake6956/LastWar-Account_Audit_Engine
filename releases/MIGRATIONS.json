@@ -1276,6 +1276,23 @@
         "test_onboarding_no_dead_air",
         "test_runtime_behavior"
       ]
+    },
+    {
+      "from": "2026-12-12.88",
+      "type": "engine_only_host_evidence_diagnostics",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Reject malformed host evidence and require independently witnessed exact-source activation/adoption evidence; preserve private state",
+      "to": "2026-12-12.89",
+      "tests": [
+        "test_receipt_flags_require_literal_booleans",
+        "test_instrumented_receipts_without_exact_observed_source_cannot_certify_adoption",
+        "test_cli_rejects_ambiguous_or_malformed_evidence_packets",
+        "test_receipt_flags_are_literal_booleans"
+      ]
     }
   ]
 }

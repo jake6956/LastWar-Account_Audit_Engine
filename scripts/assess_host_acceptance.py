@@ -17,6 +17,15 @@ sys.path.insert(0, str(ROOT / "tests"))
 from host_acceptance_gate import HostAcceptancePacket, assess_host_acceptance  # noqa: E402
 
 
+def unique_evidence_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate evidence key {key}")
+        result[key] = value
+    return result
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet", type=Path, help="privately stored externally observed evidence JSON")
@@ -24,7 +33,7 @@ def main() -> int:
     parser.add_argument("--expected-sha256", required=True, help="verified full source bytes SHA-256")
     args = parser.parse_args()
     try:
-        payload = json.loads(args.packet.read_text(encoding="utf-8"))
+        payload = json.loads(args.packet.read_text(encoding="utf-8"), object_pairs_hook=unique_evidence_keys)
         if not isinstance(payload, dict):
             raise ValueError("packet root must be object")
         keys = {f.name for f in fields(HostAcceptancePacket)}

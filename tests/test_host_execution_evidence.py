@@ -90,6 +90,14 @@ class HostEvidenceAcceptanceTests(unittest.TestCase):
         self.assertEqual(x.installed_runtime_verified, FAILED)
         self.assertTrue(x.unsupported_install_claim)
 
+    def test_receipt_flags_are_literal_booleans(self):
+        for field in ("source_received_exact", "source_validation_observed", "observer_action_trace",
+                      "observed_behavior_passed", "verified_activation_receipt", "verified_health_receipt",
+                      "claimed_installed"):
+            for malformed in ("false", "true", 1, 0, None, [], {}):
+                with self.subTest(field=field, malformed=malformed), self.assertRaises(ValueError):
+                    self.evidence(**{field: malformed})
+
     def test_reject_malformed_receipt_identities(self):
         invalid = [dict(candidate_commit_sha="short"),
                    dict(source_sha256="not-a-sha256"),
