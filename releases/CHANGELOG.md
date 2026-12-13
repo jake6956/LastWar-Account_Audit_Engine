@@ -1,3 +1,8 @@
+## 2026-12-12.87 — Omega season and progression ownership parity
+
+- Project the existing season owner's applicability, registry, freshness, conflict, privacy and no-web rules exactly; delegate duplicate global evidence and uncertainty policy to its established owners. Preserve knowledge refresh independence from account facts.
+- Project shared marginal ROI/resource lanes, gear spend/skill/EW/shard and research/drone/decoration/Profession guidance from existing owners, preserving joint research scheduling and wait-before-respec comparison. Inherit combat diagnosis exactly. No new runtime mechanism, module graph, schema/API, transport, budget or release gate. Engine-only preserve.
+
 ## 2026-12-12.86 — Omega exact domain projections and installer payload integrity
 
 - Replace independent standalone construction, recurring event and store summaries with exact bounded sections from existing module owners; preserve domain evidence and decision rules. The building and event modules change projection boundaries only.

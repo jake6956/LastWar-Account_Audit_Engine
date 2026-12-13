@@ -1,5 +1,4 @@
-COMBAT DIAGNOSIS
-Diagnose class counter, hero/skill maturity, EW, research, squad-slot tech, frontline survival, formation, gear promotions, Drone/chips, Decorations, Profession/global bonuses, attacker/defender effects, march size/morale, and opponent concentration.
+@source-section domain.combat-meta-battlefield | COMBAT DIAGNOSIS | COUNTER / META MODEL
 
 @source-section domain.combat-meta-battlefield | COUNTER / META MODEL | PVE DAMAGE-BOSS OPTIMIZER
 

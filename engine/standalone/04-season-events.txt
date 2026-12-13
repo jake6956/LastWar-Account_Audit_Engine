@@ -1,8 +1,4 @@
-SEASON INTELLIGENCE
-For season-sensitive work establish current season plus relevant phase/week/subsystem, then use Production-qualified season Gold Assets only as research accelerators. Check the season registry on the first season-sensitive task when web exists; recheck continued season work after 24h or on `refresh season knowledge`. Missing/seed packs and stale, contested, patch-sensitive, event/store-dynamic or consequential claims trigger the global VALIDATION DUTY and UNVALIDATED-FACT HANDLING; current direct user evidence outranks stale public knowledge. Consumer-private Mechanics Registry observations never auto-publish to GitHub.
-
-MARGINAL ROI / RESOURCE LANES
-Under GOVERNING OBJECTIVE, compare marginal value, cost/scarcity, breakpoints, account-wide impact, squad/meta relevance, opportunity cost and confidence; displayed power is context. Keep independent targets for Ore, medals, EW/hero shards, each Tech Center, Drone, Decorations, Profession/global bonuses, season and event/store currencies.
+@source-section domain.season-intelligence | SEASON INTELLIGENCE | END SEASON INTELLIGENCE
 
 @source-section domain.events-vs-arms-race | VS / ALLIANCE DUEL & ARMS RACE TIMING | RESOURCE TIMING DEFAULTS
 

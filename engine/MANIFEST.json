@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-12.86",
+  "engine_version": "2026-12-12.87",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -307,7 +307,7 @@
     },
     {
       "module_id": "domain.gear-heroes-skills-ew",
-      "module_version": "2026-12-12.82.1",
+      "module_version": "2026-12-12.87.1",
       "path": "engine/modules/domains/gear-heroes-skills-ew.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -338,12 +338,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "0e33113cec9386ba0a80e9ed1fd609a5bc737a76"
+        "digest": "ffa18ff833e64547c8dce8722bfb0b30f9cca72e"
       }
     },
     {
       "module_id": "domain.research-drone-progression",
-      "module_version": "2026-12-12.81.1",
+      "module_version": "2026-12-12.87.1",
       "path": "engine/modules/domains/research-drone-progression.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -376,7 +376,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "dd0e9587acf88276655412cb6bc0aa7d06d16bbc"
+        "digest": "56442a877f1600370c62910be3e97982e23b2976"
       }
     },
     {
@@ -482,7 +482,7 @@
     },
     {
       "module_id": "domain.season-intelligence",
-      "module_version": "2026-09-09.36.1",
+      "module_version": "2026-12-12.87.1",
       "path": "engine/modules/domains/season-intelligence.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -520,7 +520,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "b9095b6025771f04d07829ecc93f163ecff74a56"
+        "digest": "d5fddf963c1abaa139370a504c6a68e9a3b54567"
       }
     },
     {

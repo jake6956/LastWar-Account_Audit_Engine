@@ -130,7 +130,8 @@ class DecisionComparisonTests(unittest.TestCase):
         for token in ("schedule queues jointly", "nominal counter class", "imminent profession unlock"):
             self.assertIn(token, full)
         self.assertNotIn("controlled damage-boss optimization above is the account-specific exception", full)
-        for start, end in (("counter / meta model", "pve damage-boss optimizer"),
+        for start, end in (("combat diagnosis", "counter / meta model"),
+                           ("counter / meta model", "pve damage-boss optimizer"),
                            ("empirical battle loop", "battlefield vs dueling"),
                            ("battlefield vs dueling", "power / confidence")):
             section = combat.split("\n" + start + "\n", 1)[1].split("\n" + end + "\n", 1)[0].rstrip()

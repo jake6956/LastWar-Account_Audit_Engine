@@ -1245,6 +1245,22 @@
         "test_full_payload_verification_rejects_truncation_even_with_matching_identity",
         "test_public_response_bound_cannot_silently_truncate"
       ]
+    },
+    {
+      "from": "2026-12-12.86",
+      "type": "engine_only_progression_season_projection",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate season applicability, research and gear decision guidance into exact existing-owner projections; inherit global evidence policy and retain shared resource constraints.",
+      "to": "2026-12-12.87",
+      "tests": [
+        "test_season_intelligence_inherits_and_strengthens_contract",
+        "test_storage_and_progression_sections_are_exact_unique_projections",
+        "test_domain_specialization_survives_compilation"
+      ]
     }
   ]
 }
