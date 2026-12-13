@@ -1357,6 +1357,23 @@
         "test_bootstrap_resolution_contract",
         "test_epistemic_integrity_contract"
       ]
+    },
+    {
+      "from": "2026-12-13.93",
+      "type": "engine_only_update_ux_ownership",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Compile authoritative update timing; remove duplicate TTL projection, align compact transaction with shared proof and status, centralize friendly UX with optional LWAI initial landing branding. Preserve existing safeguards and LOCAL STATE.",
+      "to": "2026-12-13.94",
+      "tests": [
+        "test_engine_status_contract",
+        "test_auto_update_controller",
+        "test_policy_parameter_generation",
+        "test_user_experience_contract"
+      ]
     }
   ]
 }

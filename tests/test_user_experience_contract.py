@@ -149,7 +149,12 @@ class UserExperienceContractTests(unittest.TestCase):
             ("UX contract", self.contract),
         ):
             lower = body.lower()
-            self.assertIn("cloud storage connected and verified", lower, label)
+            if label == "bootstrap":
+                self.assertIn("apply core.guidance user-facing language and the existing storage/update proof boundaries", lower)
+                self.assertIn("only after storage adapter api verification", self.guidance.lower())
+                self.assertIn("only then report `cloud storage connected and verified.`", self.storage.lower())
+            else:
+                self.assertIn("cloud storage connected and verified", lower, label)
             self.assertTrue(
                 "immediately" in lower
                 or "same user-facing response" in lower
@@ -191,15 +196,19 @@ class UserExperienceContractTests(unittest.TestCase):
         section = "OMEGA RECOMMENDATION SUMMARY\n" + self.guidance.split("\nOMEGA RECOMMENDATION SUMMARY\n", 1)[1].split("\nGUIDANCE PRINCIPLE\n", 1)[0].strip()
         self.assertEqual(self.full.count(section), 1)
         self.assertNotIn("OMEGA RECOMMENDATION SUMMARY", self.loader)
-        for phrase in ("LWAI: Omega — Recommendations", "explicit response preferences", "conditions, uncertainty", "Skip branding", "configuration actually used", "Version unverified", "recovery snapshots", "unverified freshness", "Do not substitute AVAILABLE Production", "audit yourself", "No telemetry or private identifiers"):
+        for phrase in ("LWAI: Omega — Recommendations", "explicit response preferences", "conditions, uncertainty", "Skip recommendation branding", "configuration actually used", "Version unverified", "recovery snapshots", "unverified freshness", "Do not substitute AVAILABLE Production", "audit yourself", "No telemetry or private identifiers"):
             self.assertIn(phrase, section)
         self.assertIn("not an execution or installation receipt", self.contract)
 
     def test_friendly_update_status_remains_intact(self):
         self.assertIn("FRIENDLY UPDATE UX", self.updater)
-        self.assertIn("Checking for updates", self.updater)
-        self.assertIn("LWAI updated successfully", self.updater)
-        self.assertIn("audit yourself", self.updater)
+        self.assertIn("Apply core.guidance USER-FACING LANGUAGE", self.updater)
+        self.assertIn("LWAI updated successfully.` only after step 8 and HOST EXECUTION PROOF BOUNDARY", self.updater)
+        self.assertIn("Checking for updates", self.guidance)
+        self.assertIn("audit yourself", self.guidance)
+        for body in (self.guidance, self.full):
+            self.assertIn("Optional initial `LWAI — Ready to help`; no repeated signatures", body)
+            self.assertIn("actual source receipt and applicable gates", body)
 
 
 if __name__ == "__main__":

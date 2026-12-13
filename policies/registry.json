@@ -63,7 +63,7 @@
         },
         {
           "path": "engine/standalone/01-release-bootstrap.txt",
-          "contains": "before consequential work after >="
+          "contains": "@source-section release.updater | UPDATE POLICY | WORKSPACE ENGINE METADATA"
         },
         {
           "path": "engine/modules/core/persistence.txt",

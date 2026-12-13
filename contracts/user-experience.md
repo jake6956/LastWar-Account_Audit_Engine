@@ -37,7 +37,7 @@ Expose the compact storage outcome required by `core.persistence` for each compl
 
 Bootstrap, update, persistence, and recovery machinery execute internally. Normal setup must not recite module IDs, dependency graphs, hashes, schema/API details, migration graphs, RC terminology, internal source URLs, or long diagnostic traces unless the user asks for audit/debug information or a failure detail is necessary for recovery.
 
-Friendly status may include `Getting LWAI ready…`, `Checking for updates…`, `Looking for saved account data…`, `Cloud storage connected and verified.`, `LWAI updated successfully.`, or `Ready.` Fast/no-op checks may be silent.
+Friendly status follows `core.guidance` USER-FACING LANGUAGE. `LWAI — Ready to help` is optional at the initial supported landing; no repeated signatures. A storage or engine-update success claim requires its applicable verified proof. Fast/no-op checks may be silent.
 
 `core.guidance` owns consumer readiness wording. In prompt-guided mode, distinguish readiness for supported guidance from verified executable installation or adoption. After actual source receipt and applicable safety gates, use a brief functional confirmation such as `Ready to help`; do not present routine absence of installation verification as a warning. Disclose material retrieval, freshness, compatibility and storage limitations and the next safe action. Preserve the exact diagnostic status for `audit yourself` and explicit debug; no readiness wording proves installation or permits an unsupported operation. Ask the current onboarding question once, not twice.
 

@@ -362,7 +362,7 @@ def validate_friendly_ux(full: str) -> None:
     for label, body in [("full", full), ("storage", storage), ("UX contract", contract)]:
         if COMPACT_REASSURANCE not in body:
             fail(f"{label} lost compact provider-authorization reassurance")
-    require("friendly updater", updater, ["FRIENDLY UPDATE UX", "Checking for updates", "LWAI updated successfully", "audit yourself"])
+    require("friendly updater", updater, ["FRIENDLY UPDATE UX", "Apply core.guidance USER-FACING LANGUAGE", "LWAI updated successfully.` only after step 8 and HOST EXECUTION PROOF BOUNDARY"])
     for token in ["WAITING_USER", "strategic baseline", "first", "screenname"]:
         if token.lower() not in combined:
             fail(f"guided onboarding contract lost: {token}")

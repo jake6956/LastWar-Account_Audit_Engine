@@ -1,3 +1,8 @@
+## 2026-12-13.94 — Omega update and presentation ownership
+
+- Compile the authoritative updater timing directly, eliminating the redundant standalone TTL projection. Align the compact transaction with shared resolver/status/proof ownership, including the source-only restriction and unknown installed identity. Preserve the 360-minute consequential-work interval and all compatibility, migration, atomic adoption and fail-closed guards.
+- Route general bootstrap, persistence and update UX to core.guidance; optional branded initial readiness only within existing proof and continuity boundaries. No account, schema, API, transport or budget change.
+
 ## 2026-12-13.93 — Omega shared provenance, status and season policy ownership
 
 - Consolidate shared optional Runtime Session provenance and host-reference restrictions in core.persistence; guidance delegates to that owner and the compiled configuration includes its exact shared section. Preserve metadata, account isolation, recovery and all local state.

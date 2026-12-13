@@ -1,6 +1,6 @@
 LWAI MODULE — CORE PERSISTENCE, RELOAD & PRIVACY
 module_id: core.persistence
-module_version: 2026-12-13.93.1
+module_version: 2026-12-13.94.1
 load_class: mandatory_core
 state_scope: shared_engine+local_workspace_rules+runtime_recovery+session_provenance
 SANITIZED: YES
@@ -79,7 +79,7 @@ ENGINE FRESHNESS PREFLIGHT
 At startup, reload and consequential boundaries, invoke `release.updater` through `release.resolver` under UPDATE POLICY and AUTOMATIC UPDATE TRANSACTION. Validate the complete pinned candidate before any same-version no-op or adoption; use LATEST VERIFIED PRODUCTION VS INSTALLED RUNTIME and HOST EXECUTION PROFILE / PROOF BOUNDARY for claims and metadata. No independent freshness, version-comparison or activation procedure here. Preserve LOCAL STATE, last-known-good and the original pending action; apply recovery-first verification before ordinary continuation.
 
 USER-FACING BOOT STATUS
-Normal persistence/reload/update work should report only friendly status when useful. Do not expose module graphs, schema numbers, hashes, migration edges, raw URLs or connector internals unless the user asks for `audit yourself`/debug information or a failure detail is necessary. `storage connected` is reported only after the selected provider's capabilities and isolated workspace are actually verified.
+Apply core.guidance USER-FACING LANGUAGE; storage success requires the selected provider and isolated workspace verification.
 
 AUTOMATIC PREFLIGHT
 Before consequential spending, research, formation, account migration, context switching or engine-update decisions, refresh the smallest relevant active-account state and engine modules. Trivial updates should not trigger full-workspace/full-engine reloads. Apply ENGINE FRESHNESS PREFLIGHT at release.updater's declared triggers.
