@@ -43,11 +43,8 @@ class Projection:
 # historical changelog or design RFC entry is generated: those are records.
 PROJECTIONS = (
     Projection("engine/modules/release/updater.txt",
-               "4. consequential work in a long-lived runtime when >=",
+               "consequential work in a long-lived runtime when >=",
                " since the last successful live check.", "compact", r"\d+(?:\.\d+)?h"),
-    Projection("engine/standalone/01-release-bootstrap.txt",
-               "before consequential work after >=",
-               " since the last successful live check; not every trivial message.", "compact", r"\d+(?:\.\d+)?h"),
     Projection("contracts/automatic-updates.md",
                "if at least ",
                " have elapsed since the last successful canonical check.", "words", r"[a-z0-9-]+ (?:hours?|minutes?)"),

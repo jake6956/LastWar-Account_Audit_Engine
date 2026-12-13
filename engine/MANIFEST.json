@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-13.93",
+  "engine_version": "2026-12-13.94",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -59,7 +59,7 @@
     },
     {
       "module_id": "core.persistence",
-      "module_version": "2026-12-13.93.1",
+      "module_version": "2026-12-13.94.1",
       "path": "engine/modules/core/persistence.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -78,7 +78,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "d16e4cfe0098dc84bd6f50ca82ced8735ff143fd"
+        "digest": "4b0e3c397df5f9c6b48ee904472709403448de74"
       }
     },
     {
@@ -203,7 +203,7 @@
     },
     {
       "module_id": "core.guidance",
-      "module_version": "2026-12-13.93.1",
+      "module_version": "2026-12-13.94.1",
       "path": "engine/modules/core/guidance.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -224,7 +224,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "f8a32cb7f66cca08619812e98f7d668d3ca05bf2"
+        "digest": "ad873e1a248a448da2d04147230159bbb0792def"
       }
     },
     {
@@ -722,7 +722,7 @@
     },
     {
       "module_id": "release.updater",
-      "module_version": "2026-12-13.93.1",
+      "module_version": "2026-12-13.94.1",
       "path": "engine/modules/release/updater.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -742,12 +742,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "8b3e5e96494e1dfbd065435a9b526a86fedc3cbf"
+        "digest": "7a80186c8d26cd214279e185a55b65e6641b7420"
       }
     },
     {
       "module_id": "release.bootstrap",
-      "module_version": "2026-12-12.90.1",
+      "module_version": "2026-12-13.94.1",
       "path": "engine/modules/release/bootstrap.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -774,7 +774,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "c41499362f858d36fcb719103fd8032726d62e5a"
+        "digest": "465d2a17856181f86bde948a95f43b51c1110b17"
       }
     }
   ]

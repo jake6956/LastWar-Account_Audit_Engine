@@ -1,6 +1,6 @@
 LWAI MODULE — BOOTSTRAP / STARTUP HANDOFF
 module_id: release.bootstrap
-module_version: 2026-12-12.90.1
+module_version: 2026-12-13.94.1
 load_class: mandatory_core
 state_scope: shared_engine
 SANITIZED: YES
@@ -42,7 +42,7 @@ Required-module failure after live C: retry pinned C -> last-known-good -> pinne
 Relevant optional-module failure must not be replaced by invented behavior; continue only when the degraded capability is safe and disclose material limitation.
 
 FRIENDLY UX
-Execute technical trust/update/recovery machinery internally. Normal status is brief (`Getting LWAI ready…`, `Checking for updates…`, `Looking for saved account data…`, `Cloud storage connected and verified.`, `LWAI updated successfully.` only with activation receipts, `Ready.` only for actually verified supported work). Technical traces belong to `audit yourself`, explicit debug or actionable failure recovery.
+Apply core.guidance USER-FACING LANGUAGE and the existing storage/update proof boundaries.
 
 COMMAND ROUTING
 reload yourself / reload LWAI -> resolver + updater + private state/recovery reload.

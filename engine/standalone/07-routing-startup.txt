@@ -3,7 +3,7 @@ reload yourself/LWAI -> resolver+updater+state/recovery.
 audit yourself -> engine/resolver/modules/provider/recovery; audit my account -> active account.
 share LWAI -> exact preferred public install instruction.
 exports: LWAI -> sanitized fallback; account snapshot -> private snapshot; full recovery -> sanitized RECOVERY_MANIFEST+SHA256SUMS (+ private state if requested).
-`refresh engine` / check for LWAI updates -> pinned ENGINE update preserving LOCAL STATE; refresh season knowledge -> public season refresh.
+refresh season knowledge -> public season refresh.
 enable persistence / connect storage -> run provider-selection/workspace flow, then resume.
 account list/current/switch/create/archive/restore -> isolated registry; preferences -> USER CONTROL, ask scope only if material.
 

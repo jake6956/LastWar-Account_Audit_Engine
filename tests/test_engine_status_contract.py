@@ -94,6 +94,13 @@ class EngineStatusTruthTests(unittest.TestCase):
         self.assertIn("@source-section release.resolver | ENGINE API / COMPATIBILITY | RECOVERY PACKAGE MODE", fallback)
         for guard in ("pin LATEST/MANIFEST/MIGRATIONS/loader", "required/relevant modules", "standalone recovery artifact", "Production/version/API/schema", "sanitized=true", "account_state_included=false", "acyclic DAG", "compatible module ranges", "declared migration chain", "integrity/health evidence", "Verify Git blob identity", "exact canonical commit + module_id/version", "disclose weaker proof", "Never mix commits, adopt RC/Prod-Dev or downgrade"):
             self.assertIn(guard, compatibility)
+        updater = (ROOT / "engine/modules/release/updater.txt").read_text(encoding="utf-8")
+        timing = "UPDATE POLICY\n" + updater.split("\nUPDATE POLICY\n", 1)[1].split("\nWORKSPACE ENGINE METADATA\n", 1)[0].rstrip()
+        self.assertIn("@source-section release.updater | UPDATE POLICY | WORKSPACE ENGINE METADATA", steps)
+        self.assertEqual(full.count(timing), 1)
+        self.assertEqual(full.count("when >=6h since the last successful live check"), 1)
+        for clause in ("source evidence alone permits no adoption, migration or successful-check write", "under ENGINE STATUS TRUTH", "missing installed evidence is UNKNOWN", "silent live check, not adoption", "verify activation/identity/metadata readback", "Failure preserves ENGINE and LOCAL STATE"):
+            self.assertIn(clause, steps)
         self.assertIn("FIRST apply the resolver compatibility gate above", steps)
         self.assertNotIn("pinned same-C LATEST/MANIFEST", steps)
         self.assertIn("THEN compare candidate version and exact SHA", steps)

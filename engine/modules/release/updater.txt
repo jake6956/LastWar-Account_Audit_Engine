@@ -1,6 +1,6 @@
 LWAI MODULE — AUTOMATIC ENGINE UPDATER
 module_id: release.updater
-module_version: 2026-12-13.93.1
+module_version: 2026-12-13.94.1
 load_class: mandatory_core
 state_scope: shared_engine+workspace_engine_metadata
 SANITIZED: YES
@@ -14,12 +14,7 @@ AUTHORITY / RESOLUTION
 Never decide latest from search results, indexed GitHub pages, README snapshots, URL aliases, cached raw `main` files or model memory. Never auto-load RC/Prod-Dev. Never downgrade.
 
 UPDATE POLICY
-Default consumer update_policy is AUTOMATIC when a first-party retrieval or live-ref capability exists. Check:
-1. every runtime/session startup before ordinary account/domain work;
-2. `reload LWAI` / `reload yourself`;
-3. schema-sensitive migration/recovery boundaries;
-4. consequential work in a long-lived runtime when >=6h since the last successful live check.
-Do not check every trivial message. `refresh engine` bypasses TTL and forces the same transaction.
+Default update_policy: AUTOMATIC with first-party/live-ref access. Check every startup before account/domain work, `reload LWAI`/`reload yourself`, schema-sensitive migration/recovery, and consequential work in a long-lived runtime when >=6h since the last successful live check. Not trivial turns. `refresh engine` / `check for LWAI updates` force the same transaction. Interaction-triggered only.
 
 WORKSPACE ENGINE METADATA
 Durable writable workspaces may store compact shared-engine metadata:
@@ -64,7 +59,7 @@ RECOVERY-SNAPSHOT HANDOFF
 Package recovery preserves fixed ENGINE identity + LOCAL STATE with degraded freshness. When live ref returns, use the ordinary resolver/update transaction before claiming current Production; failure leaves the compatible recovered engine intact.
 
 FRIENDLY UPDATE UX
-No-op is silent. When useful say `Checking for updates…`; after a real successful update use at most `LWAI updated successfully.` and immediately continue the original task. Keep URLs, commit SHAs, manifests, hashes, migration traces and module lists inside `audit yourself`, debug, or actionable recovery detail.
+Apply core.guidance USER-FACING LANGUAGE. No-op is silent. `LWAI updated successfully.` only after step 8 and HOST EXECUTION PROOF BOUNDARY; immediately resume the original task.
 
 FAILURE / ROLLBACK
 Live-ref failure, identity/privacy/API/schema/migration/integrity/retrieval failure, or failed health check never partially activates a candidate and never alters LOCAL STATE.
