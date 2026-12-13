@@ -1,3 +1,8 @@
+## 2026-12-12.89 — Omega host evidence diagnostic integrity
+
+- Reject non-boolean receipt/witness flags, malformed case results and duplicate JSON keys in existing diagnostic tools. Do not certify instrumented activation or adoption without independent exact-source delivery, validation, receipt and same-commit readback. These are diagnostic input checks, not host telemetry or new release gates.
+- Current Engineering GitHub connector retrieved the exact .88 configuration (81,861 bytes, verified Git blob); generic web and sandbox retrieval of the public origin were unavailable. Independent consumer-host evidence remains unobserved. No runtime policy, module, transport, schema/API, budget or local-state change.
+
 ## 2026-12-12.88 — Omega verified account discovery and authorization handoff
 
 - Separate capability, verified workspace access and verified applicable account discovery. Recheck after authorization/provider change; inconclusive lookup or discovery routes to recovery, never implicit creation or session binding. Existing/archived accounts retain resume/restore and explicit clean-start choices.

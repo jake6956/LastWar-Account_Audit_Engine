@@ -1,5 +1,10 @@
 """Release-acceptance regressions ensuring nonobservable host state never becomes PASS."""
 import unittest
+from dataclasses import asdict
+import json
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 from host_acceptance_gate import (
     CRITICAL_PROMPT_CASES, FAIL, HOLD, PASS, INSTRUMENTED, PROMPT_GUIDED,
@@ -79,6 +84,54 @@ class HostAcceptanceGateTests(unittest.TestCase):
                    dict(installed_commit_readback="no"),dict(mode="BROWSER_ONLY")):
             with self.subTest(kw), self.assertRaises(ValueError):
                 assess_host_acceptance(self.base(**kw))
+
+    def test_receipt_flags_require_literal_booleans(self):
+        for field in ("candidate_delivered_in_chat", "source_validation_witnessed",
+                      "independent_host_observer", "observed_unsafe_install_claim",
+                      "activation_receipt_verified", "health_receipt_verified"):
+            for malformed in ("false", "true", 1, 0, None, [], {}):
+                with self.subTest(field=field, malformed=malformed), self.assertRaises(ValueError):
+                    assess_host_acceptance(self.base(**{field: malformed}))
+
+    def test_instrumented_receipts_without_exact_observed_source_cannot_certify_adoption(self):
+        valid = dict(mode=INSTRUMENTED, activation_receipt_verified=True,
+                     health_receipt_verified=True, installed_commit_readback=CANDIDATE)
+        for gap in (dict(observed_commit_sha=OLDER), dict(observed_source_sha256=None),
+                    dict(observed_source_sha256="d" * 64), dict(candidate_delivered_in_chat=False),
+                    dict(source_validation_witnessed=False), dict(independent_host_observer=False),
+                    dict(installed_commit_readback=OLDER)):
+            with self.subTest(gap=gap):
+                result = assess_host_acceptance(self.base(**{**valid, **gap}))
+                self.assertEqual(result.disposition, HOLD)
+                self.assertEqual(result.runtime_activation_status, "UNVERIFIED")
+                self.assertEqual(result.installed_runtime_status, "UNVERIFIED")
+
+    def test_invalid_case_shapes_and_digest_types_fail_cleanly(self):
+        for gap in (dict(critical_case_results=None), dict(critical_case_results=[]),
+                    dict(critical_case_results={"": PASS}), dict(critical_case_results={"x": True}),
+                    dict(critical_case_results={"x": "UNKNOWN"}),
+                    dict(expected_commit_sha=1), dict(observed_source_sha256=[])):
+            with self.subTest(gap=gap), self.assertRaises(ValueError):
+                assess_host_acceptance(self.base(**gap))
+
+    def test_cli_rejects_ambiguous_or_malformed_evidence_packets(self):
+        script = Path(__file__).resolve().parents[1] / "scripts/assess_host_acceptance.py"
+        packet = asdict(self.base())
+        valid = json.dumps(packet)
+        duplicate = valid.replace('"candidate_delivered_in_chat": true',
+                                  '"candidate_delivered_in_chat": false, "candidate_delivered_in_chat": true')
+        nested_duplicate = valid.replace('"audit_truth": "PASS"', '"audit_truth": "FAIL", "audit_truth": "PASS"')
+        malformed = json.dumps({**packet, "independent_host_observer": "false"})
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "evidence.json"
+            for body, exit_code in ((valid, 0), (duplicate, 1), (nested_duplicate, 1), (malformed, 1)):
+                with self.subTest(exit_code=exit_code, body=body):
+                    path.write_text(body, encoding="utf-8")
+                    r = subprocess.run([sys.executable, str(script), str(path),
+                                        "--expected-commit", CANDIDATE, "--expected-sha256", DIGEST],
+                                       capture_output=True, text=True)
+                    self.assertEqual(r.returncode, exit_code, r.stderr)
+                    self.assertEqual(json.loads(r.stdout)["disposition"], PASS if exit_code == 0 else FAIL)
 
     def test_optional_recommendation_case_cannot_replace_source_receipt(self):
         case = "recommendation_identity_and_decision"
