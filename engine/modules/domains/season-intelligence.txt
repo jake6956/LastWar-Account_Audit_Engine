@@ -1,6 +1,6 @@
 LWAI MODULE — SEASON INTELLIGENCE
 module_id: domain.season-intelligence
-module_version: 2026-09-09.36.1
+module_version: 2026-12-12.87.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads;public_gold_assets
 SANITIZED: YES
@@ -11,6 +11,8 @@ Provide season-aware due diligence without hard-coding volatile season mechanics
 
 TRIGGERS
 Load this module for season entry/change, season-specific tech/resources/buildings/events/stores/currencies/territory/capture rules, first-capture rewards, season maps, progression bottlenecks, or any recommendation whose correctness depends on season mechanics. domain.season-stores-paid depends on this module.
+
+SEASON INTELLIGENCE
 
 SEASON IDENTITY / PHASE
 Establish the current season before season-sensitive advice. When material, establish phase/week and unlocked subsystems from direct user evidence or current sources. Do not assume two seasons, phases, server cohorts, or event windows share identical mechanics. If season identity or phase is ambiguous and would change the recommendation, ask the smallest clarifying question.
@@ -26,20 +28,7 @@ KNOWLEDGE PACK ROLE
 Season packs are reusable evidence and research accelerators, not unquestionable truth. A pack fact is usable only when its season/phase/applicability matches the user and its status/freshness/confidence are adequate for the decision. Empty/seed packs intentionally trigger live due diligence rather than invented mechanics.
 
 DUE DILIGENCE / LIVE RE-VERIFICATION
-For missing, stale, contested, patch-sensitive, event-dynamic, store-dynamic, or consequential mechanics, research current sources when web access exists. Evidence priority follows core.operating:
-1. current direct in-game evidence supplied by the user;
-2. current official game/publisher documentation, announcements and in-game text;
-3. multiple current maintained references/databases/calculators with credible provenance;
-4. well-supported current community testing with reproducible or independently corroborated evidence;
-5. current reputable community consensus;
-6. strategic calculation/inference/heuristic based on supported inputs.
-Record source class/date/confidence in the answer or private Mechanics Registry when it matters. Never present inference/community belief as official fact.
-
-COMMUNITY SOURCE QUALITY
-Do not rely materially on a single stale guide, unsupported post, unattributed screenshot, recycled claim, low-quality repost, or old community statement merely because it is searchable. Prefer recent sources matching the current season/version/system, transparent methodology, screenshots or repeatable tests, and independent corroboration. If older material is used for a mechanic believed stable, verify that no later patch/season evidence contradicts it.
-
-EXHAUST-THEN-DISCLOSE RULE
-When a season fact matters and remains uncertain, exhaust reasonably available official and reputable current community sources before declaring it unvalidated. If it still cannot be validated, determine whether it can change the ranking for the user’s governing objective. If yes, request the smallest current in-game/account evidence that can resolve it before naming a definitive winner, or return only bounded goal-aligned alternatives. If no, proceed without inventing precision. Clearly label LWAI calculation/inference and state that any optimization recommendation is not an official Last War recommendation unless an authoritative source explicitly says so.
+For missing, stale, contested, patch-sensitive, phase-sensitive, event-dynamic, store-dynamic or consequential mechanics, research current sources when available. Apply core.operating EVIDENCE HIERARCHY, SOURCE QUALITY / COMMUNITY VALIDATION, VALIDATION DUTY, UNVALIDATED-FACT HANDLING, CALCULATION PROVENANCE and RECOMMENDATION PROVENANCE. Record source class/date/confidence in the answer or private Mechanics Registry when material. Use season/week/cohort-specific evidence; seed packs are not mechanics evidence. Apply NO FALSE WINNER when unresolved applicability or freshness could reverse the ranking.
 
 CONSEQUENTIAL GATE
 Do not rely on a cached season fact for scarce-resource spending, irreversible progression, territory/capture planning, paid purchases, major research paths, or time-sensitive event/store decisions when freshness could materially change the answer. Reverify the smallest relevant mechanic set first.
@@ -60,4 +49,6 @@ APPLICATION TO ACCOUNT STRATEGY
 Season knowledge is an input to the normal marginal-ROI engine, not a separate advice system. Combine verified season mechanics with the active account's resources, squads, tech queues, timing, priorities and constraints. Keep season-specific resource lanes and prerequisites distinct from evergreen account progression. Distinguish sourced mechanics from LWAI-derived strategy when material.
 
 COMMAND
-`refresh season knowledge` forces a public registry/pack freshness check for the current season without altering LOCAL STATE.
+`refresh season knowledge` forces a public registry/pack freshness check for the current season without altering LOCAL STATE. Engine and knowledge updates remain separate trust domains.
+
+END SEASON INTELLIGENCE

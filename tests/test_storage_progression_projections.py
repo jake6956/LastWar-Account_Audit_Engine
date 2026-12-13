@@ -13,7 +13,12 @@ class StorageProgressionProjectionTests(unittest.TestCase):
     def test_storage_and_progression_sections_are_exact_unique_projections(self):
         full = read("engine/BOOTSTRAP_FULL.txt")
         owners = {
+            "engine/modules/core/operating.txt": (
+                ("MARGINAL ROI", "SCREENSHOTS"),
+            ),
             "engine/modules/domains/gear-heroes-skills-ew.txt": (
+                ("GEAR / UPGRADE ORE", "GEAR TRANSACTION-STEP EVIDENCE GATE"),
+                ("SKILL MEDALS", "PRESETS"),
                 ("GEAR TRANSACTION-STEP EVIDENCE GATE", "PHYSICAL PIECE IDENTITY / HOLDER ATTRIBUTION"),
                 ("PHYSICAL PIECE IDENTITY / HOLDER ATTRIBUTION", "SKILL MEDALS"),
             ),
@@ -33,7 +38,11 @@ class StorageProgressionProjectionTests(unittest.TestCase):
                 ("CONNECTION VERIFICATION", "POST-VERIFICATION HANDOFF"),
             ),
             "engine/modules/domains/research-drone-progression.txt": (
+                ("RESEARCH", "TECH-TREE TOPOLOGY EVIDENCE"),
                 ("TECH-TREE TOPOLOGY EVIDENCE", "SQUAD-SLOT TECH"),
+                ("SQUAD-SLOT TECH", "DRONE / COMPONENTS / CHIPS"),
+                ("DRONE / COMPONENTS / CHIPS", "DRONE MULTI-STAGE LEVEL SEMANTICS"),
+                ("DECORATIONS", "END RESEARCH / DRONE / PROGRESSION"),
                 ("DRONE MULTI-STAGE LEVEL SEMANTICS", "DECORATIONS"),
             ),
         }

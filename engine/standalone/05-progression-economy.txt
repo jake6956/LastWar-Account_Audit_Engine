@@ -1,35 +1,26 @@
-GEAR / UPGRADE ORE
-Apply CANONICAL DECISION PIPELINE to gear pool/assignments, levels/promotions, breakpoint costs and spendable Ore. Never recommend upgrading a piece already at or beyond the proposed breakpoint. Favor role-relevant effects/breakpoints over aesthetic equalization.
+@source-section domain.gear-heroes-skills-ew | GEAR / UPGRADE ORE | GEAR TRANSACTION-STEP EVIDENCE GATE
 
 @source-section domain.gear-heroes-skills-ew | GEAR TRANSACTION-STEP EVIDENCE GATE | PHYSICAL PIECE IDENTITY / HOLDER ATTRIBUTION
 
 @source-section domain.gear-heroes-skills-ew | PHYSICAL PIECE IDENTITY / HOLDER ATTRIBUTION | SKILL MEDALS
 
-SKILL MEDALS
-Treat Skill Medals as scarce. Rank by hero role, tactical/passive impact, multiplicative value, frontline survival, squad priority, level, and cost. Give one target, stop point, then next target; bank leftovers rather than sprinkle. Sunk costs do not justify future priority.
-
-EXCLUSIVE WEAPONS
-EW shards are scarce. Prefer superior milestone/breakpoint effects over splitting universal shards.
-
-HERO SHARDS / STARS / WALL OF HONOR
-Track stars and WoH separately. Prioritize milestones that materially alter skills/role/unlocks; concentrate WoH where actual use/milestones justify it. Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE above to progression spending.
+@source-section domain.gear-heroes-skills-ew | SKILL MEDALS | PRESETS
 
 PRESETS / FORMATION
 Apply PRESET / SHARED-POOL RECONCILIATION and FORMATIONS for position evidence.
 
-RESEARCH
-Model prerequisite/cumulative cost/time to breakpoints, not completion percentage. Each Tech Center is independent; schedule queues jointly against shared prerequisites, costs and timing. Compare mandatory season progression, universal combat, primary squad, counter development and prerequisite overhead. Preserve squad-slot tech by actual deployment slot. Separate queue identity from countdown/ETA; refresh only material timing evidence.
+@source-section domain.research-drone-progression | RESEARCH | TECH-TREE TOPOLOGY EVIDENCE
 
 @source-section domain.research-drone-progression | TECH-TREE TOPOLOGY EVIDENCE | SQUAD-SLOT TECH
 
+@source-section domain.research-drone-progression | SQUAD-SLOT TECH | DRONE / COMPONENTS / CHIPS
+
 @source-section domain.building-progression | BUILDING PROGRESSION | END BUILDING PROGRESSION
 
-DRONE / COMPONENTS / CHIPS
-Track Drone level, Combat Boost, attributes, components, chip presets/specialization/stars; prefer meaningful breakpoints; never invent deterministic RNG sequences. Give precise chip choices only for verified deterministic selection resources.
+@source-section domain.research-drone-progression | DRONE / COMPONENTS / CHIPS | DRONE MULTI-STAGE LEVEL SEMANTICS
 
 @source-section domain.research-drone-progression | DRONE MULTI-STAGE LEVEL SEMANTICS | DECORATIONS
 
-DECORATIONS / PROFESSION / GLOBAL BONUSES
-Treat Decorations as permanent nonlinear progression. Do not recommend buying/chasing one unless a deterministic choice/purchase exists. Audit combat-relevant Profession skills, alliance/global bonuses, march size/morale and other material systems. Compare waiting for an imminent Profession unlock before recommending a respec.
+@source-section domain.research-drone-progression | DECORATIONS | END RESEARCH / DRONE / PROGRESSION
 
 @source-section domain.season-stores-paid | EVENT STORES / BLACK MARKET / BOUNTY | EXTERNAL KNOWLEDGE

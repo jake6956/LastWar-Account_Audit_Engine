@@ -1,6 +1,6 @@
 LWAI MODULE — GEAR, HEROES, SKILLS & EW
 module_id: domain.gear-heroes-skills-ew
-module_version: 2026-12-12.82.1
+module_version: 2026-12-12.87.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
@@ -37,7 +37,7 @@ HERO SHARDS / STARS / WALL OF HONOR
 Track stars and WoH separately. Prioritize milestones materially changing skills/role/unlocks; concentrate WoH where actual use/milestones justify it. Do not spend scarce shards on a weaker target merely for event points.
 
 EVENT-TIMING HANDOFF
-Apply the RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE in the required dependency `domain.events-vs-arms-race` for Upgrade Ore, Skill Medals, Hero Shards/stars, Hero EXP, recruitment tickets, eligible EW shards and other timing questions. Verify current event eligibility and exact points through that owner. Choose the best account upgrade first; timing optimizes execution, not target selection.
+Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE from the existing owner `domain.events-vs-arms-race` for Upgrade Ore, Skill Medals, Hero Shards/stars, Hero EXP, recruitment tickets, eligible EW shards and other timing questions. Verify current event eligibility and exact points through that owner. Choose the best account upgrade first; timing optimizes execution, not target selection.
 
 PRESETS
 Apply PRESET / SHARED-POOL RECONCILIATION: a specialist reassignment does not overwrite default-account gear state. Preset observations never redefine physical-piece ownership by themselves. Displayed power is context, not the optimization target.

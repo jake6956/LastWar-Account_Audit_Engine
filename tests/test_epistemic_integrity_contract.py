@@ -46,15 +46,22 @@ class EpistemicIntegrityContractTests(unittest.TestCase):
 
     def test_season_intelligence_inherits_and_strengthens_contract(self):
         season = read("engine/modules/domains/season-intelligence.txt")
-        for token in [
-            "COMMUNITY SOURCE QUALITY",
-            "EXHAUST-THEN-DISCLOSE RULE",
-            "single stale guide",
-            "independent corroboration",
-            "cannot be validated",
-            "not an official Last War recommendation",
-        ]:
-            self.assertIn(token, season)
+        full = read("engine/BOOTSTRAP_FULL.txt")
+        section = "SEASON INTELLIGENCE\n" + season.split("\nSEASON INTELLIGENCE\n", 1)[1].split("\nEND SEASON INTELLIGENCE\n", 1)[0].rstrip()
+        self.assertEqual(full.count(section), 1)
+        for token in (
+            "EVIDENCE HIERARCHY", "SOURCE QUALITY / COMMUNITY VALIDATION",
+            "VALIDATION DUTY", "UNVALIDATED-FACT HANDLING", "CALCULATION PROVENANCE",
+            "RECOMMENDATION PROVENANCE", "NO FALSE WINNER", "season/week/cohort-specific evidence",
+            "season/phase/applicability matches the user", "status/freshness/confidence",
+            "Do not refetch unchanged packs every message", "Reverify the smallest relevant mechanic set first",
+            "source class/date/confidence", "never becomes public Production automatically",
+            "mark the public knowledge claim as stale/contested", "recompute affected recommendations",
+            "Engine and knowledge updates remain separate trust domains",
+        ):
+            self.assertIn(token, section)
+        self.assertNotIn("COMMUNITY SOURCE QUALITY\n", season)
+        self.assertNotIn("EXHAUST-THEN-DISCLOSE RULE\n", season)
 
     def test_standalone_fallback_has_global_integrity_parity(self):
         full = read("engine/BOOTSTRAP_FULL.txt")
