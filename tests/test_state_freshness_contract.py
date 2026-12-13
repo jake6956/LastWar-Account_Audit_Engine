@@ -26,11 +26,11 @@ class StateFreshnessContractTests(unittest.TestCase):
         self.assertIn("minimum-known state", self.fresh)
 
     def test_queue_identity_and_timer_are_separate(self):
-        combined = self.fresh + "\n" + self.research + "\n" + self.full
-        self.assertIn("queue_identity", combined)
-        self.assertIn("remaining_at_observation", combined)
-        self.assertIn("timer_freshness", combined)
-        self.assertIn("separate", combined.lower())
+        section = "QUEUE / TIMER RULE\n" + self.fresh.split("\nQUEUE / TIMER RULE\n", 1)[1].split("\nSTORE / EVENT RULE\n", 1)[0].strip()
+        self.assertEqual(self.full.count(section), 1)
+        self.assertIn("apply core.state-freshness QUEUE / TIMER RULE", self.research)
+        for token in ("queue_identity and timer separately", "remaining_at_observation", "timer_freshness", "refresh only stale countdown/ETA", "refresh identity, not countdown", "Never invent an exact timestamp or ETA", "exact ETA unknown"):
+            self.assertIn(token, section)
 
     def test_request_transparency_is_exact_owner_projection(self):
         section = "NO-REDUNDANT-CAPTURE UX\n" + self.fresh.split("\nNO-REDUNDANT-CAPTURE UX\n", 1)[1].split("\nPRIVACY / ACCOUNT ISOLATION\n", 1)[0].strip()

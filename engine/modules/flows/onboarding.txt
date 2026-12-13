@@ -1,6 +1,6 @@
 LWAI MODULE — ONBOARDING & PERSISTENCE FLOW
 module_id: flow.onboarding
-module_version: 2026-12-12.88.1
+module_version: 2026-12-13.95.1
 load_class: capability_on_demand
 state_scope: shared_engine+onboarding_flow+persistence_upgrade+onboarding_recovery
 SANITIZED: YES
@@ -64,29 +64,13 @@ Every transition must end in one of mandatory core.flow-continuity's useful stat
 - completed onboarding presents the first actionable recommendation or next evidence request, not bare `Ready.`
 
 STORAGE AUTHORIZATION RETURN
-On `connected`, `storage connected`, `done` after authorization or equivalent:
-- use adapters.storage to re-detect provider capabilities;
-- locate/create only the dedicated LWAI workspace;
-- verify required read/write/create behavior;
-- on success persist/verify persistence state, apply core.accounts EXISTING-ACCOUNT DISCOVERY against the newly accessible workspace, and continue in the SAME user-facing response:
-  - genuine new user -> IDENTITY_PENDING and ask the compact identity block;
-  - existing user -> resolve account/recovery state and give recognizable landing plus resume/question;
-  - later persistence upgrade -> reconcile existing accounts and session identity before binding nondestructively; resume the original pending objective after verified binding;
-  - unresolved discovery -> RECOVERY_REQUIRED; apply the discovery owner, never create or bind from assumed absence;
-- on failure offer retry, another provider or session-only.
-Never return only `recheck_storage_capabilities`, `Cloud storage connected and verified.`, or another infrastructure-only status.
+Apply CONNECTION VERIFICATION. On verified success persist/verify persistence state and apply EXISTING-ACCOUNT DISCOVERY in the same user-facing response: new -> identity; existing -> account resume/selection; upgrade -> reconcile session/account identity, bind nondestructively and resume original work after verification; unresolved -> RECOVERY_REQUIRED, never create/bind from assumed absence. Failure -> CONNECTION VERIFICATION recovery choices.
 
 DURABLE ONBOARDING STAGES / RECOVERY
-When durable storage exists, persist compact recovery pointers after verified boundaries:
-- storage verified and new-account discovery confirmed -> IDENTITY_PENDING;
-- identity/account registration verified -> BASELINE_PENDING;
-- strategic baseline verified -> FIRST_EVIDENCE_PENDING;
-- multi-message evidence request -> WAITING_USER with exact pending input;
-- first required evidence validated -> RUNNING.
-These are recovery pointers, not duplicate account facts.
-Before external authorization wait or interruptible multi-message evidence capture, checkpoint compact progress. On reload verify durable artifacts and resume the first incomplete stage. Never restart at installer/persistence, recreate an account, or replay verified writes merely because chat context was lost.
+Persist/verify stage pointers when durable: verified new -> IDENTITY_PENDING; verified registration -> BASELINE_PENDING; verified baseline -> FIRST_EVIDENCE_PENDING; batch -> WAITING_USER (exact input); validated first evidence -> RUNNING. Checkpoint before authorization wait or interruptible capture. Verify artifacts on reload; resume first incomplete stage; context loss never replays verified creation/writes or completes a batch.
 
 EXISTING USER LANDING
+Never return only `recheck_storage_capabilities`, `Cloud storage connected and verified.`, or another infrastructure-only status; apply NO-DEAD-AIR INVARIANT.
 If discovery resolves one valid active account and no unresolved recovery ambiguity, load it and give a recognizable landing, then resume unfinished verified work or ask what to work on next. With multiple plausible accounts, present compact recognizable choices and WAITING_USER. Existing users must not be pushed through new-user onboarding.
 
 BENEFIT-TRIGGERED PERSISTENCE UPGRADE

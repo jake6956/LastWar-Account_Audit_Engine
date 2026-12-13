@@ -1,6 +1,6 @@
 LWAI MODULE — RESEARCH, DRONE & PROGRESSION
 module_id: domain.research-drone-progression
-module_version: 2026-12-12.87.1
+module_version: 2026-12-13.95.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
@@ -10,9 +10,7 @@ RESEARCH
 Do not optimize by tree completion percentage. Model prerequisites and cumulative cost/time to target breakpoints. Treat each Tech Center as an independent scheduling lane. Compare mandatory season progression, universal combat, primary squad, counter/specialist development, PvP systems and prerequisite overhead. Avoid low-value healing/load/resource nodes unless strategically justified or required.
 
 MULTI-QUEUE SCHEDULING
-Schedule queues jointly against shared prerequisites, costs, resources and timing. Track queue identity, target path, strategic lane, blockers, and ETA only when supported. Apply core.state-freshness: `what is running` and `when it finishes` are separate facts. A previously confirmed queue may remain useful after its countdown becomes stale; refresh only the timer when availability/timing advice depends on it.
-Never derive a new exact ETA from an old approximate countdown. If the user confirms the same research is still running, refresh queue identity confirmation without fabricating remaining time.
-Before a major path recommendation, calculate best-available total prerequisites/cost/time and state what would invalidate it.
+Schedule queues jointly against shared prerequisites, costs, resources and timing. Track target path, strategic lane and blockers; apply core.state-freshness QUEUE / TIMER RULE. Before a major path recommendation, calculate best-available total prerequisites/cost/time and state what would invalidate it.
 
 TECH-TREE TOPOLOGY EVIDENCE
 Current in-game tech-tree screenshots: visible connector lines, node placement, branch joins and terminal boundaries are direct structural evidence. A node with no outgoing connector at a visible terminal/bottom boundary is terminal unless clipped continuation, a hidden lower node, scroll cue or other direct evidence says otherwise. Never invent downstream unlocks beyond a visibly terminal node. If cropped or structural continuation is ambiguous, request the smallest lower/full-tree screenshot. Terminal status does not imply priority; compare capstone effects with alternative prerequisite/stat nodes.

@@ -1,3 +1,8 @@
+## 2026-12-13.95 — Omega continuity and evidence ownership
+
+- Distinguish durable RUNNING from user-facing RUNNING_ACTION. Compile the exact global terminal-state invariant and phase-specific storage handoff/recovery rules; guidance delegates to their owners. Preserve verified discovery, explicit persistence, same-turn handoff, account isolation and WAITING_USER recovery.
+- Share the authoritative queue/timer rule across compiled and modular paths; research delegates timer interpretation to core.state-freshness. Gear spend preflight inherits global evidence admission and preserves physical-holder and breakpoint guards. No API/schema, transport, budget or local-state change.
+
 ## 2026-12-13.94 — Omega update and presentation ownership
 
 - Compile the authoritative updater timing directly, eliminating the redundant standalone TTL projection. Align the compact transaction with shared resolver/status/proof ownership, including the source-only restriction and unknown installed identity. Preserve the 360-minute consequential-work interval and all compatibility, migration, atomic adoption and fail-closed guards.

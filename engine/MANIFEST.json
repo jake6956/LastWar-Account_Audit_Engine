@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-13.94",
+  "engine_version": "2026-12-13.95",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -108,7 +108,7 @@
     },
     {
       "module_id": "core.state-freshness",
-      "module_version": "2026-12-12.85.1",
+      "module_version": "2026-12-13.95.1",
       "path": "engine/modules/core/state-freshness.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -129,7 +129,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "8a58750d64b46560656a33082712e0c93c355420"
+        "digest": "0d82bd15e95c3ec2b70ef9153355a60802cb9218"
       }
     },
     {
@@ -203,7 +203,7 @@
     },
     {
       "module_id": "core.guidance",
-      "module_version": "2026-12-13.94.1",
+      "module_version": "2026-12-13.95.1",
       "path": "engine/modules/core/guidance.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -224,12 +224,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "ad873e1a248a448da2d04147230159bbb0792def"
+        "digest": "1627446283f4c000a3524a81cadda1c0cc43e3c9"
       }
     },
     {
       "module_id": "core.flow-continuity",
-      "module_version": "2026-12-13.92.1",
+      "module_version": "2026-12-13.95.1",
       "path": "engine/modules/core/flow-continuity.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -250,7 +250,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "7ba2e7b3a60fa146e3e7987875f33748c3b03ef5"
+        "digest": "ce85fc5c385b03472def8d1a8255e13109a42ab9"
       }
     },
     {
@@ -307,7 +307,7 @@
     },
     {
       "module_id": "domain.gear-heroes-skills-ew",
-      "module_version": "2026-12-12.87.1",
+      "module_version": "2026-12-13.95.1",
       "path": "engine/modules/domains/gear-heroes-skills-ew.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -338,12 +338,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "ffa18ff833e64547c8dce8722bfb0b30f9cca72e"
+        "digest": "168d4e8b3a37f32a504dfd58879f6070e9aac5e2"
       }
     },
     {
       "module_id": "domain.research-drone-progression",
-      "module_version": "2026-12-12.87.1",
+      "module_version": "2026-12-13.95.1",
       "path": "engine/modules/domains/research-drone-progression.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -376,7 +376,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "56442a877f1600370c62910be3e97982e23b2976"
+        "digest": "c413c3e85248ea1b5db99d121fb0d5e8ce52d6d9"
       }
     },
     {
@@ -566,7 +566,7 @@
     },
     {
       "module_id": "flow.onboarding",
-      "module_version": "2026-12-12.88.1",
+      "module_version": "2026-12-13.95.1",
       "path": "engine/modules/flows/onboarding.txt",
       "load_class": "capability_on_demand",
       "dependencies": [
@@ -604,7 +604,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "9c1e5732425605ab4a6db3453ec932a908349c5b"
+        "digest": "7cc27a4131897c97112d832e131c971501fa5656"
       }
     },
     {

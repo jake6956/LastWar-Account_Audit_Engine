@@ -10,6 +10,3 @@
 
 @source-section domain.combat-meta-battlefield | EMPIRICAL BATTLE LOOP | BATTLEFIELD VS DUELING
 Distinguish counter, survival, damage, tech/gear/drone and formation deficits; apply DISCOVERY / ADAPTIVE COMPARISON.
-
-STALENESS / PREFLIGHT
-Apply STATE FRESHNESS / MINIMUM-EVIDENCE REFRESH, AUTOMATIC UPDATE CONTROLLER and SEASON INTELLIGENCE when due.
