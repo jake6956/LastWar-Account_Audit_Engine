@@ -87,9 +87,17 @@ class EngineStatusTruthTests(unittest.TestCase):
     def test_standalone_fallback_validates_before_noop(self):
         fallback = (ROOT / "engine/standalone/01-release-bootstrap.txt").read_text(encoding="utf-8")
         steps = fallback.split("AUTOMATIC UPDATE CONTROLLER\n", 1)[1].split("CONSUMER / MAINTAINER", 1)[0]
-        self.assertIn("FIRST validate pinned same-C LATEST/MANIFEST", steps)
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
+        resolver = (ROOT / "engine/modules/release/resolver.txt").read_text(encoding="utf-8")
+        compatibility = resolver.split("\nENGINE API / COMPATIBILITY\n", 1)[1].split("\n\nRECOVERY PACKAGE MODE", 1)[0]
+        self.assertIn("ENGINE API / COMPATIBILITY\n" + compatibility, full)
+        self.assertIn("@source-section release.resolver | ENGINE API / COMPATIBILITY | RECOVERY PACKAGE MODE", fallback)
+        for guard in ("pin LATEST/MANIFEST/MIGRATIONS/loader", "required/relevant modules", "standalone recovery artifact", "Production/version/API/schema", "sanitized=true", "account_state_included=false", "acyclic DAG", "compatible module ranges", "declared migration chain", "integrity/health evidence", "Verify Git blob identity", "exact canonical commit + module_id/version", "disclose weaker proof", "Never mix commits, adopt RC/Prod-Dev or downgrade"):
+            self.assertIn(guard, compatibility)
+        self.assertIn("FIRST apply the resolver compatibility gate above", steps)
+        self.assertNotIn("pinned same-C LATEST/MANIFEST", steps)
         self.assertIn("THEN compare candidate version and exact SHA", steps)
-        self.assertLess(steps.index("FIRST validate"), steps.index("THEN compare"))
+        self.assertLess(steps.index("FIRST apply"), steps.index("THEN compare"))
         self.assertNotIn("read LATEST at C, and continue silently if current", steps)
 
     def test_contract_has_live_ref_then_pinned_snapshot_and_status_truth(self):

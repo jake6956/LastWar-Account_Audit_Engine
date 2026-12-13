@@ -1323,6 +1323,23 @@
       "tests": [
         "test_compacted_boot_status_cannot_bypass_proof_boundary"
       ]
+    },
+    {
+      "from": "2026-12-13.91",
+      "type": "engine_only_onboarding_assurance",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Align onboarding regressions with verified discovery; reject invalid continuity witnesses. Clarify default compiled consumer delivery; centralize direct validation and retain the exact live-ref route in first-party delivery without changing transport or safeguards. Preserve LOCAL STATE.",
+      "to": "2026-12-13.92",
+      "tests": [
+        "test_onboarding_no_dead_air",
+        "test_standalone_fallback_validates_before_noop",
+        "test_default_consumer_configuration_is_not_degraded_mode",
+        "test_direct_resolver_survives_first_party_stage0_adaptation"
+      ]
     }
   ]
 }

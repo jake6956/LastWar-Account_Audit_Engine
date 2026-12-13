@@ -1,6 +1,6 @@
 LWAI MODULE — LIVE PRODUCTION RESOLVER
 module_id: release.resolver
-module_version: 2026-12-12.90.1
+module_version: 2026-12-13.92.1
 load_class: mandatory_core
 state_scope: shared_engine+workspace_engine_metadata
 SANITIZED: YES
@@ -11,21 +11,15 @@ Provide one cache-resistant Production-resolution primitive for install, startup
 
 CANONICAL REPOSITORY
 Repository: https://github.com/jake6956/LastWar-Account_Audit_Engine
-Live main endpoint: https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main
 Branch: main
-Required result: one 40-lowercase-hex `production_commit_sha`.
+Result: production_commit_sha.
 
 LIVE REF RESOLUTION
-Use the strongest genuinely live capability available, in this order:
-1. A GitHub-native connector/repository API that returns the current `main` branch head SHA.
-2. Direct retrieval of the canonical GitHub branch endpoint above. Use the returned `commit.sha`, not rendered/search snippets.
-3. A live `git ls-remote https://github.com/jake6956/LastWar-Account_Audit_Engine.git refs/heads/main` when the host actually permits outbound git.
-Do not treat web-search results, search-engine summaries, indexed GitHub HTML/README pages, cached raw `main` files, URL-shortener destinations, or model memory as a live ref source.
-Do not fabricate a SHA. If multiple live methods are available and materially disagree, retry once and fail closed rather than choosing by convenience.
+For direct/modular or independent verification, resolve live GitHub `main` using first available live method: native connector; https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main (`commit.sha`); or supported live git ls-remote on the canonical repository (refs/heads/main). Require 40-lowercase-hex SHA. Never substitute search/index/cache, cached raw `main` files, README, aliases or memory. Do not fabricate a SHA; retry material disagreement once, then fail closed.
 
 FIRST-PARTY PROMPT-GUIDED REFRESH
-On startup/reload LWAI/refresh engine, retrieve https://lastwarai.com now using actual host retrieval; reuse its observed response within the same transaction. Never substitute memory, excerpts, citations or prior responses. Require the bare-origin response, coherent 40-hex reported commit, version/API/schema, Production/privacy identity, relevant configuration and END LWAI CONFIGURATION. A tail marker signals possible truncation, not proof of complete receipt. Report observed source and server-reported identity only; independent live freshness and adoption remain UNVERIFIED without their own evidence. No successful-check/adoption write or migration on this evidence alone.
-If origin retrieval fails or is partial, try the available LIVE REF RESOLUTION path and exact-C candidate validation; use the same-C full fallback if needed. Never mix paths/commits. Reject downgrade or identity conflict; retry material disagreement once, then fail closed. Historical /engine/C, snapshots and packages are not live freshness even if they say otherwise. When no valid live source path succeeds, preserve compatible last-known-good ENGINE and LOCAL STATE, or use an explicitly selected validated recovery package. Report the actual failure; offer fresh user-supplied bare-origin retrieval or offline recovery. Continue only compatible safe prompt-guided guidance/read-only recovery under existing evidence gates; never silently change persistence. Direct/instrumented update retains pinned validations below.
+At startup/reload LWAI/refresh engine retrieve https://lastwarai.com now using actual host retrieval; reuse within the transaction. Never substitute memory, excerpts, citations or prior responses. Require bare-origin response, coherent 40-hex reported commit, version/API/schema, Production/privacy identity, relevant configuration and END LWAI CONFIGURATION. Missing tail marker signals truncation risk; presence is not proof of complete receipt. Report observed source/server-reported identity; independent live freshness and adoption remain UNVERIFIED without separate evidence. No successful-check/adoption write or migration on this evidence alone.
+Origin failure/partial response: try available LIVE REF RESOLUTION path, validate exact C; use same-C full fallback if needed. Never mix paths/commits. Reject downgrade or identity conflict; retry material disagreement once, then fail closed. Historical /engine/C, snapshots and packages do not prove live freshness. If no valid live path: preserve compatible last-known-good ENGINE and LOCAL STATE or use an explicitly selected validated recovery package. Report failure; offer fresh user-supplied bare-origin retrieval or offline recovery. Continue only safe compatible prompt-guided guidance/read-only recovery under evidence gates; never silently change persistence.
 
 PIN-ONCE SNAPSHOT
 After resolving C = production_commit_sha, all candidate reads for that transaction must use revision C:
@@ -38,15 +32,8 @@ After resolving C = production_commit_sha, all candidate reads for that transact
 A mutable `main` path may be used only to discover the branch ref, never as candidate bytes after C exists. Commit-pinned content is immutable, so caching of those exact-SHA objects is safe.
 Never mix LATEST from one commit with MANIFEST/modules from another. If C changes during a transaction, finish or abort the pinned transaction; the next freshness check may adopt the newer head.
 
-VALIDATION
-Require:
-- C matches `[0-9a-f]{40}`;
-- LATEST and MANIFEST at C identify channel Production;
-- sanitized=true and account_state_included=false;
-- matching engine_version, engine_api_version and schema_version;
-- module DAG/API/schema compatibility;
-- declared migration path when required.
-When the host can reproduce Git blob identity, verify manifest digests. Otherwise exact commit pin + exact module identity is the trust boundary; do not claim cryptographic verification that was not performed.
+ENGINE API / COMPATIBILITY
+Direct/modular/atomic: validate one 40-lowercase-hex C; pin LATEST/MANIFEST/MIGRATIONS/loader, required/relevant modules and any standalone recovery artifact to C. Require matching Production/version/API/schema, sanitized=true, account_state_included=false, acyclic DAG, compatible module ranges, declared migration chain and available integrity/health evidence. Verify Git blob identity when possible; otherwise exact canonical commit + module_id/version; disclose weaker proof. Never mix commits, adopt RC/Prod-Dev or downgrade.
 
 RECOVERY PACKAGE MODE
 Explicit offline recovery may use validated package `source_commit_sha` as fixed C when live ref is unavailable. Require package/LATEST/MANIFEST identity, checksums, required modules and available integrity; use package bytes only and never mix sources. Record `resolver_method = RECOVERY_PACKAGE`, `resolver_health = RECOVERY_SNAPSHOT`; this is not current-version authority. Live resolution regains freshness authority when available.

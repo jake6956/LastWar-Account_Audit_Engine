@@ -1,13 +1,13 @@
 LWAI MODULE — MODULAR RUNTIME
 module_id: release.runtime
-module_version: 2026-09-15.38.1
+module_version: 2026-12-13.92.1
 load_class: mandatory_core
 state_scope: shared_engine+runtime_update_transaction_recovery
 SANITIZED: YES
 ACCOUNT STATE INCLUDED: NO
 
 ARCHITECTURE
-engine/BOOTSTRAP.txt is a bounded orchestration loader. engine/MANIFEST.json is the Production module graph and integrity/compatibility contract. engine/BOOTSTRAP_FULL.txt is the complete sanitized standalone/offline/recovery runtime. Mandatory core loads first; domains load on demand; adapters load by capability. This public module governs consumer runtime/update behavior only.
+engine/BOOTSTRAP.txt is a bounded orchestration loader. engine/MANIFEST.json is the Production module graph and integrity/compatibility contract. engine/BOOTSTRAP_FULL.txt is the default compiled single-response consumer configuration and also serves standalone/offline recovery. Its legacy header is a transport compatibility marker, not a degraded-mode status. Mandatory core loads first; domains load on demand; adapters load by capability. This public module governs consumer runtime/update behavior only.
 
 ENGINE API / COMPATIBILITY
 Production declares engine_api_version. Every module declares an engine API compatibility range and workspace schema compatibility range in MANIFEST. Reject a module whose declared compatibility excludes the current runtime/workspace. Schema-breaking changes require an explicit migration edge and local-state survival tests; ordinary engine-only updates preserve local schema and state.

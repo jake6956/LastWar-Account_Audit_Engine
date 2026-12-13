@@ -203,6 +203,15 @@ class BootstrapResolutionContractTests(unittest.TestCase):
         self.assertIn("do not execute steps 3–8 as an update", self.updater)
         self.assertIn("migration requires the validated update/recovery contract", self.bootstrap)
 
+    def test_direct_resolver_survives_first_party_stage0_adaptation(self):
+        # Worker replaces Stage-0 through the compatibility heading. The
+        # exceptional direct path must remain usable in the delivered body.
+        delivered = self.full[self.full.index(COMPATIBILITY):]
+        source = self.resolver.split("\nLIVE REF RESOLUTION\n", 1)[1].split("\n\nFIRST-PARTY PROMPT-GUIDED REFRESH", 1)[0]
+        self.assertIn("LIVE REF RESOLUTION\n" + source, delivered)
+        for token in (LIVE_REF, "native connector", "commit.sha", "git ls-remote", "40-lowercase-hex SHA", "Do not fabricate a SHA", "retry material disagreement once, then fail closed"):
+            self.assertIn(token, source)
+
     def test_compiled_source_declares_identity_and_terminal_marker(self):
         self.assertIn("schema_version: " + self.latest["schema_version"] + "\n", self.full)
         self.assertIn("channel: Production\n", self.full)

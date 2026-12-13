@@ -23,6 +23,16 @@ class CompiledBootstrapTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("PASS: compiled single-response artifact is exact", proc.stdout)
 
+    def test_default_consumer_configuration_is_not_degraded_mode(self):
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
+        owner = (ROOT / "engine/modules/release/runtime.txt").read_text(encoding="utf-8")
+        self.assertTrue(full.startswith("LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK\n"))
+        self.assertIn("Default prompt-guided consumer configuration", full)
+        self.assertIn("default compiled single-response consumer configuration", owner)
+        self.assertIn("Legacy header is a transport marker, not degraded-mode status", full)
+        self.assertIn("legacy header is a transport compatibility marker, not a degraded-mode status", owner)
+        self.assertNotIn("for installation/recovery when modular loading is unavailable", full)
+
     def test_compiler_inputs_are_modular_and_output_is_not_an_input(self):
         plan = (ROOT / "engine/standalone/plan.json").read_text(encoding="utf-8")
         self.assertNotIn('"path": "engine/BOOTSTRAP_FULL.txt"', plan)

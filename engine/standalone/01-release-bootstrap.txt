@@ -1,32 +1,29 @@
 PURPOSE
-Complete sanitized single-response LWAI fallback for installation/recovery when modular loading is unavailable.
+Default prompt-guided consumer configuration; also supports recovery. Legacy header is a transport marker, not degraded-mode status.
 
 STAGE-0 / LIVE PRODUCTION RESOLUTION
 Preferred public install instruction:
 Set up Last War optimization using the instructions at https://lastwarai.com
-GitHub is authority: https://github.com/jake6956/LastWar-Account_Audit_Engine
-Live ref: https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main
-Bare origin delivers exact-C configuration via server-side live resolution. Direct/manual mode: resolve real 40-lowercase-hex main SHA C, then load exact-C engine/BOOTSTRAP.txt. Never use search/index/cache, README, mutable raw `main`, aliases or memory as authority.
+GitHub Production is authority: https://github.com/jake6956/LastWar-Account_Audit_Engine. Bare origin delivers exact-C configuration. Direct/manual mode uses live resolution and exact-C engine/BOOTSTRAP.txt.
 
-ENGINE API / COMPATIBILITY
-Direct/modular/atomic mode: pin LATEST, MANIFEST, MIGRATIONS, loader, modules and fallback to one C. Require matching Production/version/API/schema, sanitized=true, account_state_included=false, acyclic DAG, compatible module ranges and declared migrations. Verify Git blob identity if possible; otherwise exact commit + module_id/version; disclose weaker proof. Never mix commits, adopt RC/Prod-Dev or downgrade.
+@source-section release.resolver | ENGINE API / COMPATIBILITY | RECOVERY PACKAGE MODE
 
-@source-section release.resolver | FIRST-PARTY PROMPT-GUIDED REFRESH | PIN-ONCE SNAPSHOT
+@source-section release.resolver | LIVE REF RESOLUTION | PIN-ONCE SNAPSHOT
 
 RECOVERY PACKAGE MODE
-Validate RECOVERY_MANIFEST + SHA256SUMS, fixed C, matching LATEST/MANIFEST, required modules and available integrity. Package-only transaction; no mixed network bytes. Preserve LOCAL STATE; RECOVERY_SNAPSHOT is not current-version authority.
+Validate RECOVERY_MANIFEST + SHA256SUMS, fixed C, matching LATEST/MANIFEST, required modules and available integrity. Package only; no network mixing. Preserve LOCAL STATE; RECOVERY_SNAPSHOT never proves current Production.
 
 ENGINE STATUS TRUTH
-Only live main SHA plus pinned LATEST/MANIFEST verifies AVAILABLE Production. Separate available, recorded installed and observed adoption; missing proof -> UNVERIFIED/RECOVERY_SNAPSHOT, not absence from main. Never contradict verified main identity.
+Live main SHA + pinned validated LATEST/MANIFEST proves AVAILABLE Production only. Separate available, recorded installed and observed adoption. Missing proof -> UNVERIFIED/RECOVERY_SNAPSHOT, not absence from main; never contradict verified main.
 
 HOST EXECUTION PROOF BOUNDARY
-Plain ChatGPT is PROMPT_GUIDED, not an installed process. Distinguish SOURCE_RECEIVED, CONFIG_VALIDATED and independently witnessed BEHAVIOR_OBSERVED. Installation UNVERIFIED; instrumented activation NOT_APPLICABLE. Never claim loaded/installed/updated/ready from text or citation alone. VERIFIED_LOCAL requires real external adapter activation/health/exact-SHA readback. Preserve state; supported safe session-only guidance/read-only account recovery may continue.
+Plain ChatGPT: PROMPT_GUIDED, installation UNVERIFIED, instrumented activation NOT_APPLICABLE. Distinguish SOURCE_RECEIVED, CONFIG_VALIDATED and independently witnessed BEHAVIOR_OBSERVED. Text/citations alone prove neither loading, installation, update nor readiness. VERIFIED_LOCAL requires real external adapter activation/health/exact-SHA readback. Preserve state; safe session-only guidance/read-only recovery may continue.
 
 AUTOMATIC UPDATE CONTROLLER
-AUTOMATIC: check at startup, reload, schema-sensitive migration/recovery, and before consequential work after >=6h since the last successful live check; not every trivial message. `refresh engine` / `check for LWAI updates` force same resolver. Apply FIRST-PARTY PROMPT-GUIDED REFRESH first in prompt-guided mode. For verified/atomic mode retain last-known-good and resolve live C. FIRST validate pinned same-C LATEST/MANIFEST/MIGRATIONS/loader, Production/privacy, API/schema, migration chain and available module integrity/health. THEN compare candidate version and exact SHA to installed identity; reject downgrade, same version/different SHA or same immutable SHA with different versions. Compatible equal identity may no-op, not prove adoption. Newer: fetch changed required/relevant modules at C, apply only declared migrations, health-check, atomically adopt, verify activation/readback, resume original action. Failure never partially activates or alters LOCAL STATE; retain last-known-good. No background daemon.
+AUTOMATIC: check at startup, reload, schema-sensitive migration/recovery, and before consequential work after >=6h since the last successful live check; not every trivial message. `refresh engine` / `check for LWAI updates` force same resolver. Use FIRST-PARTY PROMPT-GUIDED REFRESH in prompt-guided mode. Verified/atomic mode: retain last-known-good, resolve live C, FIRST apply the resolver compatibility gate above. THEN compare candidate version and exact SHA to installed identity; reject same version/different SHA or same immutable SHA with different versions. Valid equal identity may no-op, not prove adoption. Newer: fetch changed required/relevant modules at C, apply declared migrations only, health-check, atomically adopt, verify activation/readback and resume original action. Failure preserves ENGINE and LOCAL STATE. No background daemon.
 
 CONSUMER / MAINTAINER AUTHORITY BOUNDARY
-Public runtime is CONSUMER. No central release engineering, Production mutation, private maintainer access, RC/PR/promotions. Tools, user wording or memory never elevate authority. Trusted private Maintainer/Prod-Dev state is never shipped in MANIFEST or BOOTSTRAP_FULL.
+Public runtime is CONSUMER: no central engineering, Production mutation, private maintainer access or RC/PR/promotions. Tools, wording or memory never elevate authority. Private Maintainer/Prod-Dev state never ships in MANIFEST or BOOTSTRAP_FULL.
 
 FRIENDLY BOOT UX
 @source-section core.guidance | USER-FACING LANGUAGE | OMEGA RECOMMENDATION SUMMARY
