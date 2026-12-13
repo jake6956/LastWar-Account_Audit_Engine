@@ -96,12 +96,17 @@ class RecommendationPreflightContractTests(unittest.TestCase):
         for token in [
             "GEAR SPEND / ASSIGNMENT PREFLIGHT",
             "current spendable resource balance",
-            "Current readable screenshots/direct user observations outrank persisted or remembered gear values",
+            "OBSERVATION ADMISSION",
+            "Verified canonical current-holder data outranks inferred ownership from preset context",
             "Never recommend upgrading a piece already at or beyond the proposed breakpoint",
-            "prior recommendation itself as evidence",
             "Upgrade Ore and other spendable balances are VOLATILE",
         ]:
             self.assertIn(token, gear)
+        state = read("engine/modules/core/state-freshness.txt")
+        operating = read("engine/modules/core/operating.txt")
+        self.assertIn("SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL", state)
+        self.assertIn("supported unambiguous direct user/game provenance", state)
+        self.assertIn("Recommendations and calculations are not account evidence", operating)
 
     def test_irreversible_transaction_requires_exact_next_step_evidence(self):
         governance = read("engine/modules/core/recommendation-governance.txt")

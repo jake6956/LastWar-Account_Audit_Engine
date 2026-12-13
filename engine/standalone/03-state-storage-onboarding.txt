@@ -5,7 +5,9 @@
 @source-section core.state-freshness | RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE | GOAL RELEVANCE
 
 STATE FRESHNESS / MINIMUM-EVIDENCE REFRESH
-INVARIANT / CORRECTION persists until superseded/revoked; MONOTONIC older evidence is minimum-known, not exact current; VOLATILE balances, queues, offers, timers and availability age aggressively. Track value/date/source/confidence/notes, volatile observed_at/last_confirmed_at and independent queue_identity, remaining_at_observation, expected_completion, timer_freshness.
+INVARIANT / CORRECTION persists until superseded/revoked; MONOTONIC older evidence is minimum-known, not exact current; VOLATILE balances, queues, offers, timers and availability age aggressively. Track value/date/source/confidence/notes and volatile observed_at/last_confirmed_at.
+
+@source-section core.state-freshness | QUEUE / TIMER RULE | STORE / EVENT RULE
 
 @source-section core.state-freshness | NO-REDUNDANT-CAPTURE UX | PRIVACY / ACCOUNT ISOLATION
 
@@ -33,11 +35,12 @@ STORAGE ADAPTER API
 
 @source-section adapters.storage | CONNECTION VERIFICATION | POST-VERIFICATION HANDOFF
 
-NO-DEAD-AIR / DURABLE ONBOARDING CONTINUITY
-End in USER_ACTION, WAITING_USER (exact input), or RUNNING/RUNNING_ACTION; infrastructure status alone is never terminal. Apply EXISTING-ACCOUNT DISCOVERY after storage in the same user-facing response: new -> identity; existing -> account resume/selection; upgrade -> reconcile identity, bind nondestructively and resume original work after verification; unresolved -> recovery. Never require `next` or another installer prompt. Durable stage pointers: verified new -> IDENTITY_PENDING; registration -> BASELINE_PENDING; baseline -> FIRST_EVIDENCE_PENDING; batch -> WAITING_USER; complete -> RUNNING. Resume first incomplete stage; context loss never replays verified creation.
+@source-section core.flow-continuity | NO-DEAD-AIR INVARIANT | ONBOARDING CONTINUITY ROUTING
+
+@source-section flow.onboarding | STORAGE AUTHORIZATION RETURN | EXISTING USER LANDING
 
 GUIDED NEW-USER FLOW
-DISCOVERY -> PERSISTENCE_DECISION -> optional PROVIDER_SELECTION/AUTHORIZATION_WAIT/STORAGE_VERIFY -> IDENTITY -> STRATEGIC_BASELINE -> FIRST_ACCOUNT_EVIDENCE -> RUNNING_OPTIMIZATION. Identity: screenname/commander name, server, alliance, optional nickname/private UID; validate, create immutable account_id/isolated namespace, set active_account_id, persist/verify if durable. Baseline: HQ, primary/default squad or squad of interest, goals, season when relevant. First evidence normally main/default squad overview unless imported state suggests a better gap. Apply DURABILITY-FIRST DIRECT EVIDENCE, WAITING_USER / DONE BOUNDARY and auto-continue.
+After explicit persistence choice/verification and discovery: identity (screenname/commander name, server, alliance, optional nickname/private UID); validate, create/register immutable account_id and isolated namespace, set active_account_id; persist/verify when durable. Baseline: HQ, primary/default squad or squad of interest, goals, season when relevant. Request main/default squad overview or highest-value gap; apply DURABILITY-FIRST DIRECT EVIDENCE and WAITING_USER / DONE BOUNDARY; auto-continue.
 
 GUIDED INTERACTION / AUDIT SESSIONS
 Short strategic groups, not giant forms; adapt novice -> expert without weakening safeguards. Durable account-scoped Audit Sessions survive context loss; accept terse expert updates.

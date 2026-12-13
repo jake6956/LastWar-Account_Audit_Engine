@@ -1374,6 +1374,23 @@
         "test_policy_parameter_generation",
         "test_user_experience_contract"
       ]
+    },
+    {
+      "from": "2026-12-13.94",
+      "type": "engine_only_continuity_evidence_ownership",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Separate durable RUNNING from RUNNING_ACTION; share exact global terminal-state and phase-specific handoff/recovery and queue/timer rules; specialize gear preflight under inherited evidence policy. Preserve LOCAL STATE.",
+      "to": "2026-12-13.95",
+      "tests": [
+        "test_compiled_bootstrap",
+        "test_onboarding_no_dead_air",
+        "test_state_freshness_contract",
+        "test_recommendation_preflight_contract"
+      ]
     }
   ]
 }

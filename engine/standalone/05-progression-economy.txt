@@ -6,9 +6,6 @@
 
 @source-section domain.gear-heroes-skills-ew | SKILL MEDALS | PRESETS
 
-PRESETS / FORMATION
-Apply PRESET / SHARED-POOL RECONCILIATION and FORMATIONS for position evidence.
-
 @source-section domain.research-drone-progression | RESEARCH | TECH-TREE TOPOLOGY EVIDENCE
 
 @source-section domain.research-drone-progression | TECH-TREE TOPOLOGY EVIDENCE | SQUAD-SLOT TECH
