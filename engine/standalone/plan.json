@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "engine_version": "2026-12-12.90",
+  "engine_version": "2026-12-13.91",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "output": "engine/BOOTSTRAP_FULL.txt",
@@ -19,7 +19,7 @@
     "core.state-freshness": "8a58750d64b46560656a33082712e0c93c355420",
     "core.preferences": "b4ce2c939980b9289b5b6c6ee15bc9762869f9f1",
     "core.preference-learning": "4151148861caaa0c74bf2dc462dc5da7a16364d4",
-    "core.guidance": "40c7b61cd94bc40afdf010672fdf86b688c9c848",
+    "core.guidance": "3304faad4cf36bc4f64ee813a5304deb3794a53d",
     "core.flow-continuity": "c3d11d9b9099a532e238f9009167996e94f47bfa",
     "domain.events-vs-arms-race": "c959dc382ae25d2ecd282a6aa3451e2cec1ca3bc",
     "domain.gear-heroes-skills-ew": "ffa18ff833e64547c8dce8722bfb0b30f9cca72e",

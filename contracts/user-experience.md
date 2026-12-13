@@ -39,6 +39,8 @@ Bootstrap, update, persistence, and recovery machinery execute internally. Norma
 
 Friendly status may include `Getting LWAI ready…`, `Checking for updates…`, `Looking for saved account data…`, `Cloud storage connected and verified.`, `LWAI updated successfully.`, or `Ready.` Fast/no-op checks may be silent.
 
+`core.guidance` owns consumer readiness wording. In prompt-guided mode, distinguish readiness for supported guidance from verified executable installation or adoption. After actual source receipt and applicable safety gates, use a brief functional confirmation such as `Ready to help`; do not present routine absence of installation verification as a warning. Disclose material retrieval, freshness, compatibility and storage limitations and the next safe action. Preserve the exact diagnostic status for `audit yourself` and explicit debug; no readiness wording proves installation or permits an unsupported operation. Ask the current onboarding question once, not twice.
+
 A status line is never sufficient by itself when setup is incomplete.
 
 ## No-dead-air invariant
