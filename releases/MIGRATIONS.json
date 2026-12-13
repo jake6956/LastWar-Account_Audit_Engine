@@ -1261,6 +1261,21 @@
         "test_storage_and_progression_sections_are_exact_unique_projections",
         "test_domain_specialization_survives_compilation"
       ]
+    },
+    {
+      "from": "2026-12-12.87",
+      "type": "engine_only_account_discovery",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Separate provider capability verification from account discovery and absence; share the existing account discovery owner, preserve nondestructive recovery and prevent premature onboarding.",
+      "to": "2026-12-12.88",
+      "tests": [
+        "test_onboarding_no_dead_air",
+        "test_runtime_behavior"
+      ]
     }
   ]
 }

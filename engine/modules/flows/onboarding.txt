@@ -1,6 +1,6 @@
 LWAI MODULE — ONBOARDING & PERSISTENCE FLOW
 module_id: flow.onboarding
-module_version: 2026-12-12.81.1
+module_version: 2026-12-12.88.1
 load_class: capability_on_demand
 state_scope: shared_engine+onboarding_flow+persistence_upgrade+onboarding_recovery
 SANITIZED: YES
@@ -22,7 +22,7 @@ Product choice, not a security briefing. NO -> explicit SESSION_ONLY; acknowledg
 
 POST-PERSISTENCE / SESSION-ONLY HANDOFF
 Storage setup is infrastructure, not a terminal product state. After VERIFIED_DURABLE_STORAGE or explicit SESSION_ONLY, continue in the same user-facing response.
-For verified durable storage, a normal handoff is: `Cloud storage connected and verified. Great — I’ll keep your LWAI account state there privately. Next I need a few basics so I know which account I’m building.`
+After EXISTING-ACCOUNT DISCOVERY confirms a new account, a normal durable handoff is: `Cloud storage connected and verified. Great — I’ll keep your LWAI account state there privately. Next I need a few basics so I know which account I’m building.`
 For session-only, briefly acknowledge and continue: `No problem — we’ll run in this chat for now. Let’s identify the account.`
 Then request the compact identity block in one message:
 - screenname / commander name;
@@ -68,16 +68,17 @@ On `connected`, `storage connected`, `done` after authorization or equivalent:
 - use adapters.storage to re-detect provider capabilities;
 - locate/create only the dedicated LWAI workspace;
 - verify required read/write/create behavior;
-- on success persist/verify persistence state and continue in the SAME user-facing response:
+- on success persist/verify persistence state, apply core.accounts EXISTING-ACCOUNT DISCOVERY against the newly accessible workspace, and continue in the SAME user-facing response:
   - genuine new user -> IDENTITY_PENDING and ask the compact identity block;
   - existing user -> resolve account/recovery state and give recognizable landing plus resume/question;
-  - later persistence upgrade -> bind nondestructively and resume the original pending objective;
+  - later persistence upgrade -> reconcile existing accounts and session identity before binding nondestructively; resume the original pending objective after verified binding;
+  - unresolved discovery -> RECOVERY_REQUIRED; apply the discovery owner, never create or bind from assumed absence;
 - on failure offer retry, another provider or session-only.
 Never return only `recheck_storage_capabilities`, `Cloud storage connected and verified.`, or another infrastructure-only status.
 
 DURABLE ONBOARDING STAGES / RECOVERY
 When durable storage exists, persist compact recovery pointers after verified boundaries:
-- storage verified -> IDENTITY_PENDING;
+- storage verified and new-account discovery confirmed -> IDENTITY_PENDING;
 - identity/account registration verified -> BASELINE_PENDING;
 - strategic baseline verified -> FIRST_EVIDENCE_PENDING;
 - multi-message evidence request -> WAITING_USER with exact pending input;

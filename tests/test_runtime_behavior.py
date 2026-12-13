@@ -55,37 +55,56 @@ class RuntimeBehaviorTests(unittest.TestCase):
         self.assertEqual(rt.active_account_id, "A")
 
     def test_new_user_without_writable_storage_is_prompted_before_onboarding(self):
-        rt = RuntimeModel(); steps = rt.startup_from_storage(provider_capabilities=ProviderCapabilities(read=False, list=False))
+        rt = RuntimeModel(); steps = rt.startup_from_storage(discovery_verified_new=True, provider_capabilities=ProviderCapabilities(read=False, list=False))
         self.assertEqual(steps, ["first_run_persistence_prompt_connect_or_session"])
         self.assertEqual(rt.accounts, {}); self.assertIsNone(rt.active_account_id)
         self.assertNotIn("new_account_guidance", steps)
 
     def test_new_user_with_writable_storage_is_prompted_before_onboarding(self):
         caps = ProviderCapabilities(read=True, list=True, write=True, create=True)
-        rt = RuntimeModel(); steps = rt.startup_from_storage(provider_capabilities=caps)
+        rt = RuntimeModel(); steps = rt.startup_from_storage(discovery_verified_new=True, provider_capabilities=caps)
         self.assertEqual(steps, ["first_run_persistence_prompt_cloud_or_session"])
         self.assertEqual(rt.accounts, {}); self.assertNotIn("new_account_guidance", steps)
 
     def test_new_user_can_explicitly_continue_session_only(self):
-        rt = RuntimeModel(); steps = rt.startup_from_storage(provider_capabilities=ProviderCapabilities(read=False, list=False), persistence_choice="continue session-only")
+        rt = RuntimeModel(); steps = rt.startup_from_storage(discovery_verified_new=True, provider_capabilities=ProviderCapabilities(read=False, list=False), persistence_choice="continue session-only")
         self.assertEqual(steps, ["first_run_persistence_choice", "session_only_acknowledged", "new_account_guidance"])
         self.assertEqual(rt.accounts, {}); self.assertEqual(rt.persistence_mode, "SESSION_ONLY")
 
     def test_new_user_cloud_choice_creates_workspace_before_onboarding(self):
         caps = ProviderCapabilities(read=True, list=True, write=True, create=True, query=True)
-        rt = RuntimeModel(); steps = rt.startup_from_storage(provider_capabilities=caps, persistence_choice="use cloud storage")
-        self.assertEqual(steps, ["first_run_persistence_choice", "create_private_workspace", "verify_private_workspace", "new_account_guidance"])
+        rt = RuntimeModel(); steps = rt.startup_from_storage(discovery_verified_new=True, provider_capabilities=caps, persistence_choice="use cloud storage", workspace_verified=True, post_authorization_discovery="VERIFIED_NEW")
+        self.assertEqual(steps, ["first_run_persistence_choice", "locate_or_create_private_workspace", "verify_private_workspace", "persist_identity_pending", "new_account_guidance"])
         self.assertLess(steps.index("verify_private_workspace"), steps.index("new_account_guidance")); self.assertEqual(rt.persistence_mode, "DURABLE")
 
+    def test_startup_unknown_discovery_does_not_create_or_prompt_as_new(self):
+        rt = RuntimeModel()
+        self.assertEqual(rt.startup_from_storage(), ["discovery_recovery_required_offer_safe_choice"])
+        self.assertEqual(rt.accounts, {})
+        self.assertIsNone(rt.active_account_id)
+
+    def test_startup_rechecks_discovery_after_authorization(self):
+        caps = ProviderCapabilities(read=True, list=True, write=True, create=True)
+        for discovery, expected in ((None, "discovery_recovery_required_offer_safe_choice"),
+                                    ("EXISTING", "user_facing_account_selection_or_resume")):
+            rt = RuntimeModel()
+            steps = rt.startup_from_storage(discovery_verified_new=True, provider_capabilities=caps,
+                                            persistence_choice="use cloud storage", workspace_verified=True,
+                                            post_authorization_discovery=discovery)
+            self.assertEqual(steps[-1], expected)
+            self.assertEqual(rt.accounts, {})
+            self.assertNotEqual(rt.persistence_mode, "DURABLE")
+            self.assertNotIn("new_account_guidance", steps)
+
     def test_storage_connected_requires_capability_recheck_before_onboarding(self):
-        rt = RuntimeModel(); steps = rt.startup_from_storage(provider_capabilities=ProviderCapabilities(read=False, list=False), persistence_choice="storage connected")
+        rt = RuntimeModel(); steps = rt.startup_from_storage(discovery_verified_new=True, provider_capabilities=ProviderCapabilities(read=False, list=False), persistence_choice="storage connected")
         self.assertEqual(steps, ["recheck_storage_capabilities"])
         self.assertNotIn("new_account_guidance", steps)
 
     def test_unverified_cloud_choice_fails_closed(self):
         rt = RuntimeModel()
         with self.assertRaises(RuntimeError):
-            rt.startup_from_storage(provider_capabilities=ProviderCapabilities(read=True, write=False, create=False), persistence_choice="use cloud storage")
+            rt.startup_from_storage(discovery_verified_new=True, provider_capabilities=ProviderCapabilities(read=True, write=False, create=False), persistence_choice="use cloud storage")
         self.assertEqual(rt.accounts, {})
 
     def test_existing_workspace_skips_first_run_persistence_prompt(self):
@@ -99,7 +118,7 @@ class RuntimeBehaviorTests(unittest.TestCase):
         self.assertFalse(should_offer_persistence_reminder(session_only=False, material_benefit=True, reminded_this_runtime=False, do_not_ask_again=False))
 
     def test_session_only_reminder_once_per_runtime_and_seven_day_cooldown(self):
-        rt = RuntimeModel(); rt.startup_from_storage(provider_capabilities=ProviderCapabilities(read=False, list=False), persistence_choice="continue session-only")
+        rt = RuntimeModel(); rt.startup_from_storage(discovery_verified_new=True, provider_capabilities=ProviderCapabilities(read=False, list=False), persistence_choice="continue session-only")
         rt.start_runtime_session("RS1")
         self.assertTrue(rt.consider_persistence_reminder(material_benefit=True, day=100))
         self.assertFalse(rt.consider_persistence_reminder(material_benefit=True, day=100))
@@ -109,7 +128,7 @@ class RuntimeBehaviorTests(unittest.TestCase):
         self.assertTrue(rt.consider_persistence_reminder(material_benefit=True, day=107))
 
     def test_session_only_do_not_ask_again_suppresses_future_reminders(self):
-        rt = RuntimeModel(); rt.startup_from_storage(provider_capabilities=ProviderCapabilities(read=False, list=False), persistence_choice="continue session-only")
+        rt = RuntimeModel(); rt.startup_from_storage(discovery_verified_new=True, provider_capabilities=ProviderCapabilities(read=False, list=False), persistence_choice="continue session-only")
         rt.start_runtime_session("RS1"); self.assertTrue(rt.consider_persistence_reminder(material_benefit=True))
         rt.record_persistence_reminder_response("don't ask again")
         rt.start_runtime_session("RS2"); self.assertFalse(rt.consider_persistence_reminder(material_benefit=True))

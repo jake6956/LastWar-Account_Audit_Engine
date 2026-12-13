@@ -4,7 +4,7 @@ This wraps low-level provider recheck primitives with the user-facing handoff co
 """
 from __future__ import annotations
 
-from reference_runtime import ProviderCapabilities
+from reference_runtime import ProviderCapabilities, verified_workspace_handoff
 
 
 INFRASTRUCTURE_ONLY_TERMINALS = {
@@ -23,7 +23,8 @@ INFRASTRUCTURE_ONLY_TERMINALS = {
 def storage_authorization_return_steps(
     capabilities: ProviderCapabilities,
     *,
-    existing_user: bool = False,
+    workspace_verified: bool = False,
+    discovery: str | None = None,
     later_persistence_upgrade: bool = False,
 ) -> list[str]:
     """A returned `connected` message always resolves to a user-visible next state."""
@@ -32,11 +33,9 @@ def storage_authorization_return_steps(
         return steps + ["storage_verification_failed_offer_retry_other_provider_or_session_only"]
 
     steps.extend(["locate_or_create_private_workspace", "verify_private_workspace"])
-    if later_persistence_upgrade:
-        return steps + ["resume_original_user_action"]
-    if existing_user:
-        return steps + ["existing_account_recovery", "user_facing_loaded_account_resume_or_question"]
-    return steps + ["persist_identity_pending", "new_account_guidance"]
+    return steps + verified_workspace_handoff(workspace_verified=workspace_verified,
+                                              discovery=discovery,
+                                              later_persistence_upgrade=later_persistence_upgrade)
 
 
 ONBOARDING_STAGE_ACTIONS = {
