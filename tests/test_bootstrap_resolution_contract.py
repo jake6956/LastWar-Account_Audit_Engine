@@ -187,6 +187,28 @@ class BootstrapResolutionContractTests(unittest.TestCase):
         self.assertIn("last-known-good ENGINE", self.resolver)
         self.assertRegex(self.resolver, re.compile(r"40-lowercase-hex"))
 
+    def test_prompt_guided_refresh_fallback_preserves_authority_and_state(self):
+        start = "FIRST-PARTY PROMPT-GUIDED REFRESH"
+        end = "PIN-ONCE SNAPSHOT"
+        owner = self.resolver.split("\n" + start + "\n", 1)[1].split("\n\n" + end, 1)[0]
+        self.assertIn(owner.strip(), self.full)
+        for token in ("retrieve https://lastwarai.com now", "actual host retrieval",
+                      "Never substitute memory", "END LWAI CONFIGURATION",
+                      "not proof of complete receipt", "independent live freshness and adoption remain UNVERIFIED",
+                      "No successful-check/adoption write or migration", "LIVE REF RESOLUTION path",
+                      "same-C full fallback", "Never mix paths/commits", "explicitly selected validated recovery package",
+                      "last-known-good ENGINE and LOCAL STATE"):
+            self.assertIn(token, owner)
+        self.assertIn("FIRST-PARTY PROMPT-GUIDED REFRESH", self.updater)
+        self.assertIn("do not execute steps 3–8 as an update", self.updater)
+        self.assertIn("migration requires the validated update/recovery contract", self.bootstrap)
+
+    def test_compiled_source_declares_identity_and_terminal_marker(self):
+        self.assertIn("schema_version: " + self.latest["schema_version"] + "\n", self.full)
+        self.assertIn("channel: Production\n", self.full)
+        self.assertEqual(self.full.splitlines().count("END LWAI CONFIGURATION"), 1)
+        self.assertEqual(self.full.strip().splitlines()[-1], "END LWAI CONFIGURATION")
+
     def test_recovery_package_is_fixed_snapshot_and_never_mixed_with_network_candidate(self):
         combined = "\n".join((self.loader, self.resolver, self.updater, self.bootstrap, self.contract, self.recovery_contract))
         for token in (

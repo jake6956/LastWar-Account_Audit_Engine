@@ -110,7 +110,7 @@ During .44 the package may include BOOTSTRAP_FULL as a compatibility file, but v
 
 Existing runtime resolver/update behavior remains compatible. Existing deployments retain last-known-good ENGINE and LOCAL STATE on later resolver failures. `refresh engine` continues to use the canonical resolver/update transaction.
 
-A later simplification release may route runtime update checks through LastWarAI.com as well; that is separate from this installation transport hotfix.
+Incident .90 routes prompt-guided startup and forced refresh through the same freshly retrieved bare-origin response under release.resolver FIRST-PARTY PROMPT-GUIDED REFRESH. On failure use the existing direct live resolver and exact-C fallback if available, otherwise preserve compatible last-known-good or explicitly validate an offline recovery package. Direct GitHub API access is not mandatory for source-guided work; server-reported identity is not independent freshness, installation, or adoption. No cached/partial response, historical compatibility URL, or marker alone certifies current Production. Preserve last-known-good and LOCAL STATE on failure. Direct/instrumented update retains all exact-C validations. The compiled response includes an end marker as a truncation signal, not proof of complete host receipt. The existing Worker is unchanged; historical compatibility provenance and per-request upstream completeness weaknesses remain open until a verified Worker deployment.
 
 ## State safety
 

@@ -1293,6 +1293,22 @@
         "test_cli_rejects_ambiguous_or_malformed_evidence_packets",
         "test_receipt_flags_are_literal_booleans"
       ]
+    },
+    {
+      "from": "2026-12-12.89",
+      "type": "engine_only_reload_incident_mitigation",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Incident mitigation: explicit prompt-guided first-party refresh, verified direct fallback and offline recovery; distinguish observed source from independently verified live freshness or adoption. Preserve domain projections and LOCAL STATE.",
+      "to": "2026-12-12.90",
+      "tests": [
+        "test_prompt_guided_refresh_fallback_preserves_authority_and_state",
+        "test_compiled_source_declares_identity_and_terminal_marker",
+        "test_full_payload_verification_rejects_truncation_even_with_matching_identity"
+      ]
     }
   ]
 }

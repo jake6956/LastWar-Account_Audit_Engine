@@ -136,6 +136,8 @@ def render_header(plan: dict, manifest: dict) -> str:
         header.get("title") or "LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK",
         f"engine_version: {manifest['engine_version']}",
         f"engine_api_version: {manifest['engine_api_version']}",
+        f"schema_version: {manifest['schema_version']}",
+        "channel: Production",
         f"format: {header.get('format') or 'UTF-8 plain text'}",
         "SANITIZED: YES",
         "ACCOUNT STATE INCLUDED: NO",
@@ -154,7 +156,7 @@ def compile_bootstrap(plan: dict | None = None, manifest: dict | None = None, ro
     for capsule in plan["capsules"]:
         body = (root / capsule["path"]).read_text(encoding="utf-8")
         pieces.append(render_capsule(body, capsule, manifest, seen_sections, root))
-    return "\n\n".join(pieces)
+    return "\n\n".join([*pieces, "END LWAI CONFIGURATION"])
 
 
 def main() -> None:
