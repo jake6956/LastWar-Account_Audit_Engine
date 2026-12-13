@@ -1,3 +1,8 @@
+## 2026-12-12.88 — Omega verified account discovery and authorization handoff
+
+- Separate capability, verified workspace access and verified applicable account discovery. Recheck after authorization/provider change; inconclusive lookup or discovery routes to recovery, never implicit creation or session binding. Existing/archived accounts retain resume/restore and explicit clean-start choices.
+- Project the existing account discovery owner exactly into standalone, preserve explicit persistence and same-turn handoff, share reference-model handoff decisions and test unresolved, newly discovered existing and upgrade cases. Engine-only preserve, unchanged budgets, transport, schema/API and release gates; no live host remediation claim.
+
 ## 2026-12-12.87 — Omega season and progression ownership parity
 
 - Project the existing season owner's applicability, registry, freshness, conflict, privacy and no-web rules exactly; delegate duplicate global evidence and uncertainty policy to its established owners. Preserve knowledge refresh independence from account facts.

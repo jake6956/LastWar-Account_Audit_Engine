@@ -180,6 +180,26 @@ def first_run_persistence_gate(capabilities: ProviderCapabilities, choice: str |
     raise ValueError("unrecognized persistence choice")
 
 
+def verified_workspace_handoff(*, workspace_verified: bool, discovery: str | None,
+                               later_persistence_upgrade: bool = False) -> list[str]:
+    """Model a decision from independently supplied verification and discovery evidence.
+
+    Capability flags are not workspace verification or proof of absence. Unknown,
+    incomplete and malformed discovery results never enter identity intake/binding.
+    """
+    if workspace_verified is not True:
+        return ["storage_verification_failed_offer_retry_other_provider_or_session_only"]
+    if discovery not in ("VERIFIED_NEW", "EXISTING"):
+        return ["discovery_recovery_required_offer_safe_choice"]
+    if discovery == "EXISTING":
+        if later_persistence_upgrade:
+            return ["existing_account_discovery", "resolve_existing_account_before_session_binding"]
+        return ["existing_account_discovery", "user_facing_account_selection_or_resume"]
+    if later_persistence_upgrade:
+        return ["bind_session_state_nondestructively", "resume_original_user_action"]
+    return ["persist_identity_pending", "new_account_guidance"]
+
+
 @dataclass
 class Account:
     account_id: str
@@ -325,6 +345,9 @@ class RuntimeModel:
         workspace_schema_version: str | None = None,
         provider_capabilities: ProviderCapabilities | None = None,
         persistence_choice: str | None = None,
+        discovery_verified_new: bool = False,
+        workspace_verified: bool = False,
+        post_authorization_discovery: str | None = None,
     ) -> list[str]:
         if workspace_schema_version is not None:
             self.set_workspace_schema(workspace_schema_version)
@@ -353,6 +376,8 @@ class RuntimeModel:
             steps.extend(["recovery_first", "migration_reconcile"])
             return steps
 
+        if discovery_verified_new is not True:
+            return ["discovery_recovery_required_offer_safe_choice"]
         caps = provider_capabilities or ProviderCapabilities(read=False, list=False)
         decision = first_run_persistence_gate(caps, persistence_choice)
         if decision == "PROMPT_CLOUD_OR_SESSION":
@@ -362,8 +387,12 @@ class RuntimeModel:
         if decision == "RECHECK_CAPABILITIES":
             return ["recheck_storage_capabilities"]
         if decision == "CREATE_PRIVATE_WORKSPACE":
-            self.persistence_mode = "DURABLE"
-            return ["first_run_persistence_choice", "create_private_workspace", "verify_private_workspace", "new_account_guidance"]
+            handoff = verified_workspace_handoff(workspace_verified=workspace_verified,
+                                               discovery=post_authorization_discovery)
+            if handoff[-1] == "new_account_guidance":
+                self.persistence_mode = "DURABLE"
+            return ["first_run_persistence_choice", "locate_or_create_private_workspace",
+                    "verify_private_workspace", *handoff]
         if decision == "SESSION_ONLY":
             self.persistence_mode = "SESSION_ONLY"
             return ["first_run_persistence_choice", "session_only_acknowledged", "new_account_guidance"]

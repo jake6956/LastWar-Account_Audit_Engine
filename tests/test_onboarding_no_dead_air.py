@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class OnboardingNoDeadAirTests(unittest.TestCase):
     def test_connected_success_rechecks_verifies_and_reaches_identity(self):
         caps = ProviderCapabilities(read=True, list=True, write=True, create=True)
-        steps = storage_authorization_return_steps(caps)
+        steps = storage_authorization_return_steps(caps, workspace_verified=True, discovery="VERIFIED_NEW")
         self.assertEqual(
             steps,
             [
@@ -42,14 +42,36 @@ class OnboardingNoDeadAirTests(unittest.TestCase):
 
     def test_existing_user_storage_return_lands_on_resume_or_question(self):
         caps = ProviderCapabilities(read=True, list=True, write=True, create=True)
-        steps = storage_authorization_return_steps(caps, existing_user=True)
-        self.assertEqual(steps[-1], "user_facing_loaded_account_resume_or_question")
+        steps = storage_authorization_return_steps(caps, workspace_verified=True, discovery="EXISTING")
+        self.assertEqual(steps[-1], "user_facing_account_selection_or_resume")
         self.assertTrue(terminal_is_user_visible_action(steps))
 
     def test_later_persistence_upgrade_resumes_original_action(self):
         caps = ProviderCapabilities(read=True, list=True, write=True, create=True)
-        steps = storage_authorization_return_steps(caps, later_persistence_upgrade=True)
+        steps = storage_authorization_return_steps(caps, workspace_verified=True, discovery="VERIFIED_NEW", later_persistence_upgrade=True)
         self.assertEqual(steps[-1], "resume_original_user_action")
+        self.assertTrue(terminal_is_user_visible_action(steps))
+
+    def test_writable_capabilities_do_not_certify_workspace_or_new_account(self):
+        caps = ProviderCapabilities(read=True, list=True, write=True, create=True)
+        for verified in (False, None, "true", 1):
+            with self.subTest(verified=verified):
+                steps = storage_authorization_return_steps(caps, workspace_verified=verified, discovery="VERIFIED_NEW")
+                self.assertEqual(steps[-1], "storage_verification_failed_offer_retry_other_provider_or_session_only")
+                self.assertNotIn("persist_identity_pending", steps)
+        for discovery in (None, "UNAVAILABLE", "AMBIGUOUS", "PARTIAL", False):
+            for upgrade in (False, True):
+                with self.subTest(discovery=discovery, upgrade=upgrade):
+                    steps = storage_authorization_return_steps(caps, workspace_verified=True, discovery=discovery, later_persistence_upgrade=upgrade)
+                    self.assertEqual(steps[-1], "discovery_recovery_required_offer_safe_choice")
+                    self.assertNotIn("persist_identity_pending", steps)
+                    self.assertNotIn("bind_session_state_nondestructively", steps)
+
+    def test_existing_workspace_requires_identity_resolution_before_upgrade_binding(self):
+        caps = ProviderCapabilities(read=True, list=True, write=True, create=True)
+        steps = storage_authorization_return_steps(caps, workspace_verified=True, discovery="EXISTING", later_persistence_upgrade=True)
+        self.assertEqual(steps[-1], "resolve_existing_account_before_session_binding")
+        self.assertNotIn("bind_session_state_nondestructively", steps)
         self.assertTrue(terminal_is_user_visible_action(steps))
 
     def test_every_durable_onboarding_phase_has_a_visible_resume_action(self):

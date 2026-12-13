@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-12.87",
+  "engine_version": "2026-12-12.88",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -83,7 +83,7 @@
     },
     {
       "module_id": "core.accounts",
-      "module_version": "2026-09-28.43.1",
+      "module_version": "2026-12-12.88.1",
       "path": "engine/modules/core/accounts.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -103,7 +103,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "1718d7a9009a68a82ab7f156c503e5ef879aeab8"
+        "digest": "2124b18bc15caac9e68a7510b3786bab56fa4530"
       }
     },
     {
@@ -566,7 +566,7 @@
     },
     {
       "module_id": "flow.onboarding",
-      "module_version": "2026-12-12.81.1",
+      "module_version": "2026-12-12.88.1",
       "path": "engine/modules/flows/onboarding.txt",
       "load_class": "capability_on_demand",
       "dependencies": [
@@ -604,12 +604,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "f5fc396aeceaa373d6c1eafb1a3f1a4c8e4f3c6d"
+        "digest": "9c1e5732425605ab4a6db3453ec932a908349c5b"
       }
     },
     {
       "module_id": "adapters.storage",
-      "module_version": "2026-12-12.81.1",
+      "module_version": "2026-12-12.88.1",
       "path": "engine/modules/adapters/storage.txt",
       "load_class": "capability_on_demand",
       "dependencies": [
@@ -644,7 +644,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "a2403fbb11ce85af46600fbf85a55fb1c4671c27"
+        "digest": "b49f9b98aed5b1f5e4fdbda2463d716cd1013b30"
       }
     },
     {

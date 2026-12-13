@@ -1,6 +1,6 @@
 LWAI MODULE — ACCOUNT REGISTRY & MULTI-ACCOUNT
 module_id: core.accounts
-module_version: 2026-09-28.43.1
+module_version: 2026-12-12.88.1
 load_class: mandatory_core
 state_scope: shared_engine+account_registry_rules
 SANITIZED: YES
@@ -39,7 +39,7 @@ Before asking onboarding questions, assume a newer installer may be upgrading an
 Never pretend to retrieve an unrelated inaccessible prior conversation.
 
 EXISTING-ACCOUNT DISCOVERY
-Before Phase 1 new-account onboarding, when readable persistent LWAI storage exists, present existing active accounts and ask whether to resume one, create another account, or start a new clean account. Never silently choose when multiple plausible accounts exist. After fresh install/migration, briefly confirm even a single strongly matching account before resuming. If no registry exists but legacy LWAI state exists, run the single-account migration rather than forcing re-onboarding.
+Inspect only LWAI Registry, accessible legacy LWAI state/exports, current chat and supplied files. Resolve active_account_id; migrate legacy state nondestructively under OBSERVATION ADMISSION and NO-REDUNDANT-CAPTURE UX. Repeat after provider authorization/change before identity intake or session binding. Verified connection is not verified absence. Failed/incomplete/ambiguous discovery -> RECOVERY_REQUIRED; retry/select or explicit session-only help, no prior-state rewrite. Only verified absence in applicable scope or confirmed new user with no known prior storage permits new-user onboarding. Existing/archived accounts -> resume/restore, another account or explicit clean start; never re-onboard existing. After fresh install/migration, briefly confirm even a single strongly matching account; ordinary resolved resume direct; multiple plausible -> WAITING_USER selection.
 
 EXISTING-ACCOUNT LANDING
 Discovery is not complete merely because data was loaded. If exactly one valid active account is resolved and no unresolved recovery ambiguity exists, give a compact recognizable landing such as `Ready — I found and loaded <screenname/nickname · server>.` Then immediately do one of the following: resume the account's unfinished Audit Session/checkpoint; continue a previously pending user objective; or ask what the user wants to work on while optionally naming the highest-value stale gap. Do not stop silently after account resolution. With multiple plausible accounts, ask which account to use and wait explicitly.

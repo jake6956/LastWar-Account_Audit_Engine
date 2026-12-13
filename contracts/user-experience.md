@@ -98,10 +98,11 @@ A user saying `connected`, `storage connected`, or `done` after authorization is
 
 Only after verification may LWAI report `Cloud storage connected and verified.` and briefly confirm that the workspace-only guardrail is active.
 
-Successful storage verification must continue in the **same user-facing response**:
+Successful storage verification must continue in the **same user-facing response**, applying the existing `core.accounts` discovery owner to newly accessible storage. A writable connection is not proof of a new account; failed or ambiguous discovery is recovery, not absence. Create a dedicated workspace only after verified absence:
 - **new user:** ask the compact account identity block;
 - **existing user:** continue account selection/resume;
-- **later persistence upgrade:** bind storage nondestructively and resume the original task.
+- **later persistence upgrade:** reconcile existing accounts and session identity, bind storage nondestructively, verify, then resume the original task;
+- **unresolved discovery:** preserve existing state and offer the smallest safe recovery or explicitly session-only choice; do not create or bind an account on an assumption of absence.
 
 Read-only or failed access offers retry, another provider, or session-only. Never stop at a capability-recheck or failure status with no next choice.
 

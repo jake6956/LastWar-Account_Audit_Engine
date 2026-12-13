@@ -109,10 +109,14 @@ class ProductInvariantTests(unittest.TestCase):
         full = text("engine/BOOTSTRAP_FULL.txt")
         section = full.split("\nEXISTING-ACCOUNT DISCOVERY\n", 1)[1].split("\n\nFIRST-RUN PERSISTENCE GATE\n", 1)[0]
         self.assertIn("After fresh install/migration, briefly confirm even a single strongly matching account", owner)
-        self.assertIn("One match -> recognizable landing/resume (confirm identity on fresh install/migration)", section)
-        self.assertIn("multiple -> selection", section)
-        self.assertIn("allow resume, another account or clean start", section)
-        self.assertIn("Existing account never repeats first-run onboarding", section)
+        exact = owner.split("\nEXISTING-ACCOUNT DISCOVERY\n", 1)[1].split("\n\nEXISTING-ACCOUNT LANDING\n", 1)[0]
+        self.assertEqual(section, exact)
+        for clause in ("Repeat after provider authorization/change before identity intake or session binding",
+                       "Verified connection is not verified absence", "Failed/incomplete/ambiguous discovery -> RECOVERY_REQUIRED",
+                       "Only verified absence in applicable scope or confirmed new user with no known prior storage",
+                       "Existing/archived accounts -> resume/restore, another account or explicit clean start",
+                       "never re-onboard existing", "ordinary resolved resume direct", "multiple plausible -> WAITING_USER selection"):
+            self.assertIn(clause, section)
 
     def test_state_freshness_avoids_redundant_recapture(self):
         manifest = json.loads(text("engine/MANIFEST.json"))
