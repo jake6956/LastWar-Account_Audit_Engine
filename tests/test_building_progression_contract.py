@@ -48,7 +48,9 @@ class BuildingProgressionContractTests(unittest.TestCase):
             for token in ("not a fixed ranking", "governing objective", "reserv", "near-term hq gate"):
                 self.assertIn(token, body.lower())
         self.assertIn("does not delay the current hq unlock", module_section.lower())
-        self.assertIn("without delaying current hq", compiled_section.lower())
+        self.assertIn("does not delay the current hq unlock", compiled_section.lower())
+        self.assertEqual("BUILDING PROGRESSION\n" + compiled_section.rstrip(),
+                         "BUILDING PROGRESSION\n" + self.buildings.split("\nBUILDING PROGRESSION\n", 1)[1].split("\nEND BUILDING PROGRESSION", 1)[0].rstrip())
 
     def test_builder_timing_can_change_comparison(self):
         from test_decision_comparison import compare

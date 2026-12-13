@@ -15,6 +15,11 @@ ROBOTS_URL = f"{PUBLIC_URL}/robots.txt"
 SITEMAP_URL = f"{PUBLIC_URL}/sitemap.xml"
 LIVE_REF = "https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+RAW_BASE = "https://raw.githubusercontent.com/jake6956/LastWar-Account_Audit_Engine"
+MAX_RESPONSE_BYTES = 262144
+CONFIG_MARKER = "--- BEGIN LAST WAR AI CONFIGURATION ---\n\n"
+STAGE0 = "STAGE-0 / LIVE PRODUCTION RESOLUTION"
+COMPATIBILITY = "ENGINE API / COMPATIBILITY"
 MUTABLE_CACHE_HIT_STATES = {"HIT", "STALE", "UPDATING", "REVALIDATED"}
 
 
@@ -32,7 +37,10 @@ def fetch_text(url: str, accept: str = "text/plain,*/*;q=0.1") -> tuple[int, obj
     request = Request(url, headers=headers)
     try:
         with urlopen(request, timeout=20) as response:
-            return getattr(response, "status", 200), response.headers, response.read(262144).decode("utf-8")
+            data = response.read(MAX_RESPONSE_BYTES + 1)
+            if len(data) > MAX_RESPONSE_BYTES:
+                fail(f"{url} exceeds validator read bound; refusing truncated response")
+            return getattr(response, "status", 200), response.headers, data.decode("utf-8")
     except (HTTPError, URLError, TimeoutError, UnicodeDecodeError) as exc:
         fail(f"could not retrieve {url}: {exc}")
 
@@ -102,6 +110,27 @@ def validate_configuration(url: str) -> tuple[str, str]:
     return sha, body
 
 
+def verify_payload(root_body: str, compatibility_body: str, canonical: str, sha: str) -> None:
+    """Independently verify all source text outside the one allowed Stage-0 adaptation."""
+    if root_body.count(CONFIG_MARKER) != 1 or root_body.split(CONFIG_MARKER, 1)[1] != compatibility_body:
+        fail("root embedded configuration differs from immutable compatibility engine")
+
+    def parts(text: str) -> tuple[str, str, str]:
+        if text.count(STAGE0) != 1 or text.count(COMPATIBILITY) != 1:
+            fail("missing or ambiguous Stage-0 adaptation boundaries")
+        start, end = text.index(STAGE0), text.index(COMPATIBILITY)
+        if end <= start:
+            fail("reversed Stage-0 adaptation boundaries")
+        return text[:start], text[start:end], text[end:]
+
+    before, _, after = parts(canonical)
+    delivered_before, adapted, delivered_after = parts(compatibility_body)
+    if (before, after) != (delivered_before, delivered_after):
+        fail("delivered configuration differs from exact-SHA GitHub source outside Stage-0")
+    if f"Resolved Production commit:\n{sha}\n" not in adapted:
+        fail("Stage-0 adaptation lacks matching resolved commit")
+
+
 def main() -> None:
     sha, body = validate_configuration(PUBLIC_URL)
     config_sha, config_body = validate_configuration(CONFIG_URL)
@@ -130,6 +159,11 @@ def main() -> None:
         fail("compatibility engine endpoint does not contain the complete engine")
     if "DO NOT repeat the GitHub branch-resolution step before beginning" in engine_body:
         fail("compatibility engine still contains deprecated anti-verification transport language")
+
+    source_status, _, canonical = fetch_text(f"{RAW_BASE}/{sha}/engine/BOOTSTRAP_FULL.txt")
+    if source_status != 200:
+        fail("exact-SHA GitHub configuration unavailable")
+    verify_payload(body, engine_body, canonical, sha)
 
     robots_status, robots_headers, robots_body = fetch_text(ROBOTS_URL)
     if robots_status != 200:

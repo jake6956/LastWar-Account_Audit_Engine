@@ -1,12 +1,12 @@
 LWAI MODULE — ALLIANCE DUEL VS & ARMS RACE TIMING
 module_id: domain.events-vs-arms-race
-module_version: 2026-12-10.62.1
+module_version: 2026-12-12.86.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
 ACCOUNT STATE INCLUDED: NO
 
-PURPOSE
+VS / ALLIANCE DUEL & ARMS RACE TIMING
 Add recurring-event timing to ordinary account optimization. A strategically correct upgrade can still be poorly timed if the same planned progression would earn meaningful Alliance Duel VS and/or Arms Race rewards by waiting briefly. Event timing is an optimization layer, not permission to make bad account upgrades for points.
 
 EVIDENCE / FRESHNESS

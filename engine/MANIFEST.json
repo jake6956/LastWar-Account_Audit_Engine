@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-12.85",
+  "engine_version": "2026-12-12.86",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -255,7 +255,7 @@
     },
     {
       "module_id": "domain.events-vs-arms-race",
-      "module_version": "2026-12-10.62.1",
+      "module_version": "2026-12-12.86.1",
       "path": "engine/modules/domains/events-vs-arms-race.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -302,7 +302,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "fe487cbe1a30ffcb52672729e13f9f53b159f479"
+        "digest": "c959dc382ae25d2ecd282a6aa3451e2cec1ca3bc"
       }
     },
     {
@@ -381,7 +381,7 @@
     },
     {
       "module_id": "domain.building-progression",
-      "module_version": "2026-12-11.72.1",
+      "module_version": "2026-12-12.86.1",
       "path": "engine/modules/domains/building-progression.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -424,7 +424,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "c46f076defdc08a3eb1f2db3b2573222f64d08a7"
+        "digest": "2fc2938e399d67f95c10ab85a4a7fd38d08f6115"
       }
     },
     {

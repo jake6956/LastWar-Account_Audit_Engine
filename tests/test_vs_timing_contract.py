@@ -55,15 +55,16 @@ class VsTimingContractTests(unittest.TestCase):
         self.assertEqual(self.full.count(section), 1)
         self.assertNotIn("@source-section", self.full)
         self.assertIn("@source-section domain.events-vs-arms-race | RESOURCE TIMING DEFAULTS | URGENCY OVERRIDE", read("engine/standalone/04-season-events.txt"))
-        for text in (self.gear, self.buildings, self.progression_capsule):
+        for text in (self.gear, self.buildings):
             for token in ("RESOURCE TIMING DEFAULTS", "URGENCY OVERRIDE"):
                 self.assertIn(token, text)
             for duplicate in ("default Day 4", "VS Day 4", "Day 2 or Day 5", "Do not hold Ore", "Do not bank Ore"):
                 self.assertNotIn(duplicate, text)
         for item in ("Major discretionary construction / Construction Speedups: Day 2 or Day 5", "Research Speedups / Valor Badges: Day 3", "Training Speedups: default Day 5", "Healing Speedups: default Day 6", "current day-specific event panel"):
             self.assertIn(item, defaults)
-        for text in (self.buildings, self.progression_capsule):
+        for text in (self.buildings, self.full):
             self.assertIn("do not idle builders or delay an important hq/system unlock solely for vs points", text.lower())
+        self.assertIn("@source-section domain.building-progression | BUILDING PROGRESSION | END BUILDING PROGRESSION", self.progression_capsule)
 
     def test_required_timing_owner_reachable_from_dependents(self):
         modules = {m["module_id"]: m for m in self.manifest["modules"]}
