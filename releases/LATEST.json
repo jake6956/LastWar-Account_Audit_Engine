@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-13.92",
+  "engine_version": "2026-12-13.93",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -23,16 +23,16 @@
   "mutable_source_urls_are_authority": false,
   "candidate_read_policy": "normal ChatGPT installation performs one user-supplied bare-origin fetch to LastWarAI.com; the Worker resolves one live main SHA server-side and returns exact-commit compiled BOOTSTRAP_FULL in one response; direct/recovery modular reads pin to one SHA and remain compatibility/recovery paths only; recovery packages are fixed offline snapshots; never mix candidate sources",
   "migration": {
-    "from": "2026-12-13.91",
-    "type": "engine_only_onboarding_assurance",
+    "from": "2026-12-13.92",
+    "type": "engine_only_policy_ownership",
     "schema_from": "2.3",
     "schema_to": "2.3",
     "local_state_action": "preserve",
     "requires_user_reonboarding": false,
     "requires_account_rewrite": false,
-    "notes": "Align onboarding regressions with verified discovery; reject invalid continuity witnesses. Clarify default compiled consumer delivery; centralize direct validation and retain the exact live-ref route in first-party delivery without changing transport or safeguards. Preserve LOCAL STATE."
+    "notes": "Consolidate session provenance and release status/proof ownership in existing modules; explicitly handle independently observed first-party disagreement, consolidate season due diligence under global evidence policy, preserve LOCAL STATE and all verification gates."
   },
-  "notes": "Align onboarding regressions with verified discovery; reject invalid continuity witnesses. Clarify default compiled consumer delivery; centralize direct validation and retain the exact live-ref route in first-party delivery without changing transport or safeguards. Preserve LOCAL STATE.",
+  "notes": "Consolidate session provenance and release status/proof ownership in existing modules; explicitly handle independently observed first-party disagreement, consolidate season due diligence under global evidence policy, preserve LOCAL STATE and all verification gates.",
   "recovery_package": {
     "format_version": "1.0",
     "builder": "scripts/build_recovery_package.py",

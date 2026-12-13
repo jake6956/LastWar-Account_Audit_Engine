@@ -29,7 +29,7 @@ Immutable account_id isolates state; screenname/server/alliance/nickname/optiona
 @source-section adapters.storage | AUTHORIZATION COACHING | CONNECTION VERIFICATION
 
 STORAGE ADAPTER API
-`storage-api/1`: read, list, write, create, query, atomic_append, compare_and_swap, snapshot, restore; workspace-scoped. Profiles: NONE, READ_ONLY, FILE_RW, CAS_RW, STRUCTURED_RW, TRANSACTIONAL_RW; verify actual primitives, never infer capability from provider brand. Apply CONNECTION VERIFICATION.
+`storage-api/1`: read, list, write, create, query, atomic_append, compare_and_swap, snapshot, restore; workspace-scoped. Profiles: NONE, READ_ONLY, FILE_RW, CAS_RW, STRUCTURED_RW, TRANSACTIONAL_RW; verify actual primitives, never infer capability from provider brand.
 
 @source-section adapters.storage | CONNECTION VERIFICATION | POST-VERIFICATION HANDOFF
 
@@ -66,8 +66,7 @@ Inspect pinned MIGRATIONS before domain behavior. Migration-capable core/release
 ARCHIVE / RESTORE
 `start over` creates a new account and archives the prior Registry entry by default. Archive is reversible; restore preserves immutable account_id/history. Destructive deletion requires explicit informed request.
 
-SESSION PROVENANCE
-Private runtime_session_id/host_session_ref optional, only safely exposed, supplied or imported. Host reference is observability only—never identity, authentication, routing, recovery ordering, deduplication or game evidence.
+@source-section core.persistence | SESSION PROVENANCE | RUNTIME SESSION METADATA
 
 DERIVED DASHBOARD VIEWS / SAFE REPAIR
 Apply DOMAIN OWNERSHIP PRECEDENCE. Dashboard, Hot Cache, wall/lineup aliases: source-linked Sheets formulas or provider computed views. Wall long-form squad power is not a separate statistic. Resolve scope, inspect tab/key/formula metadata; link only proven current aliases; preserve historical/specialist/conflicting/protected/validated cells, evidence, precision and timestamps. Checkpoint non-atomic repair; verify results/errors before optional account-local derived_view_revision=1. Repeat no-op; failure RECOVERY_REQUIRED. No mandatory workbook layout.

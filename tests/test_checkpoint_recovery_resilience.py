@@ -100,6 +100,22 @@ class CheckpointRecoveryResilienceTests(unittest.TestCase):
                     self.assertIn(token, text)
 
 
+    def test_session_provenance_has_one_shared_owner(self):
+        core = (ROOT / 'engine/modules/core/persistence.txt').read_text()
+        guidance = (ROOT / 'engine/modules/core/guidance.txt').read_text()
+        full = (ROOT / 'engine/BOOTSTRAP_FULL.txt').read_text()
+        start, end = 'SESSION PROVENANCE', 'RUNTIME SESSION METADATA'
+        lines = core.splitlines()
+        exact = '\n'.join(lines[lines.index(start):lines.index(end)]).rstrip('\n')
+        self.assertEqual(full.splitlines().count(start), 1)
+        self.assertEqual(full.count(exact), 1)
+        self.assertIn('Apply core.persistence SESSION PROVENANCE', guidance)
+        for body in (core, full):
+            for token in ('independent of host IDs', 'safe host exposure, user-supplied input/file only',
+                          'Never solicit chat links or GUIDs for provenance', 'Host ref: observability only',
+                          'identity/authentication/routing/recovery order/deduplication/idempotency/game evidence'):
+                self.assertIn(token, body)
+
     def test_recovery_sections_are_exact_unique_projections(self):
         core = (ROOT / 'engine/modules/core/persistence.txt').read_text()
         adapter = (ROOT / 'engine/modules/adapters/storage.txt').read_text()

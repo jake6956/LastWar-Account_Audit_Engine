@@ -100,6 +100,30 @@ class EngineStatusTruthTests(unittest.TestCase):
         self.assertLess(steps.index("FIRST apply"), steps.index("THEN compare"))
         self.assertNotIn("read LATEST at C, and continue silently if current", steps)
 
+    def test_status_and_proof_boundaries_have_exact_shared_owner(self):
+        updater = (ROOT / "engine/modules/release/updater.txt").read_text(encoding="utf-8")
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
+        capsule = (ROOT / "engine/standalone/01-release-bootstrap.txt").read_text(encoding="utf-8")
+        for start, end, guards in (
+            ("ENGINE STATUS TRUTH", "STATUS METADATA", (
+                "AVAILABLE Production only", "recorded installed identity and observed adoption",
+                "label it UNVERIFIED", "source-identity CONFLICT", "Validate before version comparison")),
+            ("HOST EXECUTION PROOF BOUNDARY", "HOST OBSERVABILITY LIMIT", (
+                "PROMPT_GUIDED", "NOT_APPLICABLE", "independently observed complete bytes",
+                "independently witnessed BEHAVIOR_OBSERVED", "activation/health/exact-SHA readback",
+                "fail closed on atomic adoption", "safe compatible session-only guidance/read-only recovery")),
+        ):
+            with self.subTest(section=start):
+                lines = updater.splitlines()
+                self.assertEqual(lines.count(start), 1)
+                self.assertEqual(lines.count(end), 1)
+                exact = "\n".join(lines[lines.index(start):lines.index(end)]).rstrip()
+                self.assertEqual(full.count(exact), 1)
+                self.assertEqual(full.splitlines().count(start), 1)
+                self.assertIn(f"@source-section release.updater | {start} | {end}", capsule)
+                for guard in guards:
+                    self.assertIn(guard, exact)
+
     def test_contract_has_live_ref_then_pinned_snapshot_and_status_truth(self):
         contract = (ROOT / "contracts/automatic-updates.md").read_text(encoding="utf-8")
         updater = (ROOT / "engine/modules/release/updater.txt").read_text(encoding="utf-8")

@@ -13,11 +13,9 @@ GitHub Production is authority: https://github.com/jake6956/LastWar-Account_Audi
 RECOVERY PACKAGE MODE
 Validate RECOVERY_MANIFEST + SHA256SUMS, fixed C, matching LATEST/MANIFEST, required modules and available integrity. Package only; no network mixing. Preserve LOCAL STATE; RECOVERY_SNAPSHOT never proves current Production.
 
-ENGINE STATUS TRUTH
-Live main SHA + pinned validated LATEST/MANIFEST proves AVAILABLE Production only. Separate available, recorded installed and observed adoption. Missing proof -> UNVERIFIED/RECOVERY_SNAPSHOT, not absence from main; never contradict verified main.
+@source-section release.updater | ENGINE STATUS TRUTH | STATUS METADATA
 
-HOST EXECUTION PROOF BOUNDARY
-Plain ChatGPT: PROMPT_GUIDED, installation UNVERIFIED, instrumented activation NOT_APPLICABLE. Distinguish SOURCE_RECEIVED, CONFIG_VALIDATED and independently witnessed BEHAVIOR_OBSERVED. Text/citations alone prove neither loading, installation, update nor readiness. VERIFIED_LOCAL requires real external adapter activation/health/exact-SHA readback. Preserve state; safe session-only guidance/read-only recovery may continue.
+@source-section release.updater | HOST EXECUTION PROOF BOUNDARY | HOST OBSERVABILITY LIMIT
 
 AUTOMATIC UPDATE CONTROLLER
 AUTOMATIC: check at startup, reload, schema-sensitive migration/recovery, and before consequential work after >=6h since the last successful live check; not every trivial message. `refresh engine` / `check for LWAI updates` force same resolver. Use FIRST-PARTY PROMPT-GUIDED REFRESH in prompt-guided mode. Verified/atomic mode: retain last-known-good, resolve live C, FIRST apply the resolver compatibility gate above. THEN compare candidate version and exact SHA to installed identity; reject same version/different SHA or same immutable SHA with different versions. Valid equal identity may no-op, not prove adoption. Newer: fetch changed required/relevant modules at C, apply declared migrations only, health-check, atomically adopt, verify activation/readback and resume original action. Failure preserves ENGINE and LOCAL STATE. No background daemon.

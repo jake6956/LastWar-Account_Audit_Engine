@@ -203,6 +203,14 @@ class BootstrapResolutionContractTests(unittest.TestCase):
         self.assertIn("do not execute steps 3–8 as an update", self.updater)
         self.assertIn("migration requires the validated update/recovery contract", self.bootstrap)
 
+    def test_observed_origin_disagreement_uses_existing_fail_closed_path(self):
+        owner = self.resolver.split("\nFIRST-PARTY PROMPT-GUIDED REFRESH\n", 1)[1].split("\n\nPIN-ONCE SNAPSHOT", 1)[0]
+        self.assertIn("Origin failure/partial response or disagreement with independently verified live identity: try available LIVE REF RESOLUTION path, validate exact C", owner)
+        for guard in ("Never mix paths/commits", "retry material disagreement once, then fail closed",
+                      "No successful-check/adoption write or migration", "last-known-good ENGINE and LOCAL STATE"):
+            self.assertIn(guard, owner)
+        self.assertIn(owner, self.full)
+
     def test_direct_resolver_survives_first_party_stage0_adaptation(self):
         # Worker replaces Stage-0 through the compatibility heading. The
         # exceptional direct path must remain usable in the delivered body.
