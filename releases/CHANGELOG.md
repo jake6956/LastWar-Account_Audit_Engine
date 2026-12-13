@@ -1,3 +1,9 @@
+## 2026-12-12.85 — Omega scoped evidence reuse
+
+- Clarify the existing canonical-read owner: batch supported scoped reads and reuse verified fields within one uninterrupted same-turn decision; fetch missing scopes, re-read affected scopes after writes/recovery/revision drift/uncertainty, discard on context boundaries, and reassess freshness and transaction evidence. Exact standalone projection, no new cache, provider dependency or read authority.
+- Index the existing deterministic read reference model by canonical field, admitting each observation once and deduplicating requested fields while preserving per-field chronology and conflict handling. The 240-field synthetic witness reduces admission calls from 57,600 to 240; this is a reference-model operation count, not a live host/API latency measurement.
+- Preserve the mandatory fresh canonical read, explicit scope, quarantine, source authority, current transaction evidence and durability gates. Engine-only preserve; no new runtime component, schema/API, transport or release gate.
+
 ## 2026-12-12.84 — Omega reviewed module metadata derivation
 
 - Reproduce a release-preparation blind spot: a modified module without exact-section projection passed preparation with stale metadata, although later release validation would catch it. Verify all registered module source bytes before generating candidate files.
