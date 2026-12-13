@@ -1,6 +1,6 @@
 LWAI MODULE — ACCOUNT REGISTRY & MULTI-ACCOUNT
 module_id: core.accounts
-module_version: 2026-12-12.88.1
+module_version: 2026-12-13.92.1
 load_class: mandatory_core
 state_scope: shared_engine+account_registry_rules
 SANITIZED: YES
@@ -75,7 +75,7 @@ Optional resumable Audit Sessions are account-scoped. Each session must carry ac
 REGRESSION INVARIANTS
 - A genuinely new account is not created before persistence intent is explicit.
 - Session-only is a valid explicit choice and does not block use.
-- Successful verified storage immediately advances to identity intake; it never ends onboarding by itself.
+- Verified storage never ends onboarding by itself; new onboarding requires verified-new discovery before identity intake. Existing, unresolved and persistence-upgrade paths follow EXISTING-ACCOUNT DISCOVERY and flow.onboarding.
 - Identity validation creates/registers an isolated immutable account and immediately advances to strategic baseline.
 - Strategic baseline advances to first useful evidence capture without requiring `next`.
 - Onboarding recovery resumes from the first incomplete verified stage and does not repeat successful storage/account creation.

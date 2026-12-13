@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-13.91",
+  "engine_version": "2026-12-13.92",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -83,7 +83,7 @@
     },
     {
       "module_id": "core.accounts",
-      "module_version": "2026-12-12.88.1",
+      "module_version": "2026-12-13.92.1",
       "path": "engine/modules/core/accounts.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -103,7 +103,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "2124b18bc15caac9e68a7510b3786bab56fa4530"
+        "digest": "c16c4d252f4e34218b2d892eb61cb8ac92fd4429"
       }
     },
     {
@@ -229,7 +229,7 @@
     },
     {
       "module_id": "core.flow-continuity",
-      "module_version": "2026-12-11.77.1",
+      "module_version": "2026-12-13.92.1",
       "path": "engine/modules/core/flow-continuity.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -250,7 +250,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "c3d11d9b9099a532e238f9009167996e94f47bfa"
+        "digest": "7ba2e7b3a60fa146e3e7987875f33748c3b03ef5"
       }
     },
     {
@@ -649,7 +649,7 @@
     },
     {
       "module_id": "release.runtime",
-      "module_version": "2026-09-15.38.1",
+      "module_version": "2026-12-13.92.1",
       "path": "engine/modules/release/runtime.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -669,12 +669,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "17b66cd3dde630fcdc99cdb4d1578d8aad8d8ead"
+        "digest": "0ea79ef4c9ce63af8c4609e088a06a5fa5bc76e6"
       }
     },
     {
       "module_id": "release.resolver",
-      "module_version": "2026-12-12.90.1",
+      "module_version": "2026-12-13.92.1",
       "path": "engine/modules/release/resolver.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -693,7 +693,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "f86ce8b7ac3a64831e532bd1f6846a6c9f5dca17"
+        "digest": "789a4cd70c2aafd78f746ef6e0560f6aa7548e09"
       }
     },
     {
@@ -722,7 +722,7 @@
     },
     {
       "module_id": "release.updater",
-      "module_version": "2026-12-12.90.1",
+      "module_version": "2026-12-13.92.1",
       "path": "engine/modules/release/updater.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -742,7 +742,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "5f63c0e8fa25d13b166aa2b131206059bc3aa850"
+        "digest": "4616136a823d1309935b5a3e253ec4003a57b5ae"
       }
     },
     {

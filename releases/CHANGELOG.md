@@ -1,3 +1,7 @@
+## 2026-12-13.92 — Omega continuity assurance and consumer configuration clarity
+
+- Align regression contracts with verified discovery and the existing onboarding handoff owner. Reject unknown, malformed and truncated synthetic user-facing terminal states and blank or nontext WAITING_USER input; preserve valid instructions exactly. Clarify the compiled default consumer configuration while retaining the legacy transport acceptance marker; centralize direct-mode candidate validation in the resolver and include its exact live-ref section after the Worker adaptation boundary. Clarify missing-tail-marker semantics. No new runtime mechanism, account migration, transport, API/schema or budget change.
+
 ## 2026-12-13.91 — Consumer readiness and diagnostic separation
 
 - Keep ordinary prompt-guided setup focused on supported guidance, material capability limits and one next action. Do not show routine installation-unverified warnings; preserve exact diagnostic status and all proof boundaries in audit/debug and actionable recovery. No installation, activation or persistence claim follows from readiness wording.

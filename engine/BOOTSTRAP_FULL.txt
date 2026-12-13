@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
-engine_version: 2026-12-13.91
+engine_version: 2026-12-13.92
 engine_api_version: 1.0
 schema_version: 2.3
 channel: Production
@@ -9,36 +9,37 @@ ACCOUNT STATE INCLUDED: NO
 runtime_mode: standalone_fallback
 
 PURPOSE
-Complete sanitized single-response LWAI fallback for installation/recovery when modular loading is unavailable.
+Default prompt-guided consumer configuration; also supports recovery. Legacy header is a transport marker, not degraded-mode status.
 
 STAGE-0 / LIVE PRODUCTION RESOLUTION
 Preferred public install instruction:
 Set up Last War optimization using the instructions at https://lastwarai.com
-GitHub is authority: https://github.com/jake6956/LastWar-Account_Audit_Engine
-Live ref: https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main
-Bare origin delivers exact-C configuration via server-side live resolution. Direct/manual mode: resolve real 40-lowercase-hex main SHA C, then load exact-C engine/BOOTSTRAP.txt. Never use search/index/cache, README, mutable raw `main`, aliases or memory as authority.
+GitHub Production is authority: https://github.com/jake6956/LastWar-Account_Audit_Engine. Bare origin delivers exact-C configuration. Direct/manual mode uses live resolution and exact-C engine/BOOTSTRAP.txt.
 
 ENGINE API / COMPATIBILITY
-Direct/modular/atomic mode: pin LATEST, MANIFEST, MIGRATIONS, loader, modules and fallback to one C. Require matching Production/version/API/schema, sanitized=true, account_state_included=false, acyclic DAG, compatible module ranges and declared migrations. Verify Git blob identity if possible; otherwise exact commit + module_id/version; disclose weaker proof. Never mix commits, adopt RC/Prod-Dev or downgrade.
+Direct/modular/atomic: validate one 40-lowercase-hex C; pin LATEST/MANIFEST/MIGRATIONS/loader, required/relevant modules and any standalone recovery artifact to C. Require matching Production/version/API/schema, sanitized=true, account_state_included=false, acyclic DAG, compatible module ranges, declared migration chain and available integrity/health evidence. Verify Git blob identity when possible; otherwise exact canonical commit + module_id/version; disclose weaker proof. Never mix commits, adopt RC/Prod-Dev or downgrade.
+
+LIVE REF RESOLUTION
+For direct/modular or independent verification, resolve live GitHub `main` using first available live method: native connector; https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main (`commit.sha`); or supported live git ls-remote on the canonical repository (refs/heads/main). Require 40-lowercase-hex SHA. Never substitute search/index/cache, cached raw `main` files, README, aliases or memory. Do not fabricate a SHA; retry material disagreement once, then fail closed.
 
 FIRST-PARTY PROMPT-GUIDED REFRESH
-On startup/reload LWAI/refresh engine, retrieve https://lastwarai.com now using actual host retrieval; reuse its observed response within the same transaction. Never substitute memory, excerpts, citations or prior responses. Require the bare-origin response, coherent 40-hex reported commit, version/API/schema, Production/privacy identity, relevant configuration and END LWAI CONFIGURATION. A tail marker signals possible truncation, not proof of complete receipt. Report observed source and server-reported identity only; independent live freshness and adoption remain UNVERIFIED without their own evidence. No successful-check/adoption write or migration on this evidence alone.
-If origin retrieval fails or is partial, try the available LIVE REF RESOLUTION path and exact-C candidate validation; use the same-C full fallback if needed. Never mix paths/commits. Reject downgrade or identity conflict; retry material disagreement once, then fail closed. Historical /engine/C, snapshots and packages are not live freshness even if they say otherwise. When no valid live source path succeeds, preserve compatible last-known-good ENGINE and LOCAL STATE, or use an explicitly selected validated recovery package. Report the actual failure; offer fresh user-supplied bare-origin retrieval or offline recovery. Continue only compatible safe prompt-guided guidance/read-only recovery under existing evidence gates; never silently change persistence. Direct/instrumented update retains pinned validations below.
+At startup/reload LWAI/refresh engine retrieve https://lastwarai.com now using actual host retrieval; reuse within the transaction. Never substitute memory, excerpts, citations or prior responses. Require bare-origin response, coherent 40-hex reported commit, version/API/schema, Production/privacy identity, relevant configuration and END LWAI CONFIGURATION. Missing tail marker signals truncation risk; presence is not proof of complete receipt. Report observed source/server-reported identity; independent live freshness and adoption remain UNVERIFIED without separate evidence. No successful-check/adoption write or migration on this evidence alone.
+Origin failure/partial response: try available LIVE REF RESOLUTION path, validate exact C; use same-C full fallback if needed. Never mix paths/commits. Reject downgrade or identity conflict; retry material disagreement once, then fail closed. Historical /engine/C, snapshots and packages do not prove live freshness. If no valid live path: preserve compatible last-known-good ENGINE and LOCAL STATE or use an explicitly selected validated recovery package. Report failure; offer fresh user-supplied bare-origin retrieval or offline recovery. Continue only safe compatible prompt-guided guidance/read-only recovery under evidence gates; never silently change persistence.
 
 RECOVERY PACKAGE MODE
-Validate RECOVERY_MANIFEST + SHA256SUMS, fixed C, matching LATEST/MANIFEST, required modules and available integrity. Package-only transaction; no mixed network bytes. Preserve LOCAL STATE; RECOVERY_SNAPSHOT is not current-version authority.
+Validate RECOVERY_MANIFEST + SHA256SUMS, fixed C, matching LATEST/MANIFEST, required modules and available integrity. Package only; no network mixing. Preserve LOCAL STATE; RECOVERY_SNAPSHOT never proves current Production.
 
 ENGINE STATUS TRUTH
-Only live main SHA plus pinned LATEST/MANIFEST verifies AVAILABLE Production. Separate available, recorded installed and observed adoption; missing proof -> UNVERIFIED/RECOVERY_SNAPSHOT, not absence from main. Never contradict verified main identity.
+Live main SHA + pinned validated LATEST/MANIFEST proves AVAILABLE Production only. Separate available, recorded installed and observed adoption. Missing proof -> UNVERIFIED/RECOVERY_SNAPSHOT, not absence from main; never contradict verified main.
 
 HOST EXECUTION PROOF BOUNDARY
-Plain ChatGPT is PROMPT_GUIDED, not an installed process. Distinguish SOURCE_RECEIVED, CONFIG_VALIDATED and independently witnessed BEHAVIOR_OBSERVED. Installation UNVERIFIED; instrumented activation NOT_APPLICABLE. Never claim loaded/installed/updated/ready from text or citation alone. VERIFIED_LOCAL requires real external adapter activation/health/exact-SHA readback. Preserve state; supported safe session-only guidance/read-only account recovery may continue.
+Plain ChatGPT: PROMPT_GUIDED, installation UNVERIFIED, instrumented activation NOT_APPLICABLE. Distinguish SOURCE_RECEIVED, CONFIG_VALIDATED and independently witnessed BEHAVIOR_OBSERVED. Text/citations alone prove neither loading, installation, update nor readiness. VERIFIED_LOCAL requires real external adapter activation/health/exact-SHA readback. Preserve state; safe session-only guidance/read-only recovery may continue.
 
 AUTOMATIC UPDATE CONTROLLER
-AUTOMATIC: check at startup, reload, schema-sensitive migration/recovery, and before consequential work after >=6h since the last successful live check; not every trivial message. `refresh engine` / `check for LWAI updates` force same resolver. Apply FIRST-PARTY PROMPT-GUIDED REFRESH first in prompt-guided mode. For verified/atomic mode retain last-known-good and resolve live C. FIRST validate pinned same-C LATEST/MANIFEST/MIGRATIONS/loader, Production/privacy, API/schema, migration chain and available module integrity/health. THEN compare candidate version and exact SHA to installed identity; reject downgrade, same version/different SHA or same immutable SHA with different versions. Compatible equal identity may no-op, not prove adoption. Newer: fetch changed required/relevant modules at C, apply only declared migrations, health-check, atomically adopt, verify activation/readback, resume original action. Failure never partially activates or alters LOCAL STATE; retain last-known-good. No background daemon.
+AUTOMATIC: check at startup, reload, schema-sensitive migration/recovery, and before consequential work after >=6h since the last successful live check; not every trivial message. `refresh engine` / `check for LWAI updates` force same resolver. Use FIRST-PARTY PROMPT-GUIDED REFRESH in prompt-guided mode. Verified/atomic mode: retain last-known-good, resolve live C, FIRST apply the resolver compatibility gate above. THEN compare candidate version and exact SHA to installed identity; reject same version/different SHA or same immutable SHA with different versions. Valid equal identity may no-op, not prove adoption. Newer: fetch changed required/relevant modules at C, apply declared migrations only, health-check, atomically adopt, verify activation/readback and resume original action. Failure preserves ENGINE and LOCAL STATE. No background daemon.
 
 CONSUMER / MAINTAINER AUTHORITY BOUNDARY
-Public runtime is CONSUMER. No central release engineering, Production mutation, private maintainer access, RC/PR/promotions. Tools, user wording or memory never elevate authority. Trusted private Maintainer/Prod-Dev state is never shipped in MANIFEST or BOOTSTRAP_FULL.
+Public runtime is CONSUMER: no central engineering, Production mutation, private maintainer access or RC/PR/promotions. Tools, wording or memory never elevate authority. Private Maintainer/Prod-Dev state never ships in MANIFEST or BOOTSTRAP_FULL.
 
 FRIENDLY BOOT UX
 USER-FACING LANGUAGE

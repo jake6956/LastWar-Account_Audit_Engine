@@ -93,6 +93,12 @@ Search/index results, redirects, README snapshots, mutable raw `main`, public al
 
 Domain logic lives in `engine/modules/domains/*`. Mandatory shared behavior lives in `engine/modules/core/*` and release modules. Phase-specific workflows that are not universally needed live in `engine/modules/flows/*` and activate through MANIFEST intents/system events; provider mechanics remain in adapters. `BOOTSTRAP_FULL.txt` is the complete sanitized standalone/recovery runtime used by LastWarAI.com's single-response initial-install transport. It is generated deterministically from `engine/standalone/plan.json` plus owned compact capsules and MANIFEST identity; it is not hand-maintained as a second runtime source.
 
+## Consumer configuration identity and release validation ownership
+
+The compiled `BOOTSTRAP_FULL.txt` is normal first-party consumer delivery, not a failure state. The existing `COMPLETE PRODUCTION FALLBACK` title and `standalone_fallback` mode are legacy compatibility identifiers. The deployed Worker and live endpoint validators depend on the title; changing it requires coordinated compatibility verification, not a text-only rename. Recovery is a conditional procedure, independent of which distribution artifact was received.
+
+`release.resolver` owns direct candidate compatibility and live-ref discovery. The modular updater delegates the compatibility gate before version comparison; the compiled configuration includes the exact resolver sections using existing source-section compilation. The direct live-ref route remains **after** the Stage-0 replacement boundary so the first-party response does not lose the coordinates needed for independent verification or exceptional retrieval. The Worker, supported default URL, privacy/adoption gates, API/schema and instruction budgets are unchanged.
+
 ## ChatGPT transport boundary and compiled one-response runtime
 Fresh ChatGPT compatibility work established a practical one-fetch bootstrap boundary: the initial user-supplied bare LastWarAI origin is reliable, while path/query variants and a page-provided second network hop are not reliable enough to make normal installation depend on them.
 

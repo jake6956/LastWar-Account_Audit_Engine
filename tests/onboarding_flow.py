@@ -52,7 +52,7 @@ ONBOARDING_STAGE_ACTIONS = {
 def resume_user_action(stage: str, *, pending_user_input: str | None = None) -> str:
     """Translate durable onboarding/recovery state into the next visible user action."""
     if stage == "WAITING_USER":
-        if not pending_user_input:
+        if not isinstance(pending_user_input, str) or not pending_user_input.strip():
             raise ValueError("WAITING_USER requires explicit pending_user_input")
         return pending_user_input
     try:
@@ -61,7 +61,16 @@ def resume_user_action(stage: str, *, pending_user_input: str | None = None) -> 
         raise ValueError(f"unsupported onboarding stage: {stage}") from exc
 
 
+# Only known synthetic user-facing handoffs satisfy the continuity witness.
+USER_VISIBLE_TERMINALS = frozenset(ONBOARDING_STAGE_ACTIONS.values()) | {
+    "storage_verification_failed_offer_retry_other_provider_or_session_only",
+    "discovery_recovery_required_offer_safe_choice",
+    "resolve_existing_account_before_session_binding",
+    "user_facing_account_selection_or_resume",
+    "resume_original_user_action",
+    "new_account_guidance",
+}
+
+
 def terminal_is_user_visible_action(steps: list[str]) -> bool:
-    if not steps:
-        return False
-    return steps[-1] not in INFRASTRUCTURE_ONLY_TERMINALS
+    return bool(steps and isinstance(steps[-1], str) and steps[-1] in USER_VISIBLE_TERMINALS)

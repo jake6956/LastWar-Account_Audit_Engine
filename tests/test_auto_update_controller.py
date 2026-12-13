@@ -238,8 +238,13 @@ class AutomaticUpdateControllerTests(unittest.TestCase):
         tx = updater.split("AUTOMATIC UPDATE TRANSACTION\n", 1)[1].split("RECOVERY-SNAPSHOT HANDOFF", 1)[0]
         self.assertLess(tx.index("2. Call `release.resolver`"), tx.index("3. Validate the candidate BEFORE"))
         self.assertLess(tx.index("3. Validate the candidate BEFORE"), tx.index("4. Compare only the validated candidate"))
-        for clause in ("LATEST.json`, MANIFEST, MIGRATIONS and BOOTSTRAP", "declared migration chain", "integrity/health evidence", "never a successful update check"):
-            self.assertIn(clause, tx)
+        resolver = (ROOT / "engine/modules/release/resolver.txt").read_text(encoding="utf-8")
+        validation = resolver.split("\nENGINE API / COMPATIBILITY\n", 1)[1].split("\n\nRECOVERY PACKAGE MODE", 1)[0]
+        for clause in ("pin LATEST/MANIFEST/MIGRATIONS/loader", "declared migration chain", "integrity/health evidence"):
+            self.assertIn(clause, validation)
+        self.assertIn("under `release.resolver` ENGINE API / COMPATIBILITY", tx)
+        self.assertIn("never a successful update check", tx)
+        self.assertNotIn("pin LATEST/MANIFEST/MIGRATIONS/loader", tx)
 
     def test_install_and_update_share_live_ref_resolver(self):
         loader = (ROOT / "engine/BOOTSTRAP.txt").read_text(encoding="utf-8")

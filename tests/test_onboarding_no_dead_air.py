@@ -99,6 +99,44 @@ class OnboardingNoDeadAirTests(unittest.TestCase):
         for terminal in INFRASTRUCTURE_ONLY_TERMINALS:
             self.assertFalse(terminal_is_user_visible_action([terminal]), terminal)
 
+    def test_only_recognized_user_actions_are_valid_terminals(self):
+        from onboarding_flow import ONBOARDING_STAGE_ACTIONS
+        for terminal in (None, False, 0, [], {}, "", " ", "READY", "unknown_action",
+                         "persist_identity_pending", "existing_account_discovery",
+                         "bind_session_state_nondestructively"):
+            with self.subTest(terminal=terminal):
+                self.assertFalse(terminal_is_user_visible_action([terminal]))
+        self.assertFalse(terminal_is_user_visible_action([]))
+        for terminal in ONBOARDING_STAGE_ACTIONS.values():
+            self.assertTrue(terminal_is_user_visible_action([terminal]))
+
+    def test_all_storage_paths_require_complete_user_handoff(self):
+        writable = ProviderCapabilities(read=True, list=True, write=True, create=True)
+        unavailable = ProviderCapabilities(read=True, list=True, write=False, create=False)
+        for capabilities, verified, discovery, upgrade in (
+            (unavailable, False, None, False),
+            (writable, False, "VERIFIED_NEW", False),
+            (writable, True, None, False),
+            (writable, True, "VERIFIED_NEW", False),
+            (writable, True, "EXISTING", False),
+            (writable, True, "VERIFIED_NEW", True),
+            (writable, True, "EXISTING", True),
+        ):
+            with self.subTest(verified=verified, discovery=discovery, upgrade=upgrade):
+                steps = storage_authorization_return_steps(
+                    capabilities, workspace_verified=verified, discovery=discovery,
+                    later_persistence_upgrade=upgrade)
+                self.assertTrue(terminal_is_user_visible_action(steps))
+                for end in range(len(steps)):
+                    self.assertFalse(terminal_is_user_visible_action(steps[:end]), steps[:end])
+
+    def test_waiting_user_rejects_blank_or_nontext_input(self):
+        for invalid in (None, "", " \t\n", True, 42, ["reply done"]):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                resume_user_action("WAITING_USER", pending_user_input=invalid)
+        instruction = "  reply done after the requested screenshots  "
+        self.assertEqual(resume_user_action("WAITING_USER", pending_user_input=instruction), instruction)
+
     def test_production_continuity_and_onboarding_modules_split_without_losing_guards(self):
         continuity = (ROOT / "engine/modules/core/flow-continuity.txt").read_text(encoding="utf-8")
         onboarding = (ROOT / "engine/modules/flows/onboarding.txt").read_text(encoding="utf-8")
