@@ -1309,6 +1309,20 @@
         "test_compiled_source_declares_identity_and_terminal_marker",
         "test_full_payload_verification_rejects_truncation_even_with_matching_identity"
       ]
+    },
+    {
+      "from": "2026-12-12.90",
+      "type": "engine_only_consumer_readiness",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Separate prompt-guided consumer readiness from installation diagnostics; preserve proof boundaries, material limitation disclosure, onboarding and LOCAL STATE.",
+      "to": "2026-12-13.91",
+      "tests": [
+        "test_compacted_boot_status_cannot_bypass_proof_boundary"
+      ]
     }
   ]
 }

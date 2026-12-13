@@ -130,6 +130,13 @@ class CompiledBootstrapTests(unittest.TestCase):
         self.assertIn("Apply HOST EXECUTION PROOF BOUNDARY", ux)
         self.assertIn("only after STORAGE ADAPTER API verification", ux)
         self.assertIn("NO-DEAD-AIR / DURABLE ONBOARDING CONTINUITY", ux)
+        owner = (ROOT / "engine/modules/core/guidance.txt").read_text(encoding="utf-8")
+        section = owner.split("\nUSER-FACING LANGUAGE\n", 1)[1].split("\n\nOMEGA RECOMMENDATION SUMMARY\n", 1)[0]
+        self.assertEqual(ux.strip(), "USER-FACING LANGUAGE\n" + section)
+        for clause in ("actual source receipt and applicable gates", "`Ready to help`", "not installation/activation",
+                       "omit routine installation-unverified warnings", "retain full status in `audit yourself` or debug",
+                       "Disclose material retrieval, freshness, compatibility and storage limits", "ask the next question once"):
+            self.assertIn(clause, ux)
         for claim in ("`Ready.`", "`LWAI updated successfully.`", "`Cloud storage connected and verified.`"):
             self.assertNotIn(claim, ux)
 

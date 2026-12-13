@@ -1,3 +1,8 @@
+## 2026-12-13.91 — Consumer readiness and diagnostic separation
+
+- Keep ordinary prompt-guided setup focused on supported guidance, material capability limits and one next action. Do not show routine installation-unverified warnings; preserve exact diagnostic status and all proof boundaries in audit/debug and actionable recovery. No installation, activation or persistence claim follows from readiness wording.
+- Compile the existing core.guidance user-facing language section exactly into the standalone fallback. Preserve the supported installer, onboarding and privacy gates, API/schema, instruction budgets and LOCAL STATE.
+
 ## 2026-12-12.90 — Reload incident mitigation
 
 - Use one first-party prompt-guided refresh path with existing direct live-ref, exact-C fallback and validated offline recovery as alternate paths. Do not turn server-reported identity or source receipt into independently verified freshness or installed adoption. Preserve compatible last-known-good and LOCAL STATE; no migration on first-party source evidence alone.
