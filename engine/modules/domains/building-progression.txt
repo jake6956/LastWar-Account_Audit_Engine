@@ -1,12 +1,12 @@
 LWAI MODULE — BUILDING PROGRESSION
 module_id: domain.building-progression
-module_version: 2026-12-11.72.1
+module_version: 2026-12-12.86.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
 ACCOUNT STATE INCLUDED: NO
 
-PURPOSE
+BUILDING PROGRESSION
 Optimize building upgrades by unlock value and prerequisite timing instead of lowest visible level or displayed-power gain. Protect the player's HQ progression runway while keeping builders productive and aligning discretionary work with useful event timing.
 
 EVIDENCE / AUTHORITY
@@ -49,3 +49,5 @@ Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE in the required dependency `
 
 OUTPUT
 Give a ranked next-builder plan with concise rationale: `do now`, `prepare next`, `hold/skip`. Name the gate or account benefit being advanced. If a timer must be refreshed before deciding, request only that timer or building panel.
+
+END BUILDING PROGRESSION

@@ -18,8 +18,14 @@ class StorageProgressionProjectionTests(unittest.TestCase):
                 ("PHYSICAL PIECE IDENTITY / HOLDER ATTRIBUTION", "SKILL MEDALS"),
             ),
             "engine/modules/domains/season-stores-paid.txt": (
-                ("BOUNTY HUNTER COUNTER SEMANTICS", "PRICE-TIER RULE"),
-                ("PAID VALUE", "SPECIAL CURRENCY / HOARDING"),
+                ("EVENT STORES / BLACK MARKET / BOUNTY", "EXTERNAL KNOWLEDGE"),
+            ),
+            "engine/modules/domains/building-progression.txt": (
+                ("BUILDING PROGRESSION", "END BUILDING PROGRESSION"),
+            ),
+            "engine/modules/domains/events-vs-arms-race.txt": (
+                ("VS / ALLIANCE DUEL & ARMS RACE TIMING", "RESOURCE TIMING DEFAULTS"),
+                ("URGENCY OVERRIDE", "SOURCE BASIS"),
             ),
             "engine/modules/adapters/storage.txt": (
                 ("CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", "CAPABILITY API"),

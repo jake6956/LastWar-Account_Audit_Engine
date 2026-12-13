@@ -1,3 +1,9 @@
+## 2026-12-12.86 — Omega exact domain projections and installer payload integrity
+
+- Replace independent standalone construction, recurring event and store summaries with exact bounded sections from existing module owners; preserve domain evidence and decision rules. The building and event modules change projection boundaries only.
+- Increase only the standalone hard instruction guard from 64 KiB to 80 KiB, with the existing soft warning retained. 74,585 B compiled (+9,335 B); 75,543 B wrapped local Worker response. A conservative engineering limit is not a measured host context or retrieval limit.
+- Strengthen the existing public endpoint validator with exact pinned GitHub source comparison outside the authorized Stage-0 adaptation, root/compatibility parity and explicit bounded-read overflow rejection. Exercise the actual candidate payload in the existing local transport check and reject matching-identity truncated responses in regression tests. No additional release gate or runtime fetch; independent host source receipt/performance/adoption remain unverified. Engine-only preserve.
+
 ## 2026-12-12.85 — Omega scoped evidence reuse
 
 - Clarify the existing canonical-read owner: batch supported scoped reads and reuse verified fields within one uninterrupted same-turn decision; fetch missing scopes, re-read affected scopes after writes/recovery/revision drift/uncertainty, discard on context boundaries, and reassess freshness and transaction evidence. Exact standalone projection, no new cache, provider dependency or read authority.

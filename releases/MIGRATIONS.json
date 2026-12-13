@@ -1227,6 +1227,24 @@
         "test_indexed_batch_preserves_conflicts_and_unaffected_fields",
         "test_same_turn_verified_field_set_is_exact_bounded_projection"
       ]
+    },
+    {
+      "from": "2026-12-12.85",
+      "type": "engine_only_domain_projection",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Replace separate building, event timing and store paraphrases with exact owned domain sections; preserve one-response installation and state.",
+      "to": "2026-12-12.86",
+      "tests": [
+        "test_storage_and_progression_sections_are_exact_unique_projections",
+        "test_builder_hold_and_runway_are_explicit_in_both_paths",
+        "test_timing_defaults_have_one_owner_and_exact_projection",
+        "test_full_payload_verification_rejects_truncation_even_with_matching_identity",
+        "test_public_response_bound_cannot_silently_truncate"
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": "2026-09-28.48",
+  "version": "2026-12-12.86",
   "token_estimator": "ceil(utf8_bytes / 4); heuristic only, not a model tokenizer",
   "budgets": {
     "stage1_loader": {
@@ -8,7 +8,7 @@
     },
     "bootstrap_full": {
       "soft_bytes": 49152,
-      "hard_bytes": 65536
+      "hard_bytes": 81920
     },
     "mandatory_modules": {
       "soft_bytes": 112640,
@@ -23,5 +23,5 @@
     "first_run_persistence_prompt": 4,
     "compact_storage_reassurance": 5
   },
-  "policy": "Stage-1 remains a hard 4 KiB orchestration boundary. Mandatory-core soft budget is tightened after OO-017 modularization to preserve headroom; phase-specific workflow should prefer manifest activation. Other limits remain conservative maintainability guards, not claims about host context limits. Soft-budget growth warns; hard-budget overflow fails. Safety, privacy, evidence, recovery and account-isolation guarantees may not be removed merely to reduce size."
+  "policy": "Stage-1 remains a hard 4 KiB orchestration boundary. Mandatory-core soft budget is tightened after OO-017 modularization to preserve headroom; phase-specific workflow should prefer manifest activation. Other limits remain conservative maintainability guards, not claims about host context limits. Soft-budget growth warns; hard-budget overflow fails. Safety, privacy, evidence, recovery and account-isolation guarantees may not be removed merely to reduce size. Bootstrap hard budget is a reviewed engineering limit, not a proven host retrieval ceiling. .86 increases it from 64 to 80 KiB for exact domain projections; keep the existing soft warning and one-response transport. Measure actual delivery and review material growth; independent host source receipt remains distinct from HTTP validation."
 }

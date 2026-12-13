@@ -16,6 +16,7 @@ runtime_mode: modular
 END
 `;
 
+const CANDIDATE_FULL = await readFile("engine/BOOTSTRAP_FULL.txt", "utf8");
 const FULL = `LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
 SANITIZED: YES
 ACCOUNT STATE INCLUDED: NO
@@ -63,7 +64,7 @@ globalThis.fetch = async (input) => {
     return new Response(mode === "bad-stage1" ? "invalid" : STAGE1, { status: 200 });
   }
   if (url === rawUrl(SHA, "engine/BOOTSTRAP_FULL.txt")) {
-    return new Response(mode === "bad-full" ? "incorrect fallback" : FULL, { status: 200 });
+    return new Response(mode === "bad-full" ? "incorrect fallback" : mode === "candidate-full" ? CANDIDATE_FULL : FULL, { status: 200 });
   }
   if (url === rawUrl(SHA, "engine/MANIFEST.json")) {
     return new Response(MANIFEST, { status: 200 });
@@ -118,6 +119,25 @@ assert.match(rootBody, /COMPLETE PRODUCTION FALLBACK/);
 assert.doesNotMatch(rootBody, /OPT-IN MODULAR CONFIGURATION/);
 assert.equal(count(LIVE_REF), 1);
 assert.equal(count(rawUrl(SHA, "engine/BOOTSTRAP_FULL.txt")), 1);
+
+// Exercise the actual compiled candidate, including the full payload beyond the prior budget.
+mode = "candidate-full";
+calls.length = 0;
+const actual = await request("/");
+assert.equal(actual.status, 200);
+const actualBody = await body(actual);
+const delivered = actualBody.split("--- BEGIN LAST WAR AI CONFIGURATION ---\n\n")[1];
+function retainedParts(text) {
+  const start = text.indexOf("STAGE-0 / LIVE PRODUCTION RESOLUTION");
+  const end = text.indexOf("ENGINE API / COMPATIBILITY", start);
+  assert.ok(start >= 0 && end > start);
+  return [text.slice(0, start), text.slice(end)];
+}
+assert.deepEqual(retainedParts(delivered), retainedParts(CANDIDATE_FULL));
+assert.equal(count(LIVE_REF), 1);
+assert.equal(count(rawUrl(SHA, "engine/BOOTSTRAP_FULL.txt")), 1);
+console.log(`PASS: actual compiled candidate ${Buffer.byteLength(CANDIDATE_FULL)} B -> complete wrapped response ${Buffer.byteLength(actualBody)} B`);
+mode = "ok";
 
 // Opt-in mutable endpoint resolves C once and returns only Stage-1 + snapshot base.
 calls.length = 0;

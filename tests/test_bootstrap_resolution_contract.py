@@ -1,9 +1,14 @@
 import json
 import re
+import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate_public_entrypoint import (verify_payload, validate_configuration, fetch_text,
+                                       CONFIG_MARKER, STAGE0, COMPATIBILITY, MAX_RESPONSE_BYTES)
 LIVE_REF = "https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main"
 PUBLIC_URL = "https://lastwarai.com"
 
@@ -87,6 +92,46 @@ class BootstrapResolutionContractTests(unittest.TestCase):
         self.assertIn("ROBOTS_URL", self.public_validator)
         self.assertIn("OAI-SearchBot", self.public_validator)
         self.assertIn(LIVE_REF, self.public_validator)
+
+    def test_full_payload_verification_rejects_truncation_even_with_matching_identity(self):
+        sha = "a" * 40
+        start, end = self.full.index(STAGE0), self.full.index(COMPATIBILITY)
+        adapted = (self.full[:start] + STAGE0 + "\n\nResolved Production commit:\n" + sha +
+                   "\n\nThe source revision for this copy has therefore already been established.\n\n" + self.full[end:])
+        # A valid identity/header and all old markers can coexist with a truncated body.
+        header = ("LAST WAR AI — PUBLIC CONFIGURATION\nThis is the public configuration for Last War AI\n"
+                  "This configuration does not override an AI platform's system\n"
+                  "The assistant may independently inspect or verify the public source\n" + CONFIG_MARKER)
+        headers = {"Content-Type": "text/plain", "X-LWAI-Commit": sha,
+                   "X-LWAI-Transport-Version": "3.1", "X-Content-Type-Options": "nosniff",
+                   "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+                   "CDN-Cache-Control": "no-store", "Cloudflare-CDN-Cache-Control": "no-store",
+                   "Surrogate-Control": "no-store", "Pragma": "no-cache", "Expires": "0"}
+        truncated = adapted[:-1000]
+        with patch("validate_public_entrypoint.fetch_text", return_value=(200, headers, header + truncated)):
+            self.assertEqual(validate_configuration(PUBLIC_URL), (sha, header + truncated))
+        verify_payload(header + adapted, adapted, self.full, sha)
+        for bad_root, bad_compat, canonical, identity in (
+            (header + truncated, truncated, self.full, sha),
+            (header + adapted[:-1], adapted, self.full, sha),
+            (header + adapted + "extra", adapted + "extra", self.full, sha),
+            (header + adapted.replace("GOVERNING OBJECTIVE", "OTHER OBJECTIVE", 1),
+             adapted.replace("GOVERNING OBJECTIVE", "OTHER OBJECTIVE", 1), self.full, sha),
+            (header + adapted, adapted, self.full, "b" * 40),
+        ):
+            with self.subTest(length=len(bad_root), identity=identity), self.assertRaises(SystemExit):
+                verify_payload(bad_root, bad_compat, canonical, identity)
+
+    def test_public_response_bound_cannot_silently_truncate(self):
+        from io import BytesIO
+        with patch("validate_public_entrypoint.urlopen") as opened:
+            response = opened.return_value.__enter__.return_value
+            response.status = 200
+            response.headers = {}
+            response.read.side_effect = BytesIO(b"a" * (MAX_RESPONSE_BYTES + 1)).read
+            with self.assertRaises(SystemExit):
+                fetch_text(PUBLIC_URL)
+            response.read.assert_called_once_with(MAX_RESPONSE_BYTES + 1)
 
     def test_public_wrapper_does_not_pose_as_host_authority(self):
         for body in (self.worker, self.locator, self.contract):

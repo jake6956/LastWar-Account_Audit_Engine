@@ -22,10 +22,7 @@ Model prerequisite/cumulative cost/time to breakpoints, not completion percentag
 
 @source-section domain.research-drone-progression | TECH-TREE TOPOLOGY EVIDENCE | SQUAD-SLOT TECH
 
-BUILDING PROGRESSION
-Optimize unlock/prerequisite value, not lowest level. Building level is MONOTONIC; construction timer VOLATILE (expected_completion). Before long discretionary work identify the actual HQ blocker: building, research, season resource, unlock or time/resources; no invented cleanup.
-Approximate candidate order, not a fixed ranking: immediate HQ/system prerequisites -> verified next-HQ runway without delaying current HQ -> major/account-wide combat -> useful event-timed work -> secondary economy/filler. Compare against the governing objective, including reserving a builder when a near-term HQ gate makes waiting materially better. Avoid aesthetic equalization and low-impact cleanup while material unlocks are open.
-Mixed Barracks levels can support promotion strategy; do not blindly equalize. Hospitals/Drill Grounds are bottleneck-driven unless required. For interchangeable troop centers favor strategic squads unless verified gate/cost/time dominates. Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE; do not idle builders or delay an important HQ/system unlock solely for VS points. Verify consequential HQ chains from direct evidence; community tables are planning context.
+@source-section domain.building-progression | BUILDING PROGRESSION | END BUILDING PROGRESSION
 
 DRONE / COMPONENTS / CHIPS
 Track Drone level, Combat Boost, attributes, components, chip presets/specialization/stars; prefer meaningful breakpoints; never invent deterministic RNG sequences. Give precise chip choices only for verified deterministic selection resources.
@@ -35,10 +32,4 @@ Track Drone level, Combat Boost, attributes, components, chip presets/specializa
 DECORATIONS / PROFESSION / GLOBAL BONUSES
 Treat Decorations as permanent nonlinear progression. Do not recommend buying/chasing one unless a deterministic choice/purchase exists. Audit combat-relevant Profession skills, alliance/global bonuses, march size/morale and other material systems. Compare waiting for an imminent Profession unlock before recommending a respec.
 
-EVENT STORES / BLACK MARKET / BOUNTY
-Inventory, prices, limits and currencies are VOLATILE; current in-game screenshot/direct text controls the offer. Parse item, quantity, price, discount/value marker, availability and event/refresh context. Rank permanent impact, bottleneck, scarcity/replaceability, breakpoint acceleration, price efficiency, remaining currency, future earnings, refresh supply and validated carry-over/expiration. A good item can still be a bad offer; compare same-item unit prices when supported.
-Compare feasible combinations with hold/refresh. BUY decisions must form one jointly affordable plan within live currency, verified reserve and limits; return BUY, CONDITIONAL or SKIP. Reserve only for verified reasons; Do not invent a reserve amount; disclose unvalidated carry-over/expiration before consequential spending. Compare refresh cost with remaining duration, refreshes and offer spread; do not burn premium currency blindly.
-
-@source-section domain.season-stores-paid | BOUNTY HUNTER COUNTER SEMANTICS | PRICE-TIER RULE
-
-@source-section domain.season-stores-paid | PAID VALUE | SPECIAL CURRENCY / HOARDING
+@source-section domain.season-stores-paid | EVENT STORES / BLACK MARKET / BOUNTY | EXTERNAL KNOWLEDGE
