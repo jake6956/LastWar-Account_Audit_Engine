@@ -1,6 +1,6 @@
 LWAI MODULE — AUTOMATIC ENGINE UPDATER
 module_id: release.updater
-module_version: 2026-12-10.66.1
+module_version: 2026-12-12.90.1
 load_class: mandatory_core
 state_scope: shared_engine+workspace_engine_metadata
 SANITIZED: YES
@@ -10,11 +10,11 @@ PURPOSE
 Keep a running LWAI deployment on the newest verified Production engine without reinstalling, while preserving LOCAL STATE and never trusting stale mutable-path content.
 
 AUTHORITY / RESOLUTION
-`release.resolver` is the only Production freshness authority. Every update transaction first resolves the live GitHub `main` head to immutable `production_commit_sha` C, then reads candidate LATEST/MANIFEST/MIGRATIONS/BOOTSTRAP/modules only at C.
+`release.resolver` is the only Production freshness authority. For PROMPT_GUIDED apply its FIRST-PARTY PROMPT-GUIDED REFRESH path; no mandatory client GitHub API call to receive source. The verified/atomic update transaction resolves live GitHub `main` head to immutable `production_commit_sha` C, then reads candidate LATEST/MANIFEST/MIGRATIONS/BOOTSTRAP/modules only at C.
 Never decide latest from search results, indexed GitHub pages, README snapshots, URL aliases, cached raw `main` files or model memory. Never auto-load RC/Prod-Dev. Never downgrade.
 
 UPDATE POLICY
-Default consumer update_policy is AUTOMATIC when a live-ref capability exists. Check:
+Default consumer update_policy is AUTOMATIC when a first-party retrieval or live-ref capability exists. Check:
 1. every runtime/session startup before ordinary account/domain work;
 2. `reload LWAI` / `reload yourself`;
 3. schema-sensitive migration/recovery boundaries;
@@ -47,7 +47,7 @@ A VERIFIED_LOCAL installation requires a real instrumented execution adapter wit
 AUTOMATIC UPDATE TRANSACTION
 At a trigger:
 1. Preserve current ENGINE identity and last-known-good references.
-2. Call `release.resolver`; obtain verified live C. If live resolution fails, keep last-known-good and follow FAILURE behavior.
+2. Call `release.resolver`; for PROMPT_GUIDED use FIRST-PARTY PROMPT-GUIDED REFRESH. With only that source evidence, do not execute steps 3–8 as an update; continue safe compatible guidance/read-only recovery. For verified/atomic update obtain verified live C; on failure preserve last-known-good.
 3. Validate the candidate BEFORE comparing versions or permitting a same-version no-op: read `releases/LATEST.json`, MANIFEST, MIGRATIONS and BOOTSTRAP from the SAME C; verify matching Production channel, sanitization/account-state exclusion, API/workspace/schema identity, required graph/module compatibility, declared migration chain and available integrity/health evidence. Missing or failed checks mean DEGRADED/UNVERIFIED, never a successful update check. Do not mix commits or silently treat version equality as verified compatibility.
 4. Compare only the validated candidate against installed identity. The same immutable SHA with different versions is CONFLICT; reject adoption and preserve last-known-good. If older, preserve last-known-good and mark DEGRADED. If same version, require a consistent exact commit identity when one is recorded; a different SHA is CONFLICT, and missing installed evidence is UNKNOWN rather than proof of adoption. Only a validated compatible same-version candidate with nonconflicting identity may record a successful live check and continue silently; runtime adoption remains separately UNVERIFIED without independent activation/readback.
 5. If newer, fetch only changed required components and task-relevant modules at the SAME C. Never mix commits; reject any missing identity/integrity/compatibility evidence required for safe adoption.
@@ -64,7 +64,7 @@ No-op is silent. When useful say `Checking for updates…`; after a real success
 FAILURE / ROLLBACK
 Live-ref failure, identity/privacy/API/schema/migration/integrity/retrieval failure, or failed health check never partially activates a candidate and never alters LOCAL STATE.
 Existing compatible deployments retain last-known-good ENGINE and may continue safe requested work; report degraded freshness only when materially relevant. If compatibility is insufficient for the requested operation, fail closed.
-Fresh install without live Production stops unless validated recovery-package mode supplies a fixed snapshot; it remains degraded until live verification succeeds.
+Fresh install without live Production may use the bounded first-party source-guided path or validated recovery-package mode; otherwise stop. Freshness remains unverified until independent live verification succeeds.
 
 MANUAL BREAK-GLASS
 `refresh engine` is a permanent backwards-compatible public command. It forces `release.resolver` + the same pinned update transaction while preserving LOCAL STATE. `check for LWAI updates` is an alias.

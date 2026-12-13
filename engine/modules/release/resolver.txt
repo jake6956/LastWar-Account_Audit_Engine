@@ -1,6 +1,6 @@
 LWAI MODULE — LIVE PRODUCTION RESOLVER
 module_id: release.resolver
-module_version: 2026-09-28.44.1
+module_version: 2026-12-12.90.1
 load_class: mandatory_core
 state_scope: shared_engine+workspace_engine_metadata
 SANITIZED: YES
@@ -22,6 +22,10 @@ Use the strongest genuinely live capability available, in this order:
 3. A live `git ls-remote https://github.com/jake6956/LastWar-Account_Audit_Engine.git refs/heads/main` when the host actually permits outbound git.
 Do not treat web-search results, search-engine summaries, indexed GitHub HTML/README pages, cached raw `main` files, URL-shortener destinations, or model memory as a live ref source.
 Do not fabricate a SHA. If multiple live methods are available and materially disagree, retry once and fail closed rather than choosing by convenience.
+
+FIRST-PARTY PROMPT-GUIDED REFRESH
+On startup/reload LWAI/refresh engine, retrieve https://lastwarai.com now using actual host retrieval; reuse its observed response within the same transaction. Never substitute memory, excerpts, citations or prior responses. Require the bare-origin response, coherent 40-hex reported commit, version/API/schema, Production/privacy identity, relevant configuration and END LWAI CONFIGURATION. A tail marker signals possible truncation, not proof of complete receipt. Report observed source and server-reported identity only; independent live freshness and adoption remain UNVERIFIED without their own evidence. No successful-check/adoption write or migration on this evidence alone.
+If origin retrieval fails or is partial, try the available LIVE REF RESOLUTION path and exact-C candidate validation; use the same-C full fallback if needed. Never mix paths/commits. Reject downgrade or identity conflict; retry material disagreement once, then fail closed. Historical /engine/C, snapshots and packages are not live freshness even if they say otherwise. When no valid live source path succeeds, preserve compatible last-known-good ENGINE and LOCAL STATE, or use an explicitly selected validated recovery package. Report the actual failure; offer fresh user-supplied bare-origin retrieval or offline recovery. Continue only compatible safe prompt-guided guidance/read-only recovery under existing evidence gates; never silently change persistence. Direct/instrumented update retains pinned validations below.
 
 PIN-ONCE SNAPSHOT
 After resolving C = production_commit_sha, all candidate reads for that transaction must use revision C:
@@ -57,12 +61,12 @@ Return/retain:
 Durable workspaces may store these as compact shared-engine metadata. They are not account facts, evidence, routing keys or authentication.
 
 FAILURE / LAST-KNOWN-GOOD
-Fresh install with no live ref capability stops unless a validated recovery package supplies fixed C; package freshness remains RECOVERY_SNAPSHOT. Never use search/index/cache as substitute authority.
+Fresh install with no live ref capability uses FIRST-PARTY PROMPT-GUIDED REFRESH only for supported safe source-guided work, or a validated recovery package supplies fixed C; otherwise stop; package freshness remains RECOVERY_SNAPSHOT. Never use search/index/cache as substitute authority.
 Existing compatible install: retain last-known-good ENGINE and LOCAL STATE, mark resolver health DEGRADED, and continue safe user work when possible. A resolver failure never rewrites private account/workspace state.
 If a live C is resolved but modular retrieval fails, fallback may use BOOTSTRAP_FULL from the same C. Do not jump back to mutable `main`.
 
 UPDATE CONTRACT
-`release.updater` MUST call this resolver before every automatic/manual freshness transaction. Version checks begin only after a live C is resolved and LATEST at C is validated.
+`release.updater` MUST call this resolver before every automatic/manual freshness transaction. Verified live checks begin only after a live C is resolved and LATEST at C is validated. The bounded first-party prompt-guided path does not certify a live check or installation.
 `refresh engine` forces this resolver regardless of TTL.
 No release module may decide "latest" from raw-main/search-cache version strings.
 

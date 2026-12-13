@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "engine_version": "2026-12-12.89",
+  "engine_version": "2026-12-12.90",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "output": "engine/BOOTSTRAP_FULL.txt",
@@ -31,10 +31,10 @@
     "flow.onboarding": "9c1e5732425605ab4a6db3453ec932a908349c5b",
     "adapters.storage": "b49f9b98aed5b1f5e4fdbda2463d716cd1013b30",
     "release.runtime": "17b66cd3dde630fcdc99cdb4d1578d8aad8d8ead",
-    "release.resolver": "87f688df965caef037d6dc4b4812cd9aa01ea40c",
+    "release.resolver": "f86ce8b7ac3a64831e532bd1f6846a6c9f5dca17",
     "release.dispatcher": "7899753e08b5435fe1f227fb22ba2f339095fe2e",
-    "release.updater": "5daaa7702d9e9cbff078647c676ab332f459203a",
-    "release.bootstrap": "d385d1fd06ee252d88069611a8b9b31f99e01e51"
+    "release.updater": "5f63c0e8fa25d13b166aa2b131206059bc3aa850",
+    "release.bootstrap": "c41499362f858d36fcb719103fd8032726d62e5a"
   },
   "capsules": [
     {

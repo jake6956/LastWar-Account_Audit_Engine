@@ -1,3 +1,9 @@
+## 2026-12-12.90 — Reload incident mitigation
+
+- Use one first-party prompt-guided refresh path with existing direct live-ref, exact-C fallback and validated offline recovery as alternate paths. Do not turn server-reported identity or source receipt into independently verified freshness or installed adoption. Preserve compatible last-known-good and LOCAL STATE; no migration on first-party source evidence alone.
+- Add explicit schema/channel identity and a terminal configuration marker as a truncation signal, not proof of complete host receipt. Preserve current domain projections, instruction budgets, API/schema, public installer and Worker source. Local transport tests remain distinct from independent consumer-host receipt and behavior.
+- Historical pre-fetch false-success symptom predates .79 and the budget increase (issue #104). This is a mitigation, not a demonstrated root-cause fix. Separate Worker immutable-provenance and upstream completeness defects require verified Worker deployment; not resolved by this engine-only change.
+
 ## 2026-12-12.89 — Omega host evidence diagnostic integrity
 
 - Reject non-boolean receipt/witness flags, malformed case results and duplicate JSON keys in existing diagnostic tools. Do not certify instrumented activation or adoption without independent exact-source delivery, validation, receipt and same-commit readback. These are diagnostic input checks, not host telemetry or new release gates.

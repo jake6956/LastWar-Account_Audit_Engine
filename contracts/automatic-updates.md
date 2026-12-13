@@ -20,6 +20,9 @@ When a real network capability is present, check on every runtime startup; on `r
 ## Build-time freshness parameter authority
 The consequential-work interval is declared once in `policies/parameters.json` (owner: mandatory `release.updater`). The numeric value is projected deterministically into the updater, compact standalone capsule, related persistence prose, this contract, deployment documentation and independent Python reference models using `scripts/generate_policy_parameters.py`. The policy registry is a shadow coverage index, not a runtime policy interpreter. Startups, reloads and forced refreshes remain unconditional when a live-ref capability is present; the consequential-work TTL never gates them. No mutable remotely fetched configuration or consumer override may weaken these rules.
 
+## Prompt-guided first-party refresh
+In prompt-guided mode at every declared trigger apply release.resolver FIRST-PARTY PROMPT-GUIDED REFRESH. The same bare-origin response supports compatible source-guided work without mandatory client GitHub API access. Report server-reported identity separately from verified live main and actual installed adoption. Never advance successful-check/adoption metadata or migrate from this path alone. Missing, partial, historical, stale or conflicting evidence preserves state; no silent persistence switch.
+
 ## Atomic update transaction
 1. Resolve the live GitHub `main` commit SHA C. If this fails, do not guess C and do not mutate account state.
 2. Retrieve `releases/LATEST.json`, `engine/MANIFEST.json`, `releases/MIGRATIONS.json`, `engine/BOOTSTRAP.txt` and all required/activated module bytes by exact-C immutable URL or trusted validated same-C snapshot. Never mix mutable entrypoint bytes, package bytes, or different commits within a candidate.

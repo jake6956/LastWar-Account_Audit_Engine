@@ -67,7 +67,7 @@ Recovery journals require atomic append/transaction, revision/CAS-controlled app
 Without durable writable persistence, LWAI continues in conversation/cache mode and may use portable snapshots/exports. It must not claim durable recovery the host cannot provide.
 
 ## Automatic engine updates
-`release.updater` is mandatory Production behavior. With web access it checks live GitHub Production automatically:
+`release.updater` is mandatory Production behavior. With genuine retrieval capability it checks at the existing triggers (prompt-guided first-party refresh or verified live GitHub transaction):
 
 - on every new runtime/session startup;
 - before `reload LWAI` / `reload yourself`;
@@ -78,7 +78,7 @@ The first check is lightweight. If installed Production is current, normal UX re
 
 Automatic updating does not imply a background daemon. A dormant conversation updates when the user next interacts unless the user separately opts into a genuinely available scheduling system.
 
-`refresh engine` remains a permanent backwards-compatible manual escape hatch that bypasses freshness TTLs and forces the same live-ref/exact-commit update transaction. `check for LWAI updates` is an alias. Failed verification retains last-known-good ENGINE and leaves private/local state untouched.
+`refresh engine` remains a permanent backwards-compatible manual escape hatch that bypasses freshness TTLs and invokes the same resolver. Prompt-guided mode may use an actually retrieved fresh bare-origin response with server-reported identity, then direct live-ref/exact-C fallback if necessary; independent freshness and adoption remain distinct. Atomic update retains exact-C validation. `check for LWAI updates` is an alias. Failed verification retains last-known-good ENGINE and leaves private/local state untouched.
 
 ## Public cache deployment contract
 The mutable LastWarAI.com root/config entrypoint is a gateway: it must execute on every request so it can resolve the current GitHub Production SHA. Cloudflare Workers Caching for the default public entrypoint must therefore be disabled at deployment level. Response-level `no-store` headers remain defense in depth.
