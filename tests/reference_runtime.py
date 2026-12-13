@@ -639,8 +639,19 @@ class RuntimeModel:
         metadata = snapshot.get("fact_metadata", {})
         if not isinstance(facts, dict) or not isinstance(metadata, dict):
             return {"status": "NOT_VERIFIED", "reason": "malformed canonical records", "fields": {}}
+        # Scope and admit each observation once, then reconcile only its field.
+        # Preserve input order within each field (including equal timestamps).
+        keys = dict.fromkeys(required_keys)
+        by_key = {}
+        for candidate in session_observations or []:
+            if (not clear_account_observation(candidate, account_id)
+                    or candidate["key"] not in keys or candidate["key"] not in facts
+                    or not direct_source(candidate.get("source"))
+                    or candidate.get("confidence", "HIGH") != "HIGH"):
+                continue
+            by_key.setdefault(candidate["key"], []).append(candidate)
         result = {}
-        for key in required_keys:
+        for key in keys:
             if key not in facts:
                 result[key] = {"status": "NOT_VERIFIED", "reason": "missing canonical fact"}
                 continue
@@ -662,11 +673,7 @@ class RuntimeModel:
             # A contradictory direct observation with unestablished chronology
             # cannot certify either value. Unscoped/unsupported input is ignored.
             candidates = []
-            for candidate in session_observations or []:
-                if (not clear_account_observation(candidate, account_id)
-                        or candidate["key"] != key or not direct_source(candidate.get("source"))
-                        or candidate.get("confidence", "HIGH") != "HIGH"):
-                    continue
+            for candidate in by_key.get(key, ()):
                 incoming = observation_time(candidate.get("observed_at"))
                 if incoming is None or (decision_time is not None and incoming > decision_time):
                     if candidate["value"] != value:

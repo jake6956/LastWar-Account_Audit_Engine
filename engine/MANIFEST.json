@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-12.84",
+  "engine_version": "2026-12-12.85",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -108,7 +108,7 @@
     },
     {
       "module_id": "core.state-freshness",
-      "module_version": "2026-12-11.79.1",
+      "module_version": "2026-12-12.85.1",
       "path": "engine/modules/core/state-freshness.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -129,7 +129,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "026411713f05bde824944261c6b4d1f0778f2e9c"
+        "digest": "8a58750d64b46560656a33082712e0c93c355420"
       }
     },
     {

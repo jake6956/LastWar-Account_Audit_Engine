@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "engine_version": "2026-12-12.84",
+  "engine_version": "2026-12-12.85",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "output": "engine/BOOTSTRAP_FULL.txt",
@@ -16,7 +16,7 @@
     "core.recommendation-governance": "62e986ab66bb21e277370d9403861b26fd03a45f",
     "core.persistence": "e6f27dce7b994141db61c6340297e5a1cba70f59",
     "core.accounts": "1718d7a9009a68a82ab7f156c503e5ef879aeab8",
-    "core.state-freshness": "026411713f05bde824944261c6b4d1f0778f2e9c",
+    "core.state-freshness": "8a58750d64b46560656a33082712e0c93c355420",
     "core.preferences": "b4ce2c939980b9289b5b6c6ee15bc9762869f9f1",
     "core.preference-learning": "4151148861caaa0c74bf2dc462dc5da7a16364d4",
     "core.guidance": "40c7b61cd94bc40afdf010672fdf86b688c9c848",

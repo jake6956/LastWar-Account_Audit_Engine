@@ -1,6 +1,8 @@
 """Read-preflight regression coverage: no chat memory or Hot Cache fallback."""
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+import reference_runtime
 from reference_runtime import RuntimeModel
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -253,6 +255,60 @@ class CanonicalReadPreflightTests(unittest.TestCase):
                 self.assertEqual(write["persisted_keys"], ["squad.primary_power"])
                 self.assertEqual(rt.accounts["synthetic-A"].facts["drone.level"], 177)
                 self.assertEqual(rt.accounts["synthetic-A"].facts["squad.primary_power"], 43.0)
+
+    def test_scoped_batch_admission_is_linear_and_one_provider_read(self):
+        n = 240
+        keys = [f"synthetic.field.{i}" for i in range(n)]
+        snapshot = {"account_id": "synthetic-A", "facts": dict.fromkeys(keys, 1),
+                    "fact_metadata": {k: {"state_class": "MONOTONIC", "source": "direct",
+                        "confidence": "HIGH", "observed_at": NEW} for k in keys}}
+        observations = [{"key": k, "value": 2, "source": "direct", "observed_at": NOW}
+                        for k in keys]
+        # A repeated field request must not multiply reconciliation work.
+        calls = []
+        def provider(account):
+            calls.append(account)
+            return snapshot
+        with patch.object(reference_runtime, "clear_account_observation",
+                          wraps=reference_runtime.clear_account_observation) as admit:
+            view = self.runtime().resolve_account_view(fetch_canonical=provider,
+                required_keys=keys + keys, session_observations=observations, now=NOW)
+        self.assertEqual(calls, ["synthetic-A"])
+        self.assertEqual(admit.call_count, n)
+        self.assertEqual(view["status"], "VERIFIED")
+        self.assertEqual(list(view["fields"]), keys)
+        self.assertTrue(all(f["value"] == 2 for f in view["fields"].values()))
+
+    def test_indexed_batch_preserves_conflicts_and_unaffected_fields(self):
+        snapshot = self.seeded_snapshot()
+        observations = [
+            {"key": "drone.level", "value": 178, "source": "direct", "observed_at": NOW},
+            {"key": "squad.primary_power", "value": 41.0, "source": "direct", "observed_at": NOW},
+            {"key": "drone.level", "value": 179, "source": "direct", "observed_at": NOW},
+            {"key": "squad.primary_power", "value": 999, "source": "direct", "observed_at": NOW,
+             "account_id": "synthetic-B"},
+            {"key": "unknown.field", "value": 1, "source": "direct", "observed_at": NOW},
+        ]
+        for evidence in (observations, list(reversed(observations))):
+            view = self.runtime().resolve_account_view(fetch_canonical=lambda _: snapshot,
+                required_keys=["drone.level", "squad.primary_power", "unknown.field"],
+                session_observations=evidence, now=NOW)
+            self.assertEqual(view["status"], "PARTIAL")
+            self.assertEqual(view["fields"]["drone.level"]["status"], "CONFLICT")
+            self.assertEqual(view["fields"]["squad.primary_power"]["value"], 41.0)
+            self.assertEqual(view["fields"]["squad.primary_power"]["status"], "VERIFIED_OBSERVED")
+            self.assertEqual(view["fields"]["unknown.field"]["status"], "NOT_VERIFIED")
+
+    def test_same_turn_verified_field_set_is_exact_bounded_projection(self):
+        owner = (ROOT / "engine/modules/core/state-freshness.txt").read_text(encoding="utf-8")
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
+        section = owner.split("\nCANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT\n", 1)[1].split("\nDOMAIN OWNERSHIP PRECEDENCE\n", 1)[0].strip()
+        self.assertEqual(full.count(section), 1)
+        for clause in ("Same turn", "batch scoped reads where supported", "fetch missing scopes",
+                       "Re-read affected scopes after writes, recovery, revision drift or uncertain continuity",
+                       "turn/account/provider/engine/schema change or interruption", "Reconcile new evidence",
+                       "reassess freshness and transaction evidence at decision time", "Never infer atomicity/revisions or trust cross-turn cache"):
+            self.assertIn(clause, section)
 
     def test_shared_admission_section_is_exact_standalone_projection(self):
         owner = (ROOT / "engine/modules/core/state-freshness.txt").read_text(encoding="utf-8")

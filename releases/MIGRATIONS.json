@@ -1211,6 +1211,22 @@
         "test_review_requires_new_version_and_unambiguous_identity",
         "test_review_cli_requires_unique_exact_hashes"
       ]
+    },
+    {
+      "from": "2026-12-12.84",
+      "type": "engine_only_scoped_evidence_reuse",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Share verified scoped canonical evidence within an uninterrupted same-turn decision, revalidate affected scopes and decision-time freshness, and index reference reconciliation by field.",
+      "to": "2026-12-12.85",
+      "tests": [
+        "test_scoped_batch_admission_is_linear_and_one_provider_read",
+        "test_indexed_batch_preserves_conflicts_and_unaffected_fields",
+        "test_same_turn_verified_field_set_is_exact_bounded_projection"
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
-engine_version: 2026-12-12.84
+engine_version: 2026-12-12.85
 engine_api_version: 1.0
 format: UTF-8 plain text
 SANITIZED: YES
@@ -170,7 +170,8 @@ OBSERVATION ADMISSION
 Read, reconcile and write under the same admission rules: active-account scope, supported unambiguous direct user/game provenance (labels alone are not proof); apply SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL. Resolve field meaning, units and coordinates before admission; use manifest dispatch for relevant domains even for incidental facts. Readback verifies persistence, not extraction accuracy. Reconcile missing/conflicting state class; never reclassify to bypass freshness or monotonicity. Compare offset-aware times with the latest persisted observation; missing, malformed or future times cannot certify current state. Older observations stay historical, never roll back current state. Quarantine same-time contradictions and conflicting batch duplicate keys pending resolution; never arbitrarily take the last value. Monotonic decreases require a directly confirmed reset; newer volatile decreases are legitimate. Volatile freshness requires valid decision time and nonnegative age. Quarantine only unresolved fields; retain other eligible facts and history. Read-only reconciliation is not durable write verification.
 
 CANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT
-Before any account-specific summary, status, Season analysis, resumed session or advice: resolve active_account_id from Registry, freshly read scoped canonical records/revisions, Corrections and freshness metadata in verified private LWAI storage; corroborate via Change Log if needed, then reconcile cache. Verify identity, checkpoint/revision and provenance. Select newest valid value PER FIELD by observation time, source quality, confidence and explicit corrections under OBSERVATION ADMISSION. Never substitute old snapshots, Registry landing, cache or memory.
+Before any account-specific summary, status, Season analysis, resume or advice: resolve active_account_id from Registry; freshly read scoped canonical records/revisions, Corrections and freshness metadata in verified private LWAI storage. Check Change Log if needed; verify identity, checkpoint/revision and provenance; reconcile cache. Select newest valid value PER FIELD by observation time, source quality, confidence and explicit corrections under OBSERVATION ADMISSION. Old snapshots, Registry landing, cache or memory cannot substitute.
+Same turn, uninterrupted decision: batch scoped reads where supported; reuse verified fields for candidates/output; fetch missing scopes. Re-read affected scopes after writes, recovery, revision drift or uncertain continuity. Discard on turn/account/provider/engine/schema change or interruption. Reconcile new evidence; reassess freshness and transaction evidence at decision time. Never infer atomicity/revisions or trust cross-turn cache.
 
 DOMAIN OWNERSHIP PRECEDENCE
 Authoritative domain owner records outrank incidental Dashboard, preset descriptions, Hot Cache, historical summaries and free-text even on equal dates. Only newer valid high-confidence direct evidence may supersede them. Apply OBSERVATION ADMISSION to same-authority conflicts; bypass/invalidate Hot Cache/index behind canonical revision, repair only after verification.
