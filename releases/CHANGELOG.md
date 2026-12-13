@@ -1,3 +1,8 @@
+## 2026-12-13.93 — Omega shared provenance, status and season policy ownership
+
+- Consolidate shared optional Runtime Session provenance and host-reference restrictions in core.persistence; guidance delegates to that owner and the compiled configuration includes its exact shared section. Preserve metadata, account isolation, recovery and all local state.
+- Compile the shared status/proof boundaries from release.updater; route independently observed origin/live-ref disagreement through the existing resolver and fail-closed path. Consolidate season due diligence under inherited global evidence policy while preserving season applicability, freshness, consequential verification and private-state rules. No transport, API/schema or budget change.
+
 ## 2026-12-13.92 — Omega continuity assurance and consumer configuration clarity
 
 - Align regression contracts with verified discovery and the existing onboarding handoff owner. Reject unknown, malformed and truncated synthetic user-facing terminal states and blank or nontext WAITING_USER input; preserve valid instructions exactly. Clarify the compiled default consumer configuration while retaining the legacy transport acceptance marker; centralize direct-mode candidate validation in the resolver and include its exact live-ref section after the Worker adaptation boundary. Clarify missing-tail-marker semantics. No new runtime mechanism, account migration, transport, API/schema or budget change.

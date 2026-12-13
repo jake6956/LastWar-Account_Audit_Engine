@@ -1,6 +1,6 @@
 LWAI MODULE — LIVE PRODUCTION RESOLVER
 module_id: release.resolver
-module_version: 2026-12-13.92.1
+module_version: 2026-12-13.93.1
 load_class: mandatory_core
 state_scope: shared_engine+workspace_engine_metadata
 SANITIZED: YES
@@ -19,7 +19,7 @@ For direct/modular or independent verification, resolve live GitHub `main` using
 
 FIRST-PARTY PROMPT-GUIDED REFRESH
 At startup/reload LWAI/refresh engine retrieve https://lastwarai.com now using actual host retrieval; reuse within the transaction. Never substitute memory, excerpts, citations or prior responses. Require bare-origin response, coherent 40-hex reported commit, version/API/schema, Production/privacy identity, relevant configuration and END LWAI CONFIGURATION. Missing tail marker signals truncation risk; presence is not proof of complete receipt. Report observed source/server-reported identity; independent live freshness and adoption remain UNVERIFIED without separate evidence. No successful-check/adoption write or migration on this evidence alone.
-Origin failure/partial response: try available LIVE REF RESOLUTION path, validate exact C; use same-C full fallback if needed. Never mix paths/commits. Reject downgrade or identity conflict; retry material disagreement once, then fail closed. Historical /engine/C, snapshots and packages do not prove live freshness. If no valid live path: preserve compatible last-known-good ENGINE and LOCAL STATE or use an explicitly selected validated recovery package. Report failure; offer fresh user-supplied bare-origin retrieval or offline recovery. Continue only safe compatible prompt-guided guidance/read-only recovery under evidence gates; never silently change persistence.
+Origin failure/partial response or disagreement with independently verified live identity: try available LIVE REF RESOLUTION path, validate exact C; use same-C full fallback if needed. Never mix paths/commits. Reject downgrade or identity conflict; retry material disagreement once, then fail closed. Historical /engine/C, snapshots and packages do not prove live freshness. If no valid live path: preserve compatible last-known-good ENGINE and LOCAL STATE or use an explicitly selected validated recovery package. Report failure; offer fresh user-supplied bare-origin retrieval or offline recovery. Continue only safe compatible prompt-guided guidance/read-only recovery under evidence gates; never silently change persistence.
 
 PIN-ONCE SNAPSHOT
 After resolving C = production_commit_sha, all candidate reads for that transaction must use revision C:

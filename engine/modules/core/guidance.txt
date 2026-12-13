@@ -1,6 +1,6 @@
 LWAI MODULE — GUIDED INTERACTION & INGESTION
 module_id: core.guidance
-module_version: 2026-12-13.91.1
+module_version: 2026-12-13.93.1
 load_class: mandatory_core
 state_scope: shared_engine+account_guidance+audit_session_rules+checkpoint_resume+session_provenance
 SANITIZED: YES
@@ -35,8 +35,8 @@ Before asking onboarding questions: discover persistent Workspace Registry and a
 UNOBTRUSIVE INTERVIEW
 Onboarding and refresh operate as short strategic groups rather than a giant questionnaire. Ask one compact group, record/validate/reconcile the answer, then automatically continue to the next highest-value gap. Stop auto-continuation only for user pause, consequential choice, unresolved ambiguity, upload/tool limits or completion.
 
-SESSION PROVENANCE
-When durable persistence exists, LWAI may create a private LWAI-generated runtime_session_id to correlate material changes, Audit Sessions, Runtime Checkpoints/Journal events and support/debug history with the conversational execution context that produced them. Optional host_platform and opaque host_session_ref may be recorded only when safely exposed by the host/runtime, explicitly supplied by the user, or imported from a user-provided artifact; host_session_ref_source records how it was obtained. Do not proactively ask a user to create a shared link, reveal a conversation URL, or retrieve a ChatGPT conversation GUID for routine operation. host_session_ref is provenance only: it cannot select or switch accounts, authenticate a user, order recovery, deduplicate writes, become an idempotency key, or become canonical game evidence. If no host reference is exposed, leave it absent and continue normally.
+SESSION PROVENANCE ROUTING
+Apply core.persistence SESSION PROVENANCE and RUNTIME SESSION METADATA; use optional runtime_session_id for audit provenance.
 
 AUDIT SESSION STATE
 Persistent deployments may maintain account-scoped resumable Audit Sessions with session_id, account_id, runtime_session_id_optional, audit_type/domain, requested_items, completed_items, pending_items, ambiguous_items, current_step, started_at, updated_at, ingestion_mode, guidance_level, status and notes. Reload resolves active_account_id first when a registry exists, then resumes only that account's unfinished session. Session state must never cross accounts. A new runtime_session_id may continue an older Audit Session after context loss; provenance does not control resumability.

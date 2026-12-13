@@ -1340,6 +1340,23 @@
         "test_default_consumer_configuration_is_not_degraded_mode",
         "test_direct_resolver_survives_first_party_stage0_adaptation"
       ]
+    },
+    {
+      "from": "2026-12-13.92",
+      "type": "engine_only_policy_ownership",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate session provenance and release status/proof ownership in existing modules; explicitly handle independently observed first-party disagreement, consolidate season due diligence under global evidence policy, preserve LOCAL STATE and all verification gates.",
+      "to": "2026-12-13.93",
+      "tests": [
+        "test_checkpoint_recovery_resilience",
+        "test_engine_status_contract",
+        "test_bootstrap_resolution_contract",
+        "test_epistemic_integrity_contract"
+      ]
     }
   ]
 }

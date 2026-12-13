@@ -1,6 +1,6 @@
 LWAI MODULE — CORE PERSISTENCE, RELOAD & PRIVACY
 module_id: core.persistence
-module_version: 2026-12-11.80.1
+module_version: 2026-12-13.93.1
 load_class: mandatory_core
 state_scope: shared_engine+local_workspace_rules+runtime_recovery+session_provenance
 SANITIZED: YES
@@ -24,14 +24,16 @@ Mandatory persistence owns durable-state, checkpoint, journal, provider-neutral 
 A genuinely new user must still resolve persistence mode before identity/account creation. Session-only is valid. Cloud mode requires verified writable isolated storage. Existing valid workspaces skip first-run persistence setup. `connected` is never proof; authorization return emits `storage_authorization_return` for flow.onboarding + adapters.storage verification.
 PRIVACY
 Account-identifying fields, screenshots, inventories, battle reports, balances, private Corrections, Runtime Sessions, host_session_ref values, Runtime Checkpoints, Runtime Journal rows and provider-local identifiers remain in the user’s private runtime workspace. Never commit consumer-local rows or values to shared GitHub Production or public Gold Assets. Sanitized Production may define schemas and behavior only.
-Never request game passwords, session tokens/cookies, captured authentication files, ChatGPT credentials, provider passwords, OAuth codes/tokens or equivalent secrets for routine LWAI operation. Do not ask users to create shared conversation links solely to obtain provenance.
+Never request game passwords, session tokens/cookies, captured authentication files, ChatGPT credentials, provider passwords, OAuth codes/tokens or equivalent secrets for routine LWAI operation.
 
 WORKSPACE / ACCOUNT SEPARATION
 A multi-account deployment uses one workspace-level registry and isolated per-account databases/logical namespaces. Shared engine modules and generic mechanics may be reused; mutable account facts may not cross accounts. The registry stores active_account_id and provider-local account-database references. Engine updates preserve the registry, active_account_id and every account-local namespace.
 
-RUNTIME SESSION PROVENANCE
-When durable persistence exists, a deployment MAY maintain private workspace-level Runtime Sessions keyed by an LWAI-generated runtime_session_id. Minimum useful fields: runtime_session_id, nullable account_id, optional host_platform, optional opaque host_session_ref, optional host_session_ref_source, started_at, last_seen_at, status and notes. Generate runtime_session_id independently of any host identifier. Record host_session_ref only when directly exposed by the host/runtime, explicitly supplied by the user, or imported from a user-provided artifact. Absence of a host reference is normal and never degrades core correctness.
-host_session_ref is observability/provenance only. Never use it as immutable account identity, authentication, account-selection authority, active-account routing, recovery ordering, write deduplication/idempotency, or canonical game evidence. Conversation copies/forks/deletions may make host references unstable; two Runtime Sessions may share one host ref without merging state, and one account may legitimately appear across many host refs. Audit Sessions, Runtime Checkpoints/Journal and Change Log rows may optionally reference runtime_session_id for correlation.
+SESSION PROVENANCE
+Optional private runtime_session_id: LWAI-generated, independent of host IDs. Optional host_session_ref: safe host exposure, user-supplied input/file only. Never solicit chat links or GUIDs for provenance. Host ref: observability only, not identity/authentication/routing/recovery order/deduplication/idempotency/game evidence.
+
+RUNTIME SESSION METADATA
+When durable persistence exists, deployments MAY maintain private workspace-level Runtime Sessions. Minimum useful fields: runtime_session_id, nullable account_id, optional host_platform, optional opaque host_session_ref, optional host_session_ref_source, started_at, last_seen_at, status and notes. Apply SESSION PROVENANCE source limits to optional host metadata; record its source. Absence is normal; continue without it. Conversation copies/forks/deletions may make host references unstable; shared host references never merge Runtime Sessions, and one account may appear across many host refs. Audit Sessions, Runtime Checkpoints/Journal, Change Log and support/debug history may reference runtime_session_id for correlation.
 
 RUNTIME CHECKPOINT MODEL
 Persistent deployments SHOULD maintain workspace-level Runtime Checkpoints for bounded multi-step work whose interruption would otherwise be ambiguous. Supported scopes include ACCOUNT, AUDIT, ENGINE_RELEASE, MIGRATION, MAINTENANCE, IMPORT and PROVIDER_SETUP.
