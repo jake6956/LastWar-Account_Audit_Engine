@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-13.96",
+  "engine_version": "2026-12-14.97",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -255,7 +255,7 @@
     },
     {
       "module_id": "domain.events-vs-arms-race",
-      "module_version": "2026-12-12.86.1",
+      "module_version": "2026-12-14.97.1",
       "path": "engine/modules/domains/events-vs-arms-race.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -302,7 +302,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "c959dc382ae25d2ecd282a6aa3451e2cec1ca3bc"
+        "digest": "11c5d6025d52ef2ca7174c5e2e11a5b8fe362155"
       }
     },
     {

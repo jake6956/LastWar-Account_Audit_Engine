@@ -26,20 +26,18 @@ class VsTimingContractTests(unittest.TestCase):
             self.assertIn(intent, event["activation"]["intents"])
         self.assertIn("domain.events-vs-arms-race", by_id["domain.gear-heroes-skills-ew"]["dependencies"])
 
-    def test_current_2026_vp_pattern_and_stale_guide_guard(self):
-        for token in (
-            "Day 1 Monday — Radar Training — 1 VP",
-            "Day 2 Tuesday — Base Expansion / City Building — 1 VP",
-            "Day 3 Wednesday — Age of Science / Tech Research — 1 VP",
-            "Day 4 Thursday — Train Heroes / Hero Training — 2 VP",
-            "Day 5 Friday — Total Mobilization — 3 VP",
-            "Day 6 Saturday — Enemy Buster — 4 VP",
-            "1/2/2/2/2/4",
-            "1/1/1/2/3/4",
-        ):
-            self.assertIn(token, self.events)
-        self.assertIn("current in-game event panels", self.events)
-        self.assertIn("not an immutable game constant", self.events)
+    def test_default_vp_pattern_and_live_panel_override(self):
+        import re
+        for body in (self.events, self.full):
+            table = re.findall(r"^- Day ([1-6]) .+ — (\d+) VP\.$", body, re.M)
+            self.assertEqual(table, [(str(i), str(v)) for i, v in enumerate((1, 2, 2, 2, 2, 4), 1)])
+            self.assertEqual(sum(int(v) for _, v in table), 13)
+            for token in ("1/2/2/2/2/4 totals 13", "7 wins if all VP awarded", "1/1/1/2/3/4 (12)",
+                          "Current in-game event panels and direct screenshots outrank public guides", "not an immutable game constant",
+                          "never assume either schedule universally or invent tie rules", "Friday is 2 VP in the default schedule, equal to Days 2–4"):
+                self.assertIn(token, body)
+            for stale in ("highest-value noncombat VS day at 3 VP", "earlier 1-VP days", "current weighting is only 1 VP", "newer 1/1/1/2/3/4 pattern"):
+                self.assertNotIn(stale, body)
 
     def test_hero_resources_default_to_day4(self):
         line = next(line for line in self.events.splitlines() if line.startswith("- Skill Medals,"))

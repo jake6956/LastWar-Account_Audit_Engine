@@ -1415,6 +1415,20 @@
         "test_durable_ingestion_contract",
         "test_code_boss_optimizer_contract"
       ]
+    },
+    {
+      "from": "2026-12-13.96",
+      "type": "engine_only_vs_vp_applicability",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Correct default Alliance Duel VP distribution and derived timing advice; verify applicable live event weighting rather than assume chronology. Preserve local state, API/schema and transport.",
+      "to": "2026-12-14.97",
+      "tests": [
+        "test_default_vp_pattern_and_live_panel_override"
+      ]
     }
   ]
 }
