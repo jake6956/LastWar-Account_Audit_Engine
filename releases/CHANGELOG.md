@@ -1,3 +1,7 @@
+## 2026-12-14.101 — Clarify first-run onboarding handoff
+
+- Distinguish first-time LWAI users from new game players; route verified-new onboarding to the existing optional persistence gate before identity or HQ intake. Preserve existing-account discovery, consent, recovery and evidence safeguards; no new runtime module or transport change. Regression checks cover owner and compiled projection, not actual host adherence.
+
 ## 2026-12-14.100 — Public delivery integrity
 
 - Distinguish live and immutable provenance; reject malformed live upstream configuration bodies before returning success. Preserve the opt-in unindexed HTML reference with exact root text parity and live validation. No new upstream requests, runtime modules, schema/API changes or account-state changes. Host retrieval freshness remains a separate investigation.

@@ -216,7 +216,8 @@ class UserExperienceContractTests(unittest.TestCase):
         self.assertIn("FRIENDLY UPDATE UX", self.updater)
         self.assertIn("Apply core.guidance USER-FACING LANGUAGE", self.updater)
         self.assertIn("LWAI updated successfully.` only after step 8 and HOST EXECUTION PROOF BOUNDARY", self.updater)
-        self.assertIn("Checking for updates", self.guidance)
+        self.assertIn("Progress if useful", self.guidance)
+        self.assertIn("Checking for updates", self.loader)
         self.assertIn("audit yourself", self.guidance)
         for body in (self.guidance, self.full):
             self.assertIn("no repeated signatures", body)

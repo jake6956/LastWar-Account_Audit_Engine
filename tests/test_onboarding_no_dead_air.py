@@ -193,7 +193,8 @@ class OnboardingNoDeadAirTests(unittest.TestCase):
         for owner, heading, end, tokens in (
             (guidance, "USER-FACING LANGUAGE", "OMEGA RECOMMENDATION SUMMARY", (
                 "one next-step question", "No setup report", "assumed objective",
-                "Never imply successful setup after failed retrieval", "verified new -> persistence choice",
+                "No success claim on failed retrieval", "Ask `New to Last War AI?` (not game)",
+                "Verified new -> FIRST-RUN PERSISTENCE GATE before identity/HQ",
                 "verified existing -> resume", "Disclose material retrieval",
             )),
             (onboarding, "FIRST-RUN PERSISTENCE GATE", "POST-PERSISTENCE / SESSION-ONLY HANDOFF", (
