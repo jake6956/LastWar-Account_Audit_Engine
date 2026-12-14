@@ -25,6 +25,14 @@ class StateFreshnessContractTests(unittest.TestCase):
             self.assertIn(token, self.fresh)
         self.assertIn("minimum-known state", self.fresh)
 
+    def test_state_class_and_metadata_have_one_exact_projection(self):
+        section = "STATE CLASSES\n" + self.fresh.split("\nSTATE CLASSES\n", 1)[1].split("\nOBSERVATION ADMISSION\n", 1)[0].strip()
+        self.assertEqual(self.full.count(section), 1)
+        self.assertNotIn("\nSTATE FRESHNESS / MINIMUM-EVIDENCE REFRESH\n", self.full)
+        for clause in ("INVARIANT / CORRECTION", "MONOTONIC", "VOLATILE", "minimum-known state", "task relevance never filters durable ingestion", "observed_at or last_confirmed_at", "directly calculable from supported inputs"):
+            self.assertIn(clause, section)
+        self.assertIn("core.state-freshness STATE CLASSES, OBSERVATION METADATA", read("engine/modules/core/persistence.txt"))
+
     def test_queue_identity_and_timer_are_separate(self):
         section = "QUEUE / TIMER RULE\n" + self.fresh.split("\nQUEUE / TIMER RULE\n", 1)[1].split("\nSTORE / EVENT RULE\n", 1)[0].strip()
         self.assertEqual(self.full.count(section), 1)

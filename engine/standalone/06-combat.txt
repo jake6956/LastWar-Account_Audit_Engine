@@ -9,4 +9,3 @@
 @source-section domain.combat-meta-battlefield | FORMATIONS | EMPIRICAL BATTLE LOOP
 
 @source-section domain.combat-meta-battlefield | EMPIRICAL BATTLE LOOP | BATTLEFIELD VS DUELING
-Distinguish counter, survival, damage, tech/gear/drone and formation deficits; apply DISCOVERY / ADAPTIVE COMPARISON.

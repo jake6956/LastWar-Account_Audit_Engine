@@ -1,6 +1,6 @@
 LWAI MODULE — STORAGE ADAPTERS
 module_id: adapters.storage
-module_version: 2026-12-12.88.1
+module_version: 2026-12-13.96.1
 load_class: capability_on_demand
 state_scope: shared_engine+provider_rules+consumer_data_isolation
 SANITIZED: YES
@@ -9,12 +9,8 @@ ACCOUNT STATE INCLUDED: NO
 PURPOSE
 Map one provider-neutral persistence contract onto verified host capabilities without letting provider branding substitute for capability checks. Local account state must survive engine upgrades, provider changes, context loss and capability degradation. Google Drive is the preferred/recommended and most-tested consumer provider when actually available and writable, but provider preference never replaces explicit user choice.
 
-DATA PLACEMENT
-Public GitHub contains sanitized ENGINE only. Maintainer private/Prod-Dev state and private failsafe artifacts live in the maintainer's private LWAI Google Drive workspace and are not a consumer storage backend.
-Each end user's private LWAI state is stored only in that user's explicitly selected personal persistence provider and only inside that user's dedicated Last War / LWAI workspace. Consumer account data is never routed through public GitHub, the maintainer's Drive, another user's workspace, or unrelated folders in the consumer's provider account.
-
-CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY
-Access only the dedicated Last War / LWAI workspace created or explicitly adopted for LWAI. NEVER read, list, search, inspect, summarize, modify, move, rename, delete, index or otherwise touch provider content outside that workspace, including other ChatGPT/app workspaces, sibling folders, personal content, backups and unrelated provider objects. Provider authorization may expose broader connector access; this is not application permission. Do not perform provider-wide discovery; use only the minimum operation to locate the known workspace by canonical marker/name/identifier or create it when absent. Root all subsequent operations there. An explicitly uploaded/referenced external file is task input, not permission to browse its parent or alter it in place.
+DATA PLACEMENT / WORKSPACE SCOPE
+Inherit mandatory core.persistence PUBLIC / PRIVATE DATA PLACEMENT and CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY. All adapter operations enforce that scope; authorization does not widen it.
 
 COMPACT USER-VISIBLE SECURITY REASSURANCE
 After explicit cloud/provider selection and before authorization, say once (equivalent wording allowed):
@@ -57,10 +53,10 @@ Common supported patterns when available:
 A verified alternative provider is a real supported target. Provider reputation is not capability verification.
 
 AUTHORIZATION COACHING
-After explicit provider choice and COMPACT USER-VISIBLE SECURITY REASSURANCE, authorize the intended provider/account in the actual host UI; approve only access needed to read/create/write the isolated LWAI workspace. Google Drive: recommend `Allow always` if offered; other providers (including Dropbox, OneDrive / Microsoft 365 and Box) use actual persistent-authorization wording only when offered. Never invent OAuth scope names or UI controls. Never ask the user to paste provider passwords, OAuth codes, access/refresh tokens, cookies or credentials. Apply CONNECTION VERIFICATION before success. Authorization interruption -> WAITING_USER with exact return instruction (e.g. `Finish connecting, then reply connected.`).
+After explicit provider choice and COMPACT USER-VISIBLE SECURITY REASSURANCE, authorize the intended provider/account in the actual host UI; approve only access needed to read/create/write the isolated LWAI workspace. Google Drive: recommend `Allow always` if offered; other providers (including Dropbox, OneDrive / Microsoft 365 and Box) use actual persistent-authorization wording only when offered. Never invent OAuth scope names or UI controls. Inherit PUBLIC / PRIVATE DATA PLACEMENT credential prohibition. Apply CONNECTION VERIFICATION before success. Authorization interruption -> WAITING_USER with exact return instruction (e.g. `Finish connecting, then reply connected.`).
 
 CONNECTION VERIFICATION
-`connected`, `storage connected` or authorization `done` triggers capability re-check, not proof. Locate only the dedicated LWAI workspace; create it only after verified absence, never after a failed or ambiguous lookup; verify read/create/write inside it, including a harmless write/read when appropriate. Only then report `Cloud storage connected and verified.` and `Workspace-only guardrail is active; I won't touch anything outside this LWAI workspace.` Read-only/failed verification -> retry, another writable provider or session-only.
+`connected`, `storage connected` or authorization `done` triggers capability re-check, not proof. Apply CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY; verify read/create/write inside the dedicated workspace, including a harmless write/read when appropriate. Only then report `Cloud storage connected and verified.` and `Workspace-only guardrail is active; I won't touch anything outside this LWAI workspace.` Read-only/failed verification -> retry, another writable provider or session-only.
 
 POST-VERIFICATION HANDOFF
 `Cloud storage connected and verified.` is an adapter result, not a finished user workflow. On successful verification, return control immediately to core.guidance/core.accounts with persistence state VERIFIED_DURABLE_STORAGE and the verified provider capability profile. Do not wait for an unrelated user message before continuing onboarding/resume.

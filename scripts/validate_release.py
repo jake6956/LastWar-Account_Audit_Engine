@@ -320,8 +320,10 @@ def validate_storage_security(full: str) -> None:
     storage = read("engine/modules/adapters/storage.txt")
     contract = read("contracts/storage-adapter.md")
     ux = read("contracts/user-experience.md")
-    internal = "\n".join([storage, contract, full]).lower()
+    persistence = read("engine/modules/core/persistence.txt")
+    internal = "\n".join([persistence, storage, contract, full]).lower()
     combined = "\n".join([storage, contract, ux, full])
+    require("mandatory privacy owner", persistence, ["PUBLIC / PRIVATE DATA PLACEMENT", "CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY"])
     require("storage adapter", storage, [
         "CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", "COMPACT USER-VISIBLE SECURITY REASSURANCE", "storage-api/1",
         "Never silently choose Google Drive", "Allow always", "CONNECTION VERIFICATION",
@@ -338,8 +340,8 @@ def validate_storage_security(full: str) -> None:
             fail(f"workspace security contract missing prohibited operation: {verb}")
     if COMPACT_REASSURANCE not in combined:
         fail("compact user-facing workspace reassurance missing")
-    if "never ask the user to paste provider passwords" not in storage.lower():
-        fail("internal credential prohibition missing")
+    if "Never request game/ChatGPT/provider credentials" not in persistence or any(token not in persistence for token in ("passwords", "session cookies/tokens", "authentication captures", "OAuth codes", "access/refresh tokens")) or "Inherit PUBLIC / PRIVATE DATA PLACEMENT credential prohibition" not in storage:
+        fail("mandatory credential prohibition or adapter inheritance missing")
 
 
 def validate_friendly_ux(full: str) -> None:

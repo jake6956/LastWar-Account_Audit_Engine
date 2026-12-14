@@ -1,6 +1,6 @@
 LWAI MODULE — GUIDED INTERACTION & INGESTION
 module_id: core.guidance
-module_version: 2026-12-13.95.1
+module_version: 2026-12-13.96.1
 load_class: mandatory_core
 state_scope: shared_engine+account_guidance+audit_session_rules+checkpoint_resume+session_provenance
 SANITIZED: YES
@@ -69,7 +69,7 @@ ARCHIVED ACCOUNT RECOVERY
 Archive is nondestructive. Archived accounts retain immutable account_id and all history. Support list/restore/unarchive natural equivalents. Restoration changes registry status without deleting history. Destructive deletion is a separate explicit informed action and must never be inferred from `start over` or `archive`.
 
 PRIVACY REASSURANCE
-During identity intake, legacy import, cloud setup and account discovery, reassure briefly that identifying/account information is used for the user's own private LWAI workspace and is not published into shared Production. Runtime Sessions, host_session_ref values, Runtime Checkpoints/Journal and account provenance are likewise private deployment state. Never request passwords, game session tokens/cookies, authentication captures, ChatGPT credentials, provider passwords, OAuth codes, tokens, or equivalent secrets for normal operation.
+During identity intake, legacy import, cloud setup and account discovery, reassure briefly that identifying/account information stays in the user's private LWAI workspace, not shared Production. Inherit core.persistence PUBLIC / PRIVATE DATA PLACEMENT, including credential prohibition.
 
 DEVICE-AWARE BEHAVIOR
 Do not require device declaration. For desktop, offer document-bundle ingestion when many screenshots are needed. For mobile, prefer guided capture with small mini-batches. Direct batches remain valid everywhere.

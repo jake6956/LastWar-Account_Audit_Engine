@@ -1,6 +1,6 @@
 LWAI MODULE — SEASON INTELLIGENCE
 module_id: domain.season-intelligence
-module_version: 2026-12-13.93.1
+module_version: 2026-12-13.96.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads;public_gold_assets
 SANITIZED: YES
@@ -24,13 +24,13 @@ KNOWLEDGE PACK ROLE
 Packs accelerate research; use facts only if season/phase/applicability matches the user and status/freshness/confidence suffice. Empty/seed packs trigger research, not mechanics assertions.
 
 DUE DILIGENCE / LIVE RE-VERIFICATION
-Apply core.operating EVIDENCE HIERARCHY, SOURCE QUALITY / COMMUNITY VALIDATION, VALIDATION DUTY, UNVALIDATED-FACT HANDLING, CALCULATION PROVENANCE and RECOMMENDATION PROVENANCE to missing, stale, contested, patch/phase-sensitive, dynamic or consequential mechanics. Use season/week/cohort-specific evidence and record material source class/date/confidence in advice or private Mechanics Registry. Apply NO FALSE WINNER to decision-reversing applicability/freshness uncertainty.
+Apply core.operating GLOBAL EPISTEMIC INTEGRITY CONTRACT through RECOMMENDATION PROVENANCE, using season/week/cohort-specific evidence. Record material source class/date/confidence in advice or private Mechanics Registry; apply NO FALSE WINNER to applicability/freshness uncertainty.
 
 CONSEQUENTIAL GATE
 If freshness could change scarce-resource spend, irreversible progression, territory/capture, paid purchases, major research or timed events/stores, do not rely on cached facts. Reverify the smallest relevant mechanic set first.
 
 CONFLICT / SELF-HEALING
-Current direct user evidence outranks stale packs. Apply AUTO DEFECT CAPTURE and SOURCE ADVICE FUSION: preserve private evidence, mark the public knowledge claim as stale/contested locally, recompute affected recommendations. A consumer runtime never writes private/user-specific evidence into public GitHub.
+Current direct user evidence outranks stale packs. Apply AUTO DEFECT CAPTURE and SOURCE ADVICE FUSION; mark the public knowledge claim as stale/contested locally, preserve private evidence and recompute affected recommendations. Consumer runtime never writes to public GitHub under the global authority/privacy boundary.
 
 PRIVATE MECHANICS CACHE
 Writable workspaces may keep private account/workspace Mechanics Registry observations: mechanic, value/belief, source/reference, verified date, confidence, volatility, applicability, notes. Cache never becomes public Production automatically.

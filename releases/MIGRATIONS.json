@@ -1391,6 +1391,30 @@
         "test_state_freshness_contract",
         "test_recommendation_preflight_contract"
       ]
+    },
+    {
+      "from": "2026-12-13.95",
+      "type": "engine_only_privacy_decision_ownership",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate mandatory privacy and absolute workspace scope; project exact shared state classes and metadata; delegate ingestion, preference and domain checks to existing common decision, evidence and recovery procedures. Preserve safeguards and local state; no API/schema, budget or transport change.",
+      "to": "2026-12-13.96",
+      "tests": [
+        "test_storage_progression_projections",
+        "test_preferences_contract",
+        "test_season_intelligence_contract",
+        "test_epistemic_integrity_contract",
+        "test_product_invariants",
+        "test_state_freshness_contract",
+        "test_decision_comparison",
+        "test_recommendation_preflight_contract",
+        "test_cross_domain_discovery",
+        "test_durable_ingestion_contract",
+        "test_code_boss_optimizer_contract"
+      ]
     }
   ]
 }

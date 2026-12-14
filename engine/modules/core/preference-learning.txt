@@ -1,6 +1,6 @@
 LWAI MODULE — PREFERENCE LEARNING & NOTEBOOK
 module_id: core.preference-learning
-module_version: 2026-12-11.80.1
+module_version: 2026-12-13.96.1
 load_class: capability_on_demand
 state_scope: preference_learning+workspace_preference_notebook+account_preference_notebook+local_tool_feedback
 SANITIZED: YES
@@ -26,7 +26,7 @@ CORRECTION / REVOCATION
 Mark superseded/revoked entries. Stop applying challenged tentative entries; revoke or clarify minimally if needed. Unreinforced, useless tentative entries may expire/be ignored. Explicit durable preferences persist until changed/revoked; materially changed account context may warrant reconfirming strategy.
 
 ATOMICITY / RECOVERY
-Simple preference writes normally need no dedicated Runtime Checkpoint. Use strongest safe provider write; verify durable content before retrying ambiguous interrupted writes. Failure: retain current-session behavior, disclose material unconfirmed persistence/management, never claim success. Preference failure/loss must not block/corrupt account facts or evidence-based recommendations.
+Simple preference writes normally need no dedicated Runtime Checkpoint. Use strongest verified safe provider write and core.persistence WRITE-AHEAD / IDEMPOTENCY (verify durable content before retrying ambiguous interrupted writes). Failure: retain current-session behavior, disclose material unconfirmed persistence/management, never claim success. Preference failure/loss must not block/corrupt account facts or evidence-based recommendations.
 
 PREFERENCE LEARNING HANDOFF
 Return control to core.preferences after learning/management; respect its scope, precedence, consent and privacy boundaries.

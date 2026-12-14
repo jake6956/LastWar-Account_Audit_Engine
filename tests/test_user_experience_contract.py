@@ -110,8 +110,10 @@ class UserExperienceContractTests(unittest.TestCase):
         self.assertIn("adapters.storage", self.onboarding)
 
     def test_workspace_boundary_remains_absolute_internally(self):
-        combined = "\n".join((self.full, self.storage, self.storage_contract))
+        owner = (ROOT / "engine/modules/core/persistence.txt").read_text(encoding="utf-8")
+        combined = "\n".join((self.full, owner, self.storage, self.storage_contract))
         self.assertIn("CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", self.storage)
+        self.assertIn("\nCLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY\n", owner)
         self.assertIn("outside that workspace", combined)
         self.assertIn("other ChatGPT/app workspaces", combined)
         self.assertIn("broader connector", combined)
@@ -120,7 +122,8 @@ class UserExperienceContractTests(unittest.TestCase):
         self.assertIn("Workspace-only guardrail is active", self.storage)
 
     def test_workspace_boundary_prohibits_unrelated_storage_actions(self):
-        lower = "\n".join((self.storage, self.storage_contract)).lower()
+        owner = (ROOT / "engine/modules/core/persistence.txt").read_text(encoding="utf-8")
+        lower = "\n".join((owner, self.storage, self.storage_contract)).lower()
         for verb in ("read", "list", "search", "inspect", "modify", "move", "rename", "delete"):
             self.assertIn(verb, lower)
         self.assertIn("outside", lower)
