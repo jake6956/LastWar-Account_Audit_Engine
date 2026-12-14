@@ -151,12 +151,25 @@ def verify_reference(status: int, headers: object, body: str, root_body: str, sh
     if status != 200 or "text/html" not in headers.get("Content-Type", "").lower():
         fail("reference endpoint is not successful HTML")
     require_mutable_freshness_headers(headers, "reference")
-    if (headers.get("X-LWAI-Commit") != sha
-            or headers.get("X-LWAI-Transport-Version") != "3.1-reference-experiment"
-            or headers.get("X-Robots-Tag", "").lower() != "noindex, nofollow"
-            or headers.get("ETag") != f'"lwai-reference-{sha}"'
-            or headers.get("X-Content-Type-Options", "").lower() != "nosniff"):
-        fail("reference identity or representation headers mismatch")
+    required = {
+        "X-LWAI-Commit": sha,
+        "X-LWAI-Transport-Version": "3.1-reference-experiment",
+        "X-Robots-Tag": "noindex, nofollow",
+        "X-Content-Type-Options": "nosniff",
+    }
+    for name, expected in required.items():
+        actual = headers.get(name, "")
+        if name in ("X-Robots-Tag", "X-Content-Type-Options"):
+            actual = actual.lower()
+        if actual != expected:
+            fail(f"reference {name} mismatch: expected {expected!r}, got {actual!r}")
+    # Cloudflare can strip or weaken ETags on HTML responses. This mutable
+    # no-store representation is authenticated by exact identity and text parity,
+    # not by a cache validator. A conflicting ETag, if present, still fails.
+    etag = headers.get("ETag")
+    expected_etag = f'"lwai-reference-{sha}"'
+    if etag is not None and etag not in (expected_etag, "W/" + expected_etag):
+        fail(f"reference ETag mismatch: {etag!r}")
     # The renderer emits only escaped text in h1/h2/p elements in this article.
     # Reject unexpected markup rather than dropping arbitrary HTML from the comparison.
     articles = re.findall(r'<article id="lwai-reference">(.*?)</article>', body, re.S)

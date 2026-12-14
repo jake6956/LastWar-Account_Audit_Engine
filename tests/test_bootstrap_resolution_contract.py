@@ -106,8 +106,20 @@ class BootstrapResolutionContractTests(unittest.TestCase):
                    "CDN-Cache-Control": "no-store", "Cloudflare-CDN-Cache-Control": "no-store",
                    "Surrogate-Control": "no-store", "Pragma": "no-cache", "Expires": "0"}
         verify_reference(200, headers, page, root, sha)
+        # Edge processing may strip or weaken the origin ETag without altering text.
+        without_etag = {k: v for k, v in headers.items() if k != "ETag"}
+        verify_reference(200, without_etag, page, root, sha)
+        verify_reference(200, {**headers, "ETag": 'W/' + headers["ETag"]}, page, root, sha)
         for status, h, body in (
             (503, headers, page),
+            (200, {**headers, "ETag": '"lwai-reference-' + "b" * 40 + '"'}, page),
+            (200, {**headers, "ETag": 'W/"lwai-reference-' + "b" * 40 + '"'}, page),
+            (200, {**headers, "ETag": ""}, page),
+            (200, without_etag, page.replace("END LWAI CONFIGURATION", "END")),
+            (200, {**without_etag, "X-LWAI-Commit": "b" * 40}, page),
+            (200, {**without_etag, "CF-Cache-Status": "HIT"}, page),
+            (200, {**without_etag, "X-Content-Type-Options": ""}, page),
+            (200, {**without_etag, "X-LWAI-Transport-Version": "3.1"}, page),
             (200, {**headers, "X-LWAI-Commit": "b" * 40}, page),
             (200, {**headers, "CF-Cache-Status": "HIT"}, page),
             (200, {**headers, "X-Robots-Tag": "index, follow"}, page),

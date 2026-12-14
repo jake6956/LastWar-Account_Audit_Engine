@@ -68,7 +68,7 @@ The complete public artifact returned by root/install/config is generated determ
 
 ## Opt-in HTML reference
 
-`GET /reference` renders the same live configuration as escaped visible HTML text, retains the same commit and no-cache requirements, and stays unindexed and non-default. The live validator compares its complete article text against the verified root response. No additional upstream requests or alternate source authority; this experiment does not establish receiving-host freshness or justify changing the default.
+`GET /reference` renders the same live configuration as escaped visible HTML text, retains the same commit and no-cache requirements, and stays unindexed and non-default. The live validator compares its complete article text against the verified root response. An ETag may be absent or weakened by edge processing; if present it must identify the matching reference revision. Exact commit, representation/security headers, no-cache requirements and complete text parity remain mandatory. No additional upstream requests or alternate source authority; this experiment does not establish receiving-host freshness or justify changing the default.
 
 ## Compatibility endpoint
 
