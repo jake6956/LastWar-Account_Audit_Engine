@@ -1457,6 +1457,21 @@
       "tests": [
         "test_companion_identity_and_contextual_capability_discovery"
       ]
+    },
+    {
+      "from": "2026-12-14.99",
+      "type": "engine_only_delivery_integrity",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Correct immutable provenance, reject malformed live source, and reconcile opt-in reference representation with live exact-text validation; preserve LOCAL STATE and the default installer.",
+      "to": "2026-12-14.100",
+      "tests": [
+        "test_full_payload_verification_rejects_truncation_even_with_matching_identity",
+        "test_reference_requires_exact_root_text_and_identity"
+      ]
     }
   ]
 }

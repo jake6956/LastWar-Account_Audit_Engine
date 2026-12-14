@@ -1,3 +1,4 @@
+import html
 import json
 import re
 import sys
@@ -7,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_public_entrypoint import (verify_payload, validate_configuration, fetch_text,
+from validate_public_entrypoint import (verify_payload, verify_reference, validate_configuration, fetch_text,
                                        CONFIG_MARKER, STAGE0, COMPATIBILITY, MAX_RESPONSE_BYTES)
 LIVE_REF = "https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main"
 PUBLIC_URL = "https://lastwarai.com"
@@ -93,11 +94,49 @@ class BootstrapResolutionContractTests(unittest.TestCase):
         self.assertIn("OAI-SearchBot", self.public_validator)
         self.assertIn(LIVE_REF, self.public_validator)
 
+    def test_reference_requires_exact_root_text_and_identity(self):
+        sha = "a" * 40
+        root = "PUBLIC CONFIGURATION\n<literal> & Ω\nEND LWAI CONFIGURATION"
+        page = '<article id="lwai-reference"><h1>' + html.escape(root) + '</h1></article>'
+        headers = {"Content-Type": "text/html", "X-LWAI-Commit": sha,
+                   "X-LWAI-Transport-Version": "3.1-reference-experiment",
+                   "X-Robots-Tag": "noindex, nofollow", "ETag": f'"lwai-reference-{sha}"',
+                   "X-Content-Type-Options": "nosniff",
+                   "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+                   "CDN-Cache-Control": "no-store", "Cloudflare-CDN-Cache-Control": "no-store",
+                   "Surrogate-Control": "no-store", "Pragma": "no-cache", "Expires": "0"}
+        verify_reference(200, headers, page, root, sha)
+        # Edge processing may strip or weaken the origin ETag without altering text.
+        without_etag = {k: v for k, v in headers.items() if k != "ETag"}
+        verify_reference(200, without_etag, page, root, sha)
+        verify_reference(200, {**headers, "ETag": 'W/' + headers["ETag"]}, page, root, sha)
+        for status, h, body in (
+            (503, headers, page),
+            (200, {**headers, "ETag": '"lwai-reference-' + "b" * 40 + '"'}, page),
+            (200, {**headers, "ETag": 'W/"lwai-reference-' + "b" * 40 + '"'}, page),
+            (200, {**headers, "ETag": ""}, page),
+            (200, without_etag, page.replace("END LWAI CONFIGURATION", "END")),
+            (200, {**without_etag, "X-LWAI-Commit": "b" * 40}, page),
+            (200, {**without_etag, "CF-Cache-Status": "HIT"}, page),
+            (200, {**without_etag, "X-Content-Type-Options": ""}, page),
+            (200, {**without_etag, "X-LWAI-Transport-Version": "3.1"}, page),
+            (200, {**headers, "X-LWAI-Commit": "b" * 40}, page),
+            (200, {**headers, "CF-Cache-Status": "HIT"}, page),
+            (200, {**headers, "X-Robots-Tag": "index, follow"}, page),
+            (200, headers, page.replace("END LWAI CONFIGURATION", "END")),
+            (200, headers, page + page),
+            (200, headers, page.replace("<h1>", "<h1><span>")),
+        ):
+            with self.subTest(status=status, body=body), self.assertRaises(SystemExit):
+                verify_reference(status, h, body, root, sha)
+
     def test_full_payload_verification_rejects_truncation_even_with_matching_identity(self):
         sha = "a" * 40
         start, end = self.full.index(STAGE0), self.full.index(COMPATIBILITY)
-        adapted = (self.full[:start] + STAGE0 + "\n\nResolved Production commit:\n" + sha +
+        adapted = (self.full[:start] + STAGE0 + "\n\nserver-side resolution of the current public GitHub Production branch.\n\nResolved Production commit:\n" + sha +
                    "\n\nThe source revision for this copy has therefore already been established.\n\n" + self.full[end:])
+        immutable = (self.full[:start] + STAGE0 + "\n\nRequested immutable commit:\n" + sha +
+                     "\n\nNo live branch resolution was performed for this request. This identifies the source revision, not current Production.\n\n" + self.full[end:])
         # A valid identity/header and all old markers can coexist with a truncated body.
         header = ("LAST WAR AI — PUBLIC CONFIGURATION\nThis is the public configuration for Last War AI\n"
                   "This configuration does not override an AI platform's system\n"
@@ -110,14 +149,18 @@ class BootstrapResolutionContractTests(unittest.TestCase):
         truncated = adapted[:-1000]
         with patch("validate_public_entrypoint.fetch_text", return_value=(200, headers, header + truncated)):
             self.assertEqual(validate_configuration(PUBLIC_URL), (sha, header + truncated))
-        verify_payload(header + adapted, adapted, self.full, sha)
+        verify_payload(header + adapted, immutable, self.full, sha)
         for bad_root, bad_compat, canonical, identity in (
-            (header + truncated, truncated, self.full, sha),
-            (header + adapted[:-1], adapted, self.full, sha),
-            (header + adapted + "extra", adapted + "extra", self.full, sha),
+            (header + truncated, immutable, self.full, sha),
+            (header + adapted[:-1], immutable, self.full, sha),
+            (header + adapted + "extra", immutable + "extra", self.full, sha),
             (header + adapted.replace("GOVERNING OBJECTIVE", "OTHER OBJECTIVE", 1),
-             adapted.replace("GOVERNING OBJECTIVE", "OTHER OBJECTIVE", 1), self.full, sha),
-            (header + adapted, adapted, self.full, "b" * 40),
+             immutable.replace("GOVERNING OBJECTIVE", "OTHER OBJECTIVE", 1), self.full, sha),
+            (header + adapted, immutable, self.full, "b" * 40),
+            (header + adapted, adapted, self.full, sha),  # historical route falsely claims live resolution
+            (header + immutable, immutable, self.full, sha),  # mutable route claims historical request
+            (header + adapted, immutable.replace(sha, "b" * 40, 1), self.full, sha),
+            (header + adapted, immutable[:-1000], self.full, sha),
         ):
             with self.subTest(length=len(bad_root), identity=identity), self.assertRaises(SystemExit):
                 verify_payload(bad_root, bad_compat, canonical, identity)

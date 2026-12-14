@@ -1,3 +1,7 @@
+## 2026-12-14.100 — Public delivery integrity
+
+- Distinguish live and immutable provenance; reject malformed live upstream configuration bodies before returning success. Preserve the opt-in unindexed HTML reference with exact root text parity and live validation. No new upstream requests, runtime modules, schema/API changes or account-state changes. Host retrieval freshness remains a separate investigation.
+
 ## 2026-12-14.99 — OMEGA companion experience
 
 - Consistent consumer OMEGA identity and rare context-aware capability tips; text-only fallback, honest media capability and coverage boundaries, existing preferences and privacy respected. No tracking, new persistence, transport or schema change.

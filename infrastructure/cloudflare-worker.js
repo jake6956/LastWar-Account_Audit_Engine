@@ -202,7 +202,7 @@ async function getStage1(sha) {
   return stage1;
 }
 
-async function getEngine(sha) {
+async function getEngine(sha, liveResolved = false) {
   const source = `${RAW_BASE}/${sha}/engine/BOOTSTRAP_FULL.txt`;
 
   const response = await fetch(source, {
@@ -229,13 +229,38 @@ async function getEngine(sha) {
     throw new Error("Engine sanity validation failed");
   }
 
+  // Current Production has a compiled terminal marker and unambiguous Stage-0
+  // boundaries. Historical immutable releases may predate the terminal marker.
+  // This is structural screening, not a cryptographic full-payload attestation.
+  if (liveResolved) {
+    const header = engine.split("\n\n", 1)[0].split("\n");
+    const lines = engine.trimEnd().split("\n");
+    const singleField = (prefix, value) => {
+      const matches = header.filter(line => line.startsWith(prefix));
+      return matches.length === 1 && matches[0] === prefix + value;
+    };
+    const stage0 = "STAGE-0 / LIVE PRODUCTION RESOLUTION";
+    const compatibility = "ENGINE API / COMPATIBILITY";
+    const terminal = "END LWAI CONFIGURATION";
+    const unique = marker => lines.indexOf(marker) !== -1 &&
+      lines.indexOf(marker) === lines.lastIndexOf(marker);
+    if (header[0] !== "LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK" ||
+        !singleField("channel: ", "Production") ||
+        !singleField("SANITIZED: ", "YES") ||
+        !singleField("ACCOUNT STATE INCLUDED: ", "NO") ||
+        !unique(stage0) || !unique(compatibility) || !unique(terminal) ||
+        lines.indexOf(stage0) <= header.length ||
+        lines.indexOf(stage0) >= lines.indexOf(compatibility) ||
+        lines.at(-1) !== terminal) {
+      throw new Error("Live engine structural validation failed");
+    }
+  }
+
   return engine;
 }
 
-function adaptForFirstPartyDelivery(engine, sha) {
-  const replacement = `STAGE-0 / LIVE PRODUCTION RESOLUTION
-
-This configuration was delivered directly by LastWarAI.com after
+function adaptForFirstPartyDelivery(engine, sha, liveResolved) {
+  const provenance = liveResolved ? `This configuration was delivered directly by LastWarAI.com after
 server-side resolution of the current public GitHub Production branch.
 
 Resolved Production commit:
@@ -243,10 +268,22 @@ ${sha}
 
 The source revision for this copy has therefore already been established.
 No separate discovery request is necessary to identify the revision used
-for this configuration.
+for this configuration.` : `This configuration was delivered directly by LastWarAI.com for the
+immutable GitHub commit requested in the URL.
+
+Requested immutable commit:
+${sha}
+
+No live branch resolution was performed for this request. This identifies
+the source revision, not current Production. Verify live Production independently
+when currentness matters.`;
+
+  const replacement = `STAGE-0 / LIVE PRODUCTION RESOLUTION
+
+${provenance}
 
 Independent verification is permitted and encouraged whenever the host
-environment supports it. The resolved commit above may be compared with
+environment supports it. The ${liveResolved ? "resolved" : "requested"} commit above may be compared with
 the public GitHub repository:
 
 https://github.com/${REPOSITORY}
@@ -258,7 +295,7 @@ private maintainer data, or other users' information.
 ENGINE API / COMPATIBILITY`;
 
   return engine.replace(
-    /STAGE-0 \/ LIVE PRODUCTION RESOLUTION[\s\S]*?ENGINE API \/ COMPATIBILITY/,
+    /^STAGE-0 \/ LIVE PRODUCTION RESOLUTION$[\s\S]*?^ENGINE API \/ COMPATIBILITY$/m,
     replacement
   );
 }
@@ -362,11 +399,51 @@ async function serveSnapshotFile(sha, path) {
   }
 }
 
+// Opt-in, unindexed representation experiment. Same source, not another policy owner.
+function escapeHtml(value) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderOperatingReference(text, sha) {
+  // Preserve every source character, including whitespace, in visible text nodes.
+  // Heading detection changes presentation only; never interprets or rewrites policy.
+  const blocks = text.match(/[^\n]+(?:\n|$)|\n/g) || [];
+  const markup = blocks.map((line, index) => {
+    const label = line.trimEnd();
+    const heading = label.length >= 3 && label.length <= 100 &&
+      /^[A-Z0-9][A-Z0-9 /&_.—–:()-]+$/.test(label) &&
+      /[A-Z]/.test(label) && !label.includes(":");
+    const tag = index === 0 ? "h1" : heading ? "h2" : "p";
+    return `<${tag}>${escapeHtml(line)}</${tag}>`;
+  }).join("");
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Last War AI — Operating reference (${sha.slice(0,12)})</title><style>body{font:16px/1.5 system-ui,sans-serif;margin:2rem auto;padding:0 1rem;max-width:78ch}article p,article h1,article h2{white-space:pre-wrap;overflow-wrap:anywhere}article p{margin:0}article h2{font-size:1.15rem;margin:1.2rem 0 .3rem}article h1{font-size:1.6rem}</style></head><body><main><article id="lwai-reference">${markup}</article></main></body></html>`;
+}
+
+async function serveOperatingReference() {
+  const response = await serveConfiguration();
+  const headers = new Headers(response.headers);
+  headers.set("X-Robots-Tag", "noindex, nofollow");
+  // Never present a partial/error response as a usable reference.
+  if (!response.ok) return new Response(await response.text(), {status: response.status, headers});
+  const sha = headers.get("X-LWAI-Commit");
+  const text = await response.text();
+  if (!SHA_RE.test(sha || "") || !text.trimEnd().endsWith("END LWAI CONFIGURATION")) {
+    return new Response("Operating reference unavailable: incomplete source.", {
+      status: 503, headers: {...mutablePublicHeaders(), "X-Robots-Tag": "noindex, nofollow"}
+    });
+  }
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  headers.set("X-LWAI-Transport-Version", "3.1-reference-experiment");
+  headers.set("ETag", `"lwai-reference-${sha}"`);
+  headers.delete("Link");
+  return new Response(renderOperatingReference(text, sha), {status: 200, headers});
+}
+
 async function serveConfiguration() {
   try {
     const sha = await resolveProductionSha();
-    const rawEngine = await getEngine(sha);
-    const engine = adaptForFirstPartyDelivery(rawEngine, sha);
+    const rawEngine = await getEngine(sha, true);
+    const engine = adaptForFirstPartyDelivery(rawEngine, sha, true);
 
     const header = `LAST WAR AI — PUBLIC CONFIGURATION
 
@@ -474,6 +551,10 @@ export default {
       });
     }
 
+    if (url.pathname === "/reference") {
+      return serveOperatingReference();
+    }
+
     if (url.pathname === "/modular" || url.pathname === "/modular/config.txt") {
       return serveModularConfiguration();
     }
@@ -505,7 +586,7 @@ export default {
 
       try {
         const rawEngine = await getEngine(sha);
-        const engine = adaptForFirstPartyDelivery(rawEngine, sha);
+        const engine = adaptForFirstPartyDelivery(rawEngine, sha, false);
 
         return new Response(engine, {
           status: 200,

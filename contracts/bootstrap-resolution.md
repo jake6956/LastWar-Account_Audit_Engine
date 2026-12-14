@@ -35,7 +35,7 @@ Underlying authority:
 
 `https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main`
 
-Cloudflare retrieves the current `commit.sha` server-side. C must be exactly 40 lowercase hexadecimal characters. Cloudflare then retrieves `engine/BOOTSTRAP_FULL.txt` from that exact immutable commit and sanity-checks the expected complete-engine marker plus `SANITIZED: YES` and `ACCOUNT STATE INCLUDED: NO`.
+Cloudflare retrieves the current `commit.sha` server-side. C must be exactly 40 lowercase hexadecimal characters. Cloudflare then retrieves `engine/BOOTSTRAP_FULL.txt` from that exact immutable commit. For live root/install/config/reference delivery, structurally verify the expected opening header, unique Production/sanitization/no-account-state declarations in that header, one ordered pair of exact Stage-0/compatibility boundary lines, and one `END LWAI CONFIGURATION` terminal line. Reject missing, duplicated or misplaced structural markers even on upstream HTTP 200. These checks detect malformed or truncated upstream responses; they do not prove full byte integrity or receiving-host receipt. Independent exact-C payload comparison remains required by release validation.
 
 If Cloudflare cannot establish a valid live SHA or retrieve/validate the exact engine, the root fails closed with HTTP 503. Never invent or substitute a commit.
 
@@ -66,9 +66,13 @@ Existing `/modular` and exact-SHA `/snapshot/C/` routes remain non-default compa
 
 The complete public artifact returned by root/install/config is generated deterministically from modular/standalone compiler inputs. GitHub `main` remains authority; the Worker still resolves exact C server-side and returns that exact-C compiled `engine/BOOTSTRAP_FULL.txt` in one response.
 
+## Opt-in HTML reference
+
+`GET /reference` renders the same live configuration as escaped visible HTML text, retains the same commit and no-cache requirements, and stays unindexed and non-default. The live validator compares its complete article text against the verified root response. An ETag may be absent or weakened by edge processing; if present it must identify the matching reference revision. Exact commit, representation/security headers, no-cache requirements and complete text parity remain mandatory. No additional upstream requests or alternate source authority; this experiment does not establish receiving-host freshness or justify changing the default.
+
 ## Compatibility endpoint
 
-`GET /engine/C` remains available for compatibility with the previous same-domain engine-proxy transport. It accepts only a valid 40-hex SHA, fetches `engine/BOOTSTRAP_FULL.txt` from exact GitHub commit C, applies the same Stage-0 delivery adaptation, returns `X-LWAI-Commit: C`, and uses immutable caching.
+`GET /engine/C` remains available for compatibility with the previous same-domain engine-proxy transport. It accepts only a valid 40-hex SHA, fetches `engine/BOOTSTRAP_FULL.txt` from exact GitHub commit C, applies only the Stage-0 delivery adaptation identifying the **requested immutable commit**, returns `X-LWAI-Commit: C`, and uses immutable caching. This route does not resolve live `main` and must not claim current Production resolution. Historical immutable releases may predate the terminal marker, so do not retroactively impose the current live-header/terminal contract on them. Root and compatibility responses must both match the exact-C canonical payload outside their route-specific Stage-0 provenance.
 
 New installations do not require this second request.
 
@@ -110,7 +114,7 @@ During .44 the package may include BOOTSTRAP_FULL as a compatibility file, but v
 
 Existing runtime resolver/update behavior remains compatible. Existing deployments retain last-known-good ENGINE and LOCAL STATE on later resolver failures. `refresh engine` continues to use the canonical resolver/update transaction.
 
-Incident .90 routes prompt-guided startup and forced refresh through the same freshly retrieved bare-origin response under release.resolver FIRST-PARTY PROMPT-GUIDED REFRESH. On failure use the existing direct live resolver and exact-C fallback if available, otherwise preserve compatible last-known-good or explicitly validate an offline recovery package. Direct GitHub API access is not mandatory for source-guided work; server-reported identity is not independent freshness, installation, or adoption. No cached/partial response, historical compatibility URL, or marker alone certifies current Production. Preserve last-known-good and LOCAL STATE on failure. Direct/instrumented update retains all exact-C validations. The compiled response includes an end marker as a truncation signal, not proof of complete host receipt. The existing Worker is unchanged; historical compatibility provenance and per-request upstream completeness weaknesses remain open until a verified Worker deployment.
+Incident .90 routes prompt-guided startup and forced refresh through the same freshly retrieved bare-origin response under release.resolver FIRST-PARTY PROMPT-GUIDED REFRESH. On failure use the existing direct live resolver and exact-C fallback if available, otherwise preserve compatible last-known-good or explicitly validate an offline recovery package. Direct GitHub API access is not mandatory for source-guided work; server-reported identity is not independent freshness, installation, or adoption. No cached/partial response, historical compatibility URL, or marker alone certifies current Production. Preserve last-known-good and LOCAL STATE on failure. Direct/instrumented update retains all exact-C validations. The compiled response includes an end marker as a truncation signal, not proof of complete host receipt. Worker provenance and structural screening changes require coordinated live deployment and verification; neither a passing local mock nor a terminal marker establishes independent receiving-host receipt.
 
 ## State safety
 

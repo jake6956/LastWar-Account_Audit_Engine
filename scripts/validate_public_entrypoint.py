@@ -2,6 +2,7 @@
 """Validate the live first-party LWAI single-response public configuration."""
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -11,6 +12,7 @@ from urllib.error import URLError, HTTPError
 PUBLIC_URL = "https://lastwarai.com"
 CONFIG_URL = f"{PUBLIC_URL}/config.txt"
 ABOUT_URL = f"{PUBLIC_URL}/about"
+REFERENCE_URL = f"{PUBLIC_URL}/reference"
 ROBOTS_URL = f"{PUBLIC_URL}/robots.txt"
 SITEMAP_URL = f"{PUBLIC_URL}/sitemap.xml"
 LIVE_REF = "https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main"
@@ -112,8 +114,9 @@ def validate_configuration(url: str) -> tuple[str, str]:
 
 def verify_payload(root_body: str, compatibility_body: str, canonical: str, sha: str) -> None:
     """Independently verify all source text outside the one allowed Stage-0 adaptation."""
-    if root_body.count(CONFIG_MARKER) != 1 or root_body.split(CONFIG_MARKER, 1)[1] != compatibility_body:
-        fail("root embedded configuration differs from immutable compatibility engine")
+    if root_body.count(CONFIG_MARKER) != 1:
+        fail("missing or ambiguous root configuration marker")
+    root_engine = root_body.split(CONFIG_MARKER, 1)[1]
 
     def parts(text: str) -> tuple[str, str, str]:
         if text.count(STAGE0) != 1 or text.count(COMPATIBILITY) != 1:
@@ -124,11 +127,59 @@ def verify_payload(root_body: str, compatibility_body: str, canonical: str, sha:
         return text[:start], text[start:end], text[end:]
 
     before, _, after = parts(canonical)
-    delivered_before, adapted, delivered_after = parts(compatibility_body)
-    if (before, after) != (delivered_before, delivered_after):
-        fail("delivered configuration differs from exact-SHA GitHub source outside Stage-0")
-    if f"Resolved Production commit:\n{sha}\n" not in adapted:
-        fail("Stage-0 adaptation lacks matching resolved commit")
+    for label, payload in (("root", root_engine), ("immutable compatibility", compatibility_body)):
+        delivered_before, adapted, delivered_after = parts(payload)
+        if (before, after) != (delivered_before, delivered_after):
+            fail(f"{label} configuration differs from exact-SHA GitHub source outside Stage-0")
+        live_claim = "server-side resolution of the current public GitHub Production branch"
+        if label == "root":
+            if f"Resolved Production commit:\n{sha}\n" not in adapted or live_claim not in adapted:
+                fail("root Stage-0 lacks matching resolved live identity")
+            if "Requested immutable commit:" in adapted:
+                fail("root Stage-0 incorrectly describes an immutable request")
+        else:
+            if (f"Requested immutable commit:\n{sha}\n" not in adapted
+                    or "No live branch resolution was performed" not in adapted
+                    or "not current Production" not in adapted
+                    or live_claim in adapted or "Resolved Production commit:" in adapted):
+                fail("immutable Stage-0 must identify requested commit without claiming live resolution")
+
+
+
+def verify_reference(status: int, headers: object, body: str, root_body: str, sha: str) -> None:
+    """Verify the opt-in representation, not an independent freshness or host receipt."""
+    if status != 200 or "text/html" not in headers.get("Content-Type", "").lower():
+        fail("reference endpoint is not successful HTML")
+    require_mutable_freshness_headers(headers, "reference")
+    required = {
+        "X-LWAI-Commit": sha,
+        "X-LWAI-Transport-Version": "3.1-reference-experiment",
+        "X-Robots-Tag": "noindex, nofollow",
+        "X-Content-Type-Options": "nosniff",
+    }
+    for name, expected in required.items():
+        actual = headers.get(name, "")
+        if name in ("X-Robots-Tag", "X-Content-Type-Options"):
+            actual = actual.lower()
+        if actual != expected:
+            fail(f"reference {name} mismatch: expected {expected!r}, got {actual!r}")
+    # Cloudflare can strip or weaken ETags on HTML responses. This mutable
+    # no-store representation is authenticated by exact identity and text parity,
+    # not by a cache validator. A conflicting ETag, if present, still fails.
+    etag = headers.get("ETag")
+    expected_etag = f'"lwai-reference-{sha}"'
+    if etag is not None and etag not in (expected_etag, "W/" + expected_etag):
+        fail(f"reference ETag mismatch: {etag!r}")
+    # The renderer emits only escaped text in h1/h2/p elements in this article.
+    # Reject unexpected markup rather than dropping arbitrary HTML from the comparison.
+    articles = re.findall(r'<article id="lwai-reference">(.*?)</article>', body, re.S)
+    if len(articles) != 1:
+        fail("reference article missing or ambiguous")
+    blocks = list(re.finditer(r'<(h1|h2|p)>([^<]*)</\1>', articles[0]))
+    if not blocks or "".join(m.group(0) for m in blocks) != articles[0]:
+        fail("reference article markup invalid")
+    if "".join(html.unescape(m.group(2)) for m in blocks) != root_body:
+        fail("reference text differs from verified root configuration")
 
 
 def main() -> None:
@@ -164,6 +215,8 @@ def main() -> None:
     if source_status != 200:
         fail("exact-SHA GitHub configuration unavailable")
     verify_payload(body, engine_body, canonical, sha)
+    reference_status, reference_headers, reference_body = fetch_text(REFERENCE_URL, "text/html,*/*;q=0.1")
+    verify_reference(reference_status, reference_headers, reference_body, body, sha)
 
     robots_status, robots_headers, robots_body = fetch_text(ROBOTS_URL)
     if robots_status != 200:
