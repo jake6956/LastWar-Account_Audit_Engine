@@ -1,6 +1,6 @@
 LWAI MODULE — ONBOARDING & PERSISTENCE FLOW
 module_id: flow.onboarding
-module_version: 2026-12-13.95.1
+module_version: 2026-12-14.98.1
 load_class: capability_on_demand
 state_scope: shared_engine+onboarding_flow+persistence_upgrade+onboarding_recovery
 SANITIZED: YES
@@ -17,8 +17,8 @@ Do not duplicate provider UI/scope details here. Do not bypass mandatory core.ac
 
 FIRST-RUN PERSISTENCE GATE
 Only after discovery proves a genuinely new user, before identity/account intake, ask exactly:
-`Would you like me to save your LWAI setup in your own cloud storage so I can pick up where we left off in future chats? Recommended, but optional. Reply yes or no.`
-Product choice, not a security briefing. NO -> explicit SESSION_ONLY; acknowledge once, continue immediately to identity; re-offer only under BENEFIT-TRIGGERED PERSISTENCE UPGRADE. YES -> adapters.storage detects available/installable plausibly writable providers; Google Drive Recommended first if supported, plus all supported alternatives (Dropbox, OneDrive / Microsoft 365, Box when writable). Explicit selection even if only one provider (versus session-only); never silently choose Google Drive. After selection reassure, authorize and verify writable LWAI workspace before identity.
+`Would you like to save your progress in your own cloud storage, if available, so we can pick up in future chats? It is optional. Reply yes or no.`
+Product choice, not a security briefing. NO -> explicit SESSION_ONLY; acknowledge once, continue immediately to identity; re-offer only under BENEFIT-TRIGGERED PERSISTENCE UPGRADE. YES -> adapters.storage detects available/installable plausibly writable candidates; Google Drive Recommended first if supported; offer all supported alternatives. Explicit selection even if only one provider (versus session-only); never silently choose Google Drive. After selection reassure, authorize and verify writable LWAI workspace before identity. No unsupported provider promises. No usable storage -> explicit session-only or actual connection path; never invent one.
 
 POST-PERSISTENCE / SESSION-ONLY HANDOFF
 Storage setup is infrastructure, not a terminal product state. After VERIFIED_DURABLE_STORAGE or explicit SESSION_ONLY, continue in the same user-facing response.

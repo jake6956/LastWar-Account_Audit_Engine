@@ -60,7 +60,7 @@ RAW_LATEST = "https://raw.githubusercontent.com/jake6956/LastWar-Account_Audit_E
 RAW_MIGRATIONS = "https://raw.githubusercontent.com/jake6956/LastWar-Account_Audit_Engine/main/releases/MIGRATIONS.json"
 CURRENT_SCHEMA = "2.3"
 HISTORICAL_SCHEMA_PATH = [("2.1", "2.2"), ("2.2", "2.3")]
-FIRST_RUN_PROMPT = "Would you like me to save your LWAI setup in your own cloud storage so I can pick up where we left off in future chats? Recommended, but optional. Reply yes or no."
+FIRST_RUN_PROMPT = "Would you like to save your progress in your own cloud storage, if available, so we can pick up in future chats? It is optional. Reply yes or no."
 COMPACT_REASSURANCE = "LWAI will use only its dedicated Last War/LWAI workspace; everything else in your connected storage is off-limits. Connect through the provider/ChatGPT UI, and never paste passwords or login codes here."
 MIGRATION_CAPABLE = {
     "core.operating", "core.persistence", "core.accounts", "core.guidance",
@@ -247,7 +247,7 @@ def validate_loader_boundary(loader: str) -> None:
         "LOCAL STATE", "WAITING_USER", LIVE_REF,
     ])
     forbidden = [
-        "save your LWAI setup", "Allow always", "Google Drive", "Dropbox", "OneDrive", "Box",
+        "save your LWAI setup", "save your progress in your own cloud storage", "Allow always", "Google Drive", "Dropbox", "OneDrive", "Box",
         "screenname", "strategic baseline", "GEAR / UPGRADE ORE", "SKILL MEDALS",
         "DRONE / COMPONENTS / CHIPS", "EVENT STORES / BLACK MARKET / BOUNTY", "COMBAT DIAGNOSIS",
         "domain.season-intelligence", PUBLIC_INSTALL_URL,
