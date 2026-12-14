@@ -7,6 +7,8 @@ LWAI maps one provider-neutral persistence model onto verified storage capabilit
 
 ## Data placement invariant
 
+Mandatory `core.persistence` owns the runtime data-placement and absolute workspace boundary. This contract specifies the inherited adapter enforcement obligations; `adapters.storage` owns capability verification and provider-specific operations. The compiled consumer configuration projects the exact mandatory owner sections.
+
 Public GitHub contains sanitized engine code, contracts, schemas, tests, release metadata and reusable non-user-specific knowledge only. Private maintainer/Prod-Dev state and private failsafe artifacts remain in the maintainer-controlled private LWAI Google Drive workspace and are never copied into public GitHub.
 
 Consumer/player account state is never stored in the maintainer's Drive or in GitHub. Each end user's private LWAI state is stored only in that user's explicitly selected personal storage provider, inside that user's dedicated Last War / LWAI workspace. Session-only users remain in the current conversation/runtime and are told that cross-chat durability is limited.

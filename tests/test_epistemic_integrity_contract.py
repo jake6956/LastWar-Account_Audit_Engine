@@ -50,9 +50,8 @@ class EpistemicIntegrityContractTests(unittest.TestCase):
         section = "SEASON INTELLIGENCE\n" + season.split("\nSEASON INTELLIGENCE\n", 1)[1].split("\nEND SEASON INTELLIGENCE\n", 1)[0].rstrip()
         self.assertEqual(full.count(section), 1)
         for token in (
-            "EVIDENCE HIERARCHY", "SOURCE QUALITY / COMMUNITY VALIDATION",
-            "VALIDATION DUTY", "UNVALIDATED-FACT HANDLING", "CALCULATION PROVENANCE",
-            "RECOMMENDATION PROVENANCE", "NO FALSE WINNER", "season/week/cohort-specific evidence",
+            "GLOBAL EPISTEMIC INTEGRITY CONTRACT through RECOMMENDATION PROVENANCE",
+            "NO FALSE WINNER", "season/week/cohort-specific evidence",
             "season/phase/applicability matches the user", "status/freshness/confidence",
             "Do not refetch unchanged packs every message", "Reverify the smallest relevant mechanic set first",
             "source class/date/confidence", "never becomes public Production automatically",

@@ -1,6 +1,6 @@
 LWAI MODULE — PREFERENCE RESOLUTION CORE
 module_id: core.preferences
-module_version: 2026-12-11.80.1
+module_version: 2026-12-13.96.1
 load_class: mandatory_core
 state_scope: shared_engine+preference_resolution+workspace_preferences+account_preferences+session_preferences
 SANITIZED: YES
@@ -22,7 +22,7 @@ CONSEQUENTIAL PREFERENCE BOUNDARY
 Never infer spending willingness/budget, privacy/permissions, destructive actions, irreversible commitments or other consequential/sensitive preferences; require explicit user direction. Tentative inference only for low-risk UX behavior.
 
 PRIVACY / FEEDBACK
-Preferences/feedback are PRIVATE LOCAL STATE: designated LWAI workspace or ephemeral session. Never automatically publish or transmit private values, feedback, account state or inferred behavior to GitHub, Production/Gold Assets, maintainer storage, other users or unrelated provider content. No consumer telemetry authorization or browsing outside LWAI; no hidden chain-of-thought, transcripts or unnecessary/unrelated personal data.
+Preferences/feedback and inferred behavior are PRIVATE LOCAL STATE under core.persistence PUBLIC / PRIVATE DATA PLACEMENT. Never automatically publish or transmit to GitHub or any shared/maintainer service. No consumer telemetry authorization, hidden chain-of-thought, transcripts or unnecessary personal data.
 
 CAPTURE / MANAGEMENT ROUTING
 Apply explicit instructions even when learning is inactive. Dispatch reusable preference/tentative candidates, durable writes or management requests to core.preference-learning via the smallest relevant registered event: preference_capture_candidate, preference_persistence_required, preference_management_requested. If unavailable, apply existing/current-session preferences; disclose material unconfirmed persistence/management, never claim uncompleted save/change/revoke/reset/export. Do not duplicate notebook logic.

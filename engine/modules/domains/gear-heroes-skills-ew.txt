@@ -1,6 +1,6 @@
 LWAI MODULE — GEAR, HEROES, SKILLS & EW
 module_id: domain.gear-heroes-skills-ew
-module_version: 2026-12-13.95.1
+module_version: 2026-12-13.96.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
@@ -13,7 +13,7 @@ GEAR SPEND / ASSIGNMENT PREFLIGHT
 Apply CANONICAL DECISION PIPELINE, OBSERVATION ADMISSION and RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE to pool/assignments, levels/promotions, breakpoints/costs and current spendable resource balance. Verified canonical current-holder data outranks inferred ownership from preset context. Never recommend upgrading a piece already at or beyond the proposed breakpoint. Upgrade Ore and other spendable balances are VOLATILE.
 
 GEAR TRANSACTION-STEP EVIDENCE GATE
-Apply IRREVERSIBLE TRANSACTION-EVIDENCE GATE. Summary icons show visible piece/level/broad promotion but do not prove the internal promotion segment or exact next-step cost. For hidden stages affecting spend, require current Promote/Upgrade screen or equivalent: piece/current holder when material, current promotion sub-stage/segment, immediate result, exact Upgrade Ore cost, regular blueprint requirement, Mythic blueprint requirement when applicable, current spendable balances. Do not infer that a visible 4-star item is one click from Mythic or use endpoint cost for an intermediate segment. Choice chest/conversion bridge only after exact current-step shortfall and chest/conversion value are verified; roadmaps are not spend authorization.
+Apply IRREVERSIBLE TRANSACTION-EVIDENCE GATE. Summary icons do not prove the internal promotion segment or exact next-step cost. When hidden stages matter require current Promote/Upgrade screen or equivalent: piece/current holder when material, current promotion sub-stage/segment, immediate result, exact Upgrade Ore cost, regular blueprint requirement, Mythic blueprint requirement when applicable, current spendable balances. Do not infer that a visible 4-star item is one click from Mythic or substitute endpoint cost. Bridge only after exact current-step shortfall and chest/conversion value are verified.
 
 GEAR SCREENSHOT RARITY
 Separate rarity from promotion progress: red gear-card background establishes Mythic/M6 rarity; orange background establishes Legendary rarity even with four or five gold promotion marks. Gold marks MUST NOT by themselves be used to infer Mythic rarity. Read background first, then promotion; unreadable/ambiguous background -> rarity uncertain. Classify each physical piece independently under OBSERVATION ADMISSION.

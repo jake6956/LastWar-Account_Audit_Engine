@@ -32,8 +32,10 @@ class ProductInvariantTests(unittest.TestCase):
             "never read, list, search, inspect, summarize, index, modify, move, rename, delete",
         ):
             self.assertIn(required, storage)
-        self.assertIn("Consumer state is never routed through the maintainer's Drive, GitHub", flow)
-        self.assertIn("Direct files/screenshots the user deliberately supplies in chat are task input only", flow)
+        owner = text("engine/modules/core/persistence.txt")
+        self.assertIn("never public GitHub, maintainer storage, shared LWAI services or another user's workspace", owner)
+        self.assertIn("Explicitly uploaded/referenced external files are task input, not permission to browse its parent or alter it in place", owner)
+        self.assertIn("core.persistence PUBLIC / PRIVATE DATA PLACEMENT and CLOUD WORKSPACE SECURITY", flow)
 
     def test_google_drive_is_preferred_but_never_silent_selection(self):
         flow = text("engine/modules/core/flow-continuity.txt")
@@ -43,9 +45,12 @@ class ProductInvariantTests(unittest.TestCase):
             self.assertIn("Google Drive", body)
             self.assertRegex(body, r"(?i)(preferred|recommended)")
             self.assertRegex(body, r"(?i)(explicit|silently select|silent consent)")
-        self.assertIn("Dropbox", flow)
-        self.assertIn("OneDrive / Microsoft 365", flow)
-        self.assertIn("Box when writable", flow)
+        adapter = text("engine/modules/adapters/storage.txt")
+        for name in ("Dropbox", "OneDrive / Microsoft 365", "Box"):
+            self.assertIn(name, adapter)
+        self.assertIn("PROVIDER DISCOVERY / SELECTION", flow)
+        self.assertIn("Also show every other genuinely supported writable candidate", adapter)
+        self.assertIn("Never silently choose Google Drive", adapter)
 
     def test_friendly_expert_experience_accepts_challenges_and_topic_changes(self):
         flow = text("engine/modules/core/flow-continuity.txt")

@@ -1,5 +1,6 @@
 """Exact shared storage boundaries and progression evidence in both runtime modes."""
 import unittest
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,8 +33,11 @@ class StorageProgressionProjectionTests(unittest.TestCase):
                 ("VS / ALLIANCE DUEL & ARMS RACE TIMING", "RESOURCE TIMING DEFAULTS"),
                 ("URGENCY OVERRIDE", "SOURCE BASIS"),
             ),
+            "engine/modules/core/persistence.txt": (
+                ("PUBLIC / PRIVATE DATA PLACEMENT", "WORKSPACE / ACCOUNT SEPARATION"),
+            ),
             "engine/modules/adapters/storage.txt": (
-                ("CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", "CAPABILITY API"),
+                ("COMPACT USER-VISIBLE SECURITY REASSURANCE", "CAPABILITY API"),
                 ("AUTHORIZATION COACHING", "CONNECTION VERIFICATION"),
                 ("CONNECTION VERIFICATION", "POST-VERIFICATION HANDOFF"),
             ),
@@ -55,15 +59,35 @@ class StorageProgressionProjectionTests(unittest.TestCase):
                     section = start + "\n" + body.split("\n" + start + "\n", 1)[1].split("\n" + end + "\n", 1)[0].rstrip()
                     self.assertEqual(full.count(section), 1)
 
+    def test_absolute_workspace_scope_is_mandatory_and_has_one_owner(self):
+        manifest = json.loads(read("engine/MANIFEST.json"))
+        modules = {m["module_id"]: m for m in manifest["modules"]}
+        owner = modules["core.persistence"]
+        self.assertTrue(owner["required"])
+        self.assertEqual(owner["load_class"], "mandatory_core")
+        for heading in ("PUBLIC / PRIVATE DATA PLACEMENT", "CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY"):
+            authored = [m["module_id"] for m in modules.values() if heading in read(m["path"]).splitlines()]
+            self.assertEqual(authored, ["core.persistence"])
+            self.assertEqual(read("engine/BOOTSTRAP_FULL.txt").splitlines().count(heading), 1)
+        for consumer in ("core.flow-continuity", "adapters.storage"):
+            module = modules[consumer]
+            self.assertIn("core.persistence", module["dependencies"])
+            self.assertIn("core.persistence PUBLIC / PRIVATE DATA PLACEMENT and CLOUD WORKSPACE SECURITY", read(module["path"]))
+        body = read(owner["path"])
+        self.assertNotIn("never modify unrelated user files without explicit authorization", body)
+        self.assertIn("never public GitHub, maintainer storage, shared LWAI services or another user's workspace", body)
+        self.assertIn("not permission to browse its parent or alter it in place", body)
+
     def test_storage_scope_and_connection_claim_are_independently_present(self):
-        for path in ("engine/modules/adapters/storage.txt", "engine/BOOTSTRAP_FULL.txt"):
+        for path in ("engine/modules/core/persistence.txt", "engine/BOOTSTRAP_FULL.txt"):
             with self.subTest(mode=path):
                 body = read(path)
                 boundary = body.split("\nCLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY\n", 1)[1].split("\n\n", 1)[0]
-                for token in ("NEVER read, list, search, inspect, summarize, modify, move, rename, delete, index", "outside that workspace", "broader connector access; this is not application permission", "Do not perform provider-wide discovery", "minimum operation", "Root all subsequent operations there", "not permission to browse its parent or alter it in place"):
+                for token in ("NEVER read, list, search, inspect, summarize, modify, move, rename, delete, index", "outside that workspace", "broader connector access; this is not application permission", "Do not perform provider-wide discovery", "minimum operation", "create only after verified absence, never after failed or ambiguous lookup", "Root all subsequent operations there", "not permission to browse its parent or alter it in place"):
                     self.assertIn(token, boundary)
+                body = read("engine/modules/adapters/storage.txt") if path.endswith("persistence.txt") else body
                 verification = body.split("\nCONNECTION VERIFICATION\n", 1)[1].split("\n\n", 1)[0]
-                for token in ("triggers capability re-check, not proof", "verify read/create/write inside it", "Only then report `Cloud storage connected and verified.`", "Read-only/failed verification -> retry, another writable provider or session-only"):
+                for token in ("triggers capability re-check, not proof", "verify read/create/write inside the dedicated workspace", "Only then report `Cloud storage connected and verified.`", "Read-only/failed verification -> retry, another writable provider or session-only"):
                     self.assertIn(token, verification)
 
 

@@ -1,21 +1,16 @@
 @source-section core.persistence | DURABILITY-FIRST DIRECT EVIDENCE | ONBOARDING PERSISTENCE ROUTING
 
+@source-section core.state-freshness | STATE CLASSES | OBSERVATION ADMISSION
+
 @source-section core.state-freshness | OBSERVATION ADMISSION | MINIMUM-EVIDENCE REFRESH
 
 @source-section core.state-freshness | RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE | GOAL RELEVANCE
-
-STATE FRESHNESS / MINIMUM-EVIDENCE REFRESH
-INVARIANT / CORRECTION persists until superseded/revoked; MONOTONIC older evidence is minimum-known, not exact current; VOLATILE balances, queues, offers, timers and availability age aggressively. Track value/date/source/confidence/notes and volatile observed_at/last_confirmed_at.
 
 @source-section core.state-freshness | QUEUE / TIMER RULE | STORE / EVENT RULE
 
 @source-section core.state-freshness | NO-REDUNDANT-CAPTURE UX | PRIVACY / ACCOUNT ISOLATION
 
-LOCAL / ENGINE SEPARATION
-LOCAL STATE: Registry/identity, facts, preferences/feedback, Corrections, history/evidence/assets, sessions, recovery and provider/engine metadata. ENGINE: sanitized rules, schemas, adapters, modules, commands/release logic. Preserve LOCAL STATE except validated schema migration.
-
-PUBLIC / PRIVATE DATA PLACEMENT
-Public GitHub: sanitized ENGINE only. Maintainer/Prod-Dev is neither consumer backend nor version authority. Apply CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY: LOCAL STATE never public GitHub, maintainer storage or another user’s workspace.
+@source-section core.persistence | PUBLIC / PRIVATE DATA PLACEMENT | WORKSPACE / ACCOUNT SEPARATION
 
 ACCOUNT REGISTRY / ISOLATION
 Immutable account_id isolates state; screenname/server/alliance/nickname/optional private UID are recognition metadata. Apply preference scopes; switch clears cache, sets active_account_id, loads target. Cross-account comparison is read-only.
@@ -26,7 +21,7 @@ Immutable account_id isolates state; screenname/server/alliance/nickname/optiona
 
 @source-section flow.onboarding | BENEFIT-TRIGGERED PERSISTENCE UPGRADE | FAILURE / SAFETY
 
-@source-section adapters.storage | CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY | CAPABILITY API
+@source-section adapters.storage | COMPACT USER-VISIBLE SECURITY REASSURANCE | CAPABILITY API
 
 @source-section adapters.storage | AUTHORIZATION COACHING | CONNECTION VERIFICATION
 

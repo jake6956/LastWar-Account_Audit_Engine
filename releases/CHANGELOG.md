@@ -1,3 +1,8 @@
+## 2026-12-13.96 — Omega privacy and shared procedure ownership
+
+- Make core.persistence the mandatory owner of public/private data placement, absolute workspace scope and credential prohibition. Storage, continuity, guidance and preferences inherit the boundary; maintain provider-specific authorization and verification.
+- Project exact state classes and observation metadata from core.state-freshness before evidence admission. Ingestion and preference writes inherit common recovery/idempotency procedures while retaining domain-specific verification and outcome rules. Refine recommendation, source fusion, gear and boss evidence procedures under shared governance. Preserve account state, API/schema, transport and budgets.
+
 ## 2026-12-13.95 — Omega continuity and evidence ownership
 
 - Distinguish durable RUNNING from user-facing RUNNING_ACTION. Compile the exact global terminal-state invariant and phase-specific storage handoff/recovery rules; guidance delegates to their owners. Preserve verified discovery, explicit persistence, same-turn handoff, account isolation and WAITING_USER recovery.

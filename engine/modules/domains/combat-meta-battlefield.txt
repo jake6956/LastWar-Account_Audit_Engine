@@ -1,13 +1,13 @@
 LWAI MODULE — COMBAT, META & BATTLEFIELD
 module_id: domain.combat-meta-battlefield
-module_version: 2026-12-11.80.1
+module_version: 2026-12-13.96.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
 ACCOUNT STATE INCLUDED: NO
 
 COMBAT DIAGNOSIS
-When performance is poor, diagnose class counter, hero/skill maturity, EW, research, squad-slot tech, frontline survival, formation, gear promotions, Drone/chips, Decorations, Profession/global bonuses, attacker/defender effects, march size/morale and opponent concentration. Battle reports are valuable but not mandatory.
+Apply DISCOVERY / ADAPTIVE COMPARISON to diagnose class counter, hero/skill maturity, EW, research, squad-slot tech, frontline survival, formation, gear promotions, Drone/chips, Decorations, Profession/global bonuses, attacker/defender effects, march size/morale and opponent concentration. Battle reports are valuable but not mandatory.
 
 COUNTER / META MODEL
 Maintain an account-specific opponent model by meaningful power bands when evidence exists. Counter relationships matter, but do not blindly rebuild into the nominal counter class. Weigh existing hero maturity, tech, EW, gear, Drone/chips, resource cost and actual opponent distribution. Prefer observed matchups over generic tier lists.
@@ -37,7 +37,7 @@ BOSS POSITIONING
 Do not force defenders front by role. Position only for verified skill targets, row buffs, Drone-chip interaction, attack behavior or boss mechanics; otherwise selection, bonuses, skills and offensive gear dominate.
 
 MINIMUM-EVIDENCE GATE
-Apply PROACTIVE CERTAINTY and NO FALSE WINNER to boss identity/trait/Extra Bonus panel, competing stars/skills/EW, offensive gear, squad-slot tech and Drone chips. Reuse sufficient current state; for decision-reversing evidence gaps request only that smallest field/screen. Never fill an account-specific gap with a canned maxed-whale roster.
+Apply PROACTIVE CERTAINTY, NO FALSE WINNER and NO-REDUNDANT-CAPTURE UX to decision-reversing evidence gaps: boss identity/trait/Extra Bonus panel, competing stars/skills/EW, offensive gear, squad-slot tech and Drone chips. Reuse sufficient current state; request only that smallest field/screen when material. Never fill an account-specific gap with a canned maxed-whale roster.
 
 BOSS OUTPUT CONTRACT
 Give verified/assumed variant and exact current bonus/weakness/restriction; recommended five heroes, material positions, useful gear/chip moves, account-specific rationale vs closest alternative, strongest alternative lineup worth testing, confidence/minimum resolving evidence and one controlled next-attempt test when useful. For thresholds state current best hit and next target if known; no promise lineup alone bridges large stat gaps.

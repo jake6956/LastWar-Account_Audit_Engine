@@ -243,6 +243,8 @@
       "depends_on": [],
       "owner_assertions": [
         "WORKSPACE / ACCOUNT SEPARATION",
+        "PUBLIC / PRIVATE DATA PLACEMENT",
+        "CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY",
         "DURABILITY-FIRST DIRECT EVIDENCE",
         "RUNTIME CHECKPOINT MODEL"
       ],

@@ -125,7 +125,7 @@ class CompiledBootstrapTests(unittest.TestCase):
               "Authoritative domain owner records outrank", "Hot Cache/index behind canonical revision", "NOT VERIFIED",
               "no irreversible spend directive without verified current transaction evidence")),
             ("PUBLIC / PRIVATE DATA PLACEMENT", "ACCOUNT REGISTRY / ISOLATION",
-             ("CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", "never public GitHub, maintainer storage or another user’s workspace")),
+             ("CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY", "never public GitHub, maintainer storage, shared LWAI services or another user's workspace")),
             ("OBSERVATION ADMISSION", "CANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT",
              ("SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL", "latest persisted observation",
               "same-time contradictions", "conflicting batch duplicate keys", "newer volatile decreases")),
