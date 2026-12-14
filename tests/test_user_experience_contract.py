@@ -199,9 +199,18 @@ class UserExperienceContractTests(unittest.TestCase):
         section = "OMEGA RECOMMENDATION SUMMARY\n" + self.guidance.split("\nOMEGA RECOMMENDATION SUMMARY\n", 1)[1].split("\nGUIDANCE PRINCIPLE\n", 1)[0].strip()
         self.assertEqual(self.full.count(section), 1)
         self.assertNotIn("OMEGA RECOMMENDATION SUMMARY", self.loader)
-        for phrase in ("LWAI: Omega — Recommendations", "explicit response preferences", "conditions, uncertainty", "Skip recommendation branding", "configuration actually used", "Version unverified", "recovery snapshots", "unverified freshness", "Do not substitute AVAILABLE Production", "audit yourself", "No telemetry or private identifiers"):
+        for phrase in ("Last War AI: OMEGA — Recommendations", "explicit response preferences", "conditions, uncertainty", "Skip recommendation branding", "configuration actually used", "Version unverified", "recovery snapshots", "unverified freshness", "Do not substitute AVAILABLE Production", "audit yourself", "No telemetry or private identifiers"):
             self.assertIn(phrase, section)
         self.assertIn("not an execution or installation receipt", self.contract)
+
+    def test_companion_identity_and_contextual_capability_discovery(self):
+        section = self.guidance.split("\nOMEGA RECOMMENDATION SUMMARY\n", 1)[1].split("\nGUIDANCE PRINCIPLE\n", 1)[0].strip()
+        for phrase in ("Rare `Ω Hot tip`", "one relevant hint", "observably untried features", "Skip repeats/opt-outs/urgency/troubleshooting/authorization/pending uploads", "No tracking/invented history", "preserve next action", "what should I ask?", "reload LWAI", "screenshots/battle reports", "only with accessible video/frame tools", "disclose gaps", "offer screenshots otherwise", "No upload-limit bypass"):
+            self.assertIn(phrase, section)
+        self.assertEqual(self.full.count(section), 1)
+        self.assertNotIn("Ω Hot tip", self.loader)
+        self.assertIn("Welcome to Last War AI: OMEGA!", self.guidance)
+        self.assertIn("no repeated signatures or implied publisher affiliation", self.guidance)
 
     def test_friendly_update_status_remains_intact(self):
         self.assertIn("FRIENDLY UPDATE UX", self.updater)
@@ -210,7 +219,7 @@ class UserExperienceContractTests(unittest.TestCase):
         self.assertIn("Checking for updates", self.guidance)
         self.assertIn("audit yourself", self.guidance)
         for body in (self.guidance, self.full):
-            self.assertIn("Optional initial `LWAI — Ready to help`; no repeated signatures", body)
+            self.assertIn("no repeated signatures", body)
             self.assertIn("actual source receipt and applicable gates", body)
 
 

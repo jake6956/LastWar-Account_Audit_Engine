@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-14.98",
+  "engine_version": "2026-12-14.99",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -203,7 +203,7 @@
     },
     {
       "module_id": "core.guidance",
-      "module_version": "2026-12-14.98.1",
+      "module_version": "2026-12-14.99.1",
       "path": "engine/modules/core/guidance.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -224,7 +224,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "2061f636f472073a3143b528af02534120b377a4"
+        "digest": "909d9b5ec34d11e46320145dac8ae205a3933c3e"
       }
     },
     {

@@ -1,3 +1,7 @@
+## 2026-12-14.99 — OMEGA companion experience
+
+- Consistent consumer OMEGA identity and rare context-aware capability tips; text-only fallback, honest media capability and coverage boundaries, existing preferences and privacy respected. No tracking, new persistence, transport or schema change.
+
 ## 2026-12-14.98 — Consumer onboarding UX
 
 - Friendly player-first startup, one next action, no routine technical setup report or premature provider claims. Capability-aware optional persistence and signed-out/session-only recovery; preserve verification, consent, existing-account recovery, all privacy safeguards and LOCAL STATE. API/schema, installer, transport and instruction budgets unchanged.

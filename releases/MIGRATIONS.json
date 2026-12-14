@@ -1443,6 +1443,20 @@
       "tests": [
         "test_consumer_first_run_language_and_exact_compiled_projection"
       ]
+    },
+    {
+      "from": "2026-12-14.98",
+      "type": "engine_only_companion_ux",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Uniform consumer OMEGA branding and contextual capability discovery; preserve proof, privacy, consent, state and transport.",
+      "to": "2026-12-14.99",
+      "tests": [
+        "test_companion_identity_and_contextual_capability_discovery"
+      ]
     }
   ]
 }
