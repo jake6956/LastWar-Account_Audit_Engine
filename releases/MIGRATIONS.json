@@ -1472,6 +1472,21 @@
         "test_full_payload_verification_rejects_truncation_even_with_matching_identity",
         "test_reference_requires_exact_root_text_and_identity"
       ]
+    },
+    {
+      "from": "2026-12-14.100",
+      "type": "engine_only_onboarding_handoff",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Clarify first-time LWAI user versus game tenure and route verified new users to the existing persistence gate before identity or HQ; preserve all consent, recovery and local state.",
+      "to": "2026-12-14.101",
+      "tests": [
+        "test_consumer_first_run_language_and_exact_compiled_projection",
+        "test_friendly_update_status_remains_intact"
+      ]
     }
   ]
 }
