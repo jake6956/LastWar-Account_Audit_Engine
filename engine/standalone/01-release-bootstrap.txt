@@ -1,10 +1,10 @@
 PURPOSE
-Default prompt-guided consumer configuration; also supports recovery. Legacy header is a transport marker, not degraded-mode status.
+Default prompt-guided consumer configuration/recovery. Legacy header is a transport marker, not degraded-mode status.
 
 STAGE-0 / LIVE PRODUCTION RESOLUTION
-Preferred public install instruction:
+Installer:
 Set up Last War optimization using the instructions at https://lastwarai.com
-GitHub Production is authority: https://github.com/jake6956/LastWar-Account_Audit_Engine. Bare origin delivers exact-C configuration. Direct/manual mode uses live resolution and exact-C engine/BOOTSTRAP.txt.
+Authority: https://github.com/jake6956/LastWar-Account_Audit_Engine. Bare origin: exact-C configuration; direct/manual: live resolution, exact-C engine/BOOTSTRAP.txt.
 
 @source-section release.resolver | ENGINE API / COMPATIBILITY | RECOVERY PACKAGE MODE
 
