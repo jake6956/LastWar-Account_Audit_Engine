@@ -18,12 +18,19 @@ END
 
 const CANDIDATE_FULL = await readFile("engine/BOOTSTRAP_FULL.txt", "utf8");
 const FULL = `LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
+channel: Production
 SANITIZED: YES
 ACCOUNT STATE INCLUDED: NO
+
+PURPOSE
+synthetic compiled fixture
+
 STAGE-0 / LIVE PRODUCTION RESOLUTION
 generic resolver
 ENGINE API / COMPATIBILITY
 complete engine
+
+END LWAI CONFIGURATION
 `;
 
 const MANIFEST = JSON.stringify({
@@ -38,6 +45,7 @@ const MANIFEST = JSON.stringify({
 
 const calls = [];
 let mode = "ok";
+let malformedFull = "";
 
 function rawUrl(sha, path) {
   return `${RAW_BASE}/${sha}/${path}`;
@@ -54,7 +62,7 @@ globalThis.fetch = async (input) => {
         headers: { "Content-Type": "application/json" }
       });
     }
-    return new Response(JSON.stringify({ commit: { sha: SHA } }), {
+    return new Response(JSON.stringify({ commit: { sha: mode === "reference-new-revision" ? OTHER_SHA : SHA } }), {
       status: 200,
       headers: { "Content-Type": "application/json" }
     });
@@ -64,7 +72,11 @@ globalThis.fetch = async (input) => {
     return new Response(mode === "bad-stage1" ? "invalid" : STAGE1, { status: 200 });
   }
   if (url === rawUrl(SHA, "engine/BOOTSTRAP_FULL.txt")) {
-    return new Response(mode === "bad-full" ? "incorrect fallback" : mode === "candidate-full" ? CANDIDATE_FULL : FULL, { status: 200 });
+    return new Response(mode === "bad-full" ? "incorrect fallback" : mode === "candidate-full" ? CANDIDATE_FULL : mode === "malformed-full" ? malformedFull : FULL, { status: 200 });
+  }
+  if (url === rawUrl(OTHER_SHA, "engine/BOOTSTRAP_FULL.txt")) {
+    if (mode === "reference-new-revision") return new Response(CANDIDATE_FULL.replace(/^engine_version: .*$/m, "engine_version: 2099-01-01.2"), { status: 200 });
+    return new Response(FULL.replace("\nEND LWAI CONFIGURATION\n", ""), { status: 200 });
   }
   if (url === rawUrl(SHA, "engine/MANIFEST.json")) {
     return new Response(MANIFEST, { status: 200 });
@@ -120,6 +132,22 @@ assert.doesNotMatch(rootBody, /OPT-IN MODULAR CONFIGURATION/);
 assert.equal(count(LIVE_REF), 1);
 assert.equal(count(rawUrl(SHA, "engine/BOOTSTRAP_FULL.txt")), 1);
 
+// Historical engine requests must identify the requested SHA, not claim live main resolution.
+for (const requestedSha of [SHA, OTHER_SHA]) {
+  calls.length = 0;
+  const historical = await request(`/engine/${requestedSha}`);
+  assert.equal(historical.status, 200);
+  assert.equal(historical.headers.get("X-LWAI-Commit"), requestedSha);
+  assert.match(historical.headers.get("Cache-Control") || "", /immutable/);
+  const historicalBody = await body(historical);
+  assert.equal(count(LIVE_REF), 0);
+  assert.equal(count(rawUrl(requestedSha, "engine/BOOTSTRAP_FULL.txt")), 1);
+  assert.equal(calls.length, 1);
+  assert.match(historicalBody, new RegExp(`Requested immutable commit:\n${requestedSha}`));
+  assert.match(historicalBody, /No live branch resolution was performed/);
+  assert.doesNotMatch(historicalBody, /server-side resolution of the current public GitHub Production branch/);
+}
+
 // Exercise the actual compiled candidate, including the full payload beyond the prior budget.
 mode = "candidate-full";
 calls.length = 0;
@@ -137,6 +165,37 @@ assert.deepEqual(retainedParts(delivered), retainedParts(CANDIDATE_FULL));
 assert.equal(count(LIVE_REF), 1);
 assert.equal(count(rawUrl(SHA, "engine/BOOTSTRAP_FULL.txt")), 1);
 console.log(`PASS: actual compiled candidate ${Buffer.byteLength(CANDIDATE_FULL)} B -> complete wrapped response ${Buffer.byteLength(actualBody)} B`);
+// Mutable live delivery must reject malformed upstream content even when GitHub returns 200.
+// Use the actual compiler output: a marker mentioned in the prose is not the terminal line.
+const malformedCases = [
+  ["truncated tail", CANDIDATE_FULL.slice(0, -1000)],
+  ["missing terminal marker", CANDIDATE_FULL.replace(/\nEND LWAI CONFIGURATION$/, "")],
+  ["trailing content", CANDIDATE_FULL + "\nunexpected tail"],
+  ["duplicate terminal marker", CANDIDATE_FULL + "\nEND LWAI CONFIGURATION"],
+  ["missing adaptation boundary", CANDIDATE_FULL.replace("\nSTAGE-0 / LIVE PRODUCTION RESOLUTION\n", "\nOTHER HEADING\n")],
+  ["duplicate adaptation boundary", CANDIDATE_FULL.replace("\nSTAGE-0 / LIVE PRODUCTION RESOLUTION\n", "\nSTAGE-0 / LIVE PRODUCTION RESOLUTION\nSTAGE-0 / LIVE PRODUCTION RESOLUTION\n")],
+  ["missing compatibility boundary", CANDIDATE_FULL.replace("\nENGINE API / COMPATIBILITY\n", "\nOTHER HEADING\n")],
+  ["reversed boundaries", CANDIDATE_FULL.replace("\nSTAGE-0 / LIVE PRODUCTION RESOLUTION\n", "\nENGINE API / COMPATIBILITY\n").replace(/\nENGINE API \/ COMPATIBILITY\nDirect\//, "\nSTAGE-0 / LIVE PRODUCTION RESOLUTION\nDirect/")],
+  ["non-Production header", CANDIDATE_FULL.replace("\nchannel: Production\n", "\nchannel: RC\n")],
+  ["conflicting channel header", CANDIDATE_FULL.replace("\nchannel: Production\n", "\nchannel: Production\nchannel: RC\n")],
+  ["conflicting privacy header", CANDIDATE_FULL.replace("\nACCOUNT STATE INCLUDED: NO\n", "\nACCOUNT STATE INCLUDED: NO\nACCOUNT STATE INCLUDED: YES\n")],
+  ["privacy declaration not in header", CANDIDATE_FULL.replace("\nACCOUNT STATE INCLUDED: NO\n", "\nACCOUNT STATE INCLUDED: YES\n").replace("\nEND LWAI CONFIGURATION", "\nACCOUNT STATE INCLUDED: NO\nEND LWAI CONFIGURATION")],
+];
+mode = "malformed-full";
+for (const [name, payload] of malformedCases) {
+  assert.notEqual(payload, CANDIDATE_FULL, name);
+  malformedFull = payload;
+  for (const path of ["/", "/install", "/config.txt", "/reference"]) {
+    calls.length = 0;
+    const rejected = await request(path);
+    assert.equal(rejected.status, 503, `${name}: ${path}`);
+    assert.equal(rejected.headers.get("X-LWAI-Commit"), null);
+    assert.match(await body(rejected), /TEMPORARILY UNAVAILABLE/);
+    assert.equal(count(LIVE_REF), 1);
+    assert.equal(count(rawUrl(SHA, "engine/BOOTSTRAP_FULL.txt")), 1);
+    assert.equal(calls.length, 2);
+  }
+}
 mode = "ok";
 
 // Opt-in mutable endpoint resolves C once and returns only Stage-1 + snapshot base.
@@ -229,3 +288,48 @@ console.log(
   "serves allowlisted immutable same-origin snapshot files, rejects traversal/disallowed paths, " +
   "and fails closed without mixing mutable candidate sources"
 );
+
+// Same exact source in two representations; no mandatory second fetch.
+mode = "candidate-full";
+calls.length = 0;
+const plain = await request("/");
+const plainText = await plain.text();
+assert.equal(plain.status, 200);
+const plainCalls = [...calls];
+calls.length = 0;
+const reference = await request("/reference");
+const html = await reference.text();
+assert.equal(reference.status, 200);
+assert.equal(reference.headers.get("Content-Type"), "text/html; charset=utf-8");
+assert.equal(reference.headers.get("X-LWAI-Commit"), SHA);
+assert.equal(reference.headers.get("X-Robots-Tag"), "noindex, nofollow");
+assert.match(reference.headers.get("Cache-Control"), /no-store/);
+assert.notEqual(reference.headers.get("ETag"), plain.headers.get("ETag"));
+assert.deepEqual(calls, plainCalls);
+assert.match(html, /<h1>/);
+assert.match(html, /<h2>/);
+const inner = html.split('<article id="lwai-reference">')[1].split('</article>')[0];
+const textNodes = inner.replace(/<\/?(?:h1|h2|p)>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+assert.equal(textNodes, plainText);
+assert.match(textNodes.trimEnd(), /END LWAI CONFIGURATION$/);
+console.log(`PASS: opt-in reference exact visible-text parity ${Buffer.byteLength(textNodes)} B; HTML ${Buffer.byteLength(html)} B; same two upstream calls`);
+for (const failure of ["bad-ref", "bad-full", "malformed-full"]) {
+  mode = failure;
+  malformedFull = CANDIDATE_FULL.slice(0, -1000);
+  const failed = await request("/reference");
+  assert.equal(failed.status, 503);
+  assert.equal(failed.headers.get("X-Robots-Tag"), "noindex, nofollow");
+  assert.doesNotMatch(await failed.text(), /<article/);
+}
+mode = "candidate-full";
+console.log("PASS: opt-in reference rejects invalid identity, unavailable source and missing end marker");
+
+// A new request resolves the latest ref again, rather than retaining the old SHA.
+mode = "reference-new-revision";
+calls.length = 0;
+const nextReference = await request("/reference");
+assert.equal(nextReference.status, 200);
+assert.equal(nextReference.headers.get("X-LWAI-Commit"), OTHER_SHA);
+assert.match(await nextReference.text(), /engine_version: 2099-01-01.2/);
+assert.deepEqual(calls, [LIVE_REF, rawUrl(OTHER_SHA, "engine/BOOTSTRAP_FULL.txt")]);
+console.log("PASS: independent reference request resolves a changed revision, no mixed-SHA reads");
