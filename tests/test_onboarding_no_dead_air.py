@@ -186,5 +186,28 @@ class OnboardingNoDeadAirTests(unittest.TestCase):
                     self.assertIn(token, reminder)
 
 
+    def test_consumer_first_run_language_and_exact_compiled_projection(self):
+        guidance = (ROOT / "engine/modules/core/guidance.txt").read_text(encoding="utf-8")
+        onboarding = (ROOT / "engine/modules/flows/onboarding.txt").read_text(encoding="utf-8")
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
+        for owner, heading, end, tokens in (
+            (guidance, "USER-FACING LANGUAGE", "OMEGA RECOMMENDATION SUMMARY", (
+                "one next-step question", "No setup report", "assumed objective",
+                "Never imply successful setup after failed retrieval", "verified new -> persistence choice",
+                "verified existing -> resume", "Disclose material retrieval",
+            )),
+            (onboarding, "FIRST-RUN PERSISTENCE GATE", "POST-PERSISTENCE / SESSION-ONLY HANDOFF", (
+                "if available", "Reply yes or no", "No unsupported provider promises",
+                "available/installable plausibly writable candidates", "explicit session-only", "never invent one",
+                "After selection reassure, authorize and verify writable LWAI workspace before identity",
+            )),
+        ):
+            with self.subTest(section=heading):
+                section = heading + "\n" + owner.split("\n" + heading + "\n", 1)[1].split("\n" + end + "\n", 1)[0].rstrip()
+                self.assertEqual(full.count(section), 1)
+                for token in tokens:
+                    self.assertIn(token, section)
+
+
 if __name__ == "__main__":
     unittest.main()

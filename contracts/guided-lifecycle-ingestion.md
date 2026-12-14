@@ -13,7 +13,7 @@ Only after discovery establishes that the user is genuinely new may Phase 1 acco
 
 Ask one compact product-choice question:
 
-`Would you like me to save your LWAI setup in your own cloud storage so I can pick up where we left off in future chats? Recommended, but optional. Reply yes or no.`
+`Would you like to save your progress in your own cloud storage, if available, so we can pick up in future chats? It is optional. Reply yes or no.`
 
 Do not front-load provider internals, connector scope language, exhaustive storage-action lists, OAuth/token/cookie terminology, or credential boilerplate into this initial choice.
 

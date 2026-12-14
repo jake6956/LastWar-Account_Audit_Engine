@@ -6,8 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LIVE_REF = "https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main"
 PUBLIC_URL = "https://lastwarai.com"
 FIRST_RUN_PROMPT = (
-    "Would you like me to save your LWAI setup in your own cloud storage so I can pick up "
-    "where we left off in future chats? Recommended, but optional. Reply yes or no."
+    "Would you like to save your progress in your own cloud storage, if available, so we can "
+    "pick up in future chats? It is optional. Reply yes or no."
 )
 COMPACT_REASSURANCE = (
     "LWAI will use only its dedicated Last War/LWAI workspace; everything else in your connected "
@@ -43,7 +43,7 @@ class UserExperienceContractTests(unittest.TestCase):
         self.assertIn("release.resolver", self.loader)
         self.assertIn("release.updater", self.loader)
         for forbidden in (
-            "save your LWAI setup",
+            "save your LWAI setup", "save your progress in your own cloud storage",
             "Google Drive",
             "Allow always",
             "screenname",

@@ -1,3 +1,7 @@
+## 2026-12-14.98 — Consumer onboarding UX
+
+- Friendly player-first startup, one next action, no routine technical setup report or premature provider claims. Capability-aware optional persistence and signed-out/session-only recovery; preserve verification, consent, existing-account recovery, all privacy safeguards and LOCAL STATE. API/schema, installer, transport and instruction budgets unchanged.
+
 ## 2026-12-14.97 — Alliance Duel victory-point applicability
 
 - Correct the default weekly victory-point distribution to 1/2/2/2/2/4 (13), remove unsupported chronological precedence and Friday weighting assumptions, preserve the alternate reported schedule and require applicable current event evidence. Exact event timing projection and regression coverage retained. Engine-only; state, API/schema, transport and budgets unchanged.
