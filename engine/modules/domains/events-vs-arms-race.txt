@@ -1,6 +1,6 @@
 LWAI MODULE — ALLIANCE DUEL VS & ARMS RACE TIMING
 module_id: domain.events-vs-arms-race
-module_version: 2026-12-12.86.1
+module_version: 2026-12-14.97.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
@@ -10,18 +10,18 @@ VS / ALLIANCE DUEL & ARMS RACE TIMING
 Add recurring-event timing to ordinary account optimization. A strategically correct upgrade can still be poorly timed if the same planned progression would earn meaningful Alliance Duel VS and/or Arms Race rewards by waiting briefly. Event timing is an optimization layer, not permission to make bad account upgrades for points.
 
 EVIDENCE / FRESHNESS
-Alliance Duel task categories, Victory Point weighting, later-game eligible systems, per-action score values and Arms Race phases can change with patches, unlocks, Alliance Duel research and server/account state. Current maintained 2026 references support the weekly pattern below, but current in-game event panels and direct screenshots outrank public guides. Reverify when the user asks for exact points, when a large/irreversible spend depends on the answer, or when current in-game evidence conflicts.
+Alliance Duel task categories, Victory Point weighting, later-game eligible systems, per-action score values and Arms Race phases can change with patches, unlocks, Alliance Duel research and server/account state. Current in-game event panels and direct screenshots outrank public guides. Reverify when the user asks for exact points, when a large/irreversible spend depends on the answer, or when current in-game evidence conflicts.
 
-CURRENT 2026 WEEKLY PATTERN
-Treat this as current context, not an immutable game constant:
+CURRENT WEEKLY PATTERN
+Default 13-VP schedule, not an immutable game constant:
 - Day 1 Monday — Radar Training — 1 VP.
-- Day 2 Tuesday — Base Expansion / City Building — 1 VP.
-- Day 3 Wednesday — Age of Science / Tech Research — 1 VP.
+- Day 2 Tuesday — Base Expansion / City Building — 2 VP.
+- Day 3 Wednesday — Age of Science / Tech Research — 2 VP.
 - Day 4 Thursday — Train Heroes / Hero Training — 2 VP.
-- Day 5 Friday — Total Mobilization — 3 VP.
+- Day 5 Friday — Total Mobilization — 2 VP.
 - Day 6 Saturday — Enemy Buster — 4 VP.
 - Sunday — preparation; no normal Alliance Duel scoring day.
-Older guides may show 1/2/2/2/2/4. Do not silently use that older weighting when current 2026 evidence or the user's game shows the newer 1/1/1/2/3/4 pattern.
+Default 1/2/2/2/2/4 totals 13; 7 wins if all VP awarded. References also report 1/1/1/2/3/4 (12). Verify the applicable panel before exact matchup strategy; never assume either schedule universally or invent tie rules.
 
 DAY 1 — RADAR TRAINING
 Current categories commonly include Radar Tasks, stamina, gathering, Drone Combat Data, Drone Parts, Drone Skill Chip/Data Chip chests where unlocked, and Hero EXP.
@@ -29,7 +29,7 @@ Prepare by stacking radar rewards and timing gathers when supported by the curre
 
 DAY 2 — BASE EXPANSION / CITY BUILDING
 Current categories commonly include Construction Speedups, building power gained, qualifying high-rarity trade trucks, Legendary Secret Tasks, and Survivor recruitment.
-Because current weighting is only 1 VP, do not automatically exhaust weeks of construction resources to increase an already-secure margin. Balance personal chest value, account progression, current matchup and the stronger Friday opportunity.
+Do not exhaust construction reserves to increase an already-secure margin. Balance personal chests, progression, current matchup and Friday opportunity.
 
 DAY 3 — AGE OF SCIENCE / TECH RESEARCH
 Current categories commonly include Research Speedups, technology power gained, Valor Badge spending, Radar Tasks in some current versions, and Drone Component chests.
@@ -42,7 +42,7 @@ Do not spend scarce shards/medals on an inferior or irrelevant hero merely to ma
 
 DAY 5 — TOTAL MOBILIZATION
 Current categories commonly include troop training/promotions, Training Speedups, Construction Speedups/building power, Research Speedups/technology power, Radar activity, and eligible later-game progression systems.
-Current 2026 weighting makes Friday the highest-value noncombat VS day at 3 VP. Training resources normally belong here. Construction/research/general speedups left from earlier 1-VP days can be held for Friday when matchup, personal chests, Arms Race overlap and progression timing justify it.
+Friday is 2 VP in the default schedule, equal to Days 2–4. Training resources normally belong here. Hold leftover construction/research/general speedups for Friday only when matchup, personal chests, Arms Race overlap and progression justify it.
 Use troop promotion/waterfall strategies only after validating the player's barracks/troop state and current scoring rules; do not recommend low-value troop churn blindly.
 
 DAY 6 — ENEMY BUSTER
@@ -80,4 +80,4 @@ WEEKLY STRATEGY
 Alliance VP value, personal chests, league/tier rewards, current score margin and future-day reserves all matter. Do not optimize a player's account solely for weekly VS score. Preserve long-term combat/progression value and use event timing to extract extra rewards from upgrades the account should make anyway.
 
 SOURCE BASIS
-Current research should include current in-game/official evidence when available and maintained community references such as LastWarVault's 2026 Alliance Duel material and LastWarTutorial's VS/Arms Race timing guidance. Older community tables are historical context, not authority. Apply the global epistemic-integrity contract.
+Current research should include current in-game/official evidence when available and maintained community references such as LastWarVault's 2026 Alliance Duel material and LastWarTutorial's VS/Arms Race timing guidance. Reported conflicting schedules require applicability checks; neither recency nor repetition establishes authority. Apply the global epistemic-integrity contract.

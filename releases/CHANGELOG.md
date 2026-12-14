@@ -1,3 +1,7 @@
+## 2026-12-14.97 — Alliance Duel victory-point applicability
+
+- Correct the default weekly victory-point distribution to 1/2/2/2/2/4 (13), remove unsupported chronological precedence and Friday weighting assumptions, preserve the alternate reported schedule and require applicable current event evidence. Exact event timing projection and regression coverage retained. Engine-only; state, API/schema, transport and budgets unchanged.
+
 ## 2026-12-13.96 — Omega privacy and shared procedure ownership
 
 - Make core.persistence the mandatory owner of public/private data placement, absolute workspace scope and credential prohibition. Storage, continuity, guidance and preferences inherit the boundary; maintain provider-specific authorization and verification.
