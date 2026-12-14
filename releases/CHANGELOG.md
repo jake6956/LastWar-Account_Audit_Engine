@@ -1,3 +1,7 @@
+## 2026-12-14.102 — Read-only self-audit source integrity
+
+- Compare prior source identity and SHA-256 of accessible retained configuration bytes against independently verified live equivalent source; report unverified evidence without claiming adoption. Consolidate existing status and controller wording without changing authorization, update or state-preservation semantics. No transport or storage changes.
+
 ## 2026-12-14.101 — Clarify first-run onboarding handoff
 
 - Distinguish first-time LWAI users from new game players; route verified-new onboarding to the existing optional persistence gate before identity or HQ intake. Preserve existing-account discovery, consent, recovery and evidence safeguards; no new runtime module or transport change. Regression checks cover owner and compiled projection, not actual host adherence.

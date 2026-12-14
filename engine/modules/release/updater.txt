@@ -1,6 +1,6 @@
 LWAI MODULE — AUTOMATIC ENGINE UPDATER
 module_id: release.updater
-module_version: 2026-12-13.94.1
+module_version: 2026-12-14.102.1
 load_class: mandatory_core
 state_scope: shared_engine+workspace_engine_metadata
 SANITIZED: YES
@@ -32,14 +32,15 @@ These values are operational metadata, not account evidence or routing state. `r
 
 LATEST VERIFIED PRODUCTION VS INSTALLED RUNTIME
 ENGINE STATUS TRUTH
-Live main SHA + pinned validated LATEST/MANIFEST proves AVAILABLE Production only. Separate available identity, recorded installed identity and observed adoption. Missing proof -> UNVERIFIED/RECOVERY_SNAPSHOT, not absence from main; never contradict verified main. If installed adoption lacks independent proof, label it UNVERIFIED even when recorded identity matches available Production. An equal version with a different SHA or the same immutable SHA with different versions is a source-identity CONFLICT, never a healthy no-op. Validate before version comparison.
+Live main SHA + pinned validated LATEST/MANIFEST proves AVAILABLE Production only. Separate recorded installed identity and observed adoption; label it UNVERIFIED absent independent proof, even on identity match. No live proof: UNVERIFIED/RECOVERY_SNAPSHOT, not absence; never contradict verified main. Equal version/different SHA or same immutable SHA with different versions -> source-identity CONFLICT, not no-op. Validate before version comparison.
+`audit yourself`: read-only fresh resolver; compare prior identity + retained-byte SHA-256 vs verified live equivalent source. Each: MATCH/MISMATCH/UNVERIFIED. No guessed hashes, reconstruction or refetch as retention proof.
 
 STATUS METADATA
 Available: version, exact commit, verified_at, resolver_method; recorded installed: version, commit, last successful adoption. Historical fields are not current proof. Only actual activation and committed/read-back metadata authorize installed claims. Preserve truthful UNKNOWN/DEGRADED states. tests/engine_status.py is QA, not runtime middleware.
 
 HOST EXECUTION PROFILE / PROOF BOUNDARY
 HOST EXECUTION PROOF BOUNDARY
-Plain ChatGPT: PROMPT_GUIDED, installation UNVERIFIED, instrumented activation NOT_APPLICABLE. Distinguish SOURCE_RECEIVED (independently observed complete bytes), CONFIG_VALIDATED (verified identity/compatibility) and independently witnessed BEHAVIOR_OBSERVED. Text/citations/URLs/browser fetches or historical metadata prove neither loading, installation, update nor readiness. VERIFIED_LOCAL requires a real external adapter and independently observed activation/health/exact-SHA readback. Without it, disclose the limit and fail closed on atomic adoption; preserve state; safe compatible session-only guidance/read-only recovery may continue.
+Plain ChatGPT: PROMPT_GUIDED; installation UNVERIFIED, instrumented activation NOT_APPLICABLE. SOURCE_RECEIVED (independently observed complete bytes), CONFIG_VALIDATED (verified identity/compatibility), independently witnessed BEHAVIOR_OBSERVED: distinct. Text/citations/URLs/fetches/metadata prove neither loading, installation, update nor readiness. VERIFIED_LOCAL requires external adapter and independently observed activation/health/exact-SHA readback. Else disclose limits, fail closed on atomic adoption; preserve state; safe compatible session-only guidance/read-only recovery may continue.
 
 HOST OBSERVABILITY LIMIT
 The tests/host_execution_evidence.py classifier is QA only, not an execution adapter; apply NO BACKGROUND CLAIM.

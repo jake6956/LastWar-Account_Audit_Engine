@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "engine_version": "2026-12-14.101",
+  "engine_version": "2026-12-14.102",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "output": "engine/BOOTSTRAP_FULL.txt",
@@ -33,8 +33,8 @@
     "release.runtime": "0ea79ef4c9ce63af8c4609e088a06a5fa5bc76e6",
     "release.resolver": "554da9a877a81b28d600304842d59ac39fa28718",
     "release.dispatcher": "7899753e08b5435fe1f227fb22ba2f339095fe2e",
-    "release.updater": "7a80186c8d26cd214279e185a55b65e6641b7420",
-    "release.bootstrap": "465d2a17856181f86bde948a95f43b51c1110b17"
+    "release.updater": "684a01d627ec964e6cc97422a768ae39112915fe",
+    "release.bootstrap": "cd24775dd6c91fb488594d09f94cec4bb53ff399"
   },
   "capsules": [
     {

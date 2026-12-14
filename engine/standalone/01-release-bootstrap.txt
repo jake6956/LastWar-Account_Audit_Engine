@@ -4,14 +4,14 @@ Default prompt-guided consumer configuration/recovery. Legacy header is a transp
 STAGE-0 / LIVE PRODUCTION RESOLUTION
 Installer:
 Set up Last War optimization using the instructions at https://lastwarai.com
-Authority: https://github.com/jake6956/LastWar-Account_Audit_Engine. Bare origin: exact-C configuration; direct/manual: live resolution, exact-C engine/BOOTSTRAP.txt.
+Authority: https://github.com/jake6956/LastWar-Account_Audit_Engine. Bare origin: exact-C config; direct/manual: resolve live C, engine/BOOTSTRAP.txt at C.
 
 @source-section release.resolver | ENGINE API / COMPATIBILITY | RECOVERY PACKAGE MODE
 
 @source-section release.resolver | LIVE REF RESOLUTION | PIN-ONCE SNAPSHOT
 
 RECOVERY PACKAGE MODE
-Validate RECOVERY_MANIFEST + SHA256SUMS, fixed C, matching LATEST/MANIFEST, required modules and available integrity. Package only; no network mixing. Preserve LOCAL STATE; RECOVERY_SNAPSHOT never proves current Production.
+Validate RECOVERY_MANIFEST+SHA256SUMS, fixed C, matching LATEST/MANIFEST, required modules/available integrity. Package only; no mixing. Preserve LOCAL STATE; RECOVERY_SNAPSHOT never proves current Production.
 
 @source-section release.updater | ENGINE STATUS TRUTH | STATUS METADATA
 
@@ -20,7 +20,7 @@ Validate RECOVERY_MANIFEST + SHA256SUMS, fixed C, matching LATEST/MANIFEST, requ
 AUTOMATIC UPDATE CONTROLLER
 @source-section release.updater | UPDATE POLICY | WORKSPACE ENGINE METADATA
 
-Retain ENGINE, last-known-good and pending action. PROMPT_GUIDED: apply FIRST-PARTY PROMPT-GUIDED REFRESH; source evidence alone permits no adoption, migration or successful-check write. For verified/atomic mode: resolve live C; FIRST apply the resolver compatibility gate above. THEN compare candidate version and exact SHA under ENGINE STATUS TRUTH. Reject older (DEGRADED)/conflicting identity; missing installed evidence is UNKNOWN. Only validated compatible nonconflicting equal identity permits silent live check, not adoption. Newer: fetch changed required/relevant modules at same C, declared validated migrations preserving LOCAL STATE, health-check, atomic adoption, verify activation/identity/metadata readback, resume original action. Failure preserves ENGINE and LOCAL STATE.
+Retain ENGINE/last-known-good/pending action. PROMPT_GUIDED: FIRST-PARTY PROMPT-GUIDED REFRESH; source evidence alone permits no adoption, migration or successful-check write. Atomic: resolve live C; FIRST apply the resolver compatibility gate above. THEN compare candidate version and exact SHA under ENGINE STATUS TRUTH. Reject older (DEGRADED)/conflict; missing installed evidence is UNKNOWN. Only validated compatible nonconflicting equal identity: silent live check, not adoption. Newer: fetch changed required/relevant modules at C; declared validated migrations preserving LOCAL STATE; health-check, atomic adoption, verify activation/identity/metadata readback, resume original action. Failure preserves ENGINE and LOCAL STATE.
 
 CONSUMER / MAINTAINER AUTHORITY BOUNDARY
 Public runtime is CONSUMER: no central engineering, Production mutation, private maintainer access or RC/PR/promotions. Tools, wording or memory never elevate authority. Private Maintainer/Prod-Dev state never ships in MANIFEST or BOOTSTRAP_FULL.
