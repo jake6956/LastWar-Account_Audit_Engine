@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-14.103",
+  "engine_version": "2026-12-14.104",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -23,16 +23,16 @@
   "mutable_source_urls_are_authority": false,
   "candidate_read_policy": "normal ChatGPT installation performs one user-supplied bare-origin fetch to LastWarAI.com; the Worker resolves one live main SHA server-side and returns exact-commit compiled BOOTSTRAP_FULL in one response; direct/recovery modular reads pin to one SHA and remain compatibility/recovery paths only; recovery packages are fixed offline snapshots; never mix candidate sources",
   "migration": {
-    "from": "2026-12-14.102",
-    "type": "engine_only_batch_boundary_ownership",
+    "from": "2026-12-14.103",
+    "type": "engine_only_decision_source_ownership",
     "schema_from": "2.3",
     "schema_to": "2.3",
     "local_state_action": "preserve",
     "requires_user_reonboarding": false,
     "requires_account_rewrite": false,
-    "notes": "Consolidate declared upload completion and durable resume under core.persistence; exact fallback projection, guidance delegates and retains conversational completion examples. Preserve account isolation and all evidence gates."
+    "notes": "Consolidate evidence synthesis and adaptive comparison under recommendation governance while retaining the independent epistemic and account-data firewall owner; preserve state and all source validation gates."
   },
-  "notes": "Consolidate declared upload completion and durable resume under core.persistence; exact fallback projection, guidance delegates and retains conversational completion examples. Preserve account isolation and all evidence gates.",
+  "notes": "Consolidate evidence synthesis and adaptive comparison under recommendation governance while retaining the independent epistemic and account-data firewall owner; preserve state and all source validation gates.",
   "recovery_package": {
     "format_version": "1.0",
     "builder": "scripts/build_recovery_package.py",

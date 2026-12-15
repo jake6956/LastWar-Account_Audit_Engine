@@ -1515,6 +1515,21 @@
       "tests": [
         "test_batch_boundary_has_single_runtime_owner"
       ]
+    },
+    {
+      "from": "2026-12-14.103",
+      "type": "engine_only_decision_source_ownership",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate evidence synthesis and adaptive comparison under recommendation governance while retaining the independent epistemic and account-data firewall owner; preserve state and all source validation gates.",
+      "to": "2026-12-14.104",
+      "tests": [
+        "test_mandatory_core_and_compiled_share_two_lane_contract",
+        "test_exact_owner_projection_and_dispatch_handoff"
+      ]
     }
   ]
 }

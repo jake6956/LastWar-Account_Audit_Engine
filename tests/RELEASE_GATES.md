@@ -184,7 +184,7 @@ Complete discovery tests deterministic read-only planning, exact archive/migrati
 
 ### Global evidence ownership (.65)
 
-Validate the exact bounded `core.operating` evidence section in the compiled fallback, including named research inputs, conditional article-level wiki approval, external account-write prohibition, material-source synthesis, corroboration, uncertainty routing and provenance. Verify recommendation and flow modules delegate to that owner and remain mandatory. Source assertions follow authority rather than preserving obsolete duplicate prose or pinning a historical module version. The existing compiler and release gates apply; no new gate or host compliance assertion.
+Validate the exact bounded `core.operating` evidence section in the compiled fallback, including named research inputs, conditional article-level wiki approval, external account-write prohibition, corroboration, uncertainty routing and provenance. Verify material-source synthesis and adaptive comparison are a single exact projection from core.recommendation-governance; recommendation and flow modules inherit the evidence owner and remain mandatory. Source assertions follow authority rather than preserving obsolete duplicate prose or pinning a historical module version. The existing compiler and release gates apply; no new gate or host compliance assertion.
 
 
 ### Exact identity and failure-sequence assurance (.66)

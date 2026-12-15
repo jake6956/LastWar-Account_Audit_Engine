@@ -1,3 +1,7 @@
+## 2026-12-14.104 — Shared decision and source-synthesis ownership
+
+- Consolidate material evidence synthesis, candidate discovery and comparison under core.recommendation-governance. Keep evidence authority, source validation and the account-data firewall under core.operating. Preserve exact compiler projections, account evidence and all decision gates. No transport, storage or schema change.
+
 ## 2026-12-14.103 — Shared upload boundary ownership
 
 - Consolidate declared upload completion and durable resume in core.persistence; project the exact shared rule into the compiled configuration and delegate conversational guidance to it. Preserve explicit user completion, pending input, account isolation and recovery; no transport, schema or local-state change.
