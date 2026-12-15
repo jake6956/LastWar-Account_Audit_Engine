@@ -6,7 +6,7 @@ Version: 2026-09-28.45
 LWAI upgrades and audits must feel like continuation rather than reset. Existing accessible state is reused first; users are asked only for information that remains missing, ambiguous, contradictory or materially stale. Interaction should feel like a personable technician with a clipboard: clear about what comes next, patient with novices, concise with fluent users.
 
 ## Migration-first startup
-Before broad onboarding, inspect any readable Workspace Registry, active account, prior LWAI database, snapshot/export, current-conversation state or user-provided legacy file. Reconcile supported facts into the current schema while preserving source, confidence and freshness. Persist immediately when writable storage exists. Never imply access to unrelated prior conversations that are not actually available. If no registry exists but legacy state exists, register that state first to establish account context before account-scoped recovery.
+Apply the shared `core.accounts` EXISTING-ACCOUNT DISCOVERY and the [account registry contract](account-registry.md), including pre-registry registration before account recovery, verified absence and identity selection. Guided lifecycle specializes user interaction, not discovery eligibility or account mutation.
 
 ## First-run persistence choice
 Only after discovery establishes that the user is genuinely new may Phase 1 account intake begin. Persistence intent must be explicit before collecting account identity or creating a new account record.
@@ -56,7 +56,7 @@ A host-session reference is optional provenance only. Do not ask users to create
 Persistent deployments may maintain optional account-scoped Audit Sessions with session_id, account_id, optional runtime_session_id, audit_type/domain, requested/completed/pending/ambiguous items, current_step, timestamps, ingestion_mode, guidance_level, status and notes. Reload resolves active_account_id before session resumption once account context exists. Session state may never cross account boundaries. A later runtime session may resume the same durable Audit Session; provenance does not control resumability.
 
 ## Archive recovery
-Archive is nondestructive and reversible. `list archived accounts`, `restore account`, `unarchive <nickname>` and natural equivalents restore usability while preserving immutable account_id and history. Permanent deletion requires separate explicit informed intent.
+Delegate archive, restore/unarchive and clean-start lifecycle semantics to `core.accounts` ARCHIVE / RESTORE and the [account registry contract](account-registry.md).
 
 ## Privacy
 Identity, imported prior state, screenshots, Audit Session contents, Runtime Session/host references and provider-local paths remain private deployment state. Shared Production contains only generic rules/schemas. UID remains optional; normal operation never requests game passwords, session tokens/cookies, captured authentication files, ChatGPT credentials or shared-link creation.

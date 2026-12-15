@@ -1,3 +1,7 @@
+## 2026-12-15.107 — Account discovery and lifecycle ownership
+
+- Consolidate migration-first discovery and archive/restore into core.accounts; guidance delegates and the installer projects exact shared policy. Preserve verified-new classification, account choice, nondestructive legacy registration, explicit deletion and LOCAL STATE. No API/schema/transport change.
+
 ## 2026-12-15.106 — Shared evidence refresh and research policy
 
 - Make core.state-freshness NO-REDUNDANT-CAPTURE UX the single material refresh and request-transparency owner; use the exact section in the compiled installer and delegate guided capture. Preserve confirmation, freshness, canonical reads and transaction-evidence boundaries. Compact global source/provenance instructions without changing the account-data firewall. No API/schema/transport or LOCAL STATE change.

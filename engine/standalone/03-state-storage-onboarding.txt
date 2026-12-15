@@ -13,7 +13,7 @@
 @source-section core.persistence | PUBLIC / PRIVATE DATA PLACEMENT | WORKSPACE / ACCOUNT SEPARATION
 
 ACCOUNT REGISTRY / ISOLATION
-Immutable account_id isolates state; screenname/server/alliance/nickname/optional private UID are recognition metadata. Apply preference scopes; switch clears cache, sets active_account_id, loads target. Cross-account comparison is read-only.
+Immutable account_id isolates state; recognition labels mutable, UID private. Switch clears cache, sets active_account_id, loads target. Comparison read-only.
 
 @source-section core.accounts | EXISTING-ACCOUNT DISCOVERY | EXISTING-ACCOUNT LANDING
 
@@ -57,8 +57,7 @@ Schema 2.3. 2.1 -> 2.2: optional guidance/Audit Sessions; 2.2 -> 2.3: optional C
 MIGRATION-COMPATIBLE BOOTSTRAP
 Inspect pinned MIGRATIONS before domain behavior. Migration-capable core/release/storage may operate on supported older schemas only long enough to reach current; domain modules requiring 2.3 stay blocked. Unsupported paths fail closed without re-onboarding/state rewrite.
 
-ARCHIVE / RESTORE
-`start over` creates a new account and archives the prior Registry entry by default. Archive is reversible; restore preserves immutable account_id/history. Destructive deletion requires explicit informed request.
+@source-section core.accounts | ARCHIVE / RESTORE | CONTEXT SWITCHING
 
 @source-section core.persistence | SESSION PROVENANCE | RUNTIME SESSION METADATA
 
