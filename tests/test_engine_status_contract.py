@@ -2,7 +2,7 @@
 import unittest
 from pathlib import Path
 
-from engine_status import build_engine_status
+from engine_status import build_engine_status, compare_source_hashes
 
 ROOT = Path(__file__).resolve().parents[1]
 OLD = "b59451b23d4782e87e7d66c08b418e1906b6f465"
@@ -74,6 +74,42 @@ class EngineStatusTruthTests(unittest.TestCase):
                         stored_installed_commit_sha=LIVE, installed_runtime_verified=False)
         self.assertEqual(x.relationship, "UNKNOWN")
         self.assertFalse(x.can_claim_installed_is_current)
+
+    def test_self_audit_requires_actual_comparable_bytes(self):
+        from hashlib import sha256
+        source = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_bytes()
+        args = dict(retained=source, current=source,
+                    retained_representation="canonical-raw",
+                    current_representation="canonical-raw",
+                    retention_observed=True, current_verified=True)
+        digest = sha256(source).hexdigest()
+        self.assertEqual(compare_source_hashes(**args), ("MATCH", digest, digest))
+        for altered in (source[:-1], source.replace(b"Production", b"production", 1),
+                        b"previous release" + source, source.replace(b"\n", b"\r\n")):
+            with self.subTest(altered=sha256(altered).hexdigest()):
+                self.assertEqual(compare_source_hashes(**(args | {"retained": altered})),
+                                 ("MISMATCH", sha256(altered).hexdigest(), digest))
+        for unavailable in (dict(retained=None), dict(retained=b""), dict(current=None),
+                            dict(retained=source.decode()), dict(retention_observed=False),
+                            dict(retention_observed="true"), dict(current_verified=False),
+                            dict(current_verified=1), dict(retained_representation=None),
+                            dict(current_representation="first-party-root")):
+            with self.subTest(unavailable=unavailable.keys()):
+                self.assertEqual(compare_source_hashes(**(args | unavailable)),
+                                 ("UNVERIFIED", None, None))
+        # Actual matching source bytes never change an unobserved installation.
+        self.assertEqual(self.status(stored_installed_version="2026-12-09.57",
+                         stored_installed_commit_sha=LIVE).installation, "UNVERIFIED")
+        updater = (ROOT / "engine/modules/release/updater.txt").read_text()
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text()
+        rule = next(line for line in updater.splitlines() if line.startswith("`audit yourself`:"))
+        self.assertEqual(full.count(rule), 1)
+        for guard in ("read-only fresh resolver", "retained-byte SHA-256",
+                      "verified live equivalent source", "MATCH/MISMATCH/UNVERIFIED",
+                      "No guessed hashes, reconstruction or refetch as retention proof"):
+            self.assertIn(guard, rule)
+        for path in ("engine/modules/release/bootstrap.txt", "engine/standalone/07-routing-startup.txt"):
+            self.assertIn("audit yourself -> ENGINE STATUS TRUTH", (ROOT / path).read_text())
 
     def test_runtime_updater_validates_before_same_version_noop(self):
         updater = (ROOT / "engine/modules/release/updater.txt").read_text(encoding="utf-8")

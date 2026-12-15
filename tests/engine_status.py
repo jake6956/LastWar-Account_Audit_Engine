@@ -6,6 +6,7 @@ or a source of verified GitHub data. Its caller must actually verify the live re
 from __future__ import annotations
 
 from dataclasses import dataclass
+from hashlib import sha256
 from scripts.release_identity import version_key as _version_key, valid_commit_sha, exact_identity_conflicts
 
 
@@ -87,3 +88,24 @@ def build_engine_status(
         available_version, available_sha, availability,
         stored_installed_version, stored_installed_commit_sha, installation, relationship,
     )
+
+
+def compare_source_hashes(*, retained: bytes | None, current: bytes | None,
+                          retained_representation: str | None,
+                          current_representation: str | None,
+                          retention_observed: bool, current_verified: bool
+                          ) -> tuple[str, str | None, str | None]:
+    """QA only. Caller supplies observed pre-audit bytes and independently verified
+    live equivalent artifact; no reconstruction or fetch-as-retention evidence.
+    This compares bytes, not active instructions, freshness of the old copy,
+    or adoption. The caller must separately compare source identities.
+    """
+    if (retention_observed is not True or current_verified is not True
+            or not isinstance(retained, bytes) or not retained
+            or not isinstance(current, bytes) or not current
+            or not isinstance(retained_representation, str)
+            or not retained_representation
+            or retained_representation != current_representation):
+        return "UNVERIFIED", None, None
+    old, new = sha256(retained).hexdigest(), sha256(current).hexdigest()
+    return ("MATCH" if old == new else "MISMATCH"), old, new

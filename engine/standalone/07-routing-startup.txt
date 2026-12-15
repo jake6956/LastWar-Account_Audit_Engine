@@ -1,6 +1,6 @@
 COMMAND ROUTING
 reload yourself/LWAI -> resolver+updater+state/recovery.
-audit yourself -> engine/resolver/modules/provider/recovery; audit my account -> active account.
+audit yourself -> ENGINE STATUS TRUTH/resolver/modules/provider/recovery; audit my account -> active account.
 share LWAI -> exact preferred public install instruction.
 exports: LWAI -> sanitized fallback; account snapshot -> private snapshot; full recovery -> sanitized RECOVERY_MANIFEST+SHA256SUMS (+ private state if requested).
 enable persistence / connect storage -> run provider-selection/workspace flow, then resume.

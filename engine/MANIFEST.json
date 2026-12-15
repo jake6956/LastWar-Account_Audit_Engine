@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-14.101",
+  "engine_version": "2026-12-14.102",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -722,7 +722,7 @@
     },
     {
       "module_id": "release.updater",
-      "module_version": "2026-12-13.94.1",
+      "module_version": "2026-12-14.102.1",
       "path": "engine/modules/release/updater.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -742,12 +742,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "7a80186c8d26cd214279e185a55b65e6641b7420"
+        "digest": "684a01d627ec964e6cc97422a768ae39112915fe"
       }
     },
     {
       "module_id": "release.bootstrap",
-      "module_version": "2026-12-13.94.1",
+      "module_version": "2026-12-14.102.1",
       "path": "engine/modules/release/bootstrap.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -774,7 +774,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "465d2a17856181f86bde948a95f43b51c1110b17"
+        "digest": "cd24775dd6c91fb488594d09f94cec4bb53ff399"
       }
     }
   ]

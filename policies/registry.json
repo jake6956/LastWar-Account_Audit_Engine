@@ -106,7 +106,7 @@
       ],
       "owner_assertions": [
         "LATEST VERIFIED PRODUCTION VS INSTALLED RUNTIME",
-        "equal version with a different SHA or the same immutable SHA with different versions is a source-identity CONFLICT",
+        "Equal version/different SHA or same immutable SHA with different versions -> source-identity CONFLICT",
         "label it UNVERIFIED"
       ],
       "projection_assertions": [

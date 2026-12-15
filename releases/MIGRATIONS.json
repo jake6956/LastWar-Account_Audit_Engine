@@ -1487,6 +1487,20 @@
         "test_consumer_first_run_language_and_exact_compiled_projection",
         "test_friendly_update_status_remains_intact"
       ]
+    },
+    {
+      "from": "2026-12-14.101",
+      "type": "engine_only_audit_integrity",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Read-only self-audit compares retained configuration bytes and source identity with freshly resolved authoritative source, without inferring adoption.",
+      "to": "2026-12-14.102",
+      "tests": [
+        "test_self_audit_requires_actual_comparable_bytes"
+      ]
     }
   ]
 }

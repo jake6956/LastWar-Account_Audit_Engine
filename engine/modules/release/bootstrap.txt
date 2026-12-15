@@ -1,6 +1,6 @@
 LWAI MODULE — BOOTSTRAP / STARTUP HANDOFF
 module_id: release.bootstrap
-module_version: 2026-12-13.94.1
+module_version: 2026-12-14.102.1
 load_class: mandatory_core
 state_scope: shared_engine
 SANITIZED: YES
@@ -48,7 +48,7 @@ COMMAND ROUTING
 reload yourself / reload LWAI -> resolver + updater + private state/recovery reload.
 `refresh engine` -> force resolver + pinned update transaction preserving LOCAL STATE.
 check for LWAI updates -> alias for `refresh engine`.
-audit yourself -> detailed engine/resolver/manifest/module/provider/recovery health.
+audit yourself -> ENGINE STATUS TRUTH (including read-only source hash comparison) + resolver/manifest/module/provider/recovery health.
 audit my account -> active-account audit.
 share LWAI -> exact `https://lastwarai.com` installer above.
 export yourself / export LWAI -> sanitized self-contained BOOTSTRAP_FULL.
