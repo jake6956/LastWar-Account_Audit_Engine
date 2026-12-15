@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-15.105",
+  "engine_version": "2026-12-15.106",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -13,7 +13,7 @@
   "modules": [
     {
       "module_id": "core.operating",
-      "module_version": "2026-12-14.104.1",
+      "module_version": "2026-12-15.106.1",
       "path": "engine/modules/core/operating.txt",
       "load_class": "mandatory_core",
       "dependencies": [],
@@ -30,7 +30,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "c7f40d4749f0e1b1b2dfddc7ab9ca5b152e544be"
+        "digest": "e8d40e1286a348eb2c62831816cb49cff81d47b2"
       }
     },
     {
@@ -108,7 +108,7 @@
     },
     {
       "module_id": "core.state-freshness",
-      "module_version": "2026-12-13.96.1",
+      "module_version": "2026-12-15.106.1",
       "path": "engine/modules/core/state-freshness.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -129,7 +129,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "1478370943926944caf3dfccca644c01d2ac4b16"
+        "digest": "b58ada2e3cecfdcd1846aeb2de99e141f02618fb"
       }
     },
     {
@@ -203,7 +203,7 @@
     },
     {
       "module_id": "core.guidance",
-      "module_version": "2026-12-14.103.1",
+      "module_version": "2026-12-15.106.1",
       "path": "engine/modules/core/guidance.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -224,7 +224,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "bbb98975c2270a8e2504f09215230d03a39fab0a"
+        "digest": "1215bcae8360fbdad5607b871d6d9751008e734a"
       }
     },
     {

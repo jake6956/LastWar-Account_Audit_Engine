@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "engine_version": "2026-12-15.105",
+  "engine_version": "2026-12-15.106",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "output": "engine/BOOTSTRAP_FULL.txt",
@@ -12,14 +12,14 @@
     "runtime_mode": "standalone_fallback"
   },
   "source_module_digests": {
-    "core.operating": "c7f40d4749f0e1b1b2dfddc7ab9ca5b152e544be",
+    "core.operating": "e8d40e1286a348eb2c62831816cb49cff81d47b2",
     "core.recommendation-governance": "56a056e603a8af803633012223c5c283499ab4c1",
     "core.persistence": "a4d0f9c544b79807cf7c2c462351eb22d254d7fd",
     "core.accounts": "c16c4d252f4e34218b2d892eb61cb8ac92fd4429",
-    "core.state-freshness": "1478370943926944caf3dfccca644c01d2ac4b16",
+    "core.state-freshness": "b58ada2e3cecfdcd1846aeb2de99e141f02618fb",
     "core.preferences": "bf1fefe7811286dfa9031b2a992d2db62c1ad47f",
     "core.preference-learning": "a0ae90e71911290527ffbf75913c62150afa7790",
-    "core.guidance": "bbb98975c2270a8e2504f09215230d03a39fab0a",
+    "core.guidance": "1215bcae8360fbdad5607b871d6d9751008e734a",
     "core.flow-continuity": "686ac52476b78f18dfb5bd50e1326690522148cb",
     "domain.events-vs-arms-race": "11c5d6025d52ef2ca7174c5e2e11a5b8fe362155",
     "domain.gear-heroes-skills-ew": "2fba97b9348c70170a47216caf661f1e4857654a",

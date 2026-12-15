@@ -94,7 +94,7 @@ class GovernanceConsistencyTests(unittest.TestCase):
         delegation = operating.split("\nCONSEQUENTIAL RECOMMENDATION PREFLIGHT\n", 1)[1].split("\nGOVERNANCE MONOTONICITY\n", 1)[0].rstrip()
         self.assertIn("core.state-freshness CANONICAL READ PREFLIGHT and RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE", delegation)
         self.assertNotIn("\nCONSEQUENTIAL RECOMMENDATION PREFLIGHT\n", full)
-        canonical = "CANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT\n" + owner.split("\nCANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT\n", 1)[1].split("\nMINIMUM-EVIDENCE REFRESH\n", 1)[0].rstrip()
+        canonical = "CANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT\n" + owner.split("\nCANONICAL READ PREFLIGHT — ALL ACCOUNT-SPECIFIC OUTPUT\n", 1)[1].split("\nRECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE\n", 1)[0].rstrip()
         conflict = "RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE\n" + owner.split("\nRECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE\n", 1)[1].split("\nGOAL RELEVANCE\n", 1)[0].rstrip()
         for section in (canonical, conflict):
             self.assertEqual(full.count(section), 1)

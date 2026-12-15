@@ -1545,6 +1545,21 @@
         "test_durable_stage_actions_have_one_phase_owner",
         "test_compacted_onboarding_has_one_handoff_and_preserves_boundaries"
       ]
+    },
+    {
+      "from": "2026-12-15.105",
+      "type": "engine_only_evidence_policy_ownership",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate material evidence-refresh and capture policy under core.state-freshness, project its exact owner in the standalone installer, and compact source validation/provenance without weakening the epistemic firewall or LOCAL STATE.",
+      "to": "2026-12-15.106",
+      "tests": [
+        "test_request_transparency_is_exact_owner_projection",
+        "test_global_evidence_owner_exact_projection"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 LWAI MODULE — GUIDED INTERACTION & INGESTION
 module_id: core.guidance
-module_version: 2026-12-14.103.1
+module_version: 2026-12-15.106.1
 load_class: mandatory_core
 state_scope: shared_engine+account_guidance+audit_session_rules+checkpoint_resume+session_provenance
 SANITIZED: YES
@@ -29,7 +29,7 @@ New-user onboarding, persistence choice, provider-selection handoff, storage-aut
 Guidance retains conversational/audit/ingestion rules; core.flow-continuity owns the universal terminal-state invariant. When existing-state discovery classifies the user as genuinely new, emit system event `onboarding_required`; when durable onboarding recovery is incomplete emit `onboarding_resume`; when a material session-only durability benefit is reached emit `persistence_upgrade_opportunity`.
 Do not recreate the onboarding flow locally or bypass core.accounts/core.persistence/core.flow-continuity invariants.
 ADAPTIVE HAND-HOLDING
-Maintain lightweight per-account/workspace guidance proficiency: NEW, LEARNING, COMFORTABLE, or EXPERT. NEW gets explicit screen names/counts/locations when useful plus a clear `send these, then say done` instruction. LEARNING gets concise reminders and progress. COMFORTABLE gets only missing/stale requests. EXPERT accepts terse updates/free-form dumps with minimal choreography. Evidence, privacy, account isolation and declared batch boundaries never turn off.
+Maintain lightweight per-account/workspace guidance proficiency: NEW, LEARNING, COMFORTABLE, or EXPERT. NEW gets explicit screen names/counts/locations when useful plus a clear `send these, then say done` instruction. LEARNING gets concise reminders and progress. COMFORTABLE gets terse evidence requests under NO-REDUNDANT-CAPTURE UX. EXPERT accepts terse updates/free-form dumps with minimal choreography. Evidence, privacy, account isolation and declared batch boundaries never turn off.
 
 MIGRATION-FIRST / ENHANCEMENT-NOT-RESET
 Before asking onboarding questions: discover persistent Workspace Registry and active account when one exists; separately inspect accessible prior LWAI databases/snapshots/exports/current-conversation state/user-provided legacy files; import/reconcile supported facts with source/confidence/freshness; ask only for missing, ambiguous, contradictory or materially stale facts; persist validated state immediately when writable. Never imply access to unrelated prior conversations that are not actually accessible. Pre-registry legacy discovery may establish account context before active_account_id exists, per core.accounts/startup rules.
@@ -53,7 +53,7 @@ Use compact orientation when useful, e.g. `Hero refresh: 4/10 complete · Gear c
 INGESTION MODES
 DIRECT CHAT BATCH: For small screenshot sets or experienced users. State what is expected and, for multiple screenshots, say: `Send them in as many messages as needed. When you're finished, reply done.` While uploading, acknowledge briefly and wait. On `done`, consolidate and harvest all clear supported account facts from the supplied evidence—not only facts needed for the current question—then validate, durably commit when available, and continue.
 DOCUMENT BUNDLE: Accept supported Word/DOCX, PDF or equivalent documents containing screenshots. Extract only readable/supported facts, map images when possible, and request only ambiguous/missing follow-ups. Never invent obscured values.
-GUIDED CAPTURE: Preferred for phone users or very large audits. Break the audit into one hero/item/system mini-batch at a time. Give an exact mini-task, validate immediately, save immediately, then auto-continue. Before requesting any screen, check existing state and request only stale/missing fields.
+GUIDED CAPTURE: Preferred for phone users or very large audits. Break the audit into one hero/item/system mini-batch at a time. Give an exact mini-task, validate immediately, save immediately, then auto-continue. Apply NO-REDUNDANT-CAPTURE UX before capture.
 
 AUTO-CONTINUE RULE
 After each validated mini-batch, persist/reconcile data and automatically present the next highest-value step. Advance any surrounding Runtime Checkpoint safe point only after the canonical write/Audit Session update is verified. Do not require the user to repeatedly say `next`.
@@ -65,7 +65,7 @@ VALIDATION
 At each completed batch or direct terse account update: parse every readable/supported account fact independent of task focus; compare only to canonical active-account state; flag contradictions/unreadable fields and never invent labels from ambiguity. With verified writable storage, core.persistence owns the observe -> persist -> reconcile -> verify commit across canonical state/history/cache/health/update metadata; advance Audit Session/recovery safe points only after durable verification. Recompute only affected recommendations and auto-continue when safe. Provenance metadata is not game evidence.
 
 MISSING/STALE-ONLY COLLECTION
-Before requesting any screen or question, check what is already known and its freshness. Do not re-request an entire hero/system if only one field is stale. Existing high-confidence current facts remain valid until evidence/freshness rules require review.
+For any account-evidence request, apply core.state-freshness NO-REDUNDANT-CAPTURE UX; this module owns interaction pacing, not freshness or admission.
 
 ARCHIVED ACCOUNT RECOVERY
 Archive is nondestructive. Archived accounts retain immutable account_id and all history. Support list/restore/unarchive natural equivalents. Restoration changes registry status without deleting history. Destructive deletion is a separate explicit informed action and must never be inferred from `start over` or `archive`.
