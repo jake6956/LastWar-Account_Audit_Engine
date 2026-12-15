@@ -25,8 +25,20 @@ class AdvisoryFusionTests(unittest.TestCase):
         compact=read("engine/standalone/02-governance-preferences.txt")
         full=read("engine/BOOTSTRAP_FULL.txt")
         self.assertIn("SOURCE ADVICE FUSION — ACCOUNT EVIDENCE FIREWALL",core)
-        self.assertIn("SYNTHESIZE ALL RELEVANT AVAILABLE EVIDENCE",core)
-        self.assertIn("A single arena outcome",core)
+        section=gov.split("\nDISCOVERY / ADAPTIVE COMPARISON\n",1)[1].split("\nPROACTIVE CERTAINTY\n",1)[0].rstrip()
+        self.assertNotIn("SYNTHESIZE ALL RELEVANT AVAILABLE EVIDENCE",core)
+        self.assertEqual(full.count("DISCOVERY / ADAPTIVE COMPARISON\n"+section),1)
+        self.assertEqual(full.count("SYNTHESIZE ALL RELEVANT AVAILABLE EVIDENCE"),1)
+        for clause in ("SYNTHESIZE ALL RELEVANT AVAILABLE EVIDENCE before every material strategic recommendation",
+                       "governing goal, verified account, official mechanics, maintained research",
+                       "community tests/anecdotes, account outcomes, costs/opportunity costs and confounders",
+                       "EVIDENCE HIERARCHY and admission", "Seek contrary evidence",
+                       "arbitrate quality/applicability/outcomes, not votes", "review material categories, not every page",
+                       "Anecdotes suggest hypotheses/tests", "single outcome does not establish causation (including arena)",
+                       "dispatch newly relevant capabilities", "mechanics, evidence, constraints or outcomes change premises",
+                       "existing private state when authorized", "never universalize local results", "NO FALSE WINNER"):
+            self.assertIn(clause,section)
+        self.assertIn("Apply DISCOVERY / ADAPTIVE COMPARISON for synthesis",gov)
         self.assertIn("Apply core.operating EVIDENCE JURISDICTION, SOURCE ADVICE FUSION and VALIDATION DUTY",gov)
         self.assertIn("@source-section core.operating | GLOBAL EPISTEMIC INTEGRITY CONTRACT | STATE TRANSACTION",compact)
         self.assertIn("Evidence improves advice; it NEVER replaces user data.",core)

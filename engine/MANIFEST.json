@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-14.103",
+  "engine_version": "2026-12-14.104",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -13,7 +13,7 @@
   "modules": [
     {
       "module_id": "core.operating",
-      "module_version": "2026-12-13.96.1",
+      "module_version": "2026-12-14.104.1",
       "path": "engine/modules/core/operating.txt",
       "load_class": "mandatory_core",
       "dependencies": [],
@@ -30,12 +30,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "299b94c2f35d2b6175db7bc01646ce3242a7f7a5"
+        "digest": "c7f40d4749f0e1b1b2dfddc7ab9ca5b152e544be"
       }
     },
     {
       "module_id": "core.recommendation-governance",
-      "module_version": "2026-12-13.96.1",
+      "module_version": "2026-12-14.104.1",
       "path": "engine/modules/core/recommendation-governance.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -54,7 +54,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "f5681191986949f0ac51bc269240c56b7717e79e"
+        "digest": "56a056e603a8af803633012223c5c283499ab4c1"
       }
     },
     {
