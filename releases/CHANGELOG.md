@@ -1,3 +1,7 @@
+## 2026-12-14.103 — Shared upload boundary ownership
+
+- Consolidate declared upload completion and durable resume in core.persistence; project the exact shared rule into the compiled configuration and delegate conversational guidance to it. Preserve explicit user completion, pending input, account isolation and recovery; no transport, schema or local-state change.
+
 ## 2026-12-14.102 — Read-only self-audit source integrity
 
 - Compare prior source identity and SHA-256 of accessible retained configuration bytes against independently verified live equivalent source; report unverified evidence without claiming adoption. Consolidate existing status and controller wording without changing authorization, update or state-preservation semantics. No transport or storage changes.

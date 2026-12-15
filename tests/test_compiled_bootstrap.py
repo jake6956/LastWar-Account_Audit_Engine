@@ -105,7 +105,7 @@ class CompiledBootstrapTests(unittest.TestCase):
                        "WAITING_USER", "context loss", "Never require `next`"):
             self.assertIn(clause.lower(), handoff.lower(), clause)
         self.assertIn("New -> FIRST-RUN PERSISTENCE GATE then GUIDED NEW-USER FLOW", full)
-        self.assertIn("context loss is never implicit done", full)
+        self.assertIn("Context loss never closes", full)
 
     def test_compacted_domains_delegate_shared_governance_without_losing_local_constraints(self):
         full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")

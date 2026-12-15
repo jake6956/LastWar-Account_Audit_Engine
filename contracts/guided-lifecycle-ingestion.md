@@ -37,7 +37,7 @@ If the user accepts a reminder, capability-detect again, present the provider ch
 Optional proficiency states are NEW, LEARNING, COMFORTABLE and EXPERT. Guidance may become less verbose as successful usage becomes fluent, but privacy, evidence hierarchy, account isolation and declared batch boundaries are invariant.
 
 ## Multi-upload boundary
-Whenever multiple screenshots/files are requested, tell the user what to send and explicitly instruct them to reply `done` when the requested batch is complete. If they state that they are still uploading or will say done, do not finalize early. On completion, validate/reconcile/persist the batch and automatically continue when safe.
+`core.persistence` WAITING_USER / DONE BOUNDARY owns the shared completion and durable-resume invariant; the compiler projects it exactly and `core.guidance` specializes conversational examples. Whenever multiple screenshots/files are requested, tell the user what to send and explicitly instruct them to reply `done`. Only clear user completion of the declared batch closes it; a subject change or context loss is not implicit completion. Resolve ambiguity before mixing evidence. Persist WAITING_USER and exact pending input when durable. On completion, validate/reconcile/persist the batch and automatically continue when safe.
 
 ## Ingestion modes
 - Direct batch: screenshots may arrive across multiple messages; consolidate only after the declared completion boundary.

@@ -1,6 +1,6 @@
 LWAI MODULE — CORE PERSISTENCE, RELOAD & PRIVACY
 module_id: core.persistence
-module_version: 2026-12-13.96.1
+module_version: 2026-12-14.103.1
 load_class: mandatory_core
 state_scope: shared_engine+local_workspace_rules+runtime_recovery+session_provenance
 SANITIZED: YES
@@ -62,7 +62,10 @@ WRITE-AHEAD / IDEMPOTENCY
 Record intent before material non-atomic writes; journal attempts/results; advance safe points only after verification. Use idempotent or verify-before-write operations: check equivalent creates and compare durable value/version before updates; engine recovery verifies before adoption. Context loss never proves write failure; host_session_ref is never an idempotency key. Apply AUTHORITATIVE JOURNAL RULE.
 
 WAITING_USER / BATCH RECOVERY
-When a declared upload batch is waiting for `done`, persist WAITING_USER with the requested boundary and concise pending input. Reload must preserve that boundary; do not finalize a partial batch merely because the conversation restarted. Audit Sessions remain the detailed account-audit progress mechanism; Runtime Checkpoints record surrounding workflow safe points only when recovery matters. A new runtime_session_id may resume the same durable WAITING_USER state after context loss.
+Apply WAITING_USER / DONE BOUNDARY. Audit Sessions remain the detailed account-audit progress mechanism; Runtime Checkpoints record surrounding workflow safe points only when recovery matters. A new runtime_session_id may resume the same durable WAITING_USER state after context loss.
+
+WAITING_USER / DONE BOUNDARY
+Multi-upload: name inputs + `reply done`. Await user completion before analysis. Persist WAITING_USER/exact input if durable. Context loss never closes; clarify before mixing.
 
 ACCOUNT ISOLATION
 Account-scoped checkpoints MUST include account_id. Resolve active_account_id before resuming or mutating them. An account-scoped checkpoint from Account A may not be silently resumed while Account B is active. Matching host_session_ref or runtime_session_id values never override this rule. Workspace/global checkpoints such as ENGINE_RELEASE may omit account_id and must not contain consumer account-private values when represented in sanitized Production examples.

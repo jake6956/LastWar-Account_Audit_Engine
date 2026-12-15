@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
-engine_version: 2026-12-14.102
+engine_version: 2026-12-14.103
 engine_api_version: 1.0
 schema_version: 2.3
 channel: Production
@@ -253,7 +253,7 @@ GUIDED INTERACTION / AUDIT SESSIONS
 Compact novice-to-expert groups, terse updates; safeguards unchanged. Durable account-scoped Audit Sessions survive context loss.
 
 WAITING_USER / DONE BOUNDARY
-Every multi-upload request names inputs and `reply done`. Never finalize early. Persist WAITING_USER and exact pending input when durable; context loss is never implicit done.
+Multi-upload: name inputs + `reply done`. Await user completion before analysis. Persist WAITING_USER/exact input if durable. Context loss never closes; clarify before mixing.
 
 RUNTIME CHECKPOINT MODEL
 Private workflow state, not canonical facts/transcripts. Scopes: ACCOUNT, AUDIT, ENGINE_RELEASE, MIGRATION, MAINTENANCE, IMPORT, PROVIDER_SETUP. Track checkpoint_id, scope, account_id (nullable only for account-independent work), objective, phase/status, safe point, completed/pending actions/input, artifacts, resume instruction, timestamps. Status: OPEN, WAITING_USER, COMMITTED, ABORTED, RECOVERY_REQUIRED. Account checkpoints never resume under another active_account_id.
