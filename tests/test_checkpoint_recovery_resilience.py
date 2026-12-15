@@ -116,6 +116,27 @@ class CheckpointRecoveryResilienceTests(unittest.TestCase):
                           'identity/authentication/routing/recovery order/deduplication/idempotency/game evidence'):
                 self.assertIn(token, body)
 
+    def test_batch_boundary_has_single_runtime_owner(self):
+        core = (ROOT / 'engine/modules/core/persistence.txt').read_text()
+        guidance = (ROOT / 'engine/modules/core/guidance.txt').read_text()
+        capsule = (ROOT / 'engine/standalone/03-state-storage-onboarding.txt').read_text()
+        full = (ROOT / 'engine/BOOTSTRAP_FULL.txt').read_text()
+        heading, end = 'WAITING_USER / DONE BOUNDARY', 'ACCOUNT ISOLATION'
+        exact = heading + '\n' + core.split('\n' + heading + '\n', 1)[1].split('\n' + end + '\n', 1)[0].rstrip()
+        self.assertEqual(core.splitlines().count(heading), 1)
+        self.assertEqual(full.count(exact), 1)
+        self.assertEqual(full.splitlines().count(heading), 1)
+        self.assertIn('@source-section core.persistence | ' + heading + ' | ' + end, capsule)
+        self.assertNotIn('\n' + heading + '\n', capsule)
+        self.assertNotIn('\n' + heading + '\n', guidance)
+        self.assertIn('Apply core.persistence WAITING_USER / DONE BOUNDARY', guidance)
+        for clause in ('name inputs', '`reply done`', 'Await user completion before analysis',
+                       'Persist WAITING_USER/exact input if durable', 'clarify before mixing',
+                       'Context loss never closes'):
+            self.assertIn(clause, exact)
+        self.assertIn('an unambiguous equivalent', guidance)
+        self.assertIn('not a new batch or unrelated question', guidance)
+
     def test_recovery_sections_are_exact_unique_projections(self):
         core = (ROOT / 'engine/modules/core/persistence.txt').read_text()
         adapter = (ROOT / 'engine/modules/adapters/storage.txt').read_text()

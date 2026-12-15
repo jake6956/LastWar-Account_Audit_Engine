@@ -1501,6 +1501,20 @@
       "tests": [
         "test_self_audit_requires_actual_comparable_bytes"
       ]
+    },
+    {
+      "from": "2026-12-14.102",
+      "type": "engine_only_batch_boundary_ownership",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate declared upload completion and durable resume under core.persistence; exact fallback projection, guidance delegates and retains conversational completion examples. Preserve account isolation and all evidence gates.",
+      "to": "2026-12-14.103",
+      "tests": [
+        "test_batch_boundary_has_single_runtime_owner"
+      ]
     }
   ]
 }
