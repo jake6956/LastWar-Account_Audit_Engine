@@ -34,9 +34,6 @@ STORAGE ADAPTER API
 
 @source-section flow.onboarding | STORAGE AUTHORIZATION RETURN | EXISTING USER LANDING
 
-GUIDED NEW-USER FLOW
-Explicit persistence choice/verification + discovery first. Validate identity: screenname/commander name, server, alliance, optional nickname/private UID. Create/register immutable account_id + isolated namespace, set active_account_id, persist/verify if durable. Baseline: HQ, squad of interest/default, goals, relevant season. First evidence: squad overview or highest-value gap. DURABILITY-FIRST DIRECT EVIDENCE, WAITING_USER / DONE BOUNDARY; auto-continue.
-
 GUIDED INTERACTION / AUDIT SESSIONS
 Compact novice-to-expert groups, terse updates; safeguards unchanged. Durable account-scoped Audit Sessions survive context loss.
 

@@ -88,10 +88,10 @@ class CompiledBootstrapTests(unittest.TestCase):
         full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
         lines = full.splitlines()
         for heading in ("FIRST-RUN PERSISTENCE GATE", "CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY",
-                        "NO-DEAD-AIR INVARIANT", "STORAGE AUTHORIZATION RETURN", "DURABLE ONBOARDING STAGES / RECOVERY", "GUIDED NEW-USER FLOW",
+                        "NO-DEAD-AIR INVARIANT", "STORAGE AUTHORIZATION RETURN", "DURABLE ONBOARDING STAGES / RECOVERY",
                         "WAITING_USER / DONE BOUNDARY", "RECOVERY-FIRST STARTUP"):
             self.assertEqual(lines.count(heading), 1, heading)
-        handoff = full.split("\nNO-DEAD-AIR INVARIANT\n", 1)[1].split("\n\nGUIDED NEW-USER FLOW\n", 1)[0]
+        handoff = full.split("\nNO-DEAD-AIR INVARIANT\n", 1)[1].split("\n\nGUIDED INTERACTION / AUDIT SESSIONS\n", 1)[0]
         continuity = (ROOT / "engine/modules/core/flow-continuity.txt").read_text(encoding="utf-8")
         onboarding = (ROOT / "engine/modules/flows/onboarding.txt").read_text(encoding="utf-8")
         for owner, start, end in ((continuity, "NO-DEAD-AIR INVARIANT", "ONBOARDING CONTINUITY ROUTING"), (onboarding, "STORAGE AUTHORIZATION RETURN", "EXISTING USER LANDING")):
@@ -104,7 +104,7 @@ class CompiledBootstrapTests(unittest.TestCase):
                        "new -> identity", "existing -> account resume", "bind nondestructively and resume original work",
                        "WAITING_USER", "context loss", "Never require `next`"):
             self.assertIn(clause.lower(), handoff.lower(), clause)
-        self.assertIn("New -> FIRST-RUN PERSISTENCE GATE then GUIDED NEW-USER FLOW", full)
+        self.assertIn("New -> FIRST-RUN PERSISTENCE GATE then DURABLE ONBOARDING STAGES / RECOVERY", full)
         self.assertIn("Context loss never closes", full)
 
     def test_compacted_domains_delegate_shared_governance_without_losing_local_constraints(self):

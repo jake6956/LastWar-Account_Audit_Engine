@@ -1530,6 +1530,21 @@
         "test_mandatory_core_and_compiled_share_two_lane_contract",
         "test_exact_owner_projection_and_dispatch_handoff"
       ]
+    },
+    {
+      "from": "2026-12-14.104",
+      "type": "engine_only_onboarding_stage_ownership",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate durable onboarding stage-to-action mapping under flow.onboarding and project the exact owner into the compiled installer; preserve explicit persistence, evidence, verified recovery and LOCAL STATE.",
+      "to": "2026-12-15.105",
+      "tests": [
+        "test_durable_stage_actions_have_one_phase_owner",
+        "test_compacted_onboarding_has_one_handoff_and_preserves_boundaries"
+      ]
     }
   ]
 }

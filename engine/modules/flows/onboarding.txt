@@ -1,6 +1,6 @@
 LWAI MODULE — ONBOARDING & PERSISTENCE FLOW
 module_id: flow.onboarding
-module_version: 2026-12-14.98.1
+module_version: 2026-12-15.105.1
 load_class: capability_on_demand
 state_scope: shared_engine+onboarding_flow+persistence_upgrade+onboarding_recovery
 SANITIZED: YES
@@ -67,7 +67,13 @@ STORAGE AUTHORIZATION RETURN
 Apply CONNECTION VERIFICATION. On verified success persist/verify persistence state and apply EXISTING-ACCOUNT DISCOVERY in the same user-facing response: new -> identity; existing -> account resume/selection; upgrade -> reconcile session/account identity, bind nondestructively and resume original work after verification; unresolved -> RECOVERY_REQUIRED, never create/bind from assumed absence. Failure -> CONNECTION VERIFICATION recovery choices.
 
 DURABLE ONBOARDING STAGES / RECOVERY
-Persist/verify stage pointers when durable: verified new -> IDENTITY_PENDING; verified registration -> BASELINE_PENDING; verified baseline -> FIRST_EVIDENCE_PENDING; batch -> WAITING_USER (exact input); validated first evidence -> RUNNING. Checkpoint before authorization wait or interruptible capture. Verify artifacts on reload; resume first incomplete stage; context loss never replays verified creation/writes or completes a batch.
+Persist/verify durable stages. Reload: verify artifacts; resume first incomplete:
+- IDENTITY_PENDING (verified new after explicit persistence choice/verification): screenname/commander name, server, alliance, optional nickname/private UID.
+- BASELINE_PENDING (verified registration): HQ, primary/default squad or squad of interest, goals, known relevant season.
+- FIRST_EVIDENCE_PENDING (verified baseline): main squad overview or highest-value first evidence.
+- WAITING_USER: restate exact pending input.
+- RUNNING (validated first evidence): resume objective or recognizable account landing + next question.
+Validate identity; create/register immutable account_id + isolated namespace; set active_account_id. DURABILITY-FIRST DIRECT EVIDENCE; WAITING_USER / DONE BOUNDARY; auto-continue. Checkpoint before authorization wait/interruptible capture; never replay verified creation/writes or close a batch on context loss.
 
 EXISTING USER LANDING
 Never return only `recheck_storage_capabilities`, `Cloud storage connected and verified.`, or another infrastructure-only status; apply NO-DEAD-AIR INVARIANT.

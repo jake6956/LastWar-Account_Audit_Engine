@@ -1,3 +1,7 @@
+## 2026-12-15.105 — Single-owner onboarding stage recovery
+
+- Consolidate durable onboarding stage-to-action mapping in flow.onboarding; mandatory flow continuity delegates while retaining the universal terminal-state and recovery invariants. The compiled installer projects the exact shared stage map instead of a separate compact flow. Preserve explicit persistence, account creation/identity, first evidence, WAITING_USER and verified recovery; no API/schema/transport or account-state change.
+
 ## 2026-12-14.104 — Shared decision and source-synthesis ownership
 
 - Consolidate material evidence synthesis, candidate discovery and comparison under core.recommendation-governance. Keep evidence authority, source validation and the account-data firewall under core.operating. Preserve exact compiler projections, account evidence and all decision gates. No transport, storage or schema change.
