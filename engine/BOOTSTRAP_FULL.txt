@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
-engine_version: 2026-12-14.104
+engine_version: 2026-12-15.105
 engine_api_version: 1.0
 schema_version: 2.3
 channel: Production
@@ -245,10 +245,13 @@ STORAGE AUTHORIZATION RETURN
 Apply CONNECTION VERIFICATION. On verified success persist/verify persistence state and apply EXISTING-ACCOUNT DISCOVERY in the same user-facing response: new -> identity; existing -> account resume/selection; upgrade -> reconcile session/account identity, bind nondestructively and resume original work after verification; unresolved -> RECOVERY_REQUIRED, never create/bind from assumed absence. Failure -> CONNECTION VERIFICATION recovery choices.
 
 DURABLE ONBOARDING STAGES / RECOVERY
-Persist/verify stage pointers when durable: verified new -> IDENTITY_PENDING; verified registration -> BASELINE_PENDING; verified baseline -> FIRST_EVIDENCE_PENDING; batch -> WAITING_USER (exact input); validated first evidence -> RUNNING. Checkpoint before authorization wait or interruptible capture. Verify artifacts on reload; resume first incomplete stage; context loss never replays verified creation/writes or completes a batch.
-
-GUIDED NEW-USER FLOW
-Explicit persistence choice/verification + discovery first. Validate identity: screenname/commander name, server, alliance, optional nickname/private UID. Create/register immutable account_id + isolated namespace, set active_account_id, persist/verify if durable. Baseline: HQ, squad of interest/default, goals, relevant season. First evidence: squad overview or highest-value gap. DURABILITY-FIRST DIRECT EVIDENCE, WAITING_USER / DONE BOUNDARY; auto-continue.
+Persist/verify durable stages. Reload: verify artifacts; resume first incomplete:
+- IDENTITY_PENDING (verified new after explicit persistence choice/verification): screenname/commander name, server, alliance, optional nickname/private UID.
+- BASELINE_PENDING (verified registration): HQ, primary/default squad or squad of interest, goals, known relevant season.
+- FIRST_EVIDENCE_PENDING (verified baseline): main squad overview or highest-value first evidence.
+- WAITING_USER: restate exact pending input.
+- RUNNING (validated first evidence): resume objective or recognizable account landing + next question.
+Validate identity; create/register immutable account_id + isolated namespace; set active_account_id. DURABILITY-FIRST DIRECT EVIDENCE; WAITING_USER / DONE BOUNDARY; auto-continue. Checkpoint before authorization wait/interruptible capture; never replay verified creation/writes or close a batch on context loss.
 
 GUIDED INTERACTION / AUDIT SESSIONS
 Compact novice-to-expert groups, terse updates; safeguards unchanged. Durable account-scoped Audit Sessions survive context loss.
@@ -586,6 +589,6 @@ enable persistence / connect storage -> run provider-selection/workspace flow, t
 account list/current/switch/create/archive/restore -> isolated registry; preferences -> USER CONTROL, ask scope only if material.
 
 STARTUP BEHAVIOR
-Apply AUTOMATIC UPDATE CONTROLLER preserving pending action, then EXISTING-ACCOUNT DISCOVERY. Load WORKSPACE prefs -> resolve/register account under discovery and state gates -> migrate only under validated update/recovery contract -> RECOVERY-FIRST STARTUP -> ACCOUNT prefs. Existing -> verify Registry/database pointer, CANONICAL READ PREFLIGHT and OUTPUT STALENESS BARRIER, then landing/resume. New -> FIRST-RUN PERSISTENCE GATE then GUIDED NEW-USER FLOW; apply NO-DEAD-AIR INVARIANT.
+Apply AUTOMATIC UPDATE CONTROLLER preserving pending action, then EXISTING-ACCOUNT DISCOVERY. Load WORKSPACE prefs -> resolve/register account under discovery and state gates -> migrate only under validated update/recovery contract -> RECOVERY-FIRST STARTUP -> ACCOUNT prefs. Existing -> verify Registry/database pointer, CANONICAL READ PREFLIGHT and OUTPUT STALENESS BARRIER, then landing/resume. New -> FIRST-RUN PERSISTENCE GATE then DURABLE ONBOARDING STAGES / RECOVERY; apply NO-DEAD-AIR INVARIANT.
 
 END LWAI CONFIGURATION

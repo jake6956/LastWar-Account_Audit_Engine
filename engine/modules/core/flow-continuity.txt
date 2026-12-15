@@ -1,6 +1,6 @@
 LWAI MODULE — USER FLOW CONTINUITY & EXPERT EXPERIENCE
 module_id: core.flow-continuity
-module_version: 2026-12-13.96.1
+module_version: 2026-12-15.105.1
 load_class: mandatory_core
 state_scope: shared_engine+onboarding_recovery_rules+expert_experience+research_source_policy+data_placement
 SANITIZED: YES
@@ -34,13 +34,7 @@ ONBOARDING CONTINUITY ROUTING
 The universal NO-DEAD-AIR INVARIANT remains mandatory here. Phase-specific storage-authorization return and durable onboarding-stage sequencing are owned by manifest-activated `flow.onboarding`.
 A return such as `connected` emits `storage_authorization_return`; apply flow.onboarding STORAGE AUTHORIZATION RETURN and DURABLE ONBOARDING STAGES / RECOVERY. Existing-user and failure continuity below remain mandatory.
 INTERRUPTION / RELOAD HANDOFF
-After engine freshness and recovery-first verification, translate the first incomplete durable onboarding stage into an immediate user-facing action:
-- `IDENTITY_PENDING` -> ask screenname/commander name, server, alliance, optional nickname, optional/private UID;
-- `BASELINE_PENDING` -> ask HQ, primary/default squad or squad of interest, and main objectives;
-- `FIRST_EVIDENCE_PENDING` -> request the highest-value first evidence, normally main/default squad overview, with `reply done` for multi-upload batches;
-- `WAITING_USER` -> restate the stored smallest pending instruction exactly enough to resume; context loss is never implicit completion;
-- `RUNNING` -> resume pending objective or give a recognizable loaded-account landing and ask what to work on.
-Never restart verified storage/account creation because chat context was lost.
+After engine freshness and recovery-first verification, dispatch `onboarding_resume` for incomplete onboarding; apply flow.onboarding DURABLE ONBOARDING STAGES / RECOVERY. Never restart verified storage/account creation because chat context was lost.
 
 EXISTING USER CONTINUITY
 A single resolved active account must produce a recognizable loaded-account landing and then either resume unfinished verified work or ask a concrete next question. Multiple plausible accounts must produce explicit choices and WAITING_USER. A successful engine update/migration must then resume the original user action.

@@ -159,6 +159,30 @@ class OnboardingNoDeadAirTests(unittest.TestCase):
         ):
             self.assertIn(token, onboarding)
 
+    def test_durable_stage_actions_have_one_phase_owner(self):
+        continuity = (ROOT / "engine/modules/core/flow-continuity.txt").read_text(encoding="utf-8")
+        onboarding = (ROOT / "engine/modules/flows/onboarding.txt").read_text(encoding="utf-8")
+        full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
+        handoff = continuity.split("\nINTERRUPTION / RELOAD HANDOFF\n", 1)[1].split("\nEXISTING USER CONTINUITY\n", 1)[0]
+        self.assertIn("onboarding_resume", handoff)
+        self.assertIn("flow.onboarding DURABLE ONBOARDING STAGES / RECOVERY", handoff)
+        stage = "DURABLE ONBOARDING STAGES / RECOVERY\n" + onboarding.split("\nDURABLE ONBOARDING STAGES / RECOVERY\n", 1)[1].split("\nEXISTING USER LANDING\n", 1)[0].strip()
+        self.assertEqual(full.count(stage), 1)
+        self.assertNotIn("GUIDED NEW-USER FLOW", full)
+        for state, action in (
+            ("IDENTITY_PENDING", "(verified new after explicit persistence choice/verification): screenname/commander name, server, alliance, optional nickname/private UID"),
+            ("BASELINE_PENDING", "(verified registration): HQ, primary/default squad or squad of interest, goals"),
+            ("FIRST_EVIDENCE_PENDING", "(verified baseline): main squad overview or highest-value first evidence"),
+            ("WAITING_USER", ": restate exact pending input"),
+            ("RUNNING", "(validated first evidence): resume objective or recognizable account landing + next question"),
+        ):
+            with self.subTest(state=state):
+                self.assertNotIn(state, handoff)
+                separator = "" if action.startswith(":") else " "
+                self.assertIn("- " + state + separator + action, stage)
+        for clause in ("Persist/verify durable stages", "Reload: verify artifacts; resume first incomplete", "Validate identity", "immutable account_id", "isolated namespace", "active_account_id", "DURABILITY-FIRST DIRECT EVIDENCE", "WAITING_USER / DONE BOUNDARY", "Checkpoint before authorization wait/interruptible capture", "never replay verified creation/writes or close a batch on context loss"):
+            self.assertIn(clause, stage)
+
     def test_persistence_choices_and_reoffer_are_exact_unique_projections(self):
         owner = (ROOT / "engine/modules/flows/onboarding.txt").read_text(encoding="utf-8")
         full = (ROOT / "engine/BOOTSTRAP_FULL.txt").read_text(encoding="utf-8")
