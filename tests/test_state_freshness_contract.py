@@ -43,7 +43,12 @@ class StateFreshnessContractTests(unittest.TestCase):
     def test_request_transparency_is_exact_owner_projection(self):
         section = "NO-REDUNDANT-CAPTURE UX\n" + self.fresh.split("\nNO-REDUNDANT-CAPTURE UX\n", 1)[1].split("\nPRIVACY / ACCOUNT ISOLATION\n", 1)[0].strip()
         self.assertEqual(self.full.count(section), 1)
-        for text in ("Attempt the scoped canonical read", "reuse sufficient verified facts", "missing, stale, contradictory or transaction-level unverified", "last observed date if known", "why it can change this decision", "smallest resolving evidence", "actual access limitation", "DURABILITY-FIRST DIRECT EVIDENCE"):
+        self.assertNotIn("\nMINIMUM-EVIDENCE REFRESH\n", self.fresh)
+        self.assertNotIn("\nMINIMUM-EVIDENCE REFRESH\n", self.full)
+        guidance = read("engine/modules/core/guidance.txt")
+        self.assertIn("apply core.state-freshness NO-REDUNDANT-CAPTURE UX", guidance)
+        self.assertIn("Apply NO-REDUNDANT-CAPTURE UX before capture", guidance)
+        for text in ("freshness/completeness/scope/confidence", "reasonably confirmable identity/state", "do not manufacture a new countdown", "Do not ask for a new screenshot merely because time passed", "Attempt the scoped canonical read", "reuse sufficient verified facts", "missing, stale, contradictory or transaction-level unverified", "last observed date if known", "why it can change this decision", "smallest resolving evidence", "actual access limitation", "DURABILITY-FIRST DIRECT EVIDENCE"):
             self.assertIn(text, section)
 
     def test_no_redundant_refresh_and_no_fake_eta(self):

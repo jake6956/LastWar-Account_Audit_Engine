@@ -2,7 +2,7 @@
 
 @source-section core.state-freshness | STATE CLASSES | OBSERVATION ADMISSION
 
-@source-section core.state-freshness | OBSERVATION ADMISSION | MINIMUM-EVIDENCE REFRESH
+@source-section core.state-freshness | OBSERVATION ADMISSION | RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE
 
 @source-section core.state-freshness | RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE | GOAL RELEVANCE
 

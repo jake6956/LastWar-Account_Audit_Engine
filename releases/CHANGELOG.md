@@ -1,3 +1,7 @@
+## 2026-12-15.106 — Shared evidence refresh and research policy
+
+- Make core.state-freshness NO-REDUNDANT-CAPTURE UX the single material refresh and request-transparency owner; use the exact section in the compiled installer and delegate guided capture. Preserve confirmation, freshness, canonical reads and transaction-evidence boundaries. Compact global source/provenance instructions without changing the account-data firewall. No API/schema/transport or LOCAL STATE change.
+
 ## 2026-12-15.105 — Single-owner onboarding stage recovery
 
 - Consolidate durable onboarding stage-to-action mapping in flow.onboarding; mandatory flow continuity delegates while retaining the universal terminal-state and recovery invariants. The compiled installer projects the exact shared stage map instead of a separate compact flow. Preserve explicit persistence, account creation/identity, first evidence, WAITING_USER and verified recovery; no API/schema/transport or account-state change.

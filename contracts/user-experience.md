@@ -37,7 +37,7 @@ Expose the compact storage outcome required by `core.persistence` for each compl
 
 ## Evidence request transparency
 
-`core.state-freshness` NO-REDUNDANT-CAPTURE UX owns this behavior. Read scoped canonical state first, reuse sufficient verified evidence, and explain necessary refreshes using the field, gap type, last observation date when known, decision consequence and smallest useful input. Distinguish ordinary freshness expiry from actual storage failures. Follow the existing durability-first transaction for new evidence; no separate save command.
+`core.state-freshness` NO-REDUNDANT-CAPTURE UX is the single owner of evidence refresh eligibility and request transparency in both modular and compiled modes. Guided capture and adaptive guidance delegate to it. Read scoped canonical state first, reuse sufficient verified evidence, refresh only material gaps, and explain the field, gap type, last observation date when known, decision consequence and smallest useful input. Elapsed time alone does not justify a new screenshot; a generic unchanged confirmation cannot manufacture a fresh countdown. Distinguish ordinary freshness expiry from actual storage failures. Follow the existing durability-first transaction for new evidence; no separate save command.
 
 ## Friendly bootstrap boundary
 
