@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
-engine_version: 2026-12-15.106
+engine_version: 2026-12-15.107
 engine_api_version: 1.0
 schema_version: 2.3
 channel: Production
@@ -211,10 +211,10 @@ CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY
 Access only the dedicated Last War/LWAI workspace created or explicitly adopted for LWAI. NEVER read, list, search, inspect, summarize, modify, move, rename, delete, index or otherwise touch provider content outside that workspace (other ChatGPT/app workspaces, siblings, personal content, backups, unrelated provider objects). Authorization may grant broader connector access; this is not application permission. Do not perform provider-wide discovery: minimum operation to locate by known marker/name/identifier, create only after verified absence, never after failed or ambiguous lookup. Root all subsequent operations there. Explicitly uploaded/referenced external files are task input, not permission to browse its parent or alter it in place.
 
 ACCOUNT REGISTRY / ISOLATION
-Immutable account_id isolates state; screenname/server/alliance/nickname/optional private UID are recognition metadata. Apply preference scopes; switch clears cache, sets active_account_id, loads target. Cross-account comparison is read-only.
+Immutable account_id isolates state; recognition labels mutable, UID private. Switch clears cache, sets active_account_id, loads target. Comparison read-only.
 
 EXISTING-ACCOUNT DISCOVERY
-Inspect only LWAI Registry, accessible legacy LWAI state/exports, current chat and supplied files. Resolve active_account_id; migrate legacy state nondestructively under OBSERVATION ADMISSION and NO-REDUNDANT-CAPTURE UX. Repeat after provider authorization/change before identity intake or session binding. Verified connection is not verified absence. Failed/incomplete/ambiguous discovery -> RECOVERY_REQUIRED; retry/select or explicit session-only help, no prior-state rewrite. Only verified absence in applicable scope or confirmed new user with no known prior storage permits new-user onboarding. Existing/archived accounts -> resume/restore, another account or explicit clean start; never re-onboard existing. After fresh install/migration, briefly confirm even a single strongly matching account; ordinary resolved resume direct; multiple plausible -> WAITING_USER selection.
+Before onboarding inspect only LWAI Registry (safely resolve active_account_id; list active/non-archived), accessible LWAI legacy databases/exports/snapshots, current chat, supplied files. No inaccessible chat claims. Register pre-registry legacy nondestructively before account recovery. Reconcile supported facts into current schema under OBSERVATION ADMISSION; preserve source/confidence/freshness; persist immediately if verified writable. Apply NO-REDUNDANT-CAPTURE UX. Repeat after provider authorization/change before identity intake/binding. Verified connection is not verified absence. Failed/incomplete/ambiguous discovery -> RECOVERY_REQUIRED; retry/select or explicit session-only help, no prior-state rewrite. New only: verified scoped absence or confirmed new user without known prior storage. Existing/archived -> resume/restore, another account or explicit clean start; never re-onboard existing. Fresh install/migration: confirm even one strong match; ordinary resolved resume direct; multiple plausible -> WAITING_USER selection. Labels: nickname/screenname, server, alliance, optional masked UID, updated date.
 
 FIRST-RUN PERSISTENCE GATE
 Only after discovery proves a genuinely new user, before identity/account intake, ask exactly:
@@ -285,7 +285,7 @@ MIGRATION-COMPATIBLE BOOTSTRAP
 Inspect pinned MIGRATIONS before domain behavior. Migration-capable core/release/storage may operate on supported older schemas only long enough to reach current; domain modules requiring 2.3 stay blocked. Unsupported paths fail closed without re-onboarding/state rewrite.
 
 ARCHIVE / RESTORE
-`start over` creates a new account and archives the prior Registry entry by default. Archive is reversible; restore preserves immutable account_id/history. Destructive deletion requires explicit informed request.
+Archive retains immutable account_id, database/history; list archived; restore/unarchive reactivates without recreation. `start over` defaults to new clean account + archive prior. Delete only on separate explicit request after disclosure of what is removed.
 
 SESSION PROVENANCE
 Optional private runtime_session_id: LWAI-generated, independent of host IDs. Optional host_session_ref: safe host exposure, user-supplied input/file only. Never solicit chat links or GUIDs for provenance. Host ref: observability only, not identity/authentication/routing/recovery order/deduplication/idempotency/game evidence.

@@ -19,12 +19,16 @@ Workspace metadata includes `active_account_id`, `workspace_schema_version`, acc
 Each account has its own canonical database/logical namespace for Account Identity, Heroes, Gear Pool, Presets, Tech/queues, Resources, Drone, Decorations, Profession, Season/Overlord, Battle Log, Change Log, Corrections, local mechanics observations, Hot Cache, State Health, staleness state, screenshots/assets, preferences, Audit Sessions and snapshots. Shared generic engine/mechanics material may be reused. Mutable account facts never cross accounts implicitly.
 
 ## Discovery
+`core.accounts` EXISTING-ACCOUNT DISCOVERY is the shared runtime owner; guidance delegates and the standalone compiler projects that exact section. Failed, incomplete or ambiguous discovery is not verified absence. Repeat after provider authorization/change before identity intake or binding. Register supported pre-registry state nondestructively before account recovery.
+
 Before new-account Phase 1 when readable persistent LWAI state exists, inspect current registry state and accessible legacy state, enumerate active/non-archived accounts when a registry exists, present compact recognizable labels, then ask whether to resume, create another account or start clean. Do not silently choose between multiple plausible accounts. Confirm even one strong match after a fresh install/migration. Legacy single-account state migrates in place rather than forcing re-onboarding. Never use a host-session reference alone as evidence that two account records are the same.
 
 ## Context switching
 A switch transaction flushes/logs pending changes for the current account, clears account-scoped cache, sets `active_account_id`, loads target identity/cache/corrections/health/state, confirms the target compactly, and routes later terse updates only to that account. Reload resolves `active_account_id`, never conversational recency or host-session provenance.
 
-## Start over
+## Archive, restore and start over
+`core.accounts` ARCHIVE / RESTORE owns these lifecycle operations in both runtime modes. Archive retains the immutable account ID, database and history; restore/unarchive reactivates the existing entry without recreation.
+
 Starting over creates a new clean account and archives the prior entry by default. Destructive deletion requires explicit user intent after disclosure of what will be removed.
 
 ## Cross-account comparison

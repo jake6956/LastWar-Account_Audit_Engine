@@ -1560,6 +1560,21 @@
         "test_request_transparency_is_exact_owner_projection",
         "test_global_evidence_owner_exact_projection"
       ]
+    },
+    {
+      "from": "2026-12-15.106",
+      "type": "engine_only_account_lifecycle_ownership",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Consolidate migration-first account discovery and archive/restore under core.accounts with exact standalone projections and guidance delegation; preserve discovery, confirmation, recovery and LOCAL STATE.",
+      "to": "2026-12-15.107",
+      "tests": [
+        "test_fresh_install_confirms_even_single_existing_account",
+        "test_account_lifecycle_single_owner"
+      ]
     }
   ]
 }

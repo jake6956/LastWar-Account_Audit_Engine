@@ -113,15 +113,31 @@ class ProductInvariantTests(unittest.TestCase):
         owner = text("engine/modules/core/accounts.txt")
         full = text("engine/BOOTSTRAP_FULL.txt")
         section = full.split("\nEXISTING-ACCOUNT DISCOVERY\n", 1)[1].split("\n\nFIRST-RUN PERSISTENCE GATE\n", 1)[0]
-        self.assertIn("After fresh install/migration, briefly confirm even a single strongly matching account", owner)
+        self.assertIn("Fresh install/migration: confirm even one strong match", owner)
         exact = owner.split("\nEXISTING-ACCOUNT DISCOVERY\n", 1)[1].split("\n\nEXISTING-ACCOUNT LANDING\n", 1)[0]
         self.assertEqual(section, exact)
-        for clause in ("Repeat after provider authorization/change before identity intake or session binding",
+        for clause in ("Repeat after provider authorization/change before identity intake/binding",
                        "Verified connection is not verified absence", "Failed/incomplete/ambiguous discovery -> RECOVERY_REQUIRED",
-                       "Only verified absence in applicable scope or confirmed new user with no known prior storage",
-                       "Existing/archived accounts -> resume/restore, another account or explicit clean start",
+                       "New only: verified scoped absence or confirmed new user without known prior storage",
+                       "Existing/archived -> resume/restore, another account or explicit clean start",
                        "never re-onboard existing", "ordinary resolved resume direct", "multiple plausible -> WAITING_USER selection"):
             self.assertIn(clause, section)
+
+    def test_account_lifecycle_single_owner(self):
+        owner = text("engine/modules/core/accounts.txt")
+        guidance = text("engine/modules/core/guidance.txt")
+        full = text("engine/BOOTSTRAP_FULL.txt")
+        discovery = "EXISTING-ACCOUNT DISCOVERY\n" + owner.split("\nEXISTING-ACCOUNT DISCOVERY\n", 1)[1].split("\n\nEXISTING-ACCOUNT LANDING\n", 1)[0]
+        archive = "ARCHIVE / RESTORE\n" + owner.split("\nARCHIVE / RESTORE\n", 1)[1].split("\n\nCONTEXT SWITCHING\n", 1)[0]
+        for section in (discovery, archive):
+            self.assertEqual(full.count(section), 1)
+        for removed in ("MIGRATION-FIRST DISCOVERY", "START-OVER SAFETY", "ARCHIVED ACCOUNT RECOVERY"):
+            self.assertNotIn("\n" + removed + "\n", owner + guidance + full)
+        self.assertIn("Apply core.accounts EXISTING-ACCOUNT DISCOVERY", guidance)
+        for clause in ("safely resolve active_account_id", "list active/non-archived", "accessible LWAI legacy databases/exports/snapshots", "No inaccessible chat claims", "Register pre-registry legacy nondestructively before account recovery", "current schema under OBSERVATION ADMISSION", "preserve source/confidence/freshness", "persist immediately if verified writable", "NO-REDUNDANT-CAPTURE UX", "optional masked UID"):
+            self.assertIn(clause, discovery)
+        for clause in ("immutable account_id, database/history", "restore/unarchive reactivates without recreation", "`start over` defaults to new clean account + archive prior", "Delete only on separate explicit request after disclosure of what is removed"):
+            self.assertIn(clause, archive)
 
     def test_state_freshness_avoids_redundant_recapture(self):
         manifest = json.loads(text("engine/MANIFEST.json"))

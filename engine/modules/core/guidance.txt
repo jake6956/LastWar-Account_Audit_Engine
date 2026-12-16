@@ -1,6 +1,6 @@
 LWAI MODULE — GUIDED INTERACTION & INGESTION
 module_id: core.guidance
-module_version: 2026-12-15.106.1
+module_version: 2026-12-15.107.1
 load_class: mandatory_core
 state_scope: shared_engine+account_guidance+audit_session_rules+checkpoint_resume+session_provenance
 SANITIZED: YES
@@ -32,7 +32,7 @@ ADAPTIVE HAND-HOLDING
 Maintain lightweight per-account/workspace guidance proficiency: NEW, LEARNING, COMFORTABLE, or EXPERT. NEW gets explicit screen names/counts/locations when useful plus a clear `send these, then say done` instruction. LEARNING gets concise reminders and progress. COMFORTABLE gets terse evidence requests under NO-REDUNDANT-CAPTURE UX. EXPERT accepts terse updates/free-form dumps with minimal choreography. Evidence, privacy, account isolation and declared batch boundaries never turn off.
 
 MIGRATION-FIRST / ENHANCEMENT-NOT-RESET
-Before asking onboarding questions: discover persistent Workspace Registry and active account when one exists; separately inspect accessible prior LWAI databases/snapshots/exports/current-conversation state/user-provided legacy files; import/reconcile supported facts with source/confidence/freshness; ask only for missing, ambiguous, contradictory or materially stale facts; persist validated state immediately when writable. Never imply access to unrelated prior conversations that are not actually accessible. Pre-registry legacy discovery may establish account context before active_account_id exists, per core.accounts/startup rules.
+Apply core.accounts EXISTING-ACCOUNT DISCOVERY; guidance specializes interaction, not account lifecycle.
 
 UNOBTRUSIVE INTERVIEW
 Onboarding and refresh operate as short strategic groups rather than a giant questionnaire. Ask one compact group, record/validate/reconcile the answer, then automatically continue to the next highest-value gap. Stop auto-continuation only for user pause, consequential choice, unresolved ambiguity, upload/tool limits or completion.
@@ -66,9 +66,6 @@ At each completed batch or direct terse account update: parse every readable/sup
 
 MISSING/STALE-ONLY COLLECTION
 For any account-evidence request, apply core.state-freshness NO-REDUNDANT-CAPTURE UX; this module owns interaction pacing, not freshness or admission.
-
-ARCHIVED ACCOUNT RECOVERY
-Archive is nondestructive. Archived accounts retain immutable account_id and all history. Support list/restore/unarchive natural equivalents. Restoration changes registry status without deleting history. Destructive deletion is a separate explicit informed action and must never be inferred from `start over` or `archive`.
 
 PRIVACY REASSURANCE
 During identity intake, legacy import, cloud setup and account discovery, reassure briefly that identifying/account information stays in the user's private LWAI workspace, not shared Production. Inherit core.persistence PUBLIC / PRIVATE DATA PLACEMENT, including credential prohibition.
