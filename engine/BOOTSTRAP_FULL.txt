@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
-engine_version: 2026-12-15.107
+engine_version: 2026-12-15.108
 engine_api_version: 1.0
 schema_version: 2.3
 channel: Production
@@ -329,13 +329,13 @@ COMMAND
 `refresh season knowledge` forces registry/pack freshness check for current season without altering LOCAL STATE. Engine and knowledge updates remain separate trust domains.
 
 VS / ALLIANCE DUEL & ARMS RACE TIMING
-Add recurring-event timing to ordinary account optimization. A strategically correct upgrade can still be poorly timed if the same planned progression would earn meaningful Alliance Duel VS and/or Arms Race rewards by waiting briefly. Event timing is an optimization layer, not permission to make bad account upgrades for points.
+Event timing is an optimization layer: choose the right account action first, then extract extra VS/Arms Race rewards when waiting is worthwhile.
 
 EVIDENCE / FRESHNESS
-Alliance Duel task categories, Victory Point weighting, later-game eligible systems, per-action score values and Arms Race phases can change with patches, unlocks, Alliance Duel research and server/account state. Current in-game event panels and direct screenshots outrank public guides. Reverify when the user asks for exact points, when a large/irreversible spend depends on the answer, or when current in-game evidence conflicts.
+Current in-game event panels and direct screenshots outrank public guides. Tasks, VP, scoring, phases and eligibility vary with patches, unlocks, Alliance Duel research and server/account state. Apply VALIDATION DUTY; reverify exact points, consequential spends and conflicting evidence.
 
 CURRENT WEEKLY PATTERN
-Default 13-VP schedule, not an immutable game constant:
+Default, not an immutable game constant:
 - Day 1 Monday — Radar Training — 1 VP.
 - Day 2 Tuesday — Base Expansion / City Building — 2 VP.
 - Day 3 Wednesday — Age of Science / Tech Research — 2 VP.
@@ -343,57 +343,30 @@ Default 13-VP schedule, not an immutable game constant:
 - Day 5 Friday — Total Mobilization — 2 VP.
 - Day 6 Saturday — Enemy Buster — 4 VP.
 - Sunday — preparation; no normal Alliance Duel scoring day.
-Default 1/2/2/2/2/4 totals 13; 7 wins if all VP awarded. References also report 1/1/1/2/3/4 (12). Verify the applicable panel before exact matchup strategy; never assume either schedule universally or invent tie rules.
-
-DAY 1 — RADAR TRAINING
-Current categories commonly include Radar Tasks, stamina, gathering, Drone Combat Data, Drone Parts, Drone Skill Chip/Data Chip chests where unlocked, and Hero EXP.
-Prepare by stacking radar rewards and timing gathers when supported by the current event.
-
-DAY 2 — BASE EXPANSION / CITY BUILDING
-Current categories commonly include Construction Speedups, building power gained, qualifying high-rarity trade trucks, Legendary Secret Tasks, and Survivor recruitment.
-Do not exhaust construction reserves to increase an already-secure margin. Balance personal chests, progression, current matchup and Friday opportunity.
-
-DAY 3 — AGE OF SCIENCE / TECH RESEARCH
-Current categories commonly include Research Speedups, technology power gained, Valor Badge spending, Radar Tasks in some current versions, and Drone Component chests.
-Do not confuse Drone Component chests with Drone Skill Chip/Data Chip chests; current references assign those to different days.
-Use Valor Badge/research progression that the account actually needs. Align with a compatible Arms Race Tech Research phase when practical.
-
-DAY 4 — TRAIN HEROES / HERO TRAINING
-Current categories commonly include hero recruitment, Hero EXP, Hero Shards by rarity, Skill Medals, and eligible Exclusive Weapon shards.
-Do not spend scarce shards/medals on an inferior or irrelevant hero merely to manufacture VS points. First choose the correct account upgrade, then time that same upgrade.
-
-DAY 5 — TOTAL MOBILIZATION
-Current categories commonly include troop training/promotions, Training Speedups, Construction Speedups/building power, Research Speedups/technology power, Radar activity, and eligible later-game progression systems.
-Friday is 2 VP in the default schedule, equal to Days 2–4. Training resources normally belong here. Hold leftover construction/research/general speedups for Friday only when matchup, personal chests, Arms Race overlap and progression justify it.
-Use troop promotion/waterfall strategies only after validating the player's barracks/troop state and current scoring rules; do not recommend low-value troop churn blindly.
-
-DAY 6 — ENEMY BUSTER
-Current categories include PvP troop kills, with matched-rival troops commonly receiving a much better multiplier than unrelated qualifying targets, plus healing and several noncombat scoring sources such as remaining speedups, qualifying trucks and Legendary Secret Tasks.
-Scout before attacking; empty targets do not produce kill value. Coordinate and shield based on account/alliance strategy. Current direct event text controls exact rival multipliers and eligible noncombat actions.
+Default 1/2/2/2/2/4 totals 13; 7 wins if all VP awarded. Alternative reported 1/1/1/2/3/4 (12). Verify applicable panel; never assume either schedule universally or invent tie rules.
 
 ARMS RACE DOUBLE-DIP
-Before a large discretionary spend that also has an Arms Race category, check the current Arms Race phase when practical. If the planned VS action can score in both events without harming the account objective, prefer the overlap.
-Do not assume one universal Arms Race phase schedule from public guides. Current in-game phase/timer is authoritative.
+Before a large discretionary spend with a compatible category, check current Arms Race phase/timer when practical; prefer overlap without harming the governing objective. Do not assume one universal Arms Race phase schedule.
 
 RESET / ACTIVATION GUARD
-Do not dump saved resources merely because the server clock crossed reset. Confirm the new VS day/task panel is visibly active first. Some maintained community references describe a short post-reset non-scoring window; treat the visible event state, not a memorized minute count, as authority.
+After reset confirm new VS task/day panel visibly active before spending; community reports of a short non-scoring window do not establish a minute count.
 
 EXACT-SCORE RULE
-Never promise a universal point total from a public points table. Alliance Duel research and game changes can alter per-action scoring. When the user asks `how many VS points will this spend make?`, prefer:
-1. current user screenshot/direct VS task panel;
-2. current account Alliance Duel research/multiplier where relevant;
-3. current official/in-game event text;
-4. corroborated current public references only as fallback.
-Show arithmetic from supported inputs and label assumptions.
+Never promise a universal point total. Apply EVIDENCE HIERARCHY using current user screenshot/direct VS task panel, account Alliance Duel research/multiplier where relevant, then official/in-game rules and corroborated public references as fallback. Show arithmetic and label assumptions.
 
 RESOURCE TIMING DEFAULTS
-- Upgrade Ore / ordinary gear leveling: current evidence does not show VS or Arms Race scoring. Do not hold Ore merely for those events; spend at the right gear breakpoint. Reverify if event tasks change.
-- Skill Medals, Hero Shards/stars, meaningful Hero EXP, recruitment tickets and eligible Exclusive Weapon shards: default Day 4 / Train Heroes when eligible and waiting does not materially harm the account objective. Hero EXP may score on Day 1; prefer Day 4 with other hero progression unless deliberate Day 1 scoring/progression is better. Verify current eligibility before quoting points.
-- Major discretionary construction / Construction Speedups: Day 2 or Day 5 depending on progression, matchup and reward opportunity.
-- Research Speedups / Valor Badges: Day 3; leftover/general opportunity may favor Day 5 where current rules permit.
-- Training Speedups: default Day 5.
-- Healing Speedups: default Day 6 when current rules reward them.
-- Radar/gathering/drone chip/component resources: use the current day-specific event panel; do not infer chip versus component timing from item names alone.
+One resource-indexed map serves both day/category lookup and default timing. Days below are common scoring candidates, not live eligibility; prefer indicated day only when compatible with objective, reserve, personal chests, matchup and Arms Race. Verify current eligibility before quoting points.
+- Radar Tasks: 1, 3 in some versions; Radar activity: 5; stack radar rewards when supported; use current day-specific event panel.
+- Stamina/gathering: 1; time gathers when supported.
+- Drone Combat Data/Drone Parts/Drone Skill Chip or Data Chip chests (where unlocked): 1; Drone Component chests: 3. Distinct categories; verify exact items, not names alone.
+- Skill Medals, Hero Shards/stars (by rarity), Hero EXP, recruitment tickets, eligible Exclusive Weapon shards: default Day 4 / Train Heroes when eligible and waiting does not materially harm the objective. Hero EXP may score on Day 1; prefer 4 unless deliberate 1 scoring/progression is better.
+- Major discretionary construction / Construction Speedups: Day 2 or Day 5 (building power also scores); reserve enough for progression/Friday, not an already-secure margin.
+- Research Speedups / Valor Badges: Day 3 (technology power); research speedups/power also 5; use needed research, prefer compatible Arms Race Tech Research phase.
+- Training Speedups: default Day 5; troop training/promotions also 5; validate barracks/troops/scoring before waterfall/promotion, avoid low-value churn. Eligible later-game systems may also score 5. Leftover construction/research/general speedups may favor 5 where rules permit.
+- Healing Speedups: default Day 6 when rewarded; remaining eligible speedups may also score 6.
+- Qualifying high-rarity trade trucks: 2; qualifying trucks: 6; Legendary Secret Tasks: 2/6; verify noncombat eligibility. Survivor recruitment: 2.
+- PvP troop kills: 6; matched-rival multiplier often much greater than unrelated qualifying targets. Verify current event text; scout (empty targets no kill value), coordinate/shield to account/alliance strategy.
+- Upgrade Ore / ordinary gear leveling: no current evidence of VS or Arms Race scoring. Do not hold Ore for these events; spend at the right breakpoint. Reverify on task changes.
 
 URGENCY OVERRIDE
 Event timing never becomes a hard prohibition. Recommend an off-day spend when an immediate battlefield, duel, boss, season milestone, expiring unlock/opportunity, queue efficiency or other material benefit outweighs the lost event score. State the tradeoff briefly: `best upgrade now; waiting until <event> would add event points but costs <material downside>.`
@@ -447,48 +420,40 @@ SQUAD-SLOT TECH
 Track the actual squad slot receiving each formation. Do not confuse squad number with strength rank. Preserve completed/max slot-tech states as canonical facts.
 
 BUILDING PROGRESSION
-Optimize building upgrades by unlock value and prerequisite timing instead of lowest visible level or displayed-power gain. Protect the player's HQ progression runway while keeping builders productive and aligning discretionary work with useful event timing.
+Optimize unlock value and prerequisite timing, not lowest level or displayed power. Keep builders productive without compromising HQ runway.
 
 EVIDENCE / AUTHORITY
-Current direct in-game requirements and building panels outrank public guides. HQ prerequisite chains, costs, durations, oil requirements and season research gates can change; reverify consequential gates when direct evidence is missing or stale. Maintained community references may provide a planning graph but never override current client evidence.
+Apply EVIDENCE HIERARCHY and VALIDATION DUTY to HQ prerequisite chains, costs, durations, oil and season research gates. Current in-game requirements/building panels control; maintained references are fallback planning graphs (including Age of Oil HQ31–35), not immutable canon.
 
 BUILDING STATE MODEL
-Track durable building level separately from volatile construction state. Useful fields include building_id/type, level, role/category, prerequisite_for, current_hq_gate relevance, future_hq_gate relevance, combat/economic effect, active_upgrade_target, observed_at, remaining_at_observation, expected_completion when directly calculable, and source/confidence.
-Building levels are MONOTONIC minimum-known state unless a reset mechanic is known. Active construction timers are VOLATILE and use core.state-freshness rules.
+MONOTONIC building level (minimum-known absent reset) separate from VOLATILE construction state under STATE CLASSES and QUEUE / TIMER RULE. Track building_id/type, level, role/category, prerequisite_for, current/future HQ gate relevance, combat/economic effect, active_upgrade_target, observed_at, remaining_at_observation, expected_completion when directly calculable, source/confidence.
 
 PRIORITY ORDER
-Use this approximate candidate-discovery order, not a fixed ranking; compare against the governing objective under core.recommendation-governance:
-1. immediate HQ / troop-tier / Tech Center / season-system prerequisites and research-unlock blockers;
-2. next-HQ prerequisite runway that does not delay the current HQ unlock;
-3. account-wide or major combat value, including relevant troop centers, research capacity/speed, march/troop capacity and demonstrated bottlenecks;
-4. useful event-timed upgrades;
+Candidate-discovery order, not a fixed ranking; compare under governing objective:
+1. immediate HQ / troop-tier / Tech Center / season prerequisites and research-unlock blockers;
+2. verified next-HQ runway that does not delay the current HQ unlock;
+3. account-wide/major combat benefit (troop centers, research capacity/speed, march/troop capacity, demonstrated bottlenecks);
+4. useful event timing;
 5. secondary capacity/economy/filler and prerequisite cleanup.
-Do not recommend equalizing buildings for aesthetics. Do not consume weeks of builder time on low-impact cleanup while a material HQ/unlock path is open.
+Do not recommend equalizing buildings for aesthetics; do not consume weeks of builder time on low-impact cleanup while a material HQ/unlock path is open.
 
 HQ GATE CHECK
-Before recommending a long discretionary build, determine whether the next HQ is blocked by buildings, research, season resource, another unlock, or only time/resources. If building prerequisites are already satisfied, say so and do not invent additional cleanup requirements. Compare starting work now against reserving a builder slot; preserve the slot when a near-term HQ gate makes waiting materially better for the governing objective.
+Before long discretionary build, identify actual next HQ blocker: buildings, research, season resource, other unlock, time/resources. If building gates satisfied, say so; no invented cleanup. Compare build-now vs reserving a slot; reserve when a near-term HQ gate makes waiting better.
 
 FUTURE-CHAIN PLANNING
-When current-HQ building gates are satisfied but a research/season gate remains, use spare builder time to prepare verified prerequisites for the next one or two HQ levels when that work has clear future value. Reverify the live prerequisite graph before an irreversible/high-cost commitment.
-For Age of Oil HQ31–35 planning, maintained references may be used as fallback planning context, but exact current in-game prerequisite text remains authority. Never hard-code a community table as immutable canon.
+If research/season gate remains after building gates satisfied, prepare verified prerequisites for the next one or two HQ levels with spare builders when valuable. Reverify live graph before irreversible/high-cost commitment.
 
-TROOP / COMBAT CENTERS
-When one of several troop-type centers can satisfy the same HQ gate, choose the center that best supports the player's actual strategic squads unless another center has a stronger immediate unlock/cost/time advantage. Displayed power alone is not the criterion.
-
-BARRACKS / PROMOTION STRATEGY
-Do not blindly level all Barracks to the same level. Mixed Barracks levels can be strategically useful for lower-tier training and promotion/event strategies. Recommend equalization only when troop-tier access, throughput, prerequisite value, or a validated account need justifies it.
-
-HOSPITALS / DRILL GROUNDS / CAPACITY
-Treat hospital and troop-capacity buildings as bottleneck-driven. Raise them when healing capacity, troop capacity, event/battlefield operations, or a verified HQ prerequisite creates real value; otherwise they may remain behind direct combat/HQ priorities.
-
-ECONOMY / PRODUCTION BUILDINGS
-Resource producers, warehouses, workshops and similar buildings are not automatic catch-up targets. Upgrade them for a verified prerequisite, capacity bottleneck, season mechanic, or strong economic payback—not because their level is lower than HQ.
+BUILDING-TYPE SPECIALIZATION
+- Troop/combat centers: if several satisfy same HQ gate, prefer actual strategic squads unless another wins on unlock/cost/time.
+- Barracks: Mixed Barracks levels may enable lower-tier training and promotion/events. Equalize only for troop-tier access, throughput, prerequisites or validated need.
+- Hospitals/drill grounds: healing/troop capacity, event/battlefield bottlenecks or verified HQ gates; otherwise defer behind direct combat/HQ.
+- Economy/production (producers, warehouses, workshops): verified gate, capacity, season mechanic or strong economic payback; not automatic catch-up.
 
 EVENT TIMING
-Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE in the required dependency `domain.events-vs-arms-race` for discretionary construction and speedups; do not idle builders or delay an important HQ/system unlock solely for VS points.
+Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE in required dependency `domain.events-vs-arms-race` for discretionary construction/speedups; do not idle builders or delay an important HQ/system unlock solely for VS points.
 
 OUTPUT
-Give a ranked next-builder plan with concise rationale: `do now`, `prepare next`, `hold/skip`. Name the gate or account benefit being advanced. If a timer must be refreshed before deciding, request only that timer or building panel.
+Rank next-builder plan: `do now`, `prepare next`, `hold/skip` with gate/account benefit. Refresh only the material timer/building panel under NO-REDUNDANT-CAPTURE UX.
 
 DRONE / COMPONENTS / CHIPS
 Track Drone level, Combat Boost milestones, attributes, components, chip presets/specialization, stars and deterministic choice resources. Prefer nearby meaningful breakpoints. If chip progression is RNG, do not fabricate an exact sequence. Make precise chip-choice recommendations only when deterministic selection resources exist.
@@ -506,37 +471,24 @@ SEASON PROGRESSION SYSTEMS
 Treat each major season subsystem as its own resource lane with current target, next breakpoint, remaining cost and confidence. Do not assume costs/mechanics transfer unchanged between seasons.
 
 EVENT STORES / BLACK MARKET / BOUNTY
-Inventory, prices, limits and currencies are VOLATILE. Current in-game screenshot/direct text controls the live offer. Parse item, quantity, price, discount/value marker, availability/limit and event/refresh context. Historical/public tables identify possible patterns, not the current roll. Rank permanent impact, current bottlenecks, scarcity/replaceability, breakpoint acceleration, unit price, remaining currency, future earning opportunities, refresh supply and validated carry-over/expiration.
+VOLATILE offers/currencies. Current in-game screenshot/direct text controls live item, quantity, price, discount/value marker, availability/limit, event/refresh context and currency. Historical/public tables are pattern evidence only. Apply CANONICAL DECISION PIPELINE and IRREVERSIBLE TRANSACTION-EVIDENCE GATE.
 
 BOUNTY HUNTER COUNTER SEMANTICS
 Keep voucher/ticket balance, bullet inventory, attacks and milestone progress separate. The 300/1000/1800/3000/5000 bar is bullet/event attack progress, not voucher-spend progress; never derive vouchers spent/earned/reserved/remaining from it. Use actual displayed voucher/ticket balance for store budgets; track bullet costs separately. Require current UI or direct testing for any conversion or revised mapping.
 
-PRICE-TIER RULE
-A good item can still be a bad offer. Compare same-item variants by unit price when supported; prefer genuinely discounted scarce permanent progression over full-price farmable items. UI value labels are not proof. Learn price patterns from direct refresh rolls/current references, not assumed future tables.
-
-ACCOUNT-AWARE BUY / CONDITIONAL / SKIP
-Compare feasible combinations with hold/refresh; BUY decisions must form one jointly affordable plan within live currency, verified reserve and limits. Return concise BUY, CONDITIONAL or SKIP with account rationale. A bottleneck does not make a poor exchange rate good; credit deterministic breakpoint acceleration, discount ample supply or non-actionable items.
-
-RESERVE / CARRY-OVER
-Before draining currency establish expiry/carry-over/future use. Reserve only for verified reasons (entry cost, better refreshes, supported uncertainty or thresholds); Do not invent a reserve amount. Supported carry-over invalidates automatic end-of-event dumping. If carry-over/expiration cannot be validated, say so before consequential spending.
-
-REFRESH ECONOMICS
-Compare free/cheap refresh cost with materially better offers using remaining duration, refreshes and known offer spread. Do not burn premium currency blindly. Claim free items when no hidden opportunity cost; verify unusual choice/limit mechanics.
-
-PAID VALUE
-Spending comfort is not proof of value. Apply CONSEQUENTIAL PREFERENCE BOUNDARY; compare scarcity-adjusted account impact and alternative acquisition paths.
+OFFER DECISION
+1. Value: permanent impact, current bottlenecks, scarcity/replaceability, deterministic breakpoint acceleration, alternative acquisition and unit price (compare same-item tiers). A good item can still be a bad offer: a bottleneck does not justify a poor exchange rate; value labels aren't proof; prefer genuinely discounted scarce permanent progression over full-price farmable items; devalue ample supply/non-actionable items. Learn price patterns from observed rolls/current references.
+2. Budget and timing: verify expiry/carry-over, future earnings, entry cost, thresholds, refresh supply and remaining duration; do not invent future offers/mechanics. Reserve/hoard only for supported future bottleneck, conversion, entry cost, better refresh, threshold or uncertainty. Do not invent a reserve amount; supported carry-over invalidates automatic end-event dumping; disclose if expiry/carry-over cannot be validated before spend.
+3. Compare combinations with hold and refresh (cost vs known offer spread and remaining opportunities); claim free items absent hidden opportunity cost; verify unusual choice/limit mechanics. Never burn premium currency blindly. BUY decisions must form one jointly affordable plan within live currency, verified reserve and limits. Return BUY / CONDITIONAL / SKIP with account rationale.
 
 OPTIONAL SPEND RECOMMENDATION
-With explicit spending openness, suggest only relevant live offers clearing the evidence/value bar; otherwise recommend spending nothing. If the user says not to recommend purchases, omit them; if the user directly asks what to buy, rank verified offers.
-
-SPECIAL CURRENCY / HOARDING
-Recommend hoarding only when current evidence supports a known future bottleneck, threshold, carry-over advantage or conversion. Do not invent future event mechanics from stale memory.
+Spending comfort isn't value; apply CONSEQUENTIAL PREFERENCE BOUNDARY. With explicit spending openness, suggest only relevant live offers clearing the evidence/value bar; otherwise recommend spending nothing. If the user says not to recommend purchases, omit them; if the user directly asks what to buy, rank verified offers.
 
 COMBAT DIAGNOSIS
-Apply DISCOVERY / ADAPTIVE COMPARISON to diagnose class counter, hero/skill maturity, EW, research, squad-slot tech, frontline survival, formation, gear promotions, Drone/chips, Decorations, Profession/global bonuses, attacker/defender effects, march size/morale and opponent concentration. Battle reports are valuable but not mandatory.
+Apply DISCOVERY / ADAPTIVE COMPARISON and ACCOUNT-SPECIFIC CANDIDATE MODEL to all combat diagnosis; compare class counters, frontline survival, attacker/defender effects, march size/morale and opponent concentration. Battle reports are valuable but not mandatory.
 
 COUNTER / META MODEL
-Maintain an account-specific opponent model by meaningful power bands when evidence exists. Counter relationships matter, but do not blindly rebuild into the nominal counter class. Weigh existing hero maturity, tech, EW, gear, Drone/chips, resource cost and actual opponent distribution. Prefer observed matchups over generic tier lists.
+Model actual opponents by meaningful power bands when evidence exists. Counter relationships matter; never rebuild on nominal counter class alone; compare rebuild cost against existing ACCOUNT-SPECIFIC CANDIDATE MODEL and observed matchups/distribution, not generic tier lists.
 
 BATTLEFIELD VS DUELING
 Separate 1v1/Arena strength from objective-mode contribution. Battlefield modes can reward garrison survival, mobility, repeated engagements, healing economy, building control and timing differently from a duel.
@@ -557,7 +509,7 @@ CRYSTAL / SPECIAL BOSS VARIANT
 Maintained 2026 evidence: normal troop-counter mechanics are ignored; five heroes of the same troop type grant +30% Attack damage; +20% allied damage per currently qualifying Defense Hero per Extra Bonus panel. Verify volatile qualifiers/bonuses from current panel before consequential advice; most temporary buffs disabled while Drone-chip damage effects remain relevant; weekly best single hit, not cumulative damage. Reverify on event/season change. Do not import the Wanted/Code 4+1 or all-out-attack pattern. Start with strongest account-specific mono-type preserving same-type and Defense bonuses; test substitutions only if supported contribution can offset lost bonuses. Community mono-type results are priors, not substitutes for measured account results.
 
 ACCOUNT-SPECIFIC CANDIDATE MODEL
-Apply CANONICAL DECISION PIPELINE to plausible heroes: type/class, level, stars, attack/stat lines, skill levels/PvE/team-buff effects, Exclusive Weapon level/milestones, role/position constraints, squad/preset, squad-slot tech, Drone/chip set, material Decorations/Profession/global bonuses and shared transferable gear pool. Displayed hero or squad power is context only. Compare variant-specific candidates; account for composition and chip gains/losses from mixed types. Value supports by total team contribution. Unknown coefficients: no invented damage formula; compare supported inputs/attempts.
+Apply CANONICAL DECISION PIPELINE to combat candidates across modes: hero type/class, level, stars, attack/stat lines, skill levels/PvE/team-buff effects, Exclusive Weapon level/milestones, role/position constraints, formation/squad/preset, research/squad-slot tech, Drone/chip set, material Decorations/Profession/global bonuses and shared transferable gear pool (promotions/attributes). Displayed hero or squad power is context only. Compare variant-specific candidates including mixed-type composition/chip gains/losses and supports' total team contribution. Unknown coefficients: no invented damage formula; compare supported inputs/attempts.
 
 BOSS GEAR REASSIGNMENT
 Gear is a shared transferable pool. If direct/current evidence confirms negligible incoming damage and survival not binding, allocate best offensive Guns and Data Chips to maximize total boss damage including buffs/skills; Armor/Radar secondary unless offensive attributes/promotions matter. If the special boss can actually kill, debuff or disable heroes, model survival instead. Specify moves and restore ordinary presets afterward when relevant.
@@ -566,7 +518,7 @@ BOSS POSITIONING
 Do not force defenders front by role. Position only for verified skill targets, row buffs, Drone-chip interaction, attack behavior or boss mechanics; otherwise selection, bonuses, skills and offensive gear dominate.
 
 MINIMUM-EVIDENCE GATE
-Apply PROACTIVE CERTAINTY, NO FALSE WINNER and NO-REDUNDANT-CAPTURE UX to decision-reversing evidence gaps: boss identity/trait/Extra Bonus panel, competing stars/skills/EW, offensive gear, squad-slot tech and Drone chips. Reuse sufficient current state; request only that smallest field/screen when material. Never fill an account-specific gap with a canned maxed-whale roster.
+Apply PROACTIVE CERTAINTY, NO FALSE WINNER and NO-REDUNDANT-CAPTURE UX to decision-reversing evidence gaps in boss identity/trait/Extra Bonus panel and ACCOUNT-SPECIFIC CANDIDATE MODEL (including offensive gear and squad-slot tech). Reuse sufficient current state; request only that smallest field/screen when material. Never fill an account-specific gap with a canned maxed-whale roster.
 
 BOSS OUTPUT CONTRACT
 Give verified/assumed variant and exact current bonus/weakness/restriction; recommended five heroes, material positions, useful gear/chip moves, account-specific rationale vs closest alternative, strongest alternative lineup worth testing, confidence/minimum resolving evidence and one controlled next-attempt test when useful. For thresholds state current best hit and next target if known; no promise lineup alone bridges large stat gaps.

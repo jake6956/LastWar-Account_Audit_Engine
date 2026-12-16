@@ -1575,6 +1575,23 @@
         "test_fresh_install_confirms_even_single_existing_account",
         "test_account_lifecycle_single_owner"
       ]
+    },
+    {
+      "from": "2026-12-15.107",
+      "type": "engine_only_structural_instruction_economy",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Normalize event scoring and timing into one resource map, consolidate builder specialization and offer decisions, and reuse the combat candidate model across modes. Preserve domain-specific facts, applicable safeguards, one-response transport and LOCAL STATE.",
+      "to": "2026-12-15.108",
+      "tests": [
+        "test_resource_map_is_single_lookup_for_day_categories_and_default_timing",
+        "test_builder_hold_and_runway_are_explicit_in_both_paths",
+        "test_buy_labels_describe_one_jointly_affordable_plan",
+        "test_damage_boss_owner_is_exact_unique_projection"
+      ]
     }
   ]
 }

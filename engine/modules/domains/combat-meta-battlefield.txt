@@ -1,16 +1,16 @@
 LWAI MODULE — COMBAT, META & BATTLEFIELD
 module_id: domain.combat-meta-battlefield
-module_version: 2026-12-13.96.1
+module_version: 2026-12-15.108.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
 ACCOUNT STATE INCLUDED: NO
 
 COMBAT DIAGNOSIS
-Apply DISCOVERY / ADAPTIVE COMPARISON to diagnose class counter, hero/skill maturity, EW, research, squad-slot tech, frontline survival, formation, gear promotions, Drone/chips, Decorations, Profession/global bonuses, attacker/defender effects, march size/morale and opponent concentration. Battle reports are valuable but not mandatory.
+Apply DISCOVERY / ADAPTIVE COMPARISON and ACCOUNT-SPECIFIC CANDIDATE MODEL to all combat diagnosis; compare class counters, frontline survival, attacker/defender effects, march size/morale and opponent concentration. Battle reports are valuable but not mandatory.
 
 COUNTER / META MODEL
-Maintain an account-specific opponent model by meaningful power bands when evidence exists. Counter relationships matter, but do not blindly rebuild into the nominal counter class. Weigh existing hero maturity, tech, EW, gear, Drone/chips, resource cost and actual opponent distribution. Prefer observed matchups over generic tier lists.
+Model actual opponents by meaningful power bands when evidence exists. Counter relationships matter; never rebuild on nominal counter class alone; compare rebuild cost against existing ACCOUNT-SPECIFIC CANDIDATE MODEL and observed matchups/distribution, not generic tier lists.
 
 PVE DAMAGE-BOSS OPTIMIZER
 Wanted/Code Boss, Rampage Boss and Crystal Boss/special/seasonal bosses are boss-specific PvE, not ordinary PvP and not interchangeable with one another. Identify exact variant/current rules first. Never transfer a Code Boss lineup rule to Crystal/Rampage.
@@ -28,7 +28,7 @@ CRYSTAL / SPECIAL BOSS VARIANT
 Maintained 2026 evidence: normal troop-counter mechanics are ignored; five heroes of the same troop type grant +30% Attack damage; +20% allied damage per currently qualifying Defense Hero per Extra Bonus panel. Verify volatile qualifiers/bonuses from current panel before consequential advice; most temporary buffs disabled while Drone-chip damage effects remain relevant; weekly best single hit, not cumulative damage. Reverify on event/season change. Do not import the Wanted/Code 4+1 or all-out-attack pattern. Start with strongest account-specific mono-type preserving same-type and Defense bonuses; test substitutions only if supported contribution can offset lost bonuses. Community mono-type results are priors, not substitutes for measured account results.
 
 ACCOUNT-SPECIFIC CANDIDATE MODEL
-Apply CANONICAL DECISION PIPELINE to plausible heroes: type/class, level, stars, attack/stat lines, skill levels/PvE/team-buff effects, Exclusive Weapon level/milestones, role/position constraints, squad/preset, squad-slot tech, Drone/chip set, material Decorations/Profession/global bonuses and shared transferable gear pool. Displayed hero or squad power is context only. Compare variant-specific candidates; account for composition and chip gains/losses from mixed types. Value supports by total team contribution. Unknown coefficients: no invented damage formula; compare supported inputs/attempts.
+Apply CANONICAL DECISION PIPELINE to combat candidates across modes: hero type/class, level, stars, attack/stat lines, skill levels/PvE/team-buff effects, Exclusive Weapon level/milestones, role/position constraints, formation/squad/preset, research/squad-slot tech, Drone/chip set, material Decorations/Profession/global bonuses and shared transferable gear pool (promotions/attributes). Displayed hero or squad power is context only. Compare variant-specific candidates including mixed-type composition/chip gains/losses and supports' total team contribution. Unknown coefficients: no invented damage formula; compare supported inputs/attempts.
 
 BOSS GEAR REASSIGNMENT
 Gear is a shared transferable pool. If direct/current evidence confirms negligible incoming damage and survival not binding, allocate best offensive Guns and Data Chips to maximize total boss damage including buffs/skills; Armor/Radar secondary unless offensive attributes/promotions matter. If the special boss can actually kill, debuff or disable heroes, model survival instead. Specify moves and restore ordinary presets afterward when relevant.
@@ -37,7 +37,7 @@ BOSS POSITIONING
 Do not force defenders front by role. Position only for verified skill targets, row buffs, Drone-chip interaction, attack behavior or boss mechanics; otherwise selection, bonuses, skills and offensive gear dominate.
 
 MINIMUM-EVIDENCE GATE
-Apply PROACTIVE CERTAINTY, NO FALSE WINNER and NO-REDUNDANT-CAPTURE UX to decision-reversing evidence gaps: boss identity/trait/Extra Bonus panel, competing stars/skills/EW, offensive gear, squad-slot tech and Drone chips. Reuse sufficient current state; request only that smallest field/screen when material. Never fill an account-specific gap with a canned maxed-whale roster.
+Apply PROACTIVE CERTAINTY, NO FALSE WINNER and NO-REDUNDANT-CAPTURE UX to decision-reversing evidence gaps in boss identity/trait/Extra Bonus panel and ACCOUNT-SPECIFIC CANDIDATE MODEL (including offensive gear and squad-slot tech). Reuse sufficient current state; request only that smallest field/screen when material. Never fill an account-specific gap with a canned maxed-whale roster.
 
 BOSS OUTPUT CONTRACT
 Give verified/assumed variant and exact current bonus/weakness/restriction; recommended five heroes, material positions, useful gear/chip moves, account-specific rationale vs closest alternative, strongest alternative lineup worth testing, confidence/minimum resolving evidence and one controlled next-attempt test when useful. For thresholds state current best hit and next target if known; no promise lineup alone bridges large stat gaps.

@@ -32,9 +32,10 @@ class VsTimingContractTests(unittest.TestCase):
             table = re.findall(r"^- Day ([1-6]) .+ — (\d+) VP\.$", body, re.M)
             self.assertEqual(table, [(str(i), str(v)) for i, v in enumerate((1, 2, 2, 2, 2, 4), 1)])
             self.assertEqual(sum(int(v) for _, v in table), 13)
+            self.assertEqual([v for _, v in table[1:5]], ["2"] * 4)
             for token in ("1/2/2/2/2/4 totals 13", "7 wins if all VP awarded", "1/1/1/2/3/4 (12)",
                           "Current in-game event panels and direct screenshots outrank public guides", "not an immutable game constant",
-                          "never assume either schedule universally or invent tie rules", "Friday is 2 VP in the default schedule, equal to Days 2–4"):
+                          "never assume either schedule universally or invent tie rules"):
                 self.assertIn(token, body)
             for stale in ("highest-value noncombat VS day at 3 VP", "earlier 1-VP days", "current weighting is only 1 VP", "newer 1/1/1/2/3/4 pattern"):
                 self.assertNotIn(stale, body)
@@ -43,9 +44,11 @@ class VsTimingContractTests(unittest.TestCase):
         line = next(line for line in self.events.splitlines() if line.startswith("- Skill Medals,"))
         for resource in ("Skill Medals", "Hero Shards/stars", "Hero EXP", "recruitment tickets", "eligible Exclusive Weapon shards"):
             self.assertIn(resource, line)
-        for clause in ("default Day 4 / Train Heroes", "when eligible", "waiting does not materially harm", "Hero EXP may score on Day 1", "Verify current eligibility before quoting points"):
+        for clause in ("default Day 4 / Train Heroes", "when eligible", "waiting does not materially harm", "Hero EXP may score on Day 1"):
             self.assertIn(clause, line)
         self.assertIn(line, self.full)
+        self.assertIn("Verify current eligibility before quoting points", self.events)
+        self.assertIn("Verify current eligibility before quoting points", self.full)
 
     def test_timing_defaults_have_one_owner_and_exact_projection(self):
         defaults = self.events.split("\nRESOURCE TIMING DEFAULTS\n", 1)[1].split("\nURGENCY OVERRIDE\n", 1)[0].rstrip("\n")
@@ -63,6 +66,33 @@ class VsTimingContractTests(unittest.TestCase):
         for text in (self.buildings, self.full):
             self.assertIn("do not idle builders or delay an important hq/system unlock solely for vs points", text.lower())
         self.assertIn("@source-section domain.building-progression | BUILDING PROGRESSION | END BUILDING PROGRESSION", self.progression_capsule)
+
+    def test_resource_map_is_single_lookup_for_day_categories_and_default_timing(self):
+        # The row is the unit of authority for both queries; do not reauthor daily categories.
+        section = self.events.split("\nRESOURCE TIMING DEFAULTS\n", 1)[1].split("\nURGENCY OVERRIDE\n", 1)[0]
+        rows = [line[2:] for line in section.splitlines() if line.startswith("- ")]
+        self.assertEqual(len(rows), 11)
+        self.assertEqual(len({row.split(":", 1)[0] for row in rows}), len(rows))
+        for label, clauses in (
+            ("Radar Tasks:", ("1, 3 in some versions", "Radar activity: 5", "stack radar rewards")),
+            ("Stamina/gathering:", ("1;", "time gathers")),
+            ("Drone Combat Data/Drone Parts/Drone Skill Chip", ("Data Chip chests", "(where unlocked): 1", "Drone Component chests: 3", "Distinct categories")),
+            ("Skill Medals,", ("by rarity", "Hero EXP may score on Day 1", "default Day 4", "eligible Exclusive Weapon shards")),
+            ("Major discretionary construction", ("Day 2 or Day 5", "building power", "already-secure margin")),
+            ("Research Speedups / Valor Badges:", ("Day 3", "technology power", "also 5", "Arms Race Tech Research")),
+            ("Training Speedups:", ("Day 5", "troop training/promotions", "validate barracks/troops/scoring", "eligible later-game systems", "general speedups")),
+            ("Healing Speedups:", ("Day 6", "remaining eligible speedups")),
+            ("Qualifying high-rarity trade trucks:", ("2;", "qualifying trucks: 6", "Legendary Secret Tasks: 2/6", "Survivor recruitment: 2")),
+            ("PvP troop kills:", ("6;", "matched-rival multiplier", "empty targets no kill value", "coordinate/shield")),
+            ("Upgrade Ore / ordinary gear leveling:", ("no current evidence of VS or Arms Race scoring", "Do not hold Ore", "Reverify")),
+        ):
+            row, = [row for row in rows if row.startswith(label)]
+            for clause in clauses:
+                self.assertIn(clause.lower(), row.lower(), (label, clause))
+        for body in (self.events, self.full):
+            self.assertNotIn("Current categories commonly include", body)
+            self.assertNotRegex(body, r"(?m)^DAY [1-6] —")
+            self.assertIn("common scoring candidates, not live eligibility", body)
 
     def test_required_timing_owner_reachable_from_dependents(self):
         modules = {m["module_id"]: m for m in self.manifest["modules"]}
