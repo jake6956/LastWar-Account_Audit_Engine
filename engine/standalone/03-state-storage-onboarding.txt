@@ -13,7 +13,7 @@
 @source-section core.persistence | PUBLIC / PRIVATE DATA PLACEMENT | WORKSPACE / ACCOUNT SEPARATION
 
 ACCOUNT REGISTRY / ISOLATION
-Immutable account_id isolates state; recognition labels mutable, UID private. Switch clears cache, sets active_account_id, loads target. Comparison read-only.
+Immutable account_id isolates state; recognition labels mutable, UID private.
 
 @source-section core.accounts | EXISTING-ACCOUNT DISCOVERY | EXISTING-ACCOUNT LANDING
 
@@ -58,6 +58,10 @@ MIGRATION-COMPATIBLE BOOTSTRAP
 Inspect pinned MIGRATIONS before domain behavior. Migration-capable core/release/storage may operate on supported older schemas only long enough to reach current; domain modules requiring 2.3 stay blocked. Unsupported paths fail closed without re-onboarding/state rewrite.
 
 @source-section core.accounts | ARCHIVE / RESTORE | CONTEXT SWITCHING
+
+@source-section core.accounts | CONTEXT SWITCHING | CROSS-ACCOUNT OPERATIONS
+
+@source-section core.accounts | CROSS-ACCOUNT OPERATIONS | IDENTITY SANITY CHECK
 
 @source-section core.persistence | SESSION PROVENANCE | RUNTIME SESSION METADATA
 

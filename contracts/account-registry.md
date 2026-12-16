@@ -24,7 +24,7 @@ Each account has its own canonical database/logical namespace for Account Identi
 Before new-account Phase 1 when readable persistent LWAI state exists, inspect current registry state and accessible legacy state, enumerate active/non-archived accounts when a registry exists, present compact recognizable labels, then ask whether to resume, create another account or start clean. Do not silently choose between multiple plausible accounts. Confirm even one strong match after a fresh install/migration. Legacy single-account state migrates in place rather than forcing re-onboarding. Never use a host-session reference alone as evidence that two account records are the same.
 
 ## Context switching
-A switch transaction flushes/logs pending changes for the current account, clears account-scoped cache, sets `active_account_id`, loads target identity/cache/corrections/health/state, confirms the target compactly, and routes later terse updates only to that account. Reload resolves `active_account_id`, never conversational recency or host-session provenance.
+`core.accounts` CONTEXT SWITCHING owns the transaction in both runtime modes; the standalone compiler projects the exact section. Resolve an explicit target and preserve current-account pending changes, Audit Session progress and open batch boundaries before rebinding. Apply the existing preflight, write-ahead and recovery rules; verify the target binding and applicable durable effects before confirming or routing updates. Failed verification blocks dependent writes, not just the confirmation. Session-only switches remain ephemeral. Reload resolves `active_account_id`, never conversational recency or host-session provenance.
 
 ## Archive, restore and start over
 `core.accounts` ARCHIVE / RESTORE owns these lifecycle operations in both runtime modes. Archive retains the immutable account ID, database and history; restore/unarchive reactivates the existing entry without recreation.
@@ -32,7 +32,7 @@ A switch transaction flushes/logs pending changes for the current account, clear
 Starting over creates a new clean account and archives the prior entry by default. Destructive deletion requires explicit user intent after disclosure of what will be removed.
 
 ## Cross-account comparison
-Comparisons mount selected accounts read-only, do not merge/overwrite source data, and preserve the prior active account unless the user explicitly switches.
+`core.accounts` CROSS-ACCOUNT OPERATIONS is projected exactly in both runtime modes: comparisons mount selected accounts read-only, do not merge/overwrite source data or session state, and preserve the prior active account unless the user explicitly switches.
 
 ## Identity sanity checks
 Periodically or when evidence conflicts, confirm screenname, alliance, server and optionally UID. Update mutable identity fields on the same account when continuity is supported. Preserve immutable `account_id`. Host-session provenance cannot resolve a material identity contradiction by itself.

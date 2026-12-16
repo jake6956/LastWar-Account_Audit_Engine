@@ -1,6 +1,6 @@
 LWAI MODULE — ACCOUNT REGISTRY & MULTI-ACCOUNT
 module_id: core.accounts
-module_version: 2026-12-15.107.1
+module_version: 2026-12-16.109.1
 load_class: mandatory_core
 state_scope: shared_engine+account_registry_rules
 SANITIZED: YES
@@ -41,7 +41,7 @@ Archive retains immutable account_id, database/history; list archived; restore/u
 
 CONTEXT SWITCHING
 Support natural commands including `list accounts`, `current account`, `switch account`, `use <nickname>`, `create account`, `rename account`, `archive account`, `list archived accounts`, `restore account`, and `compare <A> and <B>`.
-Switch transaction: flush/log pending current-account changes and Audit Session progress; clear account-scoped working cache; set active_account_id; load target identity, Hot Cache, Corrections, State Health, relevant canonical state and only the target account's Audit Sessions; confirm with a compact recognizable label; route all subsequent terse updates only to that active account. Never infer active account from whichever account was mentioned most recently in conversation.
+Switch transaction: resolve explicit target account_id (ambiguous -> WAITING_USER selection; archived -> ARCHIVE / RESTORE). Refresh the smallest relevant current-account state and engine modules under UPDATE POLICY triggers; apply WRITE-AHEAD / IDEMPOTENCY and RECOVERY-FIRST STARTUP. Flush/log pending current-account changes and Audit Session progress; preserve WAITING_USER / DONE BOUNDARY without closing an open batch. Clear account-scoped working cache; set active_account_id; load target identity, Hot Cache, Corrections, State Health, relevant canonical state and only the target account's Audit Sessions. Verify the target binding and applicable durable effects before confirming with a compact recognizable label; route all subsequent terse updates only to that active account. Failed/ambiguous verification -> RECOVERY_REQUIRED; no dependent writes or switch-success claim until resolved. Session-only switches remain ephemeral; never claim durable persistence without verification. Never infer active account from whichever account was mentioned most recently in conversation.
 
 CROSS-ACCOUNT OPERATIONS
 Comparisons may mount multiple account databases read-only. Derived comparisons must not merge or overwrite source records or session state. Preserve the prior active account after comparison unless the user explicitly switches.
