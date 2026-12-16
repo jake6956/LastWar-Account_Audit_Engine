@@ -1,3 +1,7 @@
+## 2026-12-15.108 — Structural instruction economy
+
+- Normalize VS category and resource timing lookup into one resource map; consolidate building-type specialization and store value/budget/action logic, reuse one combat candidate model across modes. Keep exact owner projections, live eligibility, explicit exceptions, shared evidence and transaction gates, complete single-response installation and all LOCAL STATE. No API/schema/transport or budget change.
+
 ## 2026-12-15.107 — Account discovery and lifecycle ownership
 
 - Consolidate migration-first discovery and archive/restore into core.accounts; guidance delegates and the installer projects exact shared policy. Preserve verified-new classification, account choice, nondestructive legacy registration, explicit deletion and LOCAL STATE. No API/schema/transport change.

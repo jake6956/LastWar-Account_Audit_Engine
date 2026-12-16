@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-15.107",
+  "engine_version": "2026-12-15.108",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -255,7 +255,7 @@
     },
     {
       "module_id": "domain.events-vs-arms-race",
-      "module_version": "2026-12-14.97.1",
+      "module_version": "2026-12-15.108.1",
       "path": "engine/modules/domains/events-vs-arms-race.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -302,7 +302,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "11c5d6025d52ef2ca7174c5e2e11a5b8fe362155"
+        "digest": "d4b7925cfe9bc6806a517827570086d8c1fd13c1"
       }
     },
     {
@@ -381,7 +381,7 @@
     },
     {
       "module_id": "domain.building-progression",
-      "module_version": "2026-12-12.86.1",
+      "module_version": "2026-12-15.108.1",
       "path": "engine/modules/domains/building-progression.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -424,12 +424,12 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "2fc2938e399d67f95c10ab85a4a7fd38d08f6115"
+        "digest": "c31ff1555d7074928d931d618ed952113619ac22"
       }
     },
     {
       "module_id": "domain.combat-meta-battlefield",
-      "module_version": "2026-12-13.96.1",
+      "module_version": "2026-12-15.108.1",
       "path": "engine/modules/domains/combat-meta-battlefield.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -477,7 +477,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "9a65d83148ca22bf7e5f9b1f52f399f928369330"
+        "digest": "a37f62f602d03ba04da089be694fc2e6e00b63d7"
       }
     },
     {
@@ -525,7 +525,7 @@
     },
     {
       "module_id": "domain.season-stores-paid",
-      "module_version": "2026-12-12.82.1",
+      "module_version": "2026-12-15.108.1",
       "path": "engine/modules/domains/season-stores-paid.txt",
       "load_class": "domain_on_demand",
       "dependencies": [
@@ -561,7 +561,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "9f0fb726d4893fce9b675b2020e65e4b7b77e065"
+        "digest": "635b4d514665efc42ccfda74c790053b874fb40d"
       }
     },
     {

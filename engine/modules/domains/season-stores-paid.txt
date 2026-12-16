@@ -1,6 +1,6 @@
 LWAI MODULE — SEASON, STORES & PAID VALUE
 module_id: domain.season-stores-paid
-module_version: 2026-12-12.82.1
+module_version: 2026-12-15.108.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
@@ -10,31 +10,18 @@ SEASON INTELLIGENCE DEPENDENCY
 For season-system, store and season-resource advice establish the season and applicable phase via domain.season-intelligence; reassess at season changes and major subsystem unlocks. Apply that owner's live due diligence and knowledge-pack rules.
 
 EVENT STORES / BLACK MARKET / BOUNTY
-Inventory, prices, limits and currencies are VOLATILE. Current in-game screenshot/direct text controls the live offer. Parse item, quantity, price, discount/value marker, availability/limit and event/refresh context. Historical/public tables identify possible patterns, not the current roll. Rank permanent impact, current bottlenecks, scarcity/replaceability, breakpoint acceleration, unit price, remaining currency, future earning opportunities, refresh supply and validated carry-over/expiration.
+VOLATILE offers/currencies. Current in-game screenshot/direct text controls live item, quantity, price, discount/value marker, availability/limit, event/refresh context and currency. Historical/public tables are pattern evidence only. Apply CANONICAL DECISION PIPELINE and IRREVERSIBLE TRANSACTION-EVIDENCE GATE.
 
 BOUNTY HUNTER COUNTER SEMANTICS
 Keep voucher/ticket balance, bullet inventory, attacks and milestone progress separate. The 300/1000/1800/3000/5000 bar is bullet/event attack progress, not voucher-spend progress; never derive vouchers spent/earned/reserved/remaining from it. Use actual displayed voucher/ticket balance for store budgets; track bullet costs separately. Require current UI or direct testing for any conversion or revised mapping.
 
-PRICE-TIER RULE
-A good item can still be a bad offer. Compare same-item variants by unit price when supported; prefer genuinely discounted scarce permanent progression over full-price farmable items. UI value labels are not proof. Learn price patterns from direct refresh rolls/current references, not assumed future tables.
-
-ACCOUNT-AWARE BUY / CONDITIONAL / SKIP
-Compare feasible combinations with hold/refresh; BUY decisions must form one jointly affordable plan within live currency, verified reserve and limits. Return concise BUY, CONDITIONAL or SKIP with account rationale. A bottleneck does not make a poor exchange rate good; credit deterministic breakpoint acceleration, discount ample supply or non-actionable items.
-
-RESERVE / CARRY-OVER
-Before draining currency establish expiry/carry-over/future use. Reserve only for verified reasons (entry cost, better refreshes, supported uncertainty or thresholds); Do not invent a reserve amount. Supported carry-over invalidates automatic end-of-event dumping. If carry-over/expiration cannot be validated, say so before consequential spending.
-
-REFRESH ECONOMICS
-Compare free/cheap refresh cost with materially better offers using remaining duration, refreshes and known offer spread. Do not burn premium currency blindly. Claim free items when no hidden opportunity cost; verify unusual choice/limit mechanics.
-
-PAID VALUE
-Spending comfort is not proof of value. Apply CONSEQUENTIAL PREFERENCE BOUNDARY; compare scarcity-adjusted account impact and alternative acquisition paths.
+OFFER DECISION
+1. Value: permanent impact, current bottlenecks, scarcity/replaceability, deterministic breakpoint acceleration, alternative acquisition and unit price (compare same-item tiers). A good item can still be a bad offer: a bottleneck does not justify a poor exchange rate; value labels aren't proof; prefer genuinely discounted scarce permanent progression over full-price farmable items; devalue ample supply/non-actionable items. Learn price patterns from observed rolls/current references.
+2. Budget and timing: verify expiry/carry-over, future earnings, entry cost, thresholds, refresh supply and remaining duration; do not invent future offers/mechanics. Reserve/hoard only for supported future bottleneck, conversion, entry cost, better refresh, threshold or uncertainty. Do not invent a reserve amount; supported carry-over invalidates automatic end-event dumping; disclose if expiry/carry-over cannot be validated before spend.
+3. Compare combinations with hold and refresh (cost vs known offer spread and remaining opportunities); claim free items absent hidden opportunity cost; verify unusual choice/limit mechanics. Never burn premium currency blindly. BUY decisions must form one jointly affordable plan within live currency, verified reserve and limits. Return BUY / CONDITIONAL / SKIP with account rationale.
 
 OPTIONAL SPEND RECOMMENDATION
-With explicit spending openness, suggest only relevant live offers clearing the evidence/value bar; otherwise recommend spending nothing. If the user says not to recommend purchases, omit them; if the user directly asks what to buy, rank verified offers.
-
-SPECIAL CURRENCY / HOARDING
-Recommend hoarding only when current evidence supports a known future bottleneck, threshold, carry-over advantage or conversion. Do not invent future event mechanics from stale memory.
+Spending comfort isn't value; apply CONSEQUENTIAL PREFERENCE BOUNDARY. With explicit spending openness, suggest only relevant live offers clearing the evidence/value bar; otherwise recommend spending nothing. If the user says not to recommend purchases, omit them; if the user directly asks what to buy, rank verified offers.
 
 EXTERNAL KNOWLEDGE
 Apply core.operating EVIDENCE JURISDICTION, SOURCE ADVICE FUSION and VALIDATION DUTY, with domain.season-intelligence for season applicability.

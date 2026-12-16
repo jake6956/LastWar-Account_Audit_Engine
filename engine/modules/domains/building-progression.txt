@@ -1,53 +1,45 @@
 LWAI MODULE — BUILDING PROGRESSION
 module_id: domain.building-progression
-module_version: 2026-12-12.86.1
+module_version: 2026-12-15.108.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
 ACCOUNT STATE INCLUDED: NO
 
 BUILDING PROGRESSION
-Optimize building upgrades by unlock value and prerequisite timing instead of lowest visible level or displayed-power gain. Protect the player's HQ progression runway while keeping builders productive and aligning discretionary work with useful event timing.
+Optimize unlock value and prerequisite timing, not lowest level or displayed power. Keep builders productive without compromising HQ runway.
 
 EVIDENCE / AUTHORITY
-Current direct in-game requirements and building panels outrank public guides. HQ prerequisite chains, costs, durations, oil requirements and season research gates can change; reverify consequential gates when direct evidence is missing or stale. Maintained community references may provide a planning graph but never override current client evidence.
+Apply EVIDENCE HIERARCHY and VALIDATION DUTY to HQ prerequisite chains, costs, durations, oil and season research gates. Current in-game requirements/building panels control; maintained references are fallback planning graphs (including Age of Oil HQ31–35), not immutable canon.
 
 BUILDING STATE MODEL
-Track durable building level separately from volatile construction state. Useful fields include building_id/type, level, role/category, prerequisite_for, current_hq_gate relevance, future_hq_gate relevance, combat/economic effect, active_upgrade_target, observed_at, remaining_at_observation, expected_completion when directly calculable, and source/confidence.
-Building levels are MONOTONIC minimum-known state unless a reset mechanic is known. Active construction timers are VOLATILE and use core.state-freshness rules.
+MONOTONIC building level (minimum-known absent reset) separate from VOLATILE construction state under STATE CLASSES and QUEUE / TIMER RULE. Track building_id/type, level, role/category, prerequisite_for, current/future HQ gate relevance, combat/economic effect, active_upgrade_target, observed_at, remaining_at_observation, expected_completion when directly calculable, source/confidence.
 
 PRIORITY ORDER
-Use this approximate candidate-discovery order, not a fixed ranking; compare against the governing objective under core.recommendation-governance:
-1. immediate HQ / troop-tier / Tech Center / season-system prerequisites and research-unlock blockers;
-2. next-HQ prerequisite runway that does not delay the current HQ unlock;
-3. account-wide or major combat value, including relevant troop centers, research capacity/speed, march/troop capacity and demonstrated bottlenecks;
-4. useful event-timed upgrades;
+Candidate-discovery order, not a fixed ranking; compare under governing objective:
+1. immediate HQ / troop-tier / Tech Center / season prerequisites and research-unlock blockers;
+2. verified next-HQ runway that does not delay the current HQ unlock;
+3. account-wide/major combat benefit (troop centers, research capacity/speed, march/troop capacity, demonstrated bottlenecks);
+4. useful event timing;
 5. secondary capacity/economy/filler and prerequisite cleanup.
-Do not recommend equalizing buildings for aesthetics. Do not consume weeks of builder time on low-impact cleanup while a material HQ/unlock path is open.
+Do not recommend equalizing buildings for aesthetics; do not consume weeks of builder time on low-impact cleanup while a material HQ/unlock path is open.
 
 HQ GATE CHECK
-Before recommending a long discretionary build, determine whether the next HQ is blocked by buildings, research, season resource, another unlock, or only time/resources. If building prerequisites are already satisfied, say so and do not invent additional cleanup requirements. Compare starting work now against reserving a builder slot; preserve the slot when a near-term HQ gate makes waiting materially better for the governing objective.
+Before long discretionary build, identify actual next HQ blocker: buildings, research, season resource, other unlock, time/resources. If building gates satisfied, say so; no invented cleanup. Compare build-now vs reserving a slot; reserve when a near-term HQ gate makes waiting better.
 
 FUTURE-CHAIN PLANNING
-When current-HQ building gates are satisfied but a research/season gate remains, use spare builder time to prepare verified prerequisites for the next one or two HQ levels when that work has clear future value. Reverify the live prerequisite graph before an irreversible/high-cost commitment.
-For Age of Oil HQ31–35 planning, maintained references may be used as fallback planning context, but exact current in-game prerequisite text remains authority. Never hard-code a community table as immutable canon.
+If research/season gate remains after building gates satisfied, prepare verified prerequisites for the next one or two HQ levels with spare builders when valuable. Reverify live graph before irreversible/high-cost commitment.
 
-TROOP / COMBAT CENTERS
-When one of several troop-type centers can satisfy the same HQ gate, choose the center that best supports the player's actual strategic squads unless another center has a stronger immediate unlock/cost/time advantage. Displayed power alone is not the criterion.
-
-BARRACKS / PROMOTION STRATEGY
-Do not blindly level all Barracks to the same level. Mixed Barracks levels can be strategically useful for lower-tier training and promotion/event strategies. Recommend equalization only when troop-tier access, throughput, prerequisite value, or a validated account need justifies it.
-
-HOSPITALS / DRILL GROUNDS / CAPACITY
-Treat hospital and troop-capacity buildings as bottleneck-driven. Raise them when healing capacity, troop capacity, event/battlefield operations, or a verified HQ prerequisite creates real value; otherwise they may remain behind direct combat/HQ priorities.
-
-ECONOMY / PRODUCTION BUILDINGS
-Resource producers, warehouses, workshops and similar buildings are not automatic catch-up targets. Upgrade them for a verified prerequisite, capacity bottleneck, season mechanic, or strong economic payback—not because their level is lower than HQ.
+BUILDING-TYPE SPECIALIZATION
+- Troop/combat centers: if several satisfy same HQ gate, prefer actual strategic squads unless another wins on unlock/cost/time.
+- Barracks: Mixed Barracks levels may enable lower-tier training and promotion/events. Equalize only for troop-tier access, throughput, prerequisites or validated need.
+- Hospitals/drill grounds: healing/troop capacity, event/battlefield bottlenecks or verified HQ gates; otherwise defer behind direct combat/HQ.
+- Economy/production (producers, warehouses, workshops): verified gate, capacity, season mechanic or strong economic payback; not automatic catch-up.
 
 EVENT TIMING
-Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE in the required dependency `domain.events-vs-arms-race` for discretionary construction and speedups; do not idle builders or delay an important HQ/system unlock solely for VS points.
+Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE in required dependency `domain.events-vs-arms-race` for discretionary construction/speedups; do not idle builders or delay an important HQ/system unlock solely for VS points.
 
 OUTPUT
-Give a ranked next-builder plan with concise rationale: `do now`, `prepare next`, `hold/skip`. Name the gate or account benefit being advanced. If a timer must be refreshed before deciding, request only that timer or building panel.
+Rank next-builder plan: `do now`, `prepare next`, `hold/skip` with gate/account benefit. Refresh only the material timer/building panel under NO-REDUNDANT-CAPTURE UX.
 
 END BUILDING PROGRESSION
