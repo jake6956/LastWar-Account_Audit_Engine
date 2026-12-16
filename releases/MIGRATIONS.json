@@ -1592,6 +1592,21 @@
         "test_buy_labels_describe_one_jointly_affordable_plan",
         "test_damage_boss_owner_is_exact_unique_projection"
       ]
+    },
+    {
+      "from": "2026-12-15.108",
+      "type": "engine_only_account_switch_parity",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Project exact account switch and cross-account comparison policy from core.accounts; preserve pending changes, open batches, isolated Audit Sessions, explicit verified target binding and LOCAL STATE.",
+      "to": "2026-12-16.109",
+      "tests": [
+        "test_account_switch_and_comparison_exact_owner_projection",
+        "test_active_account_routing_isolation"
+      ]
     }
   ]
 }

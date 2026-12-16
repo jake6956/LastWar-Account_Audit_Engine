@@ -139,6 +139,38 @@ class ProductInvariantTests(unittest.TestCase):
         for clause in ("immutable account_id, database/history", "restore/unarchive reactivates without recreation", "`start over` defaults to new clean account + archive prior", "Delete only on separate explicit request after disclosure of what is removed"):
             self.assertIn(clause, archive)
 
+    def test_account_switch_and_comparison_exact_owner_projection(self):
+        owner = text("engine/modules/core/accounts.txt")
+        full = text("engine/BOOTSTRAP_FULL.txt")
+        capsule = text("engine/standalone/03-state-storage-onboarding.txt")
+        for start, end in (("CONTEXT SWITCHING", "CROSS-ACCOUNT OPERATIONS"),
+                           ("CROSS-ACCOUNT OPERATIONS", "IDENTITY SANITY CHECK")):
+            section = start + "\n" + owner.split("\n" + start + "\n", 1)[1].split("\n\n" + end + "\n", 1)[0]
+            self.assertEqual(full.count(section), 1)
+            self.assertIn(f"@source-section core.accounts | {start} | {end}", capsule)
+        switch = owner.split("\nCONTEXT SWITCHING\n", 1)[1].split("\n\nCROSS-ACCOUNT OPERATIONS\n", 1)[0]
+        for clause in ("resolve explicit target account_id", "ambiguous -> WAITING_USER selection",
+                       "archived -> ARCHIVE / RESTORE", "Refresh the smallest relevant current-account state and engine modules under UPDATE POLICY triggers", "WRITE-AHEAD / IDEMPOTENCY",
+                       "RECOVERY-FIRST STARTUP", "Flush/log pending current-account changes and Audit Session progress",
+                       "preserve WAITING_USER / DONE BOUNDARY without closing an open batch",
+                       "Clear account-scoped working cache", "set active_account_id",
+                       "load target identity, Hot Cache, Corrections, State Health, relevant canonical state",
+                       "only the target account's Audit Sessions", "Verify the target binding and applicable durable effects before confirming",
+                       "Failed/ambiguous verification -> RECOVERY_REQUIRED", "no dependent writes or switch-success claim",
+                       "Session-only switches remain ephemeral", "Never infer active account"):
+            self.assertIn(clause, switch)
+        ordered = ("Flush/log pending current-account changes", "Clear account-scoped working cache",
+                   "set active_account_id", "load target identity", "Verify the target binding",
+                   "confirming with a compact recognizable label", "route all subsequent terse updates")
+        positions = [switch.index(clause) for clause in ordered]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("\nUPDATE POLICY\n", full)
+        compare = owner.split("\nCROSS-ACCOUNT OPERATIONS\n", 1)[1].split("\n\nIDENTITY SANITY CHECK\n", 1)[0]
+        for clause in ("read-only", "must not merge or overwrite source records or session state",
+                       "Preserve the prior active account after comparison unless the user explicitly switches"):
+            self.assertIn(clause, compare)
+        self.assertNotIn("Switch clears cache, sets active_account_id, loads target", full)
+
     def test_state_freshness_avoids_redundant_recapture(self):
         manifest = json.loads(text("engine/MANIFEST.json"))
         modules = {m["module_id"]: m for m in manifest["modules"]}

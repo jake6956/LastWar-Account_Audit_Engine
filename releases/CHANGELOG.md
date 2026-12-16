@@ -1,3 +1,7 @@
+## 2026-12-16.109 — Account-switch transaction parity
+
+- Project the complete account switch and read-only comparison owner into standalone configuration. Preserve pending changes, Audit Sessions and open batches; verify explicit target binding and applicable durable effects before routing updates. Failed verification blocks dependent writes. No API/schema/transport or LOCAL STATE change.
+
 ## 2026-12-15.108 — Structural instruction economy
 
 - Normalize VS category and resource timing lookup into one resource map; consolidate building-type specialization and store value/budget/action logic, reuse one combat candidate model across modes. Keep exact owner projections, live eligibility, explicit exceptions, shared evidence and transaction gates, complete single-response installation and all LOCAL STATE. No API/schema/transport or budget change.
