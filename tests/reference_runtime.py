@@ -145,9 +145,9 @@ class ProviderCapabilities:
     def persistence_profile(self) -> str:
         if not self.read:
             return "NONE"
-        if not self.write and not self.create:
+        if not self.can_durable_persist:
             return "READ_ONLY"
-        if self.atomic_append and self.compare_and_swap and self.query:
+        if self.query and (self.atomic_append or self.compare_and_swap):
             return "TRANSACTIONAL_RW"
         if self.query:
             return "STRUCTURED_RW"
@@ -157,11 +157,11 @@ class ProviderCapabilities:
 
     @property
     def can_authoritative_journal(self) -> bool:
-        return self.atomic_append or self.compare_and_swap or self.create
+        return self.can_durable_persist and (self.atomic_append or self.compare_and_swap or self.create)
 
     @property
     def can_durable_persist(self) -> bool:
-        return self.read and (self.write or self.create)
+        return self.read and self.write and self.create
 
 
 def first_run_persistence_gate(capabilities: ProviderCapabilities, choice: str | None = None) -> str:

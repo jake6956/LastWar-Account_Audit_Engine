@@ -1,3 +1,7 @@
+## 2026-12-16.110 — Verified provider capability and degradation parity
+
+- Project exact storage capability profiles and shared provider fallbacks; require verified isolated read/write/create, preserve selected canonical state through degradation and reject partial capability as durable persistence. Align synthetic onboarding and journal checks with the shared contract. No API/schema/transport or LOCAL STATE change.
+
 ## 2026-12-16.109 — Account-switch transaction parity
 
 - Project the complete account switch and read-only comparison owner into standalone configuration. Preserve pending changes, Audit Sessions and open batches; verify explicit target binding and applicable durable effects before routing updates. Failed verification blocks dependent writes. No API/schema/transport or LOCAL STATE change.

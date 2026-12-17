@@ -52,7 +52,7 @@ Every adapter declares booleans for `read`, `list`, `write`, `create`, `query`, 
 `STRUCTURED_RW`: bounded structured query/read/write; authoritative journal still requires atomic append, CAS/revision control, or immutable unique events.  
 `TRANSACTIONAL_RW`: structured read/write plus atomic append/transaction/CAS suitable for authoritative recovery metadata.
 
-Never infer a stronger profile from file type, vendor reputation or expected API behavior.
+`adapters.storage` STORAGE ADAPTER API and PERSISTENCE PROFILES own these definitions in both runtime modes. Verified isolated read, write AND create are required for durable persistence. A provider lacking either mutation capability is reference-only for canonical persistence even if some writes are technically possible. Preserve prior durable state, disclose degradation and pending work, and require explicit selection before another provider or session-only. No authoritative journal without verified readback. Never infer a stronger profile from file type, vendor reputation or expected API behavior. `core.persistence` PROVIDER FALLBACKS owns shared degradation and recovery policy; adapters specialize verified operations.
 
 ## Provider preference, selection and authorization
 

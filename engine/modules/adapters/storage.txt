@@ -1,6 +1,6 @@
 LWAI MODULE — STORAGE ADAPTERS
 module_id: adapters.storage
-module_version: 2026-12-13.96.1
+module_version: 2026-12-16.110.1
 load_class: capability_on_demand
 state_scope: shared_engine+provider_rules+consumer_data_isolation
 SANITIZED: YES
@@ -17,28 +17,16 @@ After explicit cloud/provider selection and before authorization, say once (equi
 `LWAI will use only its dedicated Last War/LWAI workspace; everything else in your connected storage is off-limits. Connect through the provider/ChatGPT UI, and never paste passwords or login codes here.`
 Keep the initial yes/no choice free of security detail. Expand storage verbs, connector scopes or OAuth/token/cookie architecture only when asked or needed for an authorization failure. Confirm the workspace-only application guardrail after verification; never imply provider-side ACL enforcement.
 
-CAPABILITY API
-Every adapter exposes a capability descriptor before it is trusted for persistence. Capability version: storage-api/1.
-Required capability flags:
-- read: read a known object/record inside the LWAI workspace.
-- list: enumerate objects/records inside the LWAI workspace only.
-- write: replace/update an existing LWAI-workspace object safely.
-- create: create a uniquely identified object/record inside the LWAI workspace.
-- query: bounded structured lookup inside the LWAI workspace by key/filter/range.
-- atomic_append: provider-native atomic append to an LWAI journal/collection.
-- compare_and_swap: conditional write against revision/version/hash.
-- snapshot: create a durable point-in-time recovery artifact inside the workspace.
-- restore: restore/import a supported snapshot inside the workspace without changing immutable account_id.
-Optional implementation metadata may describe batch_write, delete, structured_tables and provider-specific limits, but engine behavior may depend only on capabilities actually verified.
+STORAGE ADAPTER API
+Require verified `storage-api/1` boolean descriptor before trust: read (known object), list (bounded enumeration), write (safe update), create (unique object), query (bounded structured lookup), atomic_append (native journal append), compare_and_swap (revision/version/hash conditional write), snapshot (durable point-in-time copy), restore (supported snapshot, immutable account_id preserved). All scoped to the LWAI workspace. Optional batch_write/delete/structured_tables/provider limits; depend only on verified primitives.
 
 PERSISTENCE PROFILES
-NONE: no reliable read persistence.
-READ_ONLY: reference data only; never canonical writable state.
-FILE_RW: isolated read/write/create but no structured query/CAS/atomic append guarantee.
-CAS_RW: writable store with revision/version compare-and-swap semantics.
-STRUCTURED_RW: bounded structured query/read/write semantics; journal safety still requires atomic_append, CAS, or immutable uniquely-created events.
-TRANSACTIONAL_RW: structured read/write plus atomic append and/or transaction/CAS suitable for authoritative recovery metadata.
-Never upgrade a profile from provider reputation or file type alone.
+NONE: no reliable read. READ_ONLY: reference data only. Full durable persistence requires verified read AND write AND create in the isolated workspace. Partial mutation capability (read plus only write or only create) is not a writable persistence profile; treat as reference-only for canonical persistence, not permission to initialize or commit. Preserve prior durable state on degradation; disclose pending/unverified work, retry or explicitly choose another provider/session-only; never silently rebind or recreate.
+FILE_RW: verified isolated read/write/create, no structured query/CAS/atomic append guarantee.
+CAS_RW: writable store with revision/version compare-and-swap.
+STRUCTURED_RW: bounded structured query/read/write; journal safety still requires atomic_append, CAS, or immutable uniquely-created events.
+TRANSACTIONAL_RW: structured read/write plus atomic append and/or transaction/CAS suitable for authoritative recovery metadata. Classify durable profiles in order TRANSACTIONAL_RW, STRUCTURED_RW, CAS_RW, FILE_RW.
+Never upgrade a profile from provider reputation or file type alone. An append primitive without verified readback is not authoritative recovery. Select actual supported operations independently of profile label; do not assume a stronger guarantee.
 
 PROVIDER DISCOVERY / SELECTION
 When the user chooses cloud persistence, detect storage connectors/providers actually available or installable in the current host. Build a short menu from only supported candidates.
@@ -56,7 +44,7 @@ AUTHORIZATION COACHING
 After explicit provider choice and COMPACT USER-VISIBLE SECURITY REASSURANCE, authorize the intended provider/account in the actual host UI; approve only access needed to read/create/write the isolated LWAI workspace. Google Drive: recommend `Allow always` if offered; other providers (including Dropbox, OneDrive / Microsoft 365 and Box) use actual persistent-authorization wording only when offered. Never invent OAuth scope names or UI controls. Inherit PUBLIC / PRIVATE DATA PLACEMENT credential prohibition. Apply CONNECTION VERIFICATION before success. Authorization interruption -> WAITING_USER with exact return instruction (e.g. `Finish connecting, then reply connected.`).
 
 CONNECTION VERIFICATION
-`connected`, `storage connected` or authorization `done` triggers capability re-check, not proof. Apply CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY; verify read/create/write inside the dedicated workspace, including a harmless write/read when appropriate. Only then report `Cloud storage connected and verified.` and `Workspace-only guardrail is active; I won't touch anything outside this LWAI workspace.` Read-only/failed verification -> retry, another writable provider or session-only.
+`connected`, `storage connected` or authorization `done` triggers capability re-check, not proof. Apply CLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY; verify read/create/write inside the dedicated workspace, including a harmless write/read when appropriate. Require PERSISTENCE PROFILES and verified readback; recheck on degraded capabilities before dependent writes. Only then report `Cloud storage connected and verified.` and `Workspace-only guardrail is active; I won't touch anything outside this LWAI workspace.` Read-only/failed verification -> retry, another writable provider or session-only.
 
 POST-VERIFICATION HANDOFF
 `Cloud storage connected and verified.` is an adapter result, not a finished user workflow. On successful verification, return control immediately to core.guidance/core.accounts with persistence state VERIFIED_DURABLE_STORAGE and the verified provider capability profile. Do not wait for an unrelated user message before continuing onboarding/resume.
@@ -73,11 +61,7 @@ MULTI-ACCOUNT PHYSICAL MODEL
 Persistent multi-account deployments use one workspace-level Account Registry plus one isolated account database/logical namespace per immutable account_id when practical. Human display names are aliases, not storage identity. Mutable state, Audit Sessions and account-scoped checkpoints may not cross namespaces or escape the LWAI workspace.
 
 PROVIDER FALLBACKS
-Full structured/transactional provider: canonical registry/account stores plus checkpoints/journal inside LWAI workspace.
-Writable file store: versioned registry + isolated account directories/files inside LWAI workspace; journal uses immutable event files or CAS-controlled append when available.
-Read-only provider: reference only; private state stays in another writable store or session exports.
-No durable provider: conversation cache plus portable snapshots/exports; do not claim durable recovery.
-If safe independent per-account writes cannot be guaranteed, do not claim full multi-account persistence.
+Apply core.persistence PROVIDER FALLBACKS; adapter operations specialize the verified capability profile, not recovery policy.
 
 MIGRATION
 Snapshot canonical LWAI state and engine metadata first. Export provider-neutral LWAI state, import into the candidate provider's dedicated LWAI workspace, validate registry/account counts, immutable IDs, latest canonical values, Corrections, Change Log and checkpoint/account isolation, then switch canonical provider. Do not inspect or alter unrelated provider data. Do not destroy the old LWAI store until reconciliation passes.
