@@ -41,8 +41,8 @@ class AdvisoryFusionTests(unittest.TestCase):
         self.assertIn("Apply DISCOVERY / ADAPTIVE COMPARISON for synthesis",gov)
         self.assertIn("Apply core.operating EVIDENCE JURISDICTION, SOURCE ADVICE FUSION and VALIDATION DUTY",gov)
         self.assertIn("@source-section core.operating | GLOBAL EPISTEMIC INTEGRITY CONTRACT | STATE TRANSACTION",compact)
-        self.assertIn("Evidence improves advice; it NEVER replaces user data.",core)
-        self.assertIn("Evidence improves advice; it NEVER replaces user data.",full)
+        self.assertIn("can NEVER write, overwrite, fill in as observed, silently correct or replace player facts",core)
+        self.assertIn("can NEVER write, overwrite, fill in as observed, silently correct or replace player facts",full)
     def test_release_preserves_account_data(self):
         self.assertIn("G-013 Advisory research cannot overwrite account evidence",read("contracts/recommendation-governance.md"))
         self.assertIn("G-014 Synthesize sources before recommendations",read("contracts/recommendation-governance.md"))
