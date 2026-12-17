@@ -93,7 +93,7 @@ def validate_plan(plan: dict, manifest: dict, root: Path = ROOT) -> None:
         fail(f"manifest modules without compact-projection ownership: {unowned}")
 
 
-def render_capsule(body: str, capsule: dict, manifest: dict, seen: set, root: Path = ROOT) -> str:
+def render_capsule(body: str, capsule: dict, manifest: dict, seen: set, root: Path = ROOT, *, footprint: dict[str, int] | None = None) -> str:
     """Inline an exact, bounded owner section at build time; no runtime include."""
     modules = {module["module_id"]: module for module in manifest["modules"]}
     rendered = []
@@ -106,7 +106,7 @@ def render_capsule(body: str, capsule: dict, manifest: dict, seen: set, root: Pa
             fail(f"malformed source section in {capsule['path']}")
         owner, start, end = parts
         key = (owner, start)
-        if owner not in capsule["owners"] or owner not in modules or key in seen:
+        if owner not in capsule["owners"] or owner not in modules:
             fail(f"unowned or duplicate source section: {key}")
         module = modules[owner]
         path = (root / module["path"]).resolve()
@@ -119,10 +119,16 @@ def render_capsule(body: str, capsule: dict, manifest: dict, seen: set, root: Pa
         lines = data.decode("utf-8").split("\n")
         if lines.count(start) != 1 or lines.count(end) != 1 or lines.index(start) >= lines.index(end):
             fail(f"missing, duplicate or reversed section boundary: {key}")
-        section = "\n".join(lines[lines.index(start):lines.index(end)]).rstrip("\n")
+        start_line, end_line = lines.index(start), lines.index(end)
+        if any(prior_owner == owner and start_line < prior_end and prior_start < end_line
+               for prior_owner, prior_start, prior_end in seen):
+            fail(f"overlapping source section: {key}")
+        section = "\n".join(lines[start_line:end_line]).rstrip("\n")
         if section == start or "@source-section" in section or "ACCOUNT STATE INCLUDED: YES" in section:
             fail(f"invalid source section content: {key}")
-        seen.add(key)
+        seen.add((owner, start_line, end_line))
+        if footprint is not None:
+            footprint[owner] = footprint.get(owner, 0) + len(section.encode("utf-8"))
         rendered.append(section)
     return "\n".join(rendered)
 
@@ -146,7 +152,7 @@ def render_header(plan: dict, manifest: dict) -> str:
     return "\n".join(lines)
 
 
-def compile_bootstrap(plan: dict | None = None, manifest: dict | None = None, root: Path = ROOT) -> str:
+def compile_bootstrap(plan: dict | None = None, manifest: dict | None = None, root: Path = ROOT, *, footprint: dict[str, int] | None = None) -> str:
     plan = read_json(root / "engine/standalone/plan.json") if plan is None else plan
     manifest = read_json(root / "engine/MANIFEST.json") if manifest is None else manifest
     validate_plan(plan, manifest, root)
@@ -155,7 +161,7 @@ def compile_bootstrap(plan: dict | None = None, manifest: dict | None = None, ro
     seen_sections: set = set()
     for capsule in plan["capsules"]:
         body = (root / capsule["path"]).read_text(encoding="utf-8")
-        pieces.append(render_capsule(body, capsule, manifest, seen_sections, root))
+        pieces.append(render_capsule(body, capsule, manifest, seen_sections, root, footprint=footprint))
     return "\n\n".join([*pieces, "END LWAI CONFIGURATION"])
 
 

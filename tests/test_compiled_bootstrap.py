@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_bootstrap_full import render_capsule
+from build_bootstrap_full import compile_bootstrap, render_capsule
 
 
 class CompiledBootstrapTests(unittest.TestCase):
@@ -63,6 +63,48 @@ class CompiledBootstrapTests(unittest.TestCase):
         next(m for m in bad["modules"] if m["module_id"] == "domain.events-vs-arms-race")["integrity"]["digest"] = "0" * 40
         with self.assertRaises(SystemExit):
             render_capsule(marker, capsule, bad, set())
+
+    def test_overlapping_projections_rejected_across_capsules(self):
+        owner = "core.operating"
+        manifest = json.loads((ROOT / "engine/MANIFEST.json").read_text())
+        first = {"path": "first.txt", "owners": [owner]}
+        second = {"path": "second.txt", "owners": [owner]}
+        def section(a, b):
+            return f"@source-section {owner} | {a} | {b}"
+        wide = section("GLOBAL EPISTEMIC INTEGRITY CONTRACT", "STATE TRANSACTION")
+        nested = section("EVIDENCE HIERARCHY", "SOURCE QUALITY / COMMUNITY VALIDATION")
+        adjacent = section("STATE TRANSACTION", "SELF-HEALING")
+        partial = section("VALIDATION DUTY", "SELF-HEALING")
+        for ordered in ((wide, nested), (nested, wide), (wide, partial), (partial, wide)):
+            seen = set()
+            render_capsule(ordered[0], first, manifest, seen)
+            with self.assertRaises(SystemExit):
+                render_capsule(ordered[1], second, manifest, seen)
+        seen = set()
+        a = render_capsule(wide, first, manifest, seen)
+        b = render_capsule(adjacent, second, manifest, seen)
+        self.assertTrue(a.startswith("GLOBAL EPISTEMIC INTEGRITY CONTRACT"))
+        self.assertTrue(b.startswith("STATE TRANSACTION"))
+
+    def test_compiler_footprint_accounts_for_exact_owner_bytes_without_changing_output(self):
+        plan = json.loads((ROOT / "engine/standalone/plan.json").read_text())
+        manifest = json.loads((ROOT / "engine/MANIFEST.json").read_text())
+        footprint = {}
+        actual = compile_bootstrap(plan, manifest, footprint=footprint)
+        self.assertEqual(actual, compile_bootstrap(plan, manifest))
+        self.assertEqual(actual.encode("utf-8"), (ROOT / "engine/BOOTSTRAP_FULL.txt").read_bytes())
+        expected = {}
+        module = {m["module_id"]: m for m in manifest["modules"]}
+        for capsule in plan["capsules"]:
+            for line in (ROOT / capsule["path"]).read_text().splitlines():
+                if not line.startswith("@source-section "):
+                    continue
+                owner, start, end = line.removeprefix("@source-section ").split(" | ")
+                text = (ROOT / module[owner]["path"]).read_text()
+                body = start + "\n" + text.split("\n" + start + "\n", 1)[1].split("\n" + end + "\n", 1)[0].rstrip("\n")
+                expected[owner] = expected.get(owner, 0) + len(body.encode("utf-8"))
+        self.assertEqual(footprint, expected)
+        self.assertGreater(len(actual.encode("utf-8")) - sum(footprint.values()), 0)
 
     def test_source_section_projects_owner_change_without_capsule_edit(self):
         owner = "domain.events-vs-arms-race"

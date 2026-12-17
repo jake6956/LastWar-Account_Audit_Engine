@@ -1,6 +1,6 @@
 LWAI MODULE — CORE PERSISTENCE, RELOAD & PRIVACY
 module_id: core.persistence
-module_version: 2026-12-16.110.1
+module_version: 2026-12-16.111.1
 load_class: mandatory_core
 state_scope: shared_engine+local_workspace_rules+runtime_recovery+session_provenance
 SANITIZED: YES
@@ -92,7 +92,7 @@ STALENESS
 Inherit core.state-freshness STATE CLASSES, OBSERVATION METADATA and freshness/expiry policy. Evict stale values from the active account Hot Cache; preserve Change Log/Snapshots.
 
 PROVIDER FALLBACKS
-Apply adapters.storage PERSISTENCE PROFILES; verified structured/transactional read/write: workspace Registry, optional Runtime Sessions, Checkpoints/Journal tables and isolated account namespaces. Verified file-only: versioned Registry, isolated account files, checkpoint index and immutable event files or CAS-controlled append (JSONL/NDJSON or timestamped JSON/Markdown); apply AUTHORITATIVE JOURNAL RULE. Read-only: reference only; no durable mutation claim. No writable provider: best-effort compact session state and portable recovery snapshot/export; no disk durability. Selected persistent state stays canonical even when unavailable/read-only; never substitute session cache or silently rebind. Explicit choice before switching provider or session-only. If safe independent per-account writes cannot be guaranteed, do not claim full multi-account persistence.
+Apply adapters.storage PERSISTENCE PROFILES; verified structured/transactional read/write: workspace Registry, optional Runtime Sessions, Checkpoints/Journal tables and isolated account namespaces. Verified file-only: versioned Registry, isolated account files, checkpoint index and immutable event files or CAS-controlled append (JSONL/NDJSON or timestamped JSON/Markdown); apply AUTHORITATIVE JOURNAL RULE. Read-only: reference only; no durable mutation claim. No writable provider: best-effort compact session state and portable recovery snapshot/export; no disk durability. Selected persistent state stays canonical even when unavailable/read-only; never substitute session cache or silently rebind/recreate. Disclose pending/unverified work; retry or require explicit choice before switching provider or session-only. If safe independent per-account writes cannot be guaranteed, do not claim full multi-account persistence.
 No automation: reconcile checkpoints on reload/preflight only. No web: preserve last-known-good compatible engine, mark freshness unavailable only when materially relevant, and mark volatile external mechanics UNVERIFIED.
 
 DERIVED-VIEW RECONCILIATION — ACCOUNT-SCOPED

@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — COMPLETE PRODUCTION FALLBACK
-engine_version: 2026-12-16.110
+engine_version: 2026-12-16.111
 engine_api_version: 1.0
 schema_version: 2.3
 channel: Production
@@ -236,7 +236,7 @@ STORAGE ADAPTER API
 Require verified `storage-api/1` boolean descriptor before trust: read (known object), list (bounded enumeration), write (safe update), create (unique object), query (bounded structured lookup), atomic_append (native journal append), compare_and_swap (revision/version/hash conditional write), snapshot (durable point-in-time copy), restore (supported snapshot, immutable account_id preserved). All scoped to the LWAI workspace. Optional batch_write/delete/structured_tables/provider limits; depend only on verified primitives.
 
 PERSISTENCE PROFILES
-NONE: no reliable read. READ_ONLY: reference data only. Full durable persistence requires verified read AND write AND create in the isolated workspace. Partial mutation capability (read plus only write or only create) is not a writable persistence profile; treat as reference-only for canonical persistence, not permission to initialize or commit. Preserve prior durable state on degradation; disclose pending/unverified work, retry or explicitly choose another provider/session-only; never silently rebind or recreate.
+NONE: no reliable read. READ_ONLY: reference data only. Full durable persistence requires verified read AND write AND create in the isolated workspace. Partial mutation capability (read plus only write or only create) is not a writable persistence profile; treat as reference-only for canonical persistence, not permission to initialize or commit. Apply core.persistence PROVIDER FALLBACKS on degradation.
 FILE_RW: verified isolated read/write/create, no structured query/CAS/atomic append guarantee.
 CAS_RW: writable store with revision/version compare-and-swap.
 STRUCTURED_RW: bounded structured query/read/write; journal safety still requires atomic_append, CAS, or immutable uniquely-created events.
@@ -244,7 +244,7 @@ TRANSACTIONAL_RW: structured read/write plus atomic append and/or transaction/CA
 Never upgrade a profile from provider reputation or file type alone. An append primitive without verified readback is not authoritative recovery. Select actual supported operations independently of profile label; do not assume a stronger guarantee.
 
 PROVIDER FALLBACKS
-Apply adapters.storage PERSISTENCE PROFILES; verified structured/transactional read/write: workspace Registry, optional Runtime Sessions, Checkpoints/Journal tables and isolated account namespaces. Verified file-only: versioned Registry, isolated account files, checkpoint index and immutable event files or CAS-controlled append (JSONL/NDJSON or timestamped JSON/Markdown); apply AUTHORITATIVE JOURNAL RULE. Read-only: reference only; no durable mutation claim. No writable provider: best-effort compact session state and portable recovery snapshot/export; no disk durability. Selected persistent state stays canonical even when unavailable/read-only; never substitute session cache or silently rebind. Explicit choice before switching provider or session-only. If safe independent per-account writes cannot be guaranteed, do not claim full multi-account persistence.
+Apply adapters.storage PERSISTENCE PROFILES; verified structured/transactional read/write: workspace Registry, optional Runtime Sessions, Checkpoints/Journal tables and isolated account namespaces. Verified file-only: versioned Registry, isolated account files, checkpoint index and immutable event files or CAS-controlled append (JSONL/NDJSON or timestamped JSON/Markdown); apply AUTHORITATIVE JOURNAL RULE. Read-only: reference only; no durable mutation claim. No writable provider: best-effort compact session state and portable recovery snapshot/export; no disk durability. Selected persistent state stays canonical even when unavailable/read-only; never substitute session cache or silently rebind/recreate. Disclose pending/unverified work; retry or require explicit choice before switching provider or session-only. If safe independent per-account writes cannot be guaranteed, do not claim full multi-account persistence.
 No automation: reconcile checkpoints on reload/preflight only. No web: preserve last-known-good compatible engine, mark freshness unavailable only when materially relevant, and mark volatile external mechanics UNVERIFIED.
 
 CONNECTION VERIFICATION

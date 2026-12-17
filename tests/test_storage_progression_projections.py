@@ -67,13 +67,14 @@ class StorageProgressionProjectionTests(unittest.TestCase):
         full = read("engine/BOOTSTRAP_FULL.txt")
         for mode in (adapter, full):
             for clause in ("verified read AND write AND create", "not permission to initialize or commit",
-                           "Preserve prior durable state on degradation", "never silently rebind or recreate",
+                           "Apply core.persistence PROVIDER FALLBACKS on degradation",
                            "An append primitive without verified readback is not authoritative recovery",
                            "recheck on degraded capabilities before dependent writes"):
                 self.assertIn(clause, mode)
         for mode in (core, full):
             for clause in ("Selected persistent state stays canonical even when unavailable/read-only",
-                           "never substitute session cache or silently rebind", "Explicit choice before switching provider or session-only",
+                           "never substitute session cache or silently rebind/recreate", "explicit choice before switching provider or session-only",
+                           "Disclose pending/unverified work; retry",
                            "immutable event files or CAS-controlled append", "do not claim full multi-account persistence",
                            "No automation: reconcile checkpoints on reload/preflight only"):
                 self.assertIn(clause, mode)
