@@ -4,15 +4,14 @@ from __future__ import annotations
 
 import json
 import os
-import re
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+from validate_public_entrypoint import require_expected_main_sha
 
 PUBLIC = "https://lastwarai.com"
 MODULAR = f"{PUBLIC}/modular"
 LIVE_REF = "https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main"
-SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
 def fail(message: str) -> None:
@@ -45,8 +44,10 @@ def main() -> None:
         live_sha = json.loads(ref_body)["commit"]["sha"]
     except (KeyError, TypeError, json.JSONDecodeError) as exc:
         fail(f"could not parse GitHub live SHA: {exc}")
-    if not SHA_RE.fullmatch(live_sha):
-        fail("GitHub live SHA invalid")
+    try:
+        require_expected_main_sha(live_sha, os.environ.get("LWAI_EXPECTED_MAIN_SHA"))
+    except ValueError as exc:
+        fail(str(exc))
 
     root_status, root_headers, root_body = fetch(PUBLIC)
     if root_status != 200:

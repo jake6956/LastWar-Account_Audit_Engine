@@ -22,20 +22,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate public installer endpoint
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/validate_public_entrypoint.py
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Validate opt-in modular transport source
         run: node scripts/validate_modular_transport.mjs
-      - name: Validate deployed opt-in modular transport
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/validate_live_modular_entrypoint.py
       - name: Validate compiled single-response artifact
         run: python scripts/build_bootstrap_full.py --check
       - name: Validate instruction footprint

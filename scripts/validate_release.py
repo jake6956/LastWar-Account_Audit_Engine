@@ -46,7 +46,7 @@ REQUIRED_FILES = [
     "engine/standalone/03-state-storage-onboarding.txt", "engine/standalone/04-season-events.txt",
     "engine/standalone/05-progression-economy.txt", "engine/standalone/06-combat.txt",
     "engine/standalone/07-routing-startup.txt",
-    ".github/workflows/validate.yml", ".github/CODEOWNERS",
+    ".github/workflows/validate.yml", ".github/workflows/production-health.yml", ".github/CODEOWNERS",
 ]
 
 REPO = "https://github.com/jake6956/LastWar-Account_Audit_Engine"
@@ -384,6 +384,7 @@ def main() -> None:
     full = read("engine/BOOTSTRAP_FULL.txt")
     readme = read("README.md")
     workflow = read(".github/workflows/validate.yml")
+    health_workflow = read(".github/workflows/production-health.yml")
 
     version = latest.get("engine_version"); schema_version = latest.get("schema_version"); engine_api = latest.get("engine_api_version")
     if not version or not schema_version or not engine_api:
@@ -536,8 +537,18 @@ def main() -> None:
     require("workflow", workflow, [
         "python scripts/validate_release.py", "python scripts/validate_instruction_budget.py",
         "python -m unittest discover -s tests -p 'test_*.py' -v",
-        "scripts/build_bootstrap_full.py --check", "scripts/build_recovery_package.py", "scripts/validate_recovery_package.py", "scripts/build_source_snapshot.py", "scripts/validate_source_snapshot.py", "scripts/validate_modular_transport.mjs", "scripts/validate_live_modular_entrypoint.py", "actions/setup-node@v4", "fetch-depth: 0",
+        "scripts/build_bootstrap_full.py --check", "scripts/build_recovery_package.py", "scripts/validate_recovery_package.py", "scripts/build_source_snapshot.py", "scripts/validate_source_snapshot.py", "scripts/validate_modular_transport.mjs", "actions/setup-node@v4", "fetch-depth: 0",
     ])
+    live_checks = ["scripts/validate_public_entrypoint.py", "scripts/validate_live_modular_entrypoint.py"]
+    require("Production health workflow", health_workflow, live_checks + [
+        'echo "LWAI_EXPECTED_MAIN_SHA=${GITHUB_SHA}" >> "$GITHUB_ENV"', "if: github.event_name == 'push'",
+        "persist-credentials: false", "contents: read", "schedule:"])
+    if any(check in workflow for check in live_checks):
+        fail("live Production health checks must not run in candidate validation")
+    if "continue-on-error" in workflow or "continue-on-error" in health_workflow:
+        fail("workflows must not mask failures with continue-on-error")
+    if "pull_request" in health_workflow:
+        fail("Production health must not become a pull-request check")
     if "python -m unittest -v test_runtime_behavior.py" in workflow:
         fail("workflow still uses brittle handwritten unittest module list")
 

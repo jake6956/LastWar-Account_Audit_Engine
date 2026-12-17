@@ -30,6 +30,14 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
+def require_expected_main_sha(live_sha: str, expected_sha: str | None) -> None:
+    """A live-health result for a later main cannot attest a particular release event."""
+    if not isinstance(live_sha, str) or not SHA_RE.fullmatch(live_sha):
+        raise ValueError("live GitHub commit SHA invalid")
+    if expected_sha is not None and (not SHA_RE.fullmatch(expected_sha) or live_sha != expected_sha):
+        raise ValueError(f"live main {live_sha} does not match expected event commit {expected_sha}; verify current main separately")
+
+
 def fetch_text(url: str, accept: str = "text/plain,*/*;q=0.1") -> tuple[int, object, str]:
     headers = {"User-Agent": "LWAI-Release-Validation/3.2", "Accept": accept}
     # Use the runner token for GitHub API reads only; never forward it to the public site.
@@ -195,6 +203,10 @@ def main() -> None:
         live_sha = json.loads(ref_body)["commit"]["sha"]
     except (KeyError, TypeError, json.JSONDecodeError) as exc:
         fail(f"could not parse live GitHub commit SHA: {exc}")
+    try:
+        require_expected_main_sha(live_sha, os.environ.get("LWAI_EXPECTED_MAIN_SHA"))
+    except ValueError as exc:
+        fail(str(exc))
     if sha != live_sha:
         fail(f"LastWarAI.com serves {sha}, but GitHub main is {live_sha}")
 

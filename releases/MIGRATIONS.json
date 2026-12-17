@@ -1639,6 +1639,20 @@
         "test_compiler_footprint_accounts_for_exact_owner_bytes_without_changing_output",
         "test_degraded_provider_does_not_reclassify_canonical_state"
       ]
+    },
+    {
+      "from": "2026-12-16.111",
+      "type": "engine_only_ci_health_separation",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Separate deterministic release-tree validation from exact-event live Production health checks; no runtime module, API, schema or local state change.",
+      "to": "2026-12-17.113",
+      "tests": [
+        "test_live_health_requires_matching_event_commit"
+      ]
     }
   ]
 }
