@@ -35,9 +35,11 @@ class StorageProgressionProjectionTests(unittest.TestCase):
             ),
             "engine/modules/core/persistence.txt": (
                 ("PUBLIC / PRIVATE DATA PLACEMENT", "WORKSPACE / ACCOUNT SEPARATION"),
+                ("PROVIDER FALLBACKS", "DERIVED-VIEW RECONCILIATION — ACCOUNT-SCOPED"),
             ),
             "engine/modules/adapters/storage.txt": (
-                ("COMPACT USER-VISIBLE SECURITY REASSURANCE", "CAPABILITY API"),
+                ("COMPACT USER-VISIBLE SECURITY REASSURANCE", "STORAGE ADAPTER API"),
+                ("STORAGE ADAPTER API", "PROVIDER DISCOVERY / SELECTION"),
                 ("AUTHORIZATION COACHING", "CONNECTION VERIFICATION"),
                 ("CONNECTION VERIFICATION", "POST-VERIFICATION HANDOFF"),
             ),
@@ -58,6 +60,25 @@ class StorageProgressionProjectionTests(unittest.TestCase):
                     self.assertEqual(full.splitlines().count(start), 1)
                     section = start + "\n" + body.split("\n" + start + "\n", 1)[1].split("\n" + end + "\n", 1)[0].rstrip()
                     self.assertEqual(full.count(section), 1)
+
+    def test_degraded_provider_does_not_reclassify_canonical_state(self):
+        adapter = read("engine/modules/adapters/storage.txt")
+        core = read("engine/modules/core/persistence.txt")
+        full = read("engine/BOOTSTRAP_FULL.txt")
+        for mode in (adapter, full):
+            for clause in ("verified read AND write AND create", "not permission to initialize or commit",
+                           "Preserve prior durable state on degradation", "never silently rebind or recreate",
+                           "An append primitive without verified readback is not authoritative recovery",
+                           "recheck on degraded capabilities before dependent writes"):
+                self.assertIn(clause, mode)
+        for mode in (core, full):
+            for clause in ("Selected persistent state stays canonical even when unavailable/read-only",
+                           "never substitute session cache or silently rebind", "Explicit choice before switching provider or session-only",
+                           "immutable event files or CAS-controlled append", "do not claim full multi-account persistence",
+                           "No automation: reconcile checkpoints on reload/preflight only"):
+                self.assertIn(clause, mode)
+        self.assertIn("Apply core.persistence PROVIDER FALLBACKS", adapter)
+
 
     def test_absolute_workspace_scope_is_mandatory_and_has_one_owner(self):
         manifest = json.loads(read("engine/MANIFEST.json"))

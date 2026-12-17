@@ -263,5 +263,24 @@ class RuntimeBehaviorTests(unittest.TestCase):
         self.assertFalse(ProviderCapabilities(read=True, write=False, create=False).can_durable_persist)
 
 
+    def test_partial_provider_capabilities_fail_closed(self):
+        from itertools import product
+        from onboarding_flow import storage_authorization_return_steps
+        for read, write, create, query, append, cas in product((False, True), repeat=6):
+            caps = ProviderCapabilities(read=read, write=write, create=create, query=query,
+                                        atomic_append=append, compare_and_swap=cas)
+            with self.subTest(caps=caps):
+                durable = read and write and create
+                self.assertEqual(caps.can_durable_persist, durable)
+                self.assertEqual(caps.can_authoritative_journal, durable)
+                expected = ("NONE" if not read else "READ_ONLY" if not durable else
+                            "TRANSACTIONAL_RW" if query and (append or cas) else
+                            "STRUCTURED_RW" if query else "CAS_RW" if cas else "FILE_RW")
+                self.assertEqual(caps.persistence_profile, expected)
+                if not durable:
+                    steps = storage_authorization_return_steps(caps, workspace_verified=True, discovery="verified_new")
+                    self.assertEqual(steps, ["recheck_storage_capabilities", "storage_verification_failed_offer_retry_other_provider_or_session_only"])
+
+
 if __name__ == "__main__":
     unittest.main()

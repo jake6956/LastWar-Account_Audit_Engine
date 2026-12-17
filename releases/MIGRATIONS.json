@@ -1607,6 +1607,22 @@
         "test_account_switch_and_comparison_exact_owner_projection",
         "test_active_account_routing_isolation"
       ]
+    },
+    {
+      "from": "2026-12-16.109",
+      "type": "engine_only_provider_capability_parity",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Unify storage capability profile definitions and degraded-provider fallback policy across runtime modes; require verified read/write/create, preserve canonical state through degradation, and align synthetic onboarding and journal checks. Preserve LOCAL STATE.",
+      "to": "2026-12-16.110",
+      "tests": [
+        "test_partial_provider_capabilities_fail_closed",
+        "test_degraded_provider_does_not_reclassify_canonical_state",
+        "test_storage_and_progression_sections_are_exact_unique_projections"
+      ]
     }
   ]
 }

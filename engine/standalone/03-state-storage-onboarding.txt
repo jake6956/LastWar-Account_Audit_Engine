@@ -21,12 +21,13 @@ Immutable account_id isolates state; recognition labels mutable, UID private.
 
 @source-section flow.onboarding | BENEFIT-TRIGGERED PERSISTENCE UPGRADE | FAILURE / SAFETY
 
-@source-section adapters.storage | COMPACT USER-VISIBLE SECURITY REASSURANCE | CAPABILITY API
+@source-section adapters.storage | COMPACT USER-VISIBLE SECURITY REASSURANCE | STORAGE ADAPTER API
 
 @source-section adapters.storage | AUTHORIZATION COACHING | CONNECTION VERIFICATION
 
-STORAGE ADAPTER API
-`storage-api/1`: read, list, write, create, query, atomic_append, compare_and_swap, snapshot, restore; workspace-scoped. Profiles: NONE, READ_ONLY, FILE_RW, CAS_RW, STRUCTURED_RW, TRANSACTIONAL_RW; verify actual primitives, never infer capability from provider brand.
+@source-section adapters.storage | STORAGE ADAPTER API | PROVIDER DISCOVERY / SELECTION
+
+@source-section core.persistence | PROVIDER FALLBACKS | DERIVED-VIEW RECONCILIATION — ACCOUNT-SCOPED
 
 @source-section adapters.storage | CONNECTION VERIFICATION | POST-VERIFICATION HANDOFF
 
