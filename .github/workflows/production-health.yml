@@ -1,0 +1,35 @@
+name: Verify LWAI Production Health
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  production-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact Production event commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Bind exact release event (push only; schedule is a live diagnostic)
+        if: github.event_name == 'push'
+        run: echo "LWAI_EXPECTED_MAIN_SHA=${GITHUB_SHA}" >> "$GITHUB_ENV"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate public installer endpoint
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/validate_public_entrypoint.py
+      - name: Validate deployed opt-in modular transport
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/validate_live_modular_entrypoint.py

@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from validate_public_entrypoint import (verify_payload, verify_reference, validate_configuration, fetch_text,
-                                       CONFIG_MARKER, STAGE0, COMPATIBILITY, MAX_RESPONSE_BYTES)
+                                       CONFIG_MARKER, STAGE0, COMPATIBILITY, MAX_RESPONSE_BYTES,
+                                       require_expected_main_sha)
 LIVE_REF = "https://api.github.com/repos/jake6956/LastWar-Account_Audit_Engine/branches/main"
 PUBLIC_URL = "https://lastwarai.com"
 
@@ -164,6 +165,14 @@ class BootstrapResolutionContractTests(unittest.TestCase):
         ):
             with self.subTest(length=len(bad_root), identity=identity), self.assertRaises(SystemExit):
                 verify_payload(bad_root, bad_compat, canonical, identity)
+
+    def test_live_health_requires_matching_event_commit(self):
+        sha = "a" * 40
+        require_expected_main_sha(sha, sha)
+        require_expected_main_sha(sha, None)  # manual diagnostic, not event attestation
+        for live, expected in ((sha, "b" * 40), (sha, ""), ("invalid", sha), (None, sha)):
+            with self.subTest(live=live, expected=expected), self.assertRaises(ValueError):
+                require_expected_main_sha(live, expected)
 
     def test_public_response_bound_cannot_silently_truncate(self):
         from io import BytesIO

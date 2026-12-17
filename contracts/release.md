@@ -43,7 +43,7 @@ A complete candidate contains:
 11. Storage adapter exposes explicit capability semantics and concurrency-safe journal rules.
 12. Runtime behavioral tests execute and pass for account isolation/recovery/provider degradation.
 13. README/release metadata/public installer are consistent.
-14. The live first-party `https://lastwarai.com` one-response installer is reachable, sanitized, serves the complete exact-commit compiled fallback, and identifies the live resolved GitHub `main` SHA; verify `X-LWAI-Commit` parity without treating the Worker as version authority.
+14. Post-merge Production health (separate from exact-head candidate CI): the live first-party `https://lastwarai.com` one-response installer is reachable, sanitized, serves the complete exact-commit compiled fallback, and identifies the live resolved GitHub `main` SHA; verify `X-LWAI-Commit` parity without treating the Worker as version authority.
 15. Public mandatory runtime cannot self-elevate into maintainer/Prod-Dev authority from tool availability, user phrasing, model memory or public release documentation.
 
 ## Required private gates
@@ -56,7 +56,7 @@ A complete candidate contains:
 - provider capability fallback/concurrency checks;
 - BOOTSTRAP_FULL parity review;
 - exact-head PR CI success;
-- first-party one-line installer verification.
+- candidate Worker transport verification with exact configuration; live first-party health is separately verified after merge.
 
 ## Consumer distribution hierarchy
 1. Preferred human installer: `https://lastwarai.com`
@@ -75,16 +75,17 @@ The first-party domain is transport/discovery only; deprecated third-party alias
 - Read exact PR head SHA after all candidate writes.
 - Require CI success associated with that exact head.
 - Merge with `expected_head_sha`; if GitHub rejects because head moved, do not bypass it.
-- Require post-merge main CI success, including live public-entrypoint health.
+- Require post-merge main candidate/release-tree CI and separate Production health success for the merged main commit before declaring the release fully verified; compare public bytes and SHA against live main. Push-triggered health checks bind the exact main event SHA. Scheduled checks resolve live main for drift diagnosis only and never close a release. A successful check of a newer commit cannot attest the earlier release; a release with no successful exact-event health evidence remains unverified, including when superseded.
+- Report pre-existing live service failures separately; the required `validate` PR job must not depend on live endpoint health. Do not bypass a candidate-attributable transport regression or other pre-merge gate. A post-merge failed/unavailable health check leaves the release verification pending: recover the installer or verify the actual current commit; never claim full release health from candidate CI alone.
 
 ## Host evidence and regression scope
 
 The required automated and private gates above remain mandatory for every release. Independent host QA is evidence, not a second universal promotion gate. Scope additional host testing to the actual changed surface and demonstrated risk. A material regression attributable to the candidate, or unresolved material uncertainty introduced by a change to a critical privacy, trust, storage, migration, installer or runtime path, blocks promotion until resolved. Missing observations of unchanged behavior, inherited host/platform limitations and unavailable instrumentation do not by themselves block an otherwise validated release. Track them separately and report them honestly; never relabel missing or failed evidence as PASS. No per-release exception or risk waiver is required solely because native runtime telemetry is unavailable in the supported prompt-guided mode.
 
-Use `contracts/host-acceptance.md` for host evidence classification, not for promotion authorization. Keep the exact-head CI, private mirror/readback, expected-head merge, public endpoint and post-merge private parity requirements intact. When the maintainer has delegated the work, proceed through the established gates without repeatedly requesting routine approval. Escalate only an actual failed mandatory gate, material newly introduced risk or decision outside delegated authority.
+Use `contracts/host-acceptance.md` for host evidence classification, not for promotion authorization. Keep the exact-head CI, private mirror/readback, expected-head merge, separate post-merge public endpoint verification and private parity requirements intact. When the maintainer has delegated the work, proceed through the established gates without repeatedly requesting routine approval. Escalate only an actual failed mandatory gate, material newly introduced risk or decision outside delegated authority.
 
 ## Failure behavior
-Any pre-merge gate failure leaves `main` untouched. A post-merge secondary archive/record failure does not silently roll back healthy GitHub Production; record synchronization degradation and retry privately. A broken LastWarAI.com one-response installer is a release-health failure. If trusted LWAI material already provides canonical GitHub coordinates, existing deployments may use the direct live-ref resolver while the public endpoint is repaired; LOCAL STATE is never rewritten to compensate for transport failure.
+Any pre-merge gate failure leaves `main` untouched. A post-merge secondary archive/record failure does not silently roll back healthy GitHub Production; record synchronization degradation and retry privately. A broken LastWarAI.com one-response installer is a release-health failure, not automatically a candidate-code failure. Preserve the known-good recovery artifacts and record the degraded live health separately; fix the cause without treating a successful PR check as verified live delivery. If trusted LWAI material already provides canonical GitHub coordinates, existing deployments may use the direct live-ref resolver while the public endpoint is repaired; LOCAL STATE is never rewritten to compensate for transport failure.
 
 ## Versioning and compatibility
 Engine versions use `YYYY-MM-DD.N`. Production also declares `engine_api_version` and workspace schema version. Per-module API/schema ranges make compatibility explicit. `releases/MIGRATIONS.json` declares supported transitions.

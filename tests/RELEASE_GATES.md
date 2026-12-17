@@ -56,7 +56,7 @@ Every public promotion is fail-closed.
 - Runtime Journal remains append-only using atomic append, CAS/revision control or immutable unique-event strategy;
 - installer transport is non-authoritative and live GitHub exact-commit resolution is verified before active-version claims;
 - exact-head PR CI succeeds on final candidate SHA;
-- after merge, main CI succeeds including live LastWarAI.com endpoint validation;
+- candidate `validate` CI does not fetch the live installer; after merge, main CI plus separate live LastWarAI.com Production health verification succeeds for the exact merged SHA before release completion;
 - interrupted release before merge leaves last-known-good main unchanged.
 
 ## Non-executable contract regressions
