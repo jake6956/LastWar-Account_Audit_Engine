@@ -7,6 +7,8 @@ import json
 import math
 import subprocess
 
+from build_bootstrap_full import compile_bootstrap
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "contracts/instruction-budget.json"
 
@@ -138,11 +140,25 @@ def check_duplication(config: dict) -> None:
             fail(f"canonical phrase missing: {name}")
 
 
+def report_compiled_ownership() -> None:
+    """Attribute literal owner projections; remaining bytes are capsule text/framing."""
+    footprint: dict[str, int] = {}
+    compiled = compile_bootstrap(footprint=footprint).encode("utf-8")
+    if compiled != read_bytes("engine/BOOTSTRAP_FULL.txt"):
+        fail("cannot attribute stale compiled artifact")
+    subtotal = sum(footprint.values())
+    for owner, size in sorted(footprint.items(), key=lambda entry: (-entry[1], entry[0])):
+        print(f"PROJECTION {owner}: {size} B")
+    print(f"PROJECTION authored capsule text and framing: {len(compiled) - subtotal} B")
+    print(f"PROJECTION total: {len(compiled)} B ({subtotal} B exact owner sections)")
+
+
 def main() -> None:
     config = read_json("contracts/instruction-budget.json")
     metrics = current_metrics()
     check_budgets(metrics, config)
     check_duplication(config)
+    report_compiled_ownership()
     print("PASS: instruction footprint is measured and within hard budgets")
 
 

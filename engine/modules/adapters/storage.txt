@@ -1,6 +1,6 @@
 LWAI MODULE — STORAGE ADAPTERS
 module_id: adapters.storage
-module_version: 2026-12-16.110.1
+module_version: 2026-12-16.111.1
 load_class: capability_on_demand
 state_scope: shared_engine+provider_rules+consumer_data_isolation
 SANITIZED: YES
@@ -21,7 +21,7 @@ STORAGE ADAPTER API
 Require verified `storage-api/1` boolean descriptor before trust: read (known object), list (bounded enumeration), write (safe update), create (unique object), query (bounded structured lookup), atomic_append (native journal append), compare_and_swap (revision/version/hash conditional write), snapshot (durable point-in-time copy), restore (supported snapshot, immutable account_id preserved). All scoped to the LWAI workspace. Optional batch_write/delete/structured_tables/provider limits; depend only on verified primitives.
 
 PERSISTENCE PROFILES
-NONE: no reliable read. READ_ONLY: reference data only. Full durable persistence requires verified read AND write AND create in the isolated workspace. Partial mutation capability (read plus only write or only create) is not a writable persistence profile; treat as reference-only for canonical persistence, not permission to initialize or commit. Preserve prior durable state on degradation; disclose pending/unverified work, retry or explicitly choose another provider/session-only; never silently rebind or recreate.
+NONE: no reliable read. READ_ONLY: reference data only. Full durable persistence requires verified read AND write AND create in the isolated workspace. Partial mutation capability (read plus only write or only create) is not a writable persistence profile; treat as reference-only for canonical persistence, not permission to initialize or commit. Apply core.persistence PROVIDER FALLBACKS on degradation.
 FILE_RW: verified isolated read/write/create, no structured query/CAS/atomic append guarantee.
 CAS_RW: writable store with revision/version compare-and-swap.
 STRUCTURED_RW: bounded structured query/read/write; journal safety still requires atomic_append, CAS, or immutable uniquely-created events.

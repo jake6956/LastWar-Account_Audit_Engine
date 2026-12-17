@@ -1,5 +1,5 @@
 {
-  "engine_version": "2026-12-16.110",
+  "engine_version": "2026-12-16.111",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "channel": "Production",
@@ -59,7 +59,7 @@
     },
     {
       "module_id": "core.persistence",
-      "module_version": "2026-12-16.110.1",
+      "module_version": "2026-12-16.111.1",
       "path": "engine/modules/core/persistence.txt",
       "load_class": "mandatory_core",
       "dependencies": [
@@ -78,7 +78,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "7f1b8bffbd1ecd4ac27a5806e6d3f1d2e81fbdf3"
+        "digest": "300f05371c5c960669b41d11ef2ec1eae27035f5"
       }
     },
     {
@@ -609,7 +609,7 @@
     },
     {
       "module_id": "adapters.storage",
-      "module_version": "2026-12-16.110.1",
+      "module_version": "2026-12-16.111.1",
       "path": "engine/modules/adapters/storage.txt",
       "load_class": "capability_on_demand",
       "dependencies": [
@@ -644,7 +644,7 @@
       },
       "integrity": {
         "algorithm": "git_blob_sha1",
-        "digest": "7994d266f80e84488611ee5aeee3d3e79b95564e"
+        "digest": "bb2d165befeb04cb40e8e459a03394431de9a2fb"
       }
     },
     {

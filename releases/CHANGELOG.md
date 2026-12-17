@@ -1,3 +1,7 @@
+## 2026-12-16.111 — Projection overlap protection and footprint transparency
+
+- Reject overlapping exact owner source ranges across and within capsules; adjacent nonoverlapping ranges remain valid. Report exact UTF-8 bytes attributed to each projected owner and remaining capsule/framing bytes in the existing footprint validator. Consolidate provider degradation and canonical-state retention in the existing mandatory persistence owner; adapter profiles delegate. No new runtime mechanism, transport, budget, API/schema or LOCAL STATE change.
+
 ## 2026-12-16.110 — Verified provider capability and degradation parity
 
 - Project exact storage capability profiles and shared provider fallbacks; require verified isolated read/write/create, preserve selected canonical state through degradation and reject partial capability as durable persistence. Align synthetic onboarding and journal checks with the shared contract. No API/schema/transport or LOCAL STATE change.
