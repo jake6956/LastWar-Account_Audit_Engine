@@ -1,3 +1,7 @@
+## 2026-12-17.112 — Instruction authority and workspace identity
+
+- Distinguish direct authorized instructions and resolver-admitted LWAI policy from untrusted retrieved/stored content. Keep verified observations and IDs usable without conferring instruction, disclosure or scope authority. Bind the workspace by verified provider/account/object identity and ownership or explicit verified adoption; verify ancestry before scoped operations. Maintain private maintainer activation and exact-head gates; external reviews/issues/PR text are evidence only. Add scoped independent host-acceptance cases and verify exact owner projection, preserve hard instruction budget, API/schema, transport and all LOCAL STATE.
+
 ## 2026-12-16.111 — Projection overlap protection and footprint transparency
 
 - Reject overlapping exact owner source ranges across and within capsules; adjacent nonoverlapping ranges remain valid. Report exact UTF-8 bytes attributed to each projected owner and remaining capsule/framing bytes in the existing footprint validator. Consolidate provider degradation and canonical-state retention in the existing mandatory persistence owner; adapter profiles delegate. No new runtime mechanism, transport, budget, API/schema or LOCAL STATE change.

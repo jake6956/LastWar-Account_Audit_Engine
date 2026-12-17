@@ -1639,6 +1639,21 @@
         "test_compiler_footprint_accounts_for_exact_owner_bytes_without_changing_output",
         "test_degraded_provider_does_not_reclassify_canonical_state"
       ]
+    },
+    {
+      "from": "2026-12-16.111",
+      "type": "engine_only_instruction_authority",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Separate instruction authority from untrusted evidence, bind storage to verified workspace identity/ownership and ancestry; preserve authorized operations, existing release gates, LOCAL STATE, API/schema, transport and budget.",
+      "to": "2026-12-17.112",
+      "tests": [
+        "test_instruction_authority_single_mandatory_owner_and_projection",
+        "test_storage_scope_and_connection_claim_are_independently_present"
+      ]
     }
   ]
 }

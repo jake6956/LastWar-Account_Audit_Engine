@@ -105,7 +105,7 @@ class StorageProgressionProjectionTests(unittest.TestCase):
             with self.subTest(mode=path):
                 body = read(path)
                 boundary = body.split("\nCLOUD WORKSPACE SECURITY — ABSOLUTE BOUNDARY\n", 1)[1].split("\n\n", 1)[0]
-                for token in ("NEVER read, list, search, inspect, summarize, modify, move, rename, delete, index", "outside that workspace", "broader connector access; this is not application permission", "Do not perform provider-wide discovery", "minimum operation", "create only after verified absence, never after failed or ambiguous lookup", "Root all subsequent operations there", "not permission to browse its parent or alter it in place"):
+                for token in ("NEVER read, list, search, inspect, summarize, modify, move, rename, delete, index", "outside that workspace", "broader connector access; this is not application permission", "Do not perform provider-wide discovery", "minimum operation", "create only after verified absence, never after failed or ambiguous lookup", "Root all subsequent operations there", "not permission to browse its parent or alter it in place", "bound provider/account/workspace IDs", "marker/name candidates", "Bind uniquely by verified connected-account ownership", "explicit user adoption with verified owner/scope", "verify ancestry by ID, not aliases/shortcuts"):
                     self.assertIn(token, boundary)
                 body = read("engine/modules/adapters/storage.txt") if path.endswith("persistence.txt") else body
                 verification = body.split("\nCONNECTION VERIFICATION\n", 1)[1].split("\n\n", 1)[0]
