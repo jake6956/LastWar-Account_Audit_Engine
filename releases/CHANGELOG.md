@@ -1,3 +1,7 @@
+## 2026-12-18.114 — Attachment intent and declared evidence batch boundary
+
+- Clarify that eligible attachment-only submissions receive inspection after required preflight without a separate analyze prompt; retain declared multi-message batch boundaries, explicit holds and no-write, active-account admission and verified durability. Align evidence and guided-ingestion contracts. Add independently reviewed synthetic equal-time observation model/regression improvements. No API/schema, Worker, budget or LOCAL STATE change; receiving-host behavior remains unverified.
+
 ## 2026-12-17.113 — Deterministic candidate CI and separate Production health
 
 - Keep candidate validation independent of live installer availability; verify live installer and modular transport separately for the exact pushed Production commit. Scheduled health is diagnostic only. No runtime module, API, schema or LOCAL STATE change.

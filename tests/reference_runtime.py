@@ -462,7 +462,7 @@ class RuntimeModel:
         if self.active_account_id is None:
             raise RuntimeError("active_account_id must resolve before evidence ingestion")
         account = self.accounts[self.active_account_id]
-        accepted: list[dict[str, Any]] = []
+        accepted_by_key: dict[str, dict[str, Any]] = {}
         skipped: list[str] = []
         quarantined: list[str] = []
         # This executable model explicitly rejects external advice as observed account evidence.
@@ -487,14 +487,20 @@ class RuntimeModel:
             prior_meta = account.fact_metadata.get(key, {})
             prior_class = prior_meta.get("state_class")
             state_class = raw.get("state_class", prior_class or "MONOTONIC")
+            confidence = raw.get("confidence", "HIGH")
             if key in seen_in_batch:
-                if seen_in_batch[key] != (value, state_class):
+                prior_seen_value, prior_seen_class, prior_seen_confidence = seen_in_batch[key]
+                if (prior_seen_value, prior_seen_class) != (value, state_class):
                     quarantined.append(key)
-                else:
+                    continue
+                # Equivalent duplicates must not discard the supported HIGH observation.
+                # Re-run admission for the stronger observation; keep one accepted row.
+                if key in quarantined or prior_seen_confidence == "HIGH" or confidence != "HIGH":
                     skipped.append(key)
-                continue
-            seen_in_batch[key] = (value, state_class)
+                    continue
+            seen_in_batch[key] = (value, state_class, confidence)
             existing_at = prior_meta.get("observed_at")
+            prior_at = None
             if existing_at is not None:
                 prior_at = observation_time(existing_at)
                 if prior_at is None or (decision_time is not None and prior_at > decision_time):
@@ -512,6 +518,14 @@ class RuntimeModel:
                     or unconfirmed_monotonic_decrease(state_class, prior_value, value, raw.get("reset_confirmed"))):
                 quarantined.append(key)
                 continue
+            # Same instant, same value: only a HIGH observation over a non-HIGH one is new
+            # information; any other replay (weaker, equal, or another offset spelling of the
+            # same instant) cannot erase or rewrite verified direct provenance.
+            if (prior_at == incoming_at and key in account.facts and prior_value == value
+                    and direct_source(prior_meta.get("source"))
+                    and (confidence != "HIGH" or prior_meta.get("confidence") == "HIGH")):
+                skipped.append(key)
+                continue
             if (
                 account.facts.get(key) == value
                 and prior_meta.get("observed_at") == observed_at
@@ -520,13 +534,14 @@ class RuntimeModel:
             ):
                 skipped.append(key)
                 continue
-            accepted.append({
+            accepted_by_key[key] = {
                 "key": key,
                 "value": value,
                 "state_class": state_class,
-                "confidence": raw.get("confidence", "HIGH"),
-            })
+                "confidence": confidence,
+            }
 
+        accepted = list(accepted_by_key.values())
         # One contradictory key in a single batch cannot be partially accepted.
         if quarantined:
             bad = set(quarantined)

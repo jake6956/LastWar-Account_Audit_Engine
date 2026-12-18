@@ -1,5 +1,5 @@
 LAST WAR ACCOUNT INTELLIGENCE — PRODUCTION BOOTSTRAP
-engine_version: 2026-12-17.113
+engine_version: 2026-12-18.114
 engine_api_version: 1.0
 format: UTF-8 plain text
 SANITIZED: YES

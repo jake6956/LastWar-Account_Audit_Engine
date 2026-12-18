@@ -1653,6 +1653,22 @@
       "tests": [
         "test_live_health_requires_matching_event_commit"
       ]
+    },
+    {
+      "from": "2026-12-17.113",
+      "type": "engine_only_attachment_intent",
+      "schema_from": "2.3",
+      "schema_to": "2.3",
+      "local_state_action": "preserve",
+      "requires_user_reonboarding": false,
+      "requires_account_rewrite": false,
+      "notes": "Clarify attachment-only evidence intent, preflight, declared multi-message completion and explicit no-write; retain durability and state preservation. Align synthetic equal-time observation model and regression tests.",
+      "to": "2026-12-18.114",
+      "tests": [
+        "test_equal_observation_confidence",
+        "test_equal_observation_order_independence",
+        "test_durable_ingestion_contract"
+      ]
     }
   ]
 }
