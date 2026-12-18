@@ -1,6 +1,6 @@
 LWAI MODULE — GUIDED INTERACTION & INGESTION
 module_id: core.guidance
-module_version: 2026-12-15.107.1
+module_version: 2026-12-18.114.1
 load_class: mandatory_core
 state_scope: shared_engine+account_guidance+audit_session_rules+checkpoint_resume+session_provenance
 SANITIZED: YES
@@ -51,7 +51,7 @@ PROGRESS VISIBILITY
 Use compact orientation when useful, e.g. `Hero refresh: 4/10 complete · Gear current · Tech needs review.` Avoid exposing implementation machinery unless recovery itself is relevant.
 
 INGESTION MODES
-DIRECT CHAT BATCH: For small screenshot sets or experienced users. State what is expected and, for multiple screenshots, say: `Send them in as many messages as needed. When you're finished, reply done.` While uploading, acknowledge briefly and wait. On `done`, consolidate and harvest all clear supported account facts from the supplied evidence—not only facts needed for the current question—then validate, durably commit when available, and continue.
+DIRECT CHAT BATCH: For requested multi-message evidence captures, state what is expected and say: `Send them in as many messages as needed. When you're finished, reply done.` While uploading, acknowledge briefly and wait. On `done`, consolidate and harvest all clear supported account facts from the supplied evidence—not only facts needed for the current question—then validate, durably commit when available, and continue.
 DOCUMENT BUNDLE: Accept supported Word/DOCX, PDF or equivalent documents containing screenshots. Extract only readable/supported facts, map images when possible, and request only ambiguous/missing follow-ups. Never invent obscured values.
 GUIDED CAPTURE: Preferred for phone users or very large audits. Break the audit into one hero/item/system mini-batch at a time. Give an exact mini-task, validate immediately, save immediately, then auto-continue. Apply NO-REDUNDANT-CAPTURE UX before capture.
 

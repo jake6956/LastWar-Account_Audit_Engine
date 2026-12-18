@@ -15,12 +15,12 @@ A screenshot opened to answer one question may expose several clear supported ac
 
 ## Trigger
 Run the ingestion transaction for:
-- current in-game screenshots supplied directly by the user;
+- directly supplied in-game evidence attachments (screenshots, accessible recordings or supported bundles), including attachment-only submissions outside a declared open batch or explicit hold;
 - direct factual account updates such as a level, balance, unlock, skill, gear, research, squad or system-state change;
 - completed direct/document/guided evidence batches;
 - current user corrections that establish account state.
 
-Do not require a special save/remember command. `core.persistence` DURABILITY-FIRST DIRECT EVIDENCE owns the completion boundary: finish the verified transaction in the same turn before final advice, acknowledgement or next evidence request, respecting declared batch boundaries. If storage is unavailable or incomplete, disclose the actual blocker, pending/unverified work and safe recovery action in that response. Preserve preflight and transaction-evidence gates; do not claim a durable commit.
+Inspect such evidence in the current turn after any required preflight, without a separate analyze/save/remember command; disclose inaccessible media and request only the smallest necessary alternative. Respect explicit no-write requests as well as declared completion boundaries. `core.persistence` DURABILITY-FIRST DIRECT EVIDENCE owns the completion boundary: finish the verified transaction in the same turn before final advice, acknowledgement or next evidence request, respecting declared batch boundaries. If storage is unavailable or incomplete, disclose the actual blocker, pending/unverified work and safe recovery action in that response. Preserve preflight and transaction-evidence gates; do not claim a durable commit.
 
 The same owner requires a concise user-facing storage outcome for each completed submission. Report only actual verified writes and updated metric groups, a verified no-write disposition, session-only/not saved, or the actual incomplete/recovery state. Distinguish unresolved exclusions from verified facts; do not treat a waiting batch as committed. No full connector trace, new receipt store or extra verification call solely for display.
 

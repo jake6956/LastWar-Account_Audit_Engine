@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "engine_version": "2026-12-17.113",
+  "engine_version": "2026-12-18.114",
   "engine_api_version": "1.0",
   "schema_version": "2.3",
   "output": "engine/BOOTSTRAP_FULL.txt",
@@ -14,12 +14,12 @@
   "source_module_digests": {
     "core.operating": "e8d40e1286a348eb2c62831816cb49cff81d47b2",
     "core.recommendation-governance": "56a056e603a8af803633012223c5c283499ab4c1",
-    "core.persistence": "300f05371c5c960669b41d11ef2ec1eae27035f5",
+    "core.persistence": "6bdccabb962de0559d6ede8ee5780655e2a7464c",
     "core.accounts": "cca1279d2303c9eebda69fdc86d0410b7ae88a5d",
     "core.state-freshness": "b58ada2e3cecfdcd1846aeb2de99e141f02618fb",
     "core.preferences": "bf1fefe7811286dfa9031b2a992d2db62c1ad47f",
     "core.preference-learning": "a0ae90e71911290527ffbf75913c62150afa7790",
-    "core.guidance": "2aac8dedd004c4d7543d2e925ce941ef79cc5f75",
+    "core.guidance": "97321f852434434b4fac80f0b58f777cda9a235b",
     "core.flow-continuity": "686ac52476b78f18dfb5bd50e1326690522148cb",
     "domain.events-vs-arms-race": "d4b7925cfe9bc6806a517827570086d8c1fd13c1",
     "domain.gear-heroes-skills-ew": "2fba97b9348c70170a47216caf661f1e4857654a",
