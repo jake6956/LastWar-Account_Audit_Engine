@@ -1,6 +1,6 @@
 LWAI MODULE — STORAGE ADAPTERS
 module_id: adapters.storage
-module_version: 2026-12-16.111.1
+module_version: 2026-12-26.115.1
 load_class: capability_on_demand
 state_scope: shared_engine+provider_rules+consumer_data_isolation
 SANITIZED: YES
@@ -26,7 +26,7 @@ FILE_RW: verified isolated read/write/create, no structured query/CAS/atomic app
 CAS_RW: writable store with revision/version compare-and-swap.
 STRUCTURED_RW: bounded structured query/read/write; journal safety still requires atomic_append, CAS, or immutable uniquely-created events.
 TRANSACTIONAL_RW: structured read/write plus atomic append and/or transaction/CAS suitable for authoritative recovery metadata. Classify durable profiles in order TRANSACTIONAL_RW, STRUCTURED_RW, CAS_RW, FILE_RW.
-Never upgrade a profile from provider reputation or file type alone. An append primitive without verified readback is not authoritative recovery. Select actual supported operations independently of profile label; do not assume a stronger guarantee.
+Never infer stronger capabilities from reputation, file type or profile label; use independently verified supported operations. An append primitive without verified readback is not authoritative recovery.
 
 PROVIDER DISCOVERY / SELECTION
 When the user chooses cloud persistence, detect storage connectors/providers actually available or installable in the current host. Build a short menu from only supported candidates.

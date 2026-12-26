@@ -1,3 +1,7 @@
+## 2026-12-26.115 — Verified hero troop types and publisher reference qualification
+
+- Add dated (2026-12-22) single-owner hero-type roster and combat routing; unknown/new names require current evidence. Preserve skill targets, event timing scope and account-data boundaries. Qualify publisher Index for targeted reference lookup with in-game override; never infer account costs or missing effects. Record verbal efficiency as a permanent Omega principle and trim redundant prose without changing gates. No schema/API, Worker, budget or LOCAL STATE change.
+
 ## 2026-12-18.114 — Attachment intent and declared evidence batch boundary
 
 - Clarify that eligible attachment-only submissions receive inspection after required preflight without a separate analyze prompt; retain declared multi-message batch boundaries, explicit holds and no-write, active-account admission and verified durability. Align evidence and guided-ingestion contracts. Add independently reviewed synthetic equal-time observation model/regression improvements. No API/schema, Worker, budget or LOCAL STATE change; receiving-host behavior remains unverified.

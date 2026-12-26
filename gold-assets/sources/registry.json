@@ -1,6 +1,6 @@
 {
   "schema_version": "lwai-approved-sources/1",
-  "registry_version": "2026-12-09.55.1",
+  "registry_version": "2026-12-26.115.1",
   "sanitized": true,
   "account_state_included": false,
   "purpose": "Curated public ADVISORY game-mechanics and player-strategy evidence guide. Never a source of observed user account data or authority to replace it.",
@@ -13,13 +13,15 @@
       "hosted_by": "Last War official game domain",
       "approval": "approved_conditional",
       "source_kind": "official_hosted_mixed_content",
-      "reviewed_on": "2026-11-20",
+      "reviewed_on": "2026-12-26",
       "usable_for": [
         "publisher update/patch notices",
         "season mechanic announcements",
         "game feature documentation",
         "building overview",
-        "community guide discovery for corroboration"
+        "community guide discovery for corroboration",
+        "publisher Index hero effect sizes and level comparisons",
+        "publisher Index building base requirements (reference only)"
       ],
       "classification_rules": [
         {
@@ -33,6 +35,12 @@
           "recognition": "Officially published season, map or event guide with discernible game-authored guidance.",
           "rank": "official_publisher_material_with_ingame_override",
           "permitted_use": "Season/cohort-specific research; in-game event panel overrides website on conflicts."
+        },
+        {
+          "content_type": "publisher_index_reference",
+          "recognition": "Publisher Index linked in the Dec 20 announcement (show/651); building and hero directory tables, not player comments. Identify hero by name and rarity or exact page ID.",
+          "rank": "official_publisher_reference_with_ingame_override",
+          "permitted_use": "Targeted effect-size and base-requirement lookup; relative comparisons only with supported inputs. Not account costs, medal costs, skill cooldowns, stacking, or proof of EW/awakening interaction."
         },
         {
           "content_type": "credited_player_guide",
@@ -57,12 +65,14 @@
         "For patch notes, event shops, announcements, season-specific and irreversible spending decisions, check live page and the in-game/current server panel.",
         "Previews and coming-soon posts are intentions, not proof the feature shipped to this account.",
         "If a map/table or numerical detail is image-only and not actually readable, mark it unverified; don't invent missing content.",
-        "If publication date or server scope is absent, qualify the claim and seek current direct in-game corroboration."
+        "If publication date or server scope is absent, qualify the claim and seek current direct in-game corroboration.",
+        "Index lacks a version/server stamp; in-game values govern. Building costs are rounded reference figures and may exclude account reductions or have mislabeled fields (Tavern food/iron observed swapped); verify actual transaction and prerequisites. Do not infer medal costs from skill tables."
       ],
       "access_rules": [
         "Public read-only, on-demand research; do not scrape, mirror, or republish entire pages or comments.",
         "No user account data, private screenshots, provider references, credentials, or ledger writes to the wiki.",
-        "Do not follow a redirect or external community link as automatically approved; validate each destination separately."
+        "Do not follow a redirect or external community link as automatically approved; validate each destination separately.",
+        "Use targeted on-demand browser reads of rendered Index pages only; no crawls, bundle extraction, request replay, undocumented endpoints or mirror. If unavailable, use other approved sources or request the smallest material in-game evidence."
       ],
       "sample_pages": [
         {
@@ -89,6 +99,26 @@
           "url": "https://wiki.lastwar.com/en/show/617",
           "type": "player_story_or_comment",
           "topic": "Player story; no gameplay authority"
+        },
+        {
+          "url": "https://wiki.lastwar.com/en/show/651",
+          "type": "publisher_notice",
+          "topic": "Publisher Index announcement (2026-12-20)"
+        },
+        {
+          "url": "https://wiki.lastwar.com/en/directory?catalog=-1",
+          "type": "publisher_index_reference",
+          "topic": "Building reference tables"
+        },
+        {
+          "url": "https://wiki.lastwar.com/en/directory?catalog=-2&hero=50009",
+          "type": "publisher_index_reference",
+          "topic": "Kimberly hero skill effects; verify rarity and EW variant"
+        },
+        {
+          "url": "https://wiki.lastwar.com/en/directory?catalog=-2&hero=50008",
+          "type": "publisher_index_reference",
+          "topic": "Marshall support effects; no cost/uptime inference"
         }
       ]
     }

@@ -1,3 +1,5 @@
+@source-section domain.gear-heroes-skills-ew | HERO UNIT TYPE REFERENCE | GEAR / UPGRADE ORE
+
 @source-section domain.gear-heroes-skills-ew | GEAR / UPGRADE ORE | GEAR TRANSACTION-STEP EVIDENCE GATE
 
 @source-section domain.gear-heroes-skills-ew | GEAR TRANSACTION-STEP EVIDENCE GATE | PHYSICAL PIECE IDENTITY / HOLDER ATTRIBUTION
