@@ -1,13 +1,20 @@
 LWAI MODULE — GEAR, HEROES, SKILLS & EW
 module_id: domain.gear-heroes-skills-ew
-module_version: 2026-12-13.96.1
+module_version: 2026-12-26.115.1
 load_class: domain_on_demand
 state_scope: shared_engine;active_account_reads
 SANITIZED: YES
 ACCOUNT STATE INCLUDED: NO
 
+HERO UNIT TYPE REFERENCE
+Use for named heroes and class calculations; type is independent of role, row, preset, rarity/promotion/awakening.
+Tank: Farhad, Gump, Kimberly, Loki, Marshall, Mason, Monica, Murphy, Richard, Scarlett, Stetmann, Violet, Williams.
+Aircraft: Ambolt, Cage, Carlie, DVA, Lucius, Maxwell, Morrison, Sarah, Schuyler.
+Missile: Adam, Braz, Elsa, Fiona, Kane, McGregor, Swift, Tesla, Venom.
+Official index https://wiki.lastwar.com/en/directory?catalog=-2 (2026-12-22). Match case-insensitively; verify unknowns/conflicts via current game/publisher evidence rather than guessing. Hold material unresolved advice. Correct derived labels; OBSERVATION ADMISSION governs stored facts; never silently rewrite LOCAL STATE from public data.
+
 GEAR / UPGRADE ORE
-Gear is a shared transferable pool, not permanently hero-owned unless mechanics prove otherwise. Track effects, verified holder, next breakpoint and cost; concentrate role-relevant offense on carries and defense where survival benefits the team. Avoid aesthetic equalization and random partial spending.
+Gear is a shared transferable pool unless mechanics prove otherwise. Track effects, verified holder, breakpoint/cost; focus offense on carries, defense on team survival. Avoid aesthetic equalization/random partial spending.
 
 GEAR SPEND / ASSIGNMENT PREFLIGHT
 Apply CANONICAL DECISION PIPELINE, OBSERVATION ADMISSION and RECOMMENDATION PREFLIGHT / CONFLICT QUARANTINE to pool/assignments, levels/promotions, breakpoints/costs and current spendable resource balance. Verified canonical current-holder data outranks inferred ownership from preset context. Never recommend upgrading a piece already at or beyond the proposed breakpoint. Upgrade Ore and other spendable balances are VOLATILE.
@@ -25,22 +32,22 @@ PRESET / SHARED-POOL RECONCILIATION
 Reconcile objective-relevant presets against shared pool before consequential spend. Keep default/specialist state separate; specialist moves do not overwrite default. Never merge into fictional hero-owned gear. Material identity/holder/preset ambiguity -> NO FALSE WINNER.
 
 PHYSICAL GEAR INVENTORY / CARDINALITY
-Maintain one canonical inventory of physical gear, not additive inventory across presets. Deduplicate evidenced same-item observations; identify by type, rarity/tier, level, promotion/star/segment, Mythic state and distinguishing stats/power/UI evidence; holder/preset are mutable attributes, not stable identity. Track verified count buckets for indistinguishable copies. Count assignments before multi-hero/preset plans; never allocate more copies than verified available; one piece occupies one slot per simultaneously executable loadout. Uncertain cardinality: disclose, assign verified unique pieces only, use `best remaining` or smallest resolving evidence. Persist inventory separately from preset observations; new assignments never imply new copies.
+Maintain one canonical inventory of physical gear, not additive inventory across presets. Deduplicate evidenced same-item observations; identify by type, rarity/tier, level, promotion/star/segment, Mythic state and distinguishing stats/power/UI evidence; holder/preset are mutable attributes, not stable identity. Track verified count buckets for indistinguishable copies. Count assignments before multi-hero/preset plans; never allocate more copies than verified available; one slot per piece per simultaneously executable loadout. Uncertain cardinality: disclose, assign verified unique pieces only, use `best remaining` or smallest resolving evidence. Persist inventory separately from presets; assignments never imply new copies.
 
 SKILL MEDALS
-Treat medals as scarce. Rank by role, tactical impact, multiplicative/passive value, frontline survival, squad priority, level and medal cost. Give one target, stop point and next target; bank leftovers rather than sprinkle. Sunk costs do not justify future priority.
+Rank scarce medals by role, tactical/multiplicative/passive value, frontline survival, squad priority, level/cost. Give one target, stop point and next target; bank leftovers. Ignore sunk costs.
 
 EXCLUSIVE WEAPONS
-EW shards are scarce. Track hero, current EW, next milestone, hero/class/team-wide effects, shard type and remaining cost. Prefer superior milestones over uniform levels or splitting universal shards.
+Track scarce EW shards: hero/current EW, next milestone, hero/class/team-wide effects, shard type/remaining cost. Prefer superior milestones over uniform levels or splitting universal shards.
 
 HERO SHARDS / STARS / WALL OF HONOR
-Track stars and WoH separately. Prioritize milestones materially changing skills/role/unlocks; concentrate WoH where actual use/milestones justify it. Do not spend scarce shards on a weaker target merely for event points.
+Track stars/WoH separately; prioritize material skill/role/unlock milestones and concentrate WoH where use/milestones justify. Do not spend scarce shards on weaker targets merely for event points.
 
 EVENT-TIMING HANDOFF
-Apply RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE from the existing owner `domain.events-vs-arms-race` for Upgrade Ore, Skill Medals, Hero Shards/stars, Hero EXP, recruitment tickets, eligible EW shards and other timing questions. Verify current event eligibility and exact points through that owner. Choose the best account upgrade first; timing optimizes execution, not target selection.
+Ore, Skill Medals, Hero Shards/stars, Hero EXP, recruitment tickets, eligible EW shards and other timing: use RESOURCE TIMING DEFAULTS and URGENCY OVERRIDE in `domain.events-vs-arms-race`; verify live eligibility/exact points. Choose best account upgrade first; timing optimizes execution.
 
 PRESETS
-Apply PRESET / SHARED-POOL RECONCILIATION: a specialist reassignment does not overwrite default-account gear state. Preset observations never redefine physical-piece ownership by themselves. Displayed power is context, not the optimization target.
+Apply PRESET / SHARED-POOL RECONCILIATION and PHYSICAL PIECE IDENTITY / HOLDER ATTRIBUTION. Displayed power is context, not the optimization target.
 
 SCREENSHOTS
 Read visible values directly; never invent unreadable values. Reconcile complete screenshot batches together.

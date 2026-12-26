@@ -2,7 +2,7 @@
 
 ## Omega — governing engineering philosophy
 
-Omega is the pursuit of LWAI's ultimate architectural state: engineering perfection through simplicity. It is the permanent architectural aspiration, not a finite initiative, policy subsystem, release gate, or temporary development program. Its three foundational principles are **ease of use, ease of deployment, and ease of maintenance**. Maximize intelligence, capability, correctness, reliability, resilience, efficiency, and adaptability with the minimum necessary complexity. Simplicity means organizing capability intelligently, not discarding useful behavior or protection.
+Omega is the pursuit of LWAI's ultimate architectural state: engineering perfection through simplicity. It is the permanent architectural aspiration, not a finite initiative, policy subsystem, release gate, or temporary development program. Its three foundational principles are **ease of use, ease of deployment, and ease of maintenance**. Maximize intelligence, capability, correctness, reliability, resilience, efficiency, and adaptability with the minimum necessary complexity. Simplicity means organizing capability intelligently, not discarding useful behavior or protection. Use the fewest words and code that preserve meaning, capability and safeguards; measure savings, validate behavior, and avoid arbitrary compression targets.
 
 ### Governance and ownership
 

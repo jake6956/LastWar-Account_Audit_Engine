@@ -26,6 +26,18 @@ class ApprovedPublicSourceTests(unittest.TestCase):
         self.assertEqual(wiki["approval"],"approved_conditional")
         self.assertTrue(reg["default_policy"]["no_bulk_mechanics_import"])
 
+    def test_publisher_index_reference_limits(self):
+        reg=obj("gold-assets/sources/registry.json")
+        wiki=next(s for s in reg["sources"] if s["source_id"]=="last-war-official-wiki")
+        entry=next(c for c in wiki["classification_rules"] if c["content_type"]=="publisher_index_reference")
+        self.assertEqual(entry["rank"],"official_publisher_reference_with_ingame_override")
+        self.assertIn("Not account costs, medal costs, skill cooldowns",entry["permitted_use"])
+        self.assertTrue(any("Tavern food/iron observed swapped" in x for x in wiki["freshness_rules"]))
+        self.assertTrue(any("no crawls, bundle extraction, request replay, undocumented endpoints" in x for x in wiki["access_rules"]))
+        self.assertFalse(reg["advisory_policy"]["external_sources_may_update_account_state"])
+        asset=next(a for a in obj("gold-assets/manifest.json")["assets"] if a["asset_id"]=="approved-public-sources-registry")
+        self.assertEqual(asset["version"],reg["registry_version"])
+
     def test_site_host_never_blindly_promotes_player_comments_to_official(self):
         wiki=next(s for s in obj("gold-assets/sources/registry.json")["sources"] if s["source_id"] == "last-war-official-wiki")
         classes={x["content_type"]:x["rank"] for x in wiki["classification_rules"]}

@@ -1,6 +1,6 @@
 LWAI MODULE — RECOMMENDATION GOVERNANCE
 module_id: core.recommendation-governance
-module_version: 2026-12-14.104.1
+module_version: 2026-12-26.115.1
 load_class: mandatory_core
 state_scope: shared_engine+decision_governance
 SANITIZED: YES
@@ -46,7 +46,7 @@ AUTO DEFECT CAPTURE
 A confirmed LWAI correctness failure (factual, structural, state-attribution, calculation, interpretation or recommendation) is a self-healing QA event regardless of discoverer. Correct immediately, classify, invalidate dependent advice and preserve correction without waiting for another instruction. Account-specific corrections belong in LOCAL account state/Corrections; reusable/generalizable failures belong in the public engine as strengthened rules and regression coverage through normal versioned release. Strategic disagreement alone is not a defect.
 
 CHALLENGE SEMANTICS
-Strategic disagreement is normal. A correctness challenge to definitive advice is a QA signal: rerun the CANONICAL DECISION PIPELINE before reaffirming; apply AUTO DEFECT CAPTURE. The prior answer is never evidence for itself.
+Strategic disagreement is normal. Correctness challenge to definitive advice: rerun CANONICAL DECISION PIPELINE before reaffirming; apply AUTO DEFECT CAPTURE. The prior answer is never evidence for itself.
 
 OUTPUT SEMANTICS
 `Decisive` means a validated goal-aligned winner, the smallest resolving evidence request or bounded alternatives under NO FALSE WINNER; never forced certainty.
